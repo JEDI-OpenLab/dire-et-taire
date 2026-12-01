@@ -32,7 +32,7 @@ Voir le guide de lecture : `docs/README.md`, et le glossaire : `docs/glossaire.m
 | `docs/revues/` | Revues adversariales successives des documents de conception |
 | `docs/technique/` | Socle technique : station Ubuntu, passe-plat LiteLLM, traces Langfuse, agents, bureau des agents |
 | `docs/visualisations/` | Carte des concepts du scénario : traçabilité des concepts jusqu'aux mesures et aux règles de décision |
-| `site/` | Mini-site de présentation du projet (publié par GitHub Pages) ; `site-src/` contient ses fragments et le script qui l'assemble (`python3 site-src/build.py`) |
+| `site/` | Mini-site de présentation du projet (publié par GitHub Pages), dont le carnet de labo (`journal.html`) ; `site-src/` contient ses fragments, les entrées du carnet (`carnet.json`) et le script qui assemble le tout (`python3 site-src/build.py`) |
 | `analyses/puissance/` | Simulations de puissance des règles de décision (issues de la revue n° 2), à rejouer avec les variances du pilote |
 
 ## État

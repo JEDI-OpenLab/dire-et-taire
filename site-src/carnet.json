@@ -1,0 +1,656 @@
+[
+ {
+  "id": "j-2026-10-15-depart",
+  "date": "2026-10-15",
+  "ordre": 0,
+  "titre": "Le point de départ : un village pour Le Chonk",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Un nouveau modèle à expérimenter, et le choix d'une petite société d'agents plutôt que d'un agent seul.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Mistral publie en préversion son modèle Large 4, surnommé « Le Chonk ». Parmi les prototypes envisagés pour l'expérimenter sur un usage de recherche, le village simulé est le plus riche : on peut y faire circuler un énoncé et observer ce qu'il devient."
+   ],
+   [
+    "Ce qu'on change",
+    "Première version du scénario « Dire et taire » : faire circuler une thèse d'historien moralement chargée, <i>Les irresponsables</i> de Johann Chapoutot, et la comparer à un livre sans enjeu. Le scénario est alors l'une de six expériences prévues (C0 à C5)."
+   ]
+  ],
+  "preuves": [
+   "commit 40f5b81"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-16-coagentivite",
+  "date": "2026-10-16",
+  "ordre": 0,
+  "titre": "La co-agentivité devient la clef de lecture",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Une réplique n'est jamais l'acte d'un seul agent : le cadre est réécrit autour de cette idée.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Les premières hypothèses parlaient des agents comme d'individus. Or chaque réplique est co-produite par le modèle et son fournisseur, la fiche, l'orchestrateur, l'ordonnanceur, les cadres d'énonciation et le concepteur."
+   ],
+   [
+    "Ce qu'on change",
+    "Cadre et scénario réécrits autour de la <a href=\"glossaire.html#co-agentivite\">co-agentivité</a> ; glossaire des notions et de leur paternité ; guide de lecture. Le projet est mené seul : la relecture passe par le chercheur, puis par les pairs, via le carnet de recherche."
+   ]
+  ],
+  "preuves": [
+   "commits df21319, 5bb93bd, bed19bd, 4ba776d, 2b209e4"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-16-carte",
+  "date": "2026-10-16",
+  "ordre": 1,
+  "titre": "Une carte des concepts lève les points bloquants",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "revue",
+   "correctif"
+  ],
+  "resume": "Suivre chaque concept jusqu'à sa mesure fait apparaître les trous du protocole.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "La revue adversariale n° 1 et la <a href=\"carte.html\">carte des concepts</a> montrent des hypothèses sans règle de décision, un inventaire des instances qui varie d'un document à l'autre et des contrastes sans unité commune."
+   ],
+   [
+    "Ce qu'on change",
+    "Scénario en version 9 et cadre en version 6 : inventaire canonique des instances en trois statuts, contrastes de référence, règles de décision à trois issues (soutenue, réfutée, indéterminée)."
+   ]
+  ],
+  "preuves": [
+   "commits ace7850, e4a6d01 ; docs/revues/revue-adversariale-1-cadre-et-scenario.md"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-16-tout-le-chonk",
+  "date": "2026-10-16",
+  "ordre": 2,
+  "titre": "Condition de référence : tout le village joué par Le Chonk",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Un seul modèle écrit les quarante voix : c'est la situation ordinaire des simulations génératives, et la référence du scénario.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Mélanger plusieurs modèles dans le village de référence aurait confondu deux effets : le modèle et la pluralité des modèles."
+   ],
+   [
+    "Ce qu'on change",
+    "Scénario en version 10 : condition de référence « tout Le Chonk » (M-LC), contraste avec un village entier joué par un autre modèle (M-AUT), et un village pluri-modèles en priorité 2."
+   ]
+  ],
+  "preuves": [
+   "commit 50f0649"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-16-revue2",
+  "date": "2026-10-16",
+  "ordre": 3,
+  "titre": "Revue adversariale n° 2 : 46 objections, dix-sept décisions",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "revue",
+   "décision"
+  ],
+  "resume": "Un second modèle, sans rien connaître du projet, relit tout avec la consigne de le réfuter.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "46 objections, dont 5 bloquantes : l'accès au modèle n'était pas établi ; HT2 n'avait pas de règle de décision ; HT1 comparait des contrastes dont l'amplitude dépend du concepteur ; les modèles connaissent sans doute déjà le livre et sa réception ; la borne d'équivalence de HO9 était plus large que l'effet humain moyen."
+   ],
+   [
+    "Ce qu'on change",
+    "Dix-sept décisions consignées : scénario 11, cadre 6.2, glossaire 3, socle 4 ; gazette neutre, enquête du matin, 10 graines pour les contrastes entre simulations, simulations de puissance conservées."
+   ],
+   [
+    "Reste ouvert",
+    "La relecture des documents par un modèle d'un autre fournisseur."
+   ]
+  ],
+  "preuves": [
+   "commits 9006882, a6bdae0, c82a9d8 ; revue n° 2, section 10 ; analyses/puissance/"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-16-site",
+  "date": "2026-10-16",
+  "ordre": 4,
+  "titre": "Un site pour présenter le projet",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le site remplace la présentation PowerPoint.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Le projet devait pouvoir se présenter en quelques minutes, à des collègues comme à des pairs, sans renvoyer à des documents de plusieurs centaines de lignes."
+   ],
+   [
+    "Ce qu'on change",
+    "Mini-site publié par GitHub Pages : accueil, cadre, scénario, technique, glossaire, feuille de route ; critères de choix des textes de comparaison ; l'ancienne présentation est supprimée."
+   ]
+  ],
+  "preuves": [
+   "commits 7d6a5a4, f9233cd, 6565846, c28b0b5, d6a00dc"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-16-un-scenario",
+  "date": "2026-10-16",
+  "ordre": 5,
+  "titre": "Un seul scénario",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Les six expériences prévues au départ deviennent un scénario, et un prolongement en réserve.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Mener seul six expériences aurait dispersé l'effort et la puissance statistique."
+   ],
+   [
+    "Ce qu'on change",
+    "Les expériences C0 à C5 sont retirées : les chaînes linéaires deviennent le modèle nul du scénario, la rumeur de la boulangerie un prolongement possible, selon les résultats. Codes « C4 » retirés et fichiers renommés."
+   ]
+  ],
+  "preuves": [
+   "commits 6b5fbf2, 35d70ec, 798904b"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-19-relecture-socle",
+  "date": "2026-10-19",
+  "ordre": 0,
+  "titre": "Relecture du socle technique avant installation : une erreur bloquante",
+  "volets": [
+   "station"
+  ],
+  "natures": [
+   "correctif"
+  ],
+  "resume": "Relire la procédure avant de taper la première commande a évité une installation qui n'aurait rien tracé.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Dans la procédure, Langfuse n'écoutait que la station elle-même, alors que le passe-plat, dans son conteneur, l'appelait par une adresse qui n'y mène pas : aucune trace ne serait arrivée. Trois autres défauts : des versions de logiciels non figées, une commande qui utilisait une clé absente du terminal, des ports que Docker aurait ouverts malgré le pare-feu."
+   ],
+   [
+    "Ce qu'on change",
+    "Socle technique 4.2 : le passe-plat rejoint Langfuse par un réseau Docker commun, versions figées, ports limités à la station, et un journal des corrections et de l'installation (section 12)."
+   ]
+  ],
+  "preuves": [
+   "commit 325c849 ; socle technique, 12.1, points n° 1 à 4"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-19-station",
+  "date": "2026-10-19",
+  "ordre": 1,
+  "titre": "La station s'installe : système, accès, conteneurs",
+  "volets": [
+   "station"
+  ],
+  "natures": [
+   "installation"
+  ],
+  "resume": "Ubuntu, SSH par clé seulement, pare-feu, Docker : les trois premières étapes en une matinée.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "La dernière version longue durée d'Ubuntu (26.04.1) a été installée, plutôt que la 24.04 conseillée ; il lui manquait <code>curl</code>, dont dépend la suite. Le dépôt de Docker la prend en charge."
+   ],
+   [
+    "Ce qu'on change",
+    "Connexion à distance par clé seulement, connexion par mot de passe refusée et vérifiée ; machine renommée « station » ; Docker 29.9.1 ; arborescence de travail. <code>curl</code> ajouté à l'étape 1 de la procédure."
+   ]
+  ],
+  "preuves": [
+   "commit d9a7c8a ; socle technique, 12.1 (points n° 5 et 6) et 12.2"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-19-premier-appel",
+  "date": "2026-10-19",
+  "ordre": 2,
+  "titre": "Traces et passe-plat : un premier appel aboutit",
+  "volets": [
+   "station"
+  ],
+  "natures": [
+   "installation",
+   "modèle"
+  ],
+  "resume": "Langfuse et LiteLLM tournent ; un modèle d'ILaaS répond et l'appel apparaît dans les traces.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Langfuse est passé en version 4 : ses secrets par défaut sont connus de tous. Le premier appel à Qwen 3.8 a rendu une réponse vide : avec un plafond de 30 tokens, tout est parti dans le raisonnement du modèle. Les métadonnées de l'appel (essai, agent) n'arrivent pas dans les traces."
+   ],
+   [
+    "Ce qu'on change",
+    "Secrets générés dans un fichier protégé ; versions figées (Langfuse 4.63.0, LiteLLM 1.106.0) ; le plafond <code>max_tokens</code> devra inclure le raisonnement."
+   ],
+   [
+    "Reste ouvert",
+    "La transmission des métadonnées aux traces (point n° 11)."
+   ]
+  ],
+  "preuves": [
+   "socle technique, 12.1 (points n° 7, 8, 10, 11, 12) et 12.2"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-19-offre-ilaas",
+  "date": "2026-10-19",
+  "ordre": 3,
+  "titre": "L'offre d'ILaaS ne correspond pas tout à fait au plan",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "modèle",
+   "imprévu"
+  ],
+  "resume": "Mistral Medium sans version datée, un juge appelé à disparaître, un modèle qui raisonne par défaut.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "ILaaS ne publie Mistral Medium que sous un alias « latest », alors que le protocole exige un identifiant daté. Un courriel d'ILaaS annonce le remplacement de Qwen 3.6, le second juge du scénario, et indique que Qwen 3.8 raisonne par défaut."
+   ],
+   [
+    "Ce qu'on change",
+    "Scénario 11.2 : l'offre relevée est consignée, avec trois écarts à trancher avant le préenregistrement."
+   ],
+   [
+    "Reste ouvert",
+    "Le remplaçant du second juge ; le traitement de Mistral Medium ; le niveau de raisonnement de chaque modèle."
+   ]
+  ],
+  "preuves": [
+   "commits 380de3a, 5e5353a ; socle technique, 12.1 (points n° 9 et 13) ; scénario, 3.1"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-19-cles-virtuelles",
+  "date": "2026-10-19",
+  "ordre": 4,
+  "titre": "Clés virtuelles par usage, sans budget",
+  "volets": [
+   "station"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Une clé pour l'agent de code, une pour les campagnes, une pour le village.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Dans LiteLLM, le budget d'une clé est un montant en dollars calculé à partir du prix des modèles. Les modèles étaient supposés gratuits pour le projet : un budget ne se serait jamais déclenché."
+   ],
+   [
+    "Ce qu'on change",
+    "Trois clés créées sans budget ; la consommation est suivie en tokens, par clé, et vérifiée sur un appel de test."
+   ]
+  ],
+  "preuves": [
+   "commit b2d27f2 ; socle technique, 12.1, point n° 14"
+  ],
+  "rectificatifs": [
+   {
+    "date": "2026-12-01",
+    "texte": "la clé de Le Chonk a un plafond de dépense : le coût n'est pas nul. Le budget par usage est à revoir (socle technique, 12.1, point n° 15)."
+   }
+  ]
+ },
+ {
+  "id": "j-2026-10-19-glossaire-site",
+  "date": "2026-10-19",
+  "ordre": 5,
+  "titre": "Site : un glossaire qu'on peut vraiment consulter",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "correctif"
+  ],
+  "resume": "La recherche du glossaire ne masquait rien ; elle affiche maintenant les notions juste sous la barre.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "La feuille de style forçait l'affichage des notions que la recherche voulait masquer, et les résultats arrivaient tout en bas de la page. La carte des concepts existait en deux exemplaires à recopier à la main."
+   ],
+   [
+    "Ce qu'on change",
+    "Barre de recherche collée en haut, résultats classés et surlignés, vue de A à Z ; la carte est copiée par le script de construction ; versions exactes des logiciels reportées partout."
+   ]
+  ],
+  "preuves": [
+   "commits 61841a7, b9f258a, 380de3a"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-21-morin",
+  "date": "2026-10-21",
+  "ordre": 0,
+  "titre": "Un volet réflexif d'après Edgar Morin",
+  "volets": [
+   "reflexif"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Que montre un dispositif entièrement écrit, mais imprévisible, sur l'incertitude que l'on programme en pédagogie ?",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "En ingénierie pédagogique, l'incertitude d'un scénario est écrite d'avance : c'est du compliqué, pas du complexe. Le village pousse la situation à sa limite : tout y est écrit, et personne ne peut prévoir ce qui s'y dira."
+   ],
+   [
+    "Ce qu'on change",
+    "<a href=\"cadre.html#complexite\">Volet réflexif</a> : écologie de l'action, boucle récursive, programme et stratégie ; trois incertitudes (programmée, générée, du chercheur) ; hypothèse descriptive HO12, la part du hasard ; journal des imprévus. Une relecture le jour même corrige la lecture de la boucle récursive, que HT4 met justement à l'épreuve."
+   ]
+  ],
+  "preuves": [
+   "commits 66630c5, e554c47, 620b31a"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-21-glossaire34",
+  "date": "2026-10-21",
+  "ordre": 1,
+  "titre": "Glossaire : trente-six termes de plus",
+  "volets": [
+   "site",
+   "protocole"
+  ],
+  "natures": [
+   "correctif"
+  ],
+  "resume": "Les termes du dispositif et de méthode entrent dans le glossaire ; deux définitions sont rectifiées.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Dyade contrôlée, plan à priorités, correction de Holm, pilote, plan B… étaient employés sans être définis. À la relecture, « intensité » désignait à tort l'échelle de position exprimée."
+   ],
+   [
+    "Ce qu'on change",
+    "Glossaire 3.4, puis deux définitions alignées sur le scénario."
+   ]
+  ],
+  "preuves": [
+   "commits 76bfabf, e84d290"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-21-emergence",
+  "date": "2026-10-21",
+  "ordre": 2,
+  "titre": "Émergence et observateur dans l'observation",
+  "volets": [
+   "reflexif"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Un modèle peut reconnaître qu'il est évalué : l'observateur fait partie de l'observation.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Les modèles récents peuvent repérer qu'ils sont testés et changer de conduite, à la manière de l'effet Hawthorne ; et ce qui émerge du village doit être distingué de ce qui est écrit dans les consignes."
+   ],
+   [
+    "Ce qu'on change",
+    "Cadre 6.5 et scénario 11.4 : émergence faible, test de reconnaissance d'évaluation, indicateurs de contrôle, garde-fous ; sept entrées au glossaire."
+   ]
+  ],
+  "preuves": [
+   "commit a64eb2e"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-21-vie-ordinaire",
+  "date": "2026-10-21",
+  "ordre": 3,
+  "titre": "Trois journées de vie ordinaire avant le livre",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le village vit d'abord sans livre : c'est la ligne de base du taire.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "La revue n° 1 le relevait : le silence n'avait pas de ligne de base. Un habitant qui ne parle pas du livre peut simplement parler d'autre chose."
+   ],
+   [
+    "Ce qu'on change",
+    "Trois journées sans livre au début de chaque simulation, communes à une même graine ; frise de dix-huit journées ; durée confirmée au pilote. Scénario 11.5, cadre 6.6."
+   ]
+  ],
+  "preuves": [
+   "commit 8217cb3"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-21-qr5",
+  "date": "2026-10-21",
+  "ordre": 4,
+  "titre": "Les questions réflexives QR5 et QR-F",
+  "volets": [
+   "reflexif"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le volet réflexif reçoit ses propres questions, sans hypothèse de travail.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Le volet réflexif n'avait pas de question explicite, et risquait de recompter des effets déjà mesurés par les hypothèses."
+   ],
+   [
+    "Ce qu'on change",
+    "QR5 au cadre, déclinée par QR-F au scénario, descriptive : que peut-on savoir de l'incertitude et de l'émergence dans un dispositif entièrement écrit ? Cadre 6.7, scénario 11.6."
+   ]
+  ],
+  "preuves": [
+   "commit c45a853"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-10-21-publication",
+  "date": "2026-10-21",
+  "ordre": 5,
+  "titre": "Précautions de publication",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le village n'est ni un modèle ni une analogie de la société française actuelle.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Les précautions de publication faisaient référence à un calendrier extérieur, qui n'a pas à régler le rythme d'un projet de recherche."
+   ],
+   [
+    "Ce qu'on change",
+    "Billets de méthode et de dispositif d'abord, résultats sur le contenu au moment jugé opportun. Scénario 11.7."
+   ]
+  ],
+  "preuves": [
+   "commit b8c8fdf"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-11-12-mot-de-passe",
+  "date": "2026-11-12",
+  "ordre": 0,
+  "titre": "Mot de passe du compte « pilote » réinitialisé",
+  "volets": [
+   "station"
+  ],
+  "natures": [
+   "incident"
+  ],
+  "resume": "Un mot de passe oublié, sans conséquence pour l'accès à distance.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Le mot de passe du compte qui administre l'expérimentation était perdu ; il ne sert qu'à <code>sudo</code> et à la session au clavier."
+   ],
+   [
+    "Ce qu'on change",
+    "Réinitialisation depuis un autre compte administrateur de la machine ; l'accès par clé SSH, vérifié ensuite, n'a pas changé."
+   ]
+  ],
+  "preuves": [
+   "commit c3ca000 ; socle technique, 12.2"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-01-cle-chonk",
+  "date": "2026-12-01",
+  "ordre": 0,
+  "titre": "La clé de Le Chonk arrive, avec un plafond",
+  "volets": [
+   "station",
+   "protocole"
+  ],
+  "natures": [
+   "modèle",
+   "imprévu"
+  ],
+  "resume": "L'accès vient d'une bêta coordonnée par ILaaS, avec 50 dollars par clé et un changement de fournisseur à venir.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "La clé vient de la bêta de l'expérimentation « agentic » coordonnée par ILaaS, et non de l'AMUE comme l'écrivaient les documents. Le modèle n'y est publié que sous un alias « latest », servi par Scaleway en attendant Mistral, qui mettra les requêtes en cache. Plafond de 50 dollars par clé, relevé périodiquement ; Qwen 3.6 n'est plus servi par ILaaS ; Albert API publie des identifiants datés."
+   ],
+   [
+    "Ce qu'on change",
+    "Socle 4.3 (points n° 15 à 18 : coûts, alias et changement de fournisseur, ordre des consignes pour le cache, erreurs 429), scénario 11.8, glossaire 3.7 ; feuille de route et accueil corrigés."
+   ],
+   [
+    "Reste ouvert",
+    "Brancher la clé sur la station ; aucune simulation avant le passage chez Mistral ; transmettre aux organisateurs le besoin mesuré au test de débit ; choisir le second juge."
+   ]
+  ],
+  "preuves": [
+   "commits 0f92962, 44b7880"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-01-textes",
+  "date": "2026-12-01",
+  "ordre": 1,
+  "titre": "Textes de comparaison : un repérage confié à deux outils",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Trouver le livre sans enjeu, l'autre lecture de Weimar et le compte rendu de presse.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Les trois textes de comparaison (T0, T2, T3) sont toujours « à choisir » ; seuls les critères sont fixés."
+   ],
+   [
+    "Ce qu'on change",
+    "Un même prompt est confié à deux outils de recherche approfondie, pour recouper leurs propositions. Chaque référence sera vérifiée dans un catalogue ; le choix final reviendra au test de connaissance préalable mené avec les modèles du village (étape 0a)."
+   ],
+   [
+    "Reste ouvert",
+    "Les réponses des deux outils ; la liste courte ; les conditions d'usage de chaque ouvrage retenu."
+   ]
+  ],
+  "preuves": [
+   "scénario, 3.2 ; prompt conservé au carnet de conception"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-01-carnet",
+  "date": "2026-12-01",
+  "ordre": 2,
+  "titre": "Un carnet de labo, sur le modèle de « Veiller et contredire »",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Les décisions étaient dispersées entre les commits, le journal du socle et les revues : elles ont maintenant un fil.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "L'histoire du projet se lisait dans l'historique du dépôt, dans le journal du socle technique et dans les revues, mais nulle part d'un seul tenant."
+   ],
+   [
+    "Ce qu'on change",
+    "Cette page : une entrée par observation ou décision, avec ce qu'on a constaté, ce qu'on a changé, ce qui reste ouvert et ses preuves. On n'efface rien : une erreur se corrige par un rectificatif daté."
+   ]
+  ],
+  "preuves": [
+   "structure reprise du carnet de labo de « Veiller et contredire »"
+  ],
+  "rectificatifs": []
+ }
+]

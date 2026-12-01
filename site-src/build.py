@@ -1,7 +1,7 @@
 """Assemble les pages du site à partir des fragments : en-tête, navigation, pied de page.
 Produit site/*.html (documents complets, pour GitHub Pages), dont carte.html, copiée de docs/visualisations/. Avec --artefact, produit aussi
 site-artefact/index.html (sans doctype, pour un aperçu en artefact). Usage : python3 build.py"""
-import pathlib, sys, re, html, unicodedata, hashlib
+import pathlib, sys, re, html, unicodedata, hashlib, json
 
 SRC = pathlib.Path(__file__).parent
 OUT = SRC.parent / "site"
@@ -14,6 +14,7 @@ PAGES = [
     ("scenario.html", "Le scénario", "Le scénario · Dire et taire"),
     ("technique.html", "Technique", "Technique · Dire et taire"),
     ("glossaire.html", "Glossaire", "Glossaire · Dire et taire"),
+    ("journal.html", "Carnet de labo", "Carnet de labo · Dire et taire"),
     ("feuille-de-route.html", "Feuille de route", "Feuille de route · Dire et taire"),
 ]
 
@@ -78,6 +79,73 @@ def glossaire():
     out = re.sub(r"\bC4\b", "scénario", out)
     return " · ".join(toc), out
 
+# Carnet de labo : même forme que celui de « Veiller et contredire » (site-src/carnet.json)
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+VOLETS = {"protocole": "Protocole", "station": "Station", "reflexif": "Volet réflexif", "site": "Site"}
+NATURES = ["décision", "revue", "correctif", "installation", "modèle", "imprévu", "incident"]
+
+def carnet():
+    """Les entrées du carnet, du plus récent au plus ancien, avec recherche et étiquettes."""
+    E = sorted(json.loads((SRC / "carnet.json").read_text(encoding="utf-8")), key=lambda x: (x["date"], x["ordre"]), reverse=True)
+    sans = lambda s: unicodedata.normalize("NFD", re.sub(r"<[^>]+>", " ", s)).encode("ascii", "ignore").decode().lower()
+    jour = lambda d: f'{int(d[8:])}{"<sup>er</sup>" if d[8:] == "01" else ""} {MOIS[int(d[5:7]) - 1]} {d[:4]}'
+    puce = lambda c, n: f'<span class="puce {c}">{n}</span>'
+    corps, mois_vus, sommaire = "", [], ""
+    for e in E:
+        assert all(v in VOLETS for v in e["volets"]) and all(n in NATURES for n in e["natures"]), e["id"]
+        m = e["date"][:7]
+        if m not in mois_vus:
+            mois_vus.append(m); nom = f'{MOIS[int(m[5:]) - 1].capitalize()} {m[:4]}'
+            corps += f'<h3 class="carnet-mois-titre" id="m-{m}">{nom}</h3>'; sommaire += f'<a href="#m-{m}">{nom}</a>'
+        tags = [f"volet-{v}" for v in e["volets"]] + [f"nature-{n}" for n in e["natures"]]
+        puces = "".join(puce("volet", VOLETS[v]) for v in e["volets"]) + "".join(puce("nature", n) for n in e["natures"])
+        dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in e["sections"])
+        texte = sans(" ".join([e["titre"], e["resume"]] + [b for _, b in e["sections"]] + e["preuves"]))
+        rect = "".join(f'<div class="rectificatif"><b>Rectificatif du {jour(x["date"])}</b> : {x["texte"]}</div>' for x in e.get("rectificatifs", []))
+        corps += (f'<details class="entree" id="{e["id"]}" data-tags="{" ".join(tags)}" data-texte="{html.escape(texte, quote=True)}"><summary>'
+                  f'<span class="entree-date">{jour(e["date"])}</span><span class="entree-titre">{e["titre"]}</span><span class="entree-puces">{puces}</span>'
+                  f'<span class="entree-resume">{e["resume"]}</span></summary><dl>{dl}</dl>{rect}'
+                  f'<p class="entree-pied small muted">Preuves : {html.escape(" ; ".join(e["preuves"])) or "–"} · <a href="#{e["id"]}">lien permanent</a></p></details>')
+    filtres = "".join(f'<button type="button" class="filtre" data-tag="volet-{k}" aria-pressed="false">{v}</button>' for k, v in VOLETS.items()) + \
+              "".join(f'<button type="button" class="filtre" data-tag="nature-{n}" aria-pressed="false">{n}</button>' for n in NATURES)
+    der = E[0]
+    return f"""<div class="carnet"><div class="carnet-etat"><b>Dernière entrée</b> · {jour(der["date"])} · <a href="#{der["id"]}">{der["titre"]}</a></div>
+<div class="carnet-outils"><label class="sr" for="carnet-q">Rechercher dans le carnet</label><input id="carnet-q" type="search" placeholder="Rechercher : Langfuse, juge, Morin…" autocomplete="off">
+<div class="carnet-filtres" role="group" aria-label="Filtrer par étiquette">{filtres}</div><p class="small muted carnet-compte" aria-live="polite"></p></div>
+<div class="carnet-corps"><nav class="carnet-sommaire small" aria-label="Mois">{sommaire}<a href="{GITHUB}docs/technique/socle-technique-le-chonk.md">Journal du socle</a><a href="{GITHUB}docs/revues/">Revues</a></nav><div class="carnet-liste">{corps}<p class="carnet-vide muted" hidden>Aucune entrée ne correspond.</p></div></div></div>
+<script>
+(function () {{
+  var nav = document.querySelector(".site-nav");
+  function navH() {{ document.documentElement.style.setProperty("--nav-h", (nav ? nav.offsetHeight : 0) + "px"); }}
+  navH(); window.addEventListener("resize", navH);
+  var q = document.getElementById("carnet-q"), boutons = [].slice.call(document.querySelectorAll(".filtre")),
+      entrees = [].slice.call(document.querySelectorAll(".entree")), compte = document.querySelector(".carnet-compte"), vide = document.querySelector(".carnet-vide");
+  function sans(s) {{ return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase(); }}
+  function filtrer() {{
+    var mots = sans(q.value).split(/\\s+/).filter(Boolean), tags = boutons.filter(function (b) {{ return b.getAttribute("aria-pressed") === "true"; }}).map(function (b) {{ return b.dataset.tag; }}), n = 0;
+    entrees.forEach(function (e) {{
+      var t = e.dataset.texte, et = e.dataset.tags.split(" "),
+          ok = mots.every(function (m) {{ return t.indexOf(m) >= 0; }}) && tags.every(function (g) {{ return et.indexOf(g) >= 0; }});
+      e.hidden = !ok; if (ok) n++;
+      if (ok && mots.length) e.open = true;
+    }});
+    document.querySelectorAll(".carnet-mois-titre").forEach(function (h) {{
+      var s = h.nextElementSibling, vis = false;
+      while (s && s.classList.contains("entree")) {{ if (!s.hidden) vis = true; s = s.nextElementSibling; }}
+      h.hidden = !vis;
+    }});
+    compte.textContent = (mots.length || tags.length) ? n + " entrée" + (n > 1 ? "s" : "") + " sur " + entrees.length : entrees.length + " entrées";
+    vide.hidden = n > 0;
+  }}
+  q.addEventListener("input", filtrer);
+  boutons.forEach(function (b) {{ b.addEventListener("click", function () {{ b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); filtrer(); }}); }});
+  function ouvrir() {{ var e = location.hash && document.getElementById(location.hash.slice(1)); if (e && e.tagName === "DETAILS") {{ e.open = true; e.scrollIntoView(); }} }}
+  window.addEventListener("hashchange", ouvrir);
+  if (location.hash) ouvrir(); else if (entrees[0]) entrees[0].open = true;
+  filtrer();
+}})();
+</script>"""
+
 def nav(current):
     cur = ' aria-current="page"'
     items = "".join(
@@ -103,6 +171,8 @@ def build():
     css_v = hashlib.sha256((OUT / "assets" / "site.css").read_bytes()).hexdigest()[:10]
     for f, label, title in PAGES:
         body = (SRC / f).read_text(encoding="utf-8").replace("{GH}", GITHUB)
+        if "{CARNET}" in body:
+            body = body.replace("{CARNET}", carnet())
         if "{GLOSSAIRE}" in body:
             toc, gl = glossaire()
             body = body.replace("{TOC}", toc).replace("{GLOSSAIRE}", gl)
