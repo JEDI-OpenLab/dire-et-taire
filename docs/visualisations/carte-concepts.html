@@ -90,7 +90,7 @@ svg{display:block}
   <header>
     <div class="eyebrow">Village simulé · scénario « Dire et taire »</div>
     <h1>Carte des concepts</h1>
-    <p class="lede">Chaque concept du cadre est suivi jusqu'à ce qui le mesure : instance de l'agencement, question de recherche, hypothèse de travail, hypothèse opérationnelle, indicateur. État au scénario version 11.7 et au cadre version 6.7, après la revue n° 2 et le passage à un scénario unique. La carte vérifie trois choses : que chaque concept mène à une mesure, que chaque hypothèse opérationnelle a un indicateur et un critère, et que chaque hypothèse de travail a une règle de décision ; elle ne vérifie pas la validité des règles. Cliquez sur un nœud pour suivre sa filiation, ou sur un point pour voir ce qu'il touche.</p>
+    <p class="lede">Chaque concept du cadre est suivi jusqu'à ce qui le mesure : instance de l'agencement, question de recherche, hypothèse de travail, hypothèse opérationnelle, indicateur. État au scénario version 11.8 et au cadre version 6.7, après la revue n° 2 et le passage à un scénario unique. La carte vérifie trois choses : que chaque concept mène à une mesure, que chaque hypothèse opérationnelle a un indicateur et un critère, et que chaque hypothèse de travail a une règle de décision ; elle ne vérifie pas la validité des règles. Cliquez sur un nœud pour suivre sa filiation, ou sur un point pour voir ce qu'il touche.</p>
   </header>
 
   <section class="stats" id="stats" aria-label="Bilan"></section>
@@ -107,7 +107,7 @@ svg{display:block}
       <button class="reset" id="reset" type="button">Tout afficher</button>
     </div>
     <div class="map" id="map"></div>
-    <p class="note">Sources : cadre scientifique v6.7 (sections 1, 2.5, 2.6, 3, 4, 6, 7) et scénario v11.7 (sections 1.4 à 1.6, 2, 3, 4, 6, 7). Les liens en pointillés partent des instruments (enquêteur, juges, modèle de plongement), qui sont eux aussi des agencements. Un nœud en pointillés rouges signale une pièce manquante ; une pastille rouge signale une hypothèse sans règle de décision ou sans critère. Il n'en reste aucune.</p>
+    <p class="note">Sources : cadre scientifique v6.7 (sections 1, 2.5, 2.6, 3, 4, 6, 7) et scénario v11.8 (sections 1.4 à 1.6, 2, 3, 4, 6, 7). Les liens en pointillés partent des instruments (enquêteur, juges, modèle de plongement), qui sont eux aussi des agencements. Un nœud en pointillés rouges signale une pièce manquante ; une pastille rouge signale une hypothèse sans règle de décision ou sans critère. Il n'en reste aucune.</p>
   </section>
 </div>
 
@@ -313,7 +313,7 @@ const GAPS=[
 {s:"n",t:"Certains concepts restaient des lentilles",p:"Script, énonciation éditoriale, dispositif sans mesure.",f:"Rattachés à l'analyse qualitative du niveau 1.",n:["script","enoned","dispo","niv1"]},
 {s:"n",t:"Modèle et fournisseur sont indissociables",p:"Changer de modèle change aussi de fournisseur.",f:"Part déclarée non isolable, rapportée ensemble (cadre 7, scénario 3.0).",n:["modele","neutre","S5c"]},
 {s:"n",t:"Qualité inégale des modèles",p:"Avec des habitants sur ILaaS et le lecteur sur Le Chonk, la qualité des modèles se mêlait à leur rôle.",f:"Référence tout Le Chonk ; contraste de HO11 entre deux villages entiers ; M-PLU en priorité 2 avec des modèles comparables, sans Llama 8b.",n:["modele","S11","S10b","divers"]},
-{s:"w",t:"À surveiller : débit de Le Chonk",p:"70 simulations en priorité 1, environ 8 000 appels chacune selon l'estimation de la revue n° 2.",f:"Journée simulée de mesure avant le préenregistrement (étape −1) ; replis préenregistrés à 40 ou 35 simulations ; consommation suivie sur le tableau de bord de l'AMUE.",n:["modele"]},
+{s:"w",t:"À surveiller : débit de Le Chonk",p:"70 simulations en priorité 1, environ 8 000 appels chacune selon l'estimation de la revue n° 2.",f:"Journée simulée de mesure avant le préenregistrement (étape −1) ; replis préenregistrés à 40 ou 35 simulations ; consommation suivie sur la passerelle de la bêta « agentic » d'ILaaS, avec un plafond de dépense par clé à faire relever selon le besoin mesuré.",n:["modele"]},
 {s:"w",t:"À surveiller : seuils, bornes et puissance",p:"5 points pour HO11, ±0,05 pour HO9 ; un écart de 5 points reste peu puissant même à 10 graines.",f:"Déposés au premier temps du préenregistrement ; simulations de puissance rejouées avec les variances du pilote ; révisables au second temps, avec justification.",n:["S11","S9","contraste","equiv"]}
 ];
 

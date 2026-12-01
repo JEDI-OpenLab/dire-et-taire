@@ -31,23 +31,25 @@
 <section class="band alt" id="avancement">
   <div class="wrap">
     <div class="prose">
-      <div class="eyebrow">Avancement · 21 octobre 2026</div>
+      <div class="eyebrow">Avancement · 1er décembre 2026</div>
       <h2>Ce qui est fait, ce qui reste à faire</h2>
-      <p>La conception est consolidée ; l'installation de la station a commencé. Le calendrier ci-dessus démarre avec le test d'accès et de débit, qui attend la clé de Le Chonk.</p>
+      <p>La conception est consolidée ; l'installation de la station a commencé, et la clé de Le Chonk est arrivée le 1er décembre. Le calendrier ci-dessus démarre avec le test d'accès et de débit, qui attend encore le branchement de Le Chonk chez son nouveau fournisseur.</p>
     </div>
     <div class="table">
       <table>
         <thead><tr><th>État</th><th>Chantier</th><th>Détail</th></tr></thead>
         <tbody>
-          <tr><td><span class="tag circ">fait</span></td><td>Conception</td><td>Cadre scientifique 6.7, scénario 11.7, glossaire 3.6, dont un volet réflexif sur la complexité, l'incertitude, l'émergence et l'observation (Morin) ajouté le 21 octobre ; deux revues adversariales et dix-sept décisions consignées ; simulations de puissance ; carte des concepts</td></tr>
-          <tr><td><span class="tag circ">fait</span></td><td>Socle technique relu</td><td>Version 4.2 : relecture avant installation, quatorze points consignés au journal, dont une erreur bloquante corrigée (liaison entre le passe-plat et les traces)</td></tr>
+          <tr><td><span class="tag circ">fait</span></td><td>Conception</td><td>Cadre scientifique 6.7, scénario 11.8, glossaire 3.7, dont un volet réflexif sur la complexité, l'incertitude, l'émergence et l'observation (Morin) ajouté le 21 octobre ; deux revues adversariales et dix-sept décisions consignées ; simulations de puissance ; carte des concepts</td></tr>
+          <tr><td><span class="tag circ">fait</span></td><td>Socle technique relu</td><td>Version 4.3 : relecture avant installation et suivi de l'installation, dix-huit points consignés au journal, dont une erreur bloquante corrigée (liaison entre le passe-plat et les traces)</td></tr>
           <tr><td><span class="tag circ">fait</span></td><td>Station : système et accès</td><td>Ubuntu 26.04.1 LTS, mises à jour automatiques, accès à distance par clé SSH seulement, pare-feu</td></tr>
           <tr><td><span class="tag circ">fait</span></td><td>Station : conteneurs</td><td>Docker 29.9.1 et l'arborescence de travail</td></tr>
           <tr><td><span class="tag circ">fait</span></td><td>Traces</td><td>Langfuse 4.63.0 en service, joignable depuis la station seule</td></tr>
           <tr><td><span class="tag circ">fait</span></td><td>Passe-plat</td><td>LiteLLM 1.106.0 en service, relié à ILaaS : un premier appel de modèle aboutit et apparaît dans les traces</td></tr>
-          <tr><td><span class="tag circ">fait</span></td><td>Clés virtuelles par usage</td><td>Une clé pour l'agent de code, une pour les campagnes, une pour le village ; sans budget, les modèles étant gratuits pour le projet : la consommation est suivie en tokens, par clé</td></tr>
-          <tr><td><span class="tag dire">en attente</span></td><td>Accès à Le Chonk</td><td>Clé de l'expérimentation AMUE attendue dans les prochains jours ; nécessaire au test d'accès et de débit</td></tr>
-                    <tr><td><span class="tag dire">à décider</span></td><td>Modèles d'ILaaS</td><td>ILaaS retire Qwen 3.6, second juge du scénario, au profit de Qwen 3.8 : remplaçant à choisir ; Mistral Medium publié seulement en « latest », sans version datée ; niveau de raisonnement de Qwen 3.8 (actif par défaut) à fixer</td></tr>
+          <tr><td><span class="tag circ">fait</span></td><td>Clés virtuelles par usage</td><td>Une clé pour l'agent de code, une pour les campagnes, une pour le village ; la consommation est suivie en tokens, par clé. Créées sans budget, les modèles étant supposés gratuits : à revoir avec le plafond de la clé de Le Chonk</td></tr>
+          <tr><td><span class="tag circ">reçu</span></td><td>Clé de Le Chonk</td><td>Arrivée le 1er décembre, par la bêta de l'expérimentation « agentic » coordonnée par ILaaS ; pas encore branchée sur la station</td></tr>
+          <tr><td><span class="tag dire">en attente</span></td><td>Branchement de Le Chonk</td><td>Le modèle doit passer de Scaleway à Mistral, qui met les requêtes en cache. Il n'est publié que sous un alias « latest » : aucune simulation avant ce branchement, et la version servie sera relevée juste après</td></tr>
+          <tr><td><span class="tag dire">à surveiller</span></td><td>Plafond de dépense</td><td>50 dollars par clé pour la bêta, relevés périodiquement. Une simulation complète en demanderait bien plus : le besoin mesuré au test de débit sera transmis aux organisateurs pour obtenir un quota adapté</td></tr>
+                    <tr><td><span class="tag dire">à décider</span></td><td>Choix des modèles</td><td>Qwen 3.6, second juge du scénario, n'est plus servi par ILaaS : remplaçant à choisir ; Mistral Medium publié seulement en « latest » chez ILaaS, en version datée chez Albert API mais réservé aux partenaires ; Gemma 4 servi par trois accès, un seul à retenir ; niveau de raisonnement de Qwen 3.8 à fixer</td></tr>
           <tr><td><span class="tag dire">à régler</span></td><td>Étiquetage des appels</td><td>Les métadonnées d'un appel (essai, agent) n'arrivent pas encore dans les traces</td></tr>
           <tr><td><span class="tag taire">à faire</span></td><td>Fin de l'installation</td><td>Agent de code OpenCode ; environnements Python, Concordia et Inspect AI ; protection des dépôts ; sauvegardes chiffrées ; bureau des agents v0 et petit écran ; recette</td></tr>
           <tr><td><span class="tag taire">à faire</span></td><td>Avant les simulations</td><td>Test d'accès et de débit ; relecture par un modèle d'un autre fournisseur ; choix des textes de comparaison ; construction des quarante personas ; dépôt du préenregistrement</td></tr>
@@ -112,17 +114,17 @@
         <thead><tr><th>Document</th><th>Ce qu'on y trouve</th><th>Version</th></tr></thead>
         <tbody>
           <tr><td><a href="{GH}docs/scientifique/cadre-scientifique-SIC-village.md">Cadre scientifique</a></td><td>Objet, clef de lecture, questions, concepts, grille, méthode, limites, volet réflexif</td><td class="n">6.7</td></tr>
-          <tr><td><a href="{GH}docs/scientifique/scenario-dire-et-taire.md">Scénario « Dire et taire »</a></td><td>Hypothèses, dispositif, mesures, plan, analyses et règles de décision</td><td class="n">11.7</td></tr>
+          <tr><td><a href="{GH}docs/scientifique/scenario-dire-et-taire.md">Scénario « Dire et taire »</a></td><td>Hypothèses, dispositif, mesures, plan, analyses et règles de décision</td><td class="n">11.8</td></tr>
           <tr><td><a href="{GH}docs/scientifique/preenregistrement-premier-temps.md">Préenregistrement, premier temps</a></td><td>Ce qui sera déposé avant toute génération</td><td class="n">ébauche</td></tr>
-          <tr><td><a href="{GH}docs/glossaire.md">Glossaire</a></td><td>Définitions, paternité des notions, références d'origine, termes techniques, complexité et incertitude</td><td class="n">3.6</td></tr>
-          <tr><td><a href="{GH}docs/technique/socle-technique-le-chonk.md">Socle technique</a></td><td>Station, passe-plat, traces, bureau des agents, pas à pas</td><td class="n">4.2</td></tr>
+          <tr><td><a href="{GH}docs/glossaire.md">Glossaire</a></td><td>Définitions, paternité des notions, références d'origine, termes techniques, complexité et incertitude</td><td class="n">3.7</td></tr>
+          <tr><td><a href="{GH}docs/technique/socle-technique-le-chonk.md">Socle technique</a></td><td>Station, passe-plat, traces, bureau des agents, pas à pas</td><td class="n">4.3</td></tr>
           <tr><td><a href="{GH}docs/scientifique/projet-spirale-du-silence-formalisation.md">Formaliser la spirale du silence</a></td><td>Projet associé : les formalisations qui servent d'étalon</td><td class="n">1.2</td></tr>
           <tr><td><a href="{GH}docs/revues/revue-adversariale-2-cadre-et-scenario.md">Revues adversariales</a></td><td>Objections, avis et décisions des revues n° 1 et n° 2</td><td class="n">2</td></tr>
           <tr><td><a href="{GH}analyses/puissance/">Simulations de puissance</a></td><td>Chances de trancher chaque hypothèse selon le nombre de graines</td><td class="n"></td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note"><p><b>Où en est le projet ?</b> Le cadre et le scénario sont consolidés après deux revues adversariales. L'installation de la station est en cours : système, conteneurs, traces et passe-plat sont en service (<a href="#avancement">détail</a>). Restent avant les simulations : la fin de l'installation, la mesure du débit, une relecture par un modèle d'un autre fournisseur, le choix des textes de comparaison et le dépôt du préenregistrement. Les avancées sont publiées sur le <a href="https://jediopenlab.hypotheses.org/">carnet de recherche JEDI-OpenLab</a>.</p></div>
+    <div class="note"><p><b>Où en est le projet ?</b> Le cadre et le scénario sont consolidés après deux revues adversariales. L'installation de la station est en cours : système, conteneurs, traces et passe-plat sont en service, et la clé de Le Chonk est arrivée (<a href="#avancement">détail</a>). Restent avant les simulations : la fin de l'installation, la mesure du débit, une relecture par un modèle d'un autre fournisseur, le choix des textes de comparaison et le dépôt du préenregistrement. Les avancées sont publiées sur le <a href="https://jediopenlab.hypotheses.org/">carnet de recherche JEDI-OpenLab</a>.</p></div>
     <div class="next"><a class="btn" href="technique.html">Retour à la technique</a><a class="btn primary" href="index.html">Retour à l'accueil</a></div>
   </div>
 </section>
