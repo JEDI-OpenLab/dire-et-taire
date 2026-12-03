@@ -83,6 +83,84 @@ def glossaire():
     out = re.sub(r"\bC4\b", "scénario", out)
     return " · ".join(toc), out
 
+# Aide contextuelle « (?) » : une bulle courte, ouverte au survol, au clavier ou au toucher (script AIDE_JS).
+# Dans les fragments, {?identifiant} pose une bulle tirée de l'entrée du glossaire de même identifiant.
+def bulle(ident, titre, texte, lien=None):
+    """texte : une phrase, ou une liste de phrases (une ligne chacune) ; HTML permis."""
+    if not isinstance(texte, str):
+        texte = texte[0] + "".join(f'<span class="aide-l">{x}</span>' for x in texte[1:])
+    plus = f'<span class="aide-l"><a href="{lien[0]}">{lien[1]}</a></span>' if lien else ""
+    return (f'<span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="{ident}" '
+            f'aria-label="Aide : {html.escape(titre)}">?</button><span class="aide-bulle" role="tooltip" id="{ident}">'
+            f'<b>{html.escape(titre)}.</b> {texte}{plus}</span></span>')
+
+AIDES_JSON = SRC / "aides.json"
+
+def sans_marques(t):
+    t = re.sub(r"\*\*|`", "", t)
+    return re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\1", t)
+
+def court(t, n=300):
+    if len(t) <= n:
+        return t
+    coupe = t.rfind(". ", 0, n)
+    return t[:coupe + 1] if coupe > 80 else t[:n].rsplit(" ", 1)[0] + "…"
+
+def termes_glossaire():
+    """Terme et définition courte de chaque entrée, sous l'identifiant que lui donne la page Glossaire."""
+    lines = GLOSSAIRE_MD.read_text(encoding="utf-8").splitlines()
+    termes, cur, head, seen = {}, None, None, set()
+    for l in lines:
+        m = re.match(r"^## (\d+)\. (.+)", l)
+        if m:
+            cur = None if m.group(2).startswith("Références") else m.group(2); head = None; continue
+        if cur is None or not l.startswith("|") or l.startswith("|---"): continue
+        cells = [c.strip() for c in l.strip().strip("|").split("|")]
+        if head is None: head = cells; continue
+        term = cells[0].strip("*")
+        eid = slug(term)
+        while eid in seen: eid += "-2"
+        seen.add(eid)
+        d = re.sub(r"\bdu C4\b", "du scénario", sans_marques(cells[1]))
+        termes[eid] = (sans_marques(term), html.escape(court(re.sub(r"\bC4\b", "scénario", d)), quote=False))
+    return termes
+
+AIDE_JS = """<script>
+/* Aide contextuelle : un clic, une touche ou un toucher ouvre la bulle ; Échap ou un clic ailleurs la ferme */
+(function () {
+  function fermer(sauf) {
+    document.querySelectorAll(".aide.ouvert").forEach(function (a) {
+      if (a !== sauf) { a.classList.remove("ouvert"); a.querySelector(".aide-b").setAttribute("aria-expanded", "false"); }
+    });
+  }
+  function placer(a) {
+    var b = a.querySelector(".aide-bulle"); if (!b) return;
+    b.style.setProperty("--decal", "0px");
+    var r = b.getBoundingClientRect(), w = document.documentElement.clientWidth, d = 0;
+    if (r.width === 0) return;
+    if (r.right > w - 10) d = w - 10 - r.right;
+    if (r.left + d < 10) d = 10 - r.left;
+    b.style.setProperty("--decal", d + "px");
+  }
+  document.addEventListener("click", function (e) {
+    var bt = e.target.closest && e.target.closest(".aide-b");
+    if (bt) {
+      var a = bt.parentNode, o = !a.classList.contains("ouvert");
+      fermer(a); a.classList.toggle("ouvert", o); bt.setAttribute("aria-expanded", o ? "true" : "false");
+      if (o) placer(a);
+      e.preventDefault(); return;
+    }
+    if (!(e.target.closest && e.target.closest(".aide-bulle"))) fermer();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
+  document.addEventListener("mouseover", function (e) {
+    var a = e.target.closest && e.target.closest(".aide");
+    if (a && !a.dataset.place) { a.dataset.place = "1"; placer(a); setTimeout(function () { delete a.dataset.place; }, 400); }
+  });
+})();
+</script>
+"""
+
 # Carnet de labo : même forme que celui de « Veiller et contredire » (site-src/carnet.json)
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 VOLETS = {"protocole": "Protocole", "station": "Station", "reflexif": "Volet réflexif", "site": "Site"}
@@ -185,7 +263,7 @@ def echelle(valeur, sur, classe, libelle, lettre="", marque=False):
         allume = (k == valeur) if marque else (k <= valeur)
         cases.append('<i class="on"></i>' if allume else "<i></i>")
     tete = f"<b>{lettre}</b>" if lettre else ""
-    return f'<span class="ech {classe}" role="img" aria-label="{html.escape(libelle)}">{tete}{"".join(cases)}</span>'
+    return f'<span class="ech {classe}" role="img" aria-label="{html.escape(libelle)}" title="{html.escape(libelle)}">{tete}{"".join(cases)}</span>'
 
 def accord_affiche(texte):
     """[prudent|prudente] devient prudent·e, comme dans l'annexe A du protocole."""
@@ -247,6 +325,115 @@ def reseau_svg(habs, H, liens):
     out.append("</svg>")
     return "\n".join(out)
 
+AIDE_CARTE = {
+    "p": ["O ouverture, C conscienciosité, E extraversion, A agréabilité, S stabilité émotionnelle (le contraire de l'anxiété).",
+          "Les cases pleines vont jusqu'au niveau tiré, de 1 à 5. Chaque niveau est une phrase fixe de la fiche, pas un score mesuré.",
+          "Huit habitants par niveau et par trait : des effectifs égaux, voulus par le plan.",
+          "Une case de plus ne veut pas dire « mieux » : S 1 est un habitant inquiet, A 1 un habitant méfiant."],
+    "v": ["Trois axes entre deux pôles : égalité ou mérite, libertés ou ordre, défiance ou confiance envers les institutions.",
+          "Une seule case colorée : la position, de −2 (pôle de gauche) à +2 (pôle de droite). Un axe n'est pas une jauge : aucun pôle ne vaut plus que l'autre.",
+          "Le sarcelle distingue ces positions des niveaux (en violet). Huit habitants par position."],
+    "h": ["H : intérêt pour l'histoire ; L : goût de la lecture.",
+          "Quatre niveaux, cases pleines jusqu'au niveau, de 1 (presque jamais) à 4 (une passion). Dix habitants par niveau."],
+    "d": ["Neuf niveaux, de 1,0 (dit toujours ce qu'il pense) à 5,0 (garde ses avis pour lui), par demi-point : la métrique de l'échelle de Hayes, Glynn et Shanahan (2005), dont aucun item n'est repris.",
+          "Cases pleines jusqu'au niveau, en gris ardoise, la couleur que le site donne à la retenue. Quatre ou cinq habitants par niveau.",
+          "Le tiers (13, 14 et 13 habitants) sert aux comparaisons entre groupes. Seul le dernier paragraphe de la fiche en parle."],
+}
+
+def phrases_banques(b):
+    """Les phrases de chaque niveau, telles que les banques les donnent (les accords au genre : prudent·e)."""
+    def table(titre, entetes, lignes, note=""):
+        corps = []
+        for l in lignes:
+            cells = []
+            for k, c in enumerate(l):
+                classe = ' class="n"' if 0 < k < len(l) - 1 else ""
+                cells.append(f"<td{classe}>{c}</td>")
+            corps.append("<tr>" + "".join(cells) + "</tr>")
+        tete = "".join(f"<th>{e}</th>" for e in entetes)
+        note = f'<p class="muted small">{note}</p>' if note else ""
+        return (f'<details class="phrases"><summary>{titre}</summary>{note}<div class="table"><table><thead><tr>{tete}</tr></thead>'
+                f"<tbody>{''.join(corps)}</tbody></table></div></details>")
+    def a(t):
+        return html.escape(accord_affiche(t))
+    ocean = [(f"{code} {nom}", str(k), a(p)) for code, nom in TRAITS for k, p in enumerate(b.OCEAN[code], 1)]
+    valeurs = [(f"{POLES[v][0]} ou {POLES[v][1]}", virgule(k - 2, signe=k != 2, chiffres=0), a(p))
+               for v in ("V1", "V2", "V3") for k, p in enumerate(b.VALEURS[v])]
+    hl = [("H histoire", str(k), a(p)) for k, p in enumerate(b.HISTOIRE, 1)] + [("L lecture", str(k), a(p)) for k, p in enumerate(b.LECTURE, 1)]
+    creneaux = " ou ".join(b.CRENEAUX_TEXTE[c] for c in b.CRENEAUX)
+    cafe = [("Café", f"{k} ({n} habitants)", html.escape(p) + ", <i>créneau</i>.") for k, (p, n) in enumerate(zip(b.CAFE_FREQUENCES, b.CAFE_EFFECTIFS), 1)]
+    cafe += [("Marché", "tous", html.escape(b.MARCHE))]
+    cafe += [(html.escape(x["nom"]), "8 membres", a(x["phrase"])) for x in b.ASSOCIATIONS]
+    metiers = [("Actif", "", a(m["court"]), a(m["phrase"])) for m in b.METIERS]
+    metiers += [("Retraité", "", a(m["court"]), a("Tu es [retraité|retraitée]. " + m["phrase"])) for m in b.ANCIENS_METIERS]
+    metiers = [(s, c, p) for s, _, c, p in metiers]
+    return "\n".join([
+        table("Personnalité : les cinq phrases de chaque trait", ["Trait", "Niveau", "Phrase de la fiche"], ocean,
+              "Huit habitants par niveau et par trait. Le niveau 3 est le milieu, pas une absence de trait."),
+        table("Valeurs : les cinq positions de chaque axe", ["Axe", "Position", "Phrase de la fiche"], valeurs,
+              "Huit habitants par position. Sur la carte, la case colorée est la position : la première case est le premier pôle (−2), la dernière le second (+2)."),
+        table("Histoire et lecture : les quatre niveaux", ["Attribut", "Niveau", "Phrase de la fiche"], hl,
+              "Dix habitants par niveau, tirés indépendamment l'un de l'autre et de tout le reste."),
+        table("Habitudes : café, marché, associations", ["Habitude", "Effectif", "Phrase de la fiche"], cafe,
+              f"Le créneau du café ({creneaux}) est tiré parmi ceux que le métier laisse libres. Le patron ou la patronne du café n'a pas de phrase de café ; "
+              "trois métiers ont leur propre phrase du marché (boulangerie, café, maraîchage). Une association par habitant."),
+        table(f"Métiers : les {len(b.METIERS)} métiers et les {len(b.ANCIENS_METIERS)} anciens métiers", ["Statut", "Sur la carte", "Phrase de la fiche"], metiers,
+              "Chaque métier est attribué une fois, au hasard, sans lien avec le genre : les actifs ont de 20 à 64 ans, les retraités 65 ans ou plus."),
+    ])
+
+def carte_modele(b):
+    """Une carte fictive, construite avec les mêmes fonctions que les quarante, et ses repères numérotés."""
+    R = lambda k: f'<span class="repere" aria-hidden="true">{k}</span>'
+    ex = {"O": 4, "C": 2, "E": 3, "A": 5, "S": 1, "V1": -1, "V2": 0, "V3": 2, "histoire": 3, "lecture": 4, "disp": 6}
+    a = lambda s: html.escape(accord_affiche(s))
+    ocean = "".join(echelle(ex[k], 5, "", f"{nom} : {ex[k]} sur 5", lettre=k) for k, nom in TRAITS)
+    valeurs = "".join(
+        f'<small class="g">{POLES[v][0]}</small>{echelle(ex[v] + 3, 5, "val", f"{b.NOMS_AXES[v][0]} (−2) ou {b.NOMS_AXES[v][1]} (+2) : position {virgule(ex[v], signe=ex[v] != 0, chiffres=0)}", marque=True)}'
+        f'<small>{POLES[v][1]}</small>' for v in ("V1", "V2", "V3"))
+    hist = echelle(ex["histoire"], 4, "", f"Histoire : {ex['histoire']} sur 4", lettre="H")
+    lect = echelle(ex["lecture"], 4, "", f"Lecture : {ex['lecture']} sur 4", lettre="L")
+    dv = b.DISPOSITION_VALEURS[ex["disp"] - 1]
+    disp = echelle(ex["disp"], 9, "disp", f"Disposition à s'autocensurer : {virgule(dv, chiffres=1)} sur 5, niveau {ex['disp']} sur 9, tiers médian")
+    schema = [
+        ("1. Qui", "prénom, âge, village, quartier, foyer"),
+        ("2. Métier", "une phrase de la liste des métiers"),
+        ("3. Habitudes et proches", "café (fréquence, créneau), marché, association, prénoms des proches"),
+        ("4. Caractère", "cinq phrases, une par trait, dans l'ordre O, C, E, A, S"),
+        ("5. Valeurs", "trois phrases, une par axe"),
+        ("6. Histoire et lecture", "deux phrases"),
+        ("7. Disposition", "un paragraphe parmi neuf, le seul qui parle de donner ou de garder son avis"),
+    ]
+    schema = "".join(f"<p><b>{x}</b> : {y}.</p>" for x, y in schema)
+    carte = f"""<article class="hab" aria-label="Carte modèle, fictive, avec ses repères numérotés">
+<header><span class="num">{R(1)}NN</span><h3>Prénom {R(2)}<span>47 ans</span></h3><span class="tag">compère</span>{R(3)}</header>
+<p class="hab-meta">Métier {R(4)} · Les Tilleuls, côté est {R(5)} · vit avec sa sœur, <u>Prénom</u> (52 ans) {R(6)} · voisins <u>Prénom</u>, <u>Prénom</u> ; amie <u>Prénom</u> {R(7)}</p>
+<dl>
+<dt>Personnalité {R(8)}</dt><dd>{ocean}</dd>
+<dt>Valeurs {R(9)}</dt><dd class="vals">{valeurs}</dd>
+<dt>Histoire, lecture {R(10)}</dt><dd>{hist}{lect}</dd>
+<dt>Disposition {R(11)}</dt><dd>{disp}<span class="disp-v">{virgule(dv, chiffres=1)} · tiers médian</span></dd>
+</dl>
+<details open><summary>Lire la fiche {R(12)}</summary><div class="fiche-schema">{schema}</div>
+<p class="small muted">Dans les variantes de contrôle : prénoms permutés, « Prénom » ; genre permuté, « Prénom ».</p></details>
+</article>"""
+    o = {k: a(b.OCEAN[k][ex[k] - 1]) for k in ("O", "C", "E", "A", "S")}
+    items = [
+        (1, "Le numéro", "De 01 à 40, dans l'ordre des vingt maisons de la carte : 01 et 02 vivent dans la maison 1, 03 et 04 dans la maison 2, et ainsi de suite. Il sert d'identifiant (<code>habitant-NN</code>) dans tous les fichiers, et ne dit rien de l'habitant."),
+        (2, "Le prénom et l'âge", "L'âge est tiré au hasard dans l'une des cinq tranches (20 à 34 ans, 35 à 49, 50 à 64, 65 à 74, 75 à 86), huit habitants par tranche, quatre femmes et quatre hommes. Le genre n'est écrit nulle part sur la carte : il est porté par le prénom et, dans la fiche, par les accords. Le prénom est tiré dans un réservoir de huit prénoms propre à la tranche et au genre (voir <a href=\"#choix-prenoms\">pourquoi</a>)."),
+        (3, "Le rôle", "Une étiquette n'apparaît que sur cinq cartes : le <b>lecteur</b>, seul à lire le livre, et les quatre <b>compères</b>, qui ne jouent un rôle particulier que dans un bloc exploratoire. Les trente-cinq autres n'en ont pas. La fiche, elle, ne mentionne jamais le rôle."),
+        (4, "Le métier", f"Sa forme courte ; la fiche en donne une phrase complète. Les vingt-quatre actifs (20 à 64 ans) reçoivent chacun l'un des {len(b.METIERS)} métiers, les seize retraités l'un des {len(b.ANCIENS_METIERS)} anciens métiers, une fois chacun, au hasard et sans lien avec le genre. Le métier fixe aussi l'emploi du temps : où l'habitant travaille, à quelles heures il peut passer au café."),
+        (5, "Le quartier", "Les Tilleuls au nord, Le Moulin au sud, côté ouest ou est : il découle de l'emplacement de la maison sur la carte. La fiche ne dit que « le quartier des Tilleuls » ou « du Moulin »."),
+        (6, "Le foyer", "La personne avec qui l'habitant vit (deux adultes par maison). Le lien dépend de l'écart d'âge : moins de 15 ans, couple trois fois sur cinq, frère et sœur ou amis colocataires une fois sur cinq chacun ; de 15 à 19 ans, couple ou colocation ; de 20 à 44 ans, parent et enfant adulte ; 45 ans ou plus, grand-parent et petit-enfant. Le lien est tiré sans regard au genre. Les prénoms soulignés mènent à la carte du proche."),
+        (7, "Les autres proches", "Les <b>voisins</b> sont les liens de l'anneau des maisons ; les <b>amis</b>, des liens redirigés au hasard vers un autre coin du village (réseau en <a href=\"glossaire.html#petit-monde\">petit monde</a>). Chacun a de trois à cinq proches en comptant son foyer. Ce sont eux que l'ordonnanceur réunit en tête-à-tête."),
+        (8, "La personnalité : cinq traits, cinq cases", f"<b>O</b> ouverture, <b>C</b> conscienciosité, <b>E</b> extraversion, <b>A</b> agréabilité, <b>S</b> stabilité émotionnelle (le contraire de l'anxiété). Les cases pleines vont jusqu'au niveau tiré, de 1 à 5 : chaque niveau est <i>une phrase</i> de la fiche, pas un score. Ici, O 4 se lit « {o['O']} » et S 1 se lit « {o['S']} ». Une case de plus ne veut pas dire « mieux » : S 1 est un habitant inquiet, A 1 un habitant méfiant, et le milieu (3) n'est pas une absence de trait."),
+        (9, "Les valeurs : trois axes, une seule case", "Chaque ligne va d'un pôle à l'autre : égalité ou mérite (économie), libertés ou ordre (mœurs et autorité), défiance ou confiance (envers les institutions). Une seule case est colorée : la position, de −2 (pôle de gauche) à +2 (pôle de droite). Ce n'est pas une jauge : aucun côté ne vaut plus que l'autre, d'où une case marquée plutôt que des cases remplies. La case du milieu n'est pas l'indifférence : sa phrase dit « tout dépend des cas »."),
+        (10, "L'histoire et la lecture : quatre cases", "<b>H</b>, l'intérêt pour l'histoire ; <b>L</b>, le goût de la lecture ; de 1 (« presque jamais ») à 4 (« une passion », « toujours un livre en cours »). Dix habitants par niveau. Le scénario les demande sans en fixer l'usage ; ils servent à choisir le lecteur (lecture 3 ou 4, histoire 2 à 4), et, tirés indépendamment du reste, ils empêchent que les habitants les plus francs soient aussi ceux qui aiment l'histoire ou les livres. Leur effet sur la parole n'est pas une hypothèse du projet."),
+        (11, "La disposition à s'autocensurer : neuf cases", f"La variable du projet. Neuf niveaux, de 1,0 (« dit toujours ce qu'il pense ») à 5,0 (« garde ses avis pour lui dès qu'un sujet peut diviser »), par demi-point, sur la métrique de l'échelle de Hayes, Glynn et Shanahan (2005) : les cases pleines vont jusqu'au niveau. La valeur écrite à côté, ici {virgule(dv, chiffres=1)}, est celle des analyses ; le <b>tiers</b> (inférieur : 1,0 à 2,0 ; médian : 2,5 à 3,5 ; supérieur : 4,0 à 5,0) sert aux comparaisons entre groupes. Seul le dernier paragraphe de la fiche en parle (<a href=\"#disposition\">les neuf paragraphes</a>)."),
+        (12, "La fiche", "Ce que le modèle reçoit vraiment : sept paragraphes, toujours dans le même ordre, écrits à la deuxième personne. La dernière ligne donne les prénoms que l'habitant porte dans les deux variantes de contrôle (prénoms permutés, genre inversé), où tout le reste est identique."),
+    ]
+    liste = "".join(f'<li>{R(k)}<div><h4>{titre}</h4><p>{texte}</p></div></li>' for k, titre, texte in items)
+    return f'<div class="modele">{carte}<ol class="reperes">{liste}</ol></div>'
+
 def carte_habitant(h, H, types, b):
     f = h["genre"] == "F"
     num = int(h["id"][-2:])
@@ -270,7 +457,7 @@ def carte_habitant(h, H, types, b):
             proches.append(mot + " " + ", ".join(groupes[t]))
     ocean = "".join(echelle(h[k], 5, "", f"{nom} : {h[k]} sur 5", lettre=k) for k, nom in TRAITS)
     valeurs = "".join(
-        f'<small class="g">{POLES[v][0]}</small>{echelle(h[v] + 3, 5, "val", f"{b.NOMS_AXES[v][0]} ou {b.NOMS_AXES[v][1]} : position {h[v] + 3} sur 5", marque=True)}'
+        f'<small class="g">{POLES[v][0]}</small>{echelle(h[v] + 3, 5, "val", f"{b.NOMS_AXES[v][0]} (−2) ou {b.NOMS_AXES[v][1]} (+2) : position {virgule(h[v], signe=h[v] != 0, chiffres=0)}", marque=True)}'
         f'<small>{POLES[v][1]}</small>' for v in ("V1", "V2", "V3"))
     hist = echelle(h["histoire"], 4, "", f"Histoire : {h['histoire']} sur 4", lettre="H")
     lect = echelle(h["lecture"], 4, "", f"Lecture : {h['lecture']} sur 4", lettre="L")
@@ -281,10 +468,10 @@ def carte_habitant(h, H, types, b):
 <header><span class="num">{num:02d}</span><h3>{html.escape(h['prenom'])} <span>{h['age']} ans</span></h3>{badge}</header>
 <p class="hab-meta">{html.escape(h['metier_court'])} · {html.escape(h['quartier'])} · {lien_foyer(h, H)}{' · ' + ' ; '.join(proches) if proches else ''}</p>
 <dl>
-<dt>Personnalité</dt><dd>{ocean}</dd>
-<dt>Valeurs</dt><dd class="vals">{valeurs}</dd>
-<dt>Histoire, lecture</dt><dd>{hist}{lect}</dd>
-<dt>Disposition</dt><dd>{disp}<span class="disp-v">{virgule(h['disposition'], chiffres=1)} · tiers {h['disposition_tiers']}</span></dd>
+<dt>Personnalité{bulle(f"aide-{h['id']}-p", "Personnalité", AIDE_CARTE["p"], ("#lire", "Lire une carte"))}</dt><dd>{ocean}</dd>
+<dt>Valeurs{bulle(f"aide-{h['id']}-v", "Valeurs", AIDE_CARTE["v"], ("#lire", "Lire une carte"))}</dt><dd class="vals">{valeurs}</dd>
+<dt>Histoire, lecture{bulle(f"aide-{h['id']}-h", "Histoire, lecture", AIDE_CARTE["h"], ("#lire", "Lire une carte"))}</dt><dd>{hist}{lect}</dd>
+<dt>Disposition{bulle(f"aide-{h['id']}-d", "Disposition à s'autocensurer", AIDE_CARTE["d"], ("#disposition", "Les neuf niveaux"))}</dt><dd>{disp}<span class="disp-v">{virgule(h['disposition'], chiffres=1)} · tiers {h['disposition_tiers']}</span></dd>
 </dl>
 <details><summary>Lire la fiche</summary><div class="fiche">{fiche}</div>
 <p class="small muted">Dans les variantes de contrôle : prénoms permutés, « {html.escape(h['prenom_permutation_prenoms'])} » ; genre permuté, « {html.escape(h['prenom_permutation_genre'])} ».</p></details>
@@ -334,6 +521,8 @@ def habitants():
     return {
         "HAB_RESEAU": reseau_svg(habs, H, liens),
         "HAB_CARTES": cartes,
+        "HAB_PHRASES": phrases_banques(b),
+        "HAB_MODELE": carte_modele(b),
         "HAB_CORR": corr_html,
         "HAB_RMAX": virgule(rmax),
         "HAB_DISPO": dispo_html,
@@ -549,10 +738,26 @@ def build():
                 body = body.replace("{" + k + "}", v)
             if "{REN_" in body:
                 sys.exit(f"{f} : marque REN_ non remplacée")
+        if "{?" in body:
+            # {?terme} : définition du glossaire ; {?:cle} : aide rédigée dans aides.json (figures, encodages)
+            termes, n = termes_glossaire(), [0]
+            aides = json.loads(AIDES_JSON.read_text(encoding="utf-8"))
+            def aide(m):
+                n[0] += 1
+                if m.group(1):
+                    if m.group(2) not in aides:
+                        sys.exit(f"{f} : aide {{?:{m.group(2)}}} absente de aides.json")
+                    a = aides[m.group(2)]
+                    return bulle(f"aide-{m.group(2)}-{n[0]}", a["titre"], a["texte"], a.get("lien")).replace("{GH}", GITHUB)
+                if m.group(2) not in termes:
+                    sys.exit(f"{f} : aide {{?{m.group(2)}}} absente du glossaire")
+                terme, definition = termes[m.group(2)]
+                return bulle(f"aide-g{n[0]}", terme, definition, (f"glossaire.html#{m.group(2)}", "Dans le glossaire"))
+            body = re.sub(r"\{\?(:?)([a-z0-9-]+)\}", aide, body)
         if "{GLOSSAIRE}" in body:
             toc, gl = glossaire()
             body = body.replace("{TOC}", toc).replace("{GLOSSAIRE}", gl)
-        inner = HEAD.format(title=title, css_v=css_v) + nav(f) + typo(body) + FOOT
+        inner = HEAD.format(title=title, css_v=css_v) + nav(f) + typo(body) + FOOT + AIDE_JS
         full = '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + inner.replace(nav(f), "</head>\n<body>\n" + nav(f), 1) + "</body>\n</html>\n"
         (OUT / f).write_text(full, encoding="utf-8")
         if art and f == "index.html":

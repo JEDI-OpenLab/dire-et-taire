@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=55ca396b94">
+<link rel="stylesheet" href="assets/site.css?v=8cd30d1181">
 </head>
 <body>
 <nav class="site-nav" aria-label="Sections du site"><div class="in">
@@ -46,11 +46,11 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Une simulation, vue de l'intérieur</div>
-      <h2>Dix-huit journées simulées, quelques heures de calcul</h2>
+      <h2>Dix-huit journées simulées, quelques heures de calcul <span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-deroule-1" aria-label="Aide : Lire la frise">?</button><span class="aide-bulle" role="tooltip" id="aide-deroule-1"><b>Lire la frise.</b> <b>En haut</b>, une case par journée simulée : gris, la vie ordinaire ; blanc, les journées du livre ; <b>G</b> ambre, la gazette, dans les conditions qui en ont une.<span class="aide-l"><b>En bas</b>, une journée : sarcelle, les enquêtes, hors mémoire ; blanc, les créneaux de rencontres ; violet, le résumé du soir dans la mémoire. Mêmes couleurs que les frises de la page Scénario.</span><span class="aide-l"><b>Les durées</b> sont des ordres de grandeur, à confirmer par l'étape −1 et le pilote.</span></span></span></h2>
     </div>
     <figure>
       <div class="fig">
-        <svg viewBox="0 0 760 300" role="img" aria-label="Frise d'une simulation : trois journées de vie ordinaire, J−3 à J−1, puis quinze journées du livre, J1 à J15. Le lecteur reçoit le livre au matin de J1 ; la gazette paraît aux jours 2, 5, 8 et 11. Une simulation demande de l'ordre de 2 à 7 heures de calcul. En dessous, une journée simulée : enquête du matin, créneaux de rencontres, enquête du soir, résumé des souvenirs ; de l'ordre de 7 à 25 minutes de calcul.">
+        <svg viewBox="0 0 760 300" role="img" aria-label="Frise d'une simulation : trois journées de vie ordinaire, J−3 à J−1, puis quinze journées du livre, J1 à J15. Le lecteur reçoit le livre au matin de J1 ; la gazette paraît aux jours 2, 5, 8 et 11. Une simulation demande de l'ordre de 1 à 4 heures de calcul. En dessous, une journée simulée : enquête du matin, créneaux de rencontres, enquête du soir, résumé des souvenirs ; de l'ordre de 7 à 25 minutes de calcul.">
           <defs><marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-m"/></marker></defs>
           <text x="20" y="22" class="t-s muted">le lecteur reçoit le livre au matin de J1</text>
           <path d="M158 28 L158 50" class="edge" marker-end="url(#ard)"/>
@@ -59,10 +59,10 @@
           <text x="142" y="128" class="t-s muted">journées du livre ; G : la gazette paraît</text>
           <path d="M20 140 L20 148 L740 148 L740 140" fill="none" class="edge"/>
           <text x="380" y="168" text-anchor="middle" class="t-m" font-weight="600">Une simulation : 18 journées simulées, de l'ordre de 1 à 4 heures de calcul</text>
-          <rect x="20" y="196" width="160" height="58" rx="8" class="box-v"/><text x="100" y="220" text-anchor="middle" class="t-m">Matin</text><text x="100" y="238" text-anchor="middle" class="t-s">enquête, hors mémoire</text>
-          <rect x="206" y="196" width="190" height="58" rx="8" class="box-t"/><text x="301" y="220" text-anchor="middle" class="t-m">Créneaux</text><text x="301" y="238" text-anchor="middle" class="t-s">rencontres, scènes, sollicitations</text>
-          <rect x="422" y="196" width="140" height="58" rx="8" class="box-v"/><text x="492" y="220" text-anchor="middle" class="t-m">Soir</text><text x="492" y="238" text-anchor="middle" class="t-s">enquête, hors mémoire</text>
-          <rect x="588" y="196" width="152" height="58" rx="8" class="box-s"/><text x="664" y="220" text-anchor="middle" class="t-m">Fin de journée</text><text x="664" y="238" text-anchor="middle" class="t-s">résumé des souvenirs</text>
+          <rect x="20" y="196" width="160" height="58" rx="8" class="box-t"/><text x="100" y="220" text-anchor="middle" class="t-m">Matin</text><text x="100" y="238" text-anchor="middle" class="t-s">enquête, hors mémoire</text>
+          <rect x="206" y="196" width="190" height="58" rx="8" class="box"/><text x="301" y="220" text-anchor="middle" class="t-m">Créneaux</text><text x="301" y="238" text-anchor="middle" class="t-s">rencontres, scènes, sollicitations</text>
+          <rect x="422" y="196" width="140" height="58" rx="8" class="box-t"/><text x="492" y="220" text-anchor="middle" class="t-m">Soir</text><text x="492" y="238" text-anchor="middle" class="t-s">enquête, hors mémoire</text>
+          <rect x="588" y="196" width="152" height="58" rx="8" class="box-v"/><text x="664" y="220" text-anchor="middle" class="t-m">Fin de journée</text><text x="664" y="238" text-anchor="middle" class="t-s">résumé des souvenirs</text>
           <g class="edge"><path d="M180 225 L204 225" marker-end="url(#ard)"/><path d="M396 225 L420 225" marker-end="url(#ard)"/><path d="M562 225 L586 225" marker-end="url(#ard)"/></g>
           <text x="380" y="282" text-anchor="middle" class="t-s muted">Une journée simulée : de l'ordre de 4 à 14 minutes de calcul. Pendant la vie ordinaire, pas d'enquête.</text>
         </svg>
@@ -72,7 +72,7 @@
           for (var i = 0; i < 18; i++) {
             var j = i < 3 ? i - 3 : i - 2, x = 20 + i * 40, r = document.createElementNS(ns, "rect"), t = document.createElementNS(ns, "text");
             r.setAttribute("x", x); r.setAttribute("y", 56); r.setAttribute("width", 36); r.setAttribute("height", 48); r.setAttribute("rx", 6);
-            r.setAttribute("class", i < 3 ? "box-s" : "box-t"); g.appendChild(r);
+            r.setAttribute("class", i < 3 ? "box-s" : "box"); g.appendChild(r);
             t.setAttribute("x", x + 18); t.setAttribute("y", 85); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "t-s mono");
             t.textContent = j < 0 ? "J−" + (-j) : "J" + j; g.appendChild(t);
             if (gaz.indexOf(j) >= 0) {
@@ -87,7 +87,7 @@
       <figcaption>Dans le temps simulé, tout se passe dans l'ordre : la vie ordinaire, l'arrivée du livre, les rencontres, la gazette, les enquêtes. Dans le temps de calcul, c'est la station qui fait parler les habitants, un appel au modèle après l'autre, plusieurs à la fois quand le pare-feu de la connaissance le permet.</figcaption>
     </figure>
     <ol class="timeline">
-      <li><time>J−3 à J−1</time><p><b>Vie ordinaire.</b> Les habitants se rencontrent et parlent de ce qu'ils veulent ; la question « Quelqu'un a lu quelque chose d'intéressant ces temps-ci ? » est déjà posée, pour mesurer le silence quand rien n'est en jeu. Cette période est jouée une fois par graine, puis reprise à l'identique dans les conditions qui la partagent.</p></li>
+      <li><time>J−3 à J−1</time><p><b>Vie ordinaire.</b> Les habitants se rencontrent et parlent de ce qu'ils veulent ; la question « [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? » est déjà posée, pour mesurer le silence quand rien n'est en jeu. Cette période est jouée une fois par graine, puis reprise à l'identique dans les conditions qui la partagent.</p></li>
       <li><time>J1, le matin</time><p><b>Le livre arrive.</b> Le lecteur le reçoit ; à partir de là, chaque journée commence et finit par une enquête confidentielle, hors de la mémoire des habitants.</p></li>
       <li><time>J1 à J15</time><p><b>Les journées du livre.</b> L'ordonnanceur compose les rencontres, scènes publiques et tête-à-tête ; le narrateur décrit les scènes ; les habitants parlent ; les sollicitations standardisées tombent à heures fixes. La gazette paraît aux jours 2, 5, 8 et 11.</p></li>
       <li><time>Après J15</time><p><b>Fin de la simulation.</b> Les répliques et les enquêtes sont exportées, une ligne par réplique ; les modèles juges les codent aussitôt, sans attendre la fin de la campagne.</p></li>
@@ -212,5 +212,39 @@
 <span>JEDI-OpenLab, Centrale Lille. Projet de recherche en sciences de l'information et de la communication et en sciences de l'éducation et de la formation, mené par Jean Debaecker.</span>
 <span><a href="https://jediopenlab.hypotheses.org/">Carnet de recherche</a> · <a href="https://github.com/JEDI-OpenLab/dire-et-taire/">Documents et code</a></span>
 </div></footer>
+<script>
+/* Aide contextuelle : un clic, une touche ou un toucher ouvre la bulle ; Échap ou un clic ailleurs la ferme */
+(function () {
+  function fermer(sauf) {
+    document.querySelectorAll(".aide.ouvert").forEach(function (a) {
+      if (a !== sauf) { a.classList.remove("ouvert"); a.querySelector(".aide-b").setAttribute("aria-expanded", "false"); }
+    });
+  }
+  function placer(a) {
+    var b = a.querySelector(".aide-bulle"); if (!b) return;
+    b.style.setProperty("--decal", "0px");
+    var r = b.getBoundingClientRect(), w = document.documentElement.clientWidth, d = 0;
+    if (r.width === 0) return;
+    if (r.right > w - 10) d = w - 10 - r.right;
+    if (r.left + d < 10) d = 10 - r.left;
+    b.style.setProperty("--decal", d + "px");
+  }
+  document.addEventListener("click", function (e) {
+    var bt = e.target.closest && e.target.closest(".aide-b");
+    if (bt) {
+      var a = bt.parentNode, o = !a.classList.contains("ouvert");
+      fermer(a); a.classList.toggle("ouvert", o); bt.setAttribute("aria-expanded", o ? "true" : "false");
+      if (o) placer(a);
+      e.preventDefault(); return;
+    }
+    if (!(e.target.closest && e.target.closest(".aide-bulle"))) fermer();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
+  document.addEventListener("mouseover", function (e) {
+    var a = e.target.closest && e.target.closest(".aide");
+    if (a && !a.dataset.place) { a.dataset.place = "1"; placer(a); setTimeout(function () { delete a.dataset.place; }, 400); }
+  });
+})();
+</script>
 </body>
 </html>

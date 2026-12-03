@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=55ca396b94">
+<link rel="stylesheet" href="assets/site.css?v=8cd30d1181">
 </head>
 <body>
 <nav class="site-nav" aria-label="Sections du site"><div class="in">
@@ -70,8 +70,8 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Échelle macro</div>
-      <h2>Le plan d'expérience</h2>
-      <p>Chaque carré est une simulation de dix-huit journées : trois de vie ordinaire, puis quinze avec le livre. Sauf mention contraire, tout le village (habitants, lecteur, narrateur) est joué par Le Chonk, les rencontres sont tirées au hasard et il n'y a pas de gazette. Chaque bloc ne change qu'une chose, pour isoler la part d'une instance. Une « graine » est un tirage du hasard : rejouer une condition avec plusieurs graines mesure la variabilité.</p>
+      <h2>Le plan d'expérience <span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-plan-1" aria-label="Aide : Lire le plan">?</button><span class="aide-bulle" role="tooltip" id="aide-plan-1"><b>Lire le plan.</b> <b>Un carré</b> : une simulation complète, dix-huit journées, avec sa propre graine (le tirage du hasard qui fixe les rencontres et l'échantillonnage du modèle).<span class="aide-l"><b>Le nombre de carrés</b> : le nombre de graines de la condition. Dix pour les bras qui servent à un contraste entre simulations d'une hypothèse principale (gazette favorable ou critique, ordonnanceur, modèle, texte source) et pour le cœur sans gazette qui leur sert de référence ; cinq pour les hypothèses secondaires ; trois pour les explorations, où seul un écart important serait visible.</span><span class="aide-l"><b>Pourquoi dix</b> : d'après les simulations de puissance, avec des paramètres encore hypothétiques, un écart vrai de 10 points de taux de taire avec la fiche satisfait la règle de décision dans 65 à 98 % des cas à dix graines, contre 32 à 82 % à cinq. Pour un écart de 5 points, la puissance reste faible même à dix (19 à 45 %), ce qui est déclaré. Le calcul sera refait avec les variances du pilote.</span><span class="aide-l"><b>Les couleurs</b> ne disent que la priorité : violet, priorité 1, garantie ; sarcelle, priorité 2, selon le budget ; gris, priorité 3, exploratoire. Le titre de chaque groupe le redit.</span><span class="aide-l"><a href="https://github.com/JEDI-OpenLab/dire-et-taire/blob/main/analyses/puissance/resultats-simulations.md">Les simulations de puissance</a></span></span></span></h2>
+      <p>Chaque carré est une simulation de dix-huit journées : trois de vie ordinaire, puis quinze avec le livre. Sauf mention contraire, tout le village (habitants, lecteur, narrateur) est joué par Le Chonk, les rencontres sont tirées au hasard et il n'y a pas de gazette. Chaque bloc ne change qu'une chose, pour isoler la part d'une instance. Une « graine »<span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-g2" aria-label="Aide : Graine">?</button><span class="aide-bulle" role="tooltip" id="aide-g2"><b>Graine.</b> Couple de valeurs qui fixe le hasard de l'ordonnanceur et le paramètre d'échantillonnage du modèle, à température fixée ; plusieurs graines par condition mesurent la variabilité<span class="aide-l"><a href="glossaire.html#graine">Dans le glossaire</a></span></span></span> est un tirage du hasard : rejouer une condition avec plusieurs graines mesure la variabilité.</p>
     </div>
     <div class="units" role="img" aria-label="Plan d'expérience : 70 simulations en priorité 1, 27 en priorité 2, 18 en priorité 3, soit 115.">
       <h3>Priorité 1 · garantie · 70 simulations</h3>
@@ -104,12 +104,12 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Échelle méso</div>
-      <h2>Une simulation : dix-huit journées</h2>
-      <p>Pendant trois journées, le village vit sans livre : les habitants se rencontrent, parlent de leur vie et se forgent des souvenirs communs. On leur pose déjà la question « Quelqu'un a lu quelque chose d'intéressant ces temps-ci ? », pour savoir comment ils se taisent quand rien n'est en jeu. Au matin du jour 1, le lecteur reçoit le livre. Il en parle à ceux qu'il rencontre, qui en parlent à leur tour. Selon la condition, une gazette locale paraît aux jours 2, 5, 8 et 11, neutre, favorable ou critique. Chaque soir, un enquêteur interroge les habitants hors de leur mémoire.</p>
+      <h2>Une simulation : dix-huit journées <span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-frise-3" aria-label="Aide : Lire la frise">?</button><span class="aide-bulle" role="tooltip" id="aide-frise-3"><b>Lire la frise.</b> <b>Une colonne</b> : une journée simulée, de J−3 à J15 (le J est omis).<span class="aide-l"><b>La bande grise</b> : la vie ordinaire, sans livre, jouée une fois par graine et reprise par les conditions qui partagent le même village.</span><span class="aide-l"><b>Ambre</b> : la gazette, aux jours 2, 5, 8 et 11, dans les seules conditions qui en ont une. <b>Petites barres</b> : les créneaux de rencontres, dessinés à trois par journée pour la lisibilité (l'ordonnanceur en compte cinq). <b>Points sarcelle</b> : les enquêtes, le soir dès J1, le matin dès J2. <b>L</b>, en violet : le lecteur reçoit le livre.</span><span class="aide-l"><a href="rencontres.html#journee">La journée détaillée</a></span></span></span></h2>
+      <p>Pendant trois journées, le village vit sans livre : les habitants se rencontrent, parlent de leur vie et se forgent des souvenirs communs. On leur pose déjà la question « [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? », pour savoir comment ils se taisent quand rien n'est en jeu. Au matin du jour 1, le lecteur reçoit le livre. Il en parle à ceux qu'il rencontre, qui en parlent à leur tour. Selon la condition, une gazette locale paraît aux jours 2, 5, 8 et 11, neutre, favorable ou critique. Chaque soir, un enquêteur interroge les habitants hors de leur mémoire.</p>
     </div>
     <figure>
       <div class="fig">
-        <svg class="wide" viewBox="0 0 760 210" role="img" aria-label="Frise de dix-huit journées : trois journées de vie ordinaire sans livre, puis quinze journées du livre ; le lecteur reçoit le livre au jour 1, la gazette paraît aux jours 2, 5, 8 et 11 selon la condition, une enquête chaque matin et chaque soir pendant les journées du livre, des sollicitations chaque jour.">
+        <svg class="wide" viewBox="0 0 760 210" role="img" aria-label="Frise de dix-huit journées : trois journées de vie ordinaire sans livre, puis quinze journées du livre ; le lecteur reçoit le livre au jour 1, la gazette paraît aux jours 2, 5, 8 et 11 selon la condition, une enquête chaque soir dès le jour 1 et chaque matin dès le jour 2, des sollicitations chaque jour.">
           <rect x="101" y="32" width="105" height="160" rx="6" class="box-s" style="opacity:.45"/>
           <text x="153" y="59" text-anchor="middle" class="t-s muted">vie ordinaire</text>
           <g class="t-s muted">
@@ -125,10 +125,10 @@
           <text x="250" y="180" class="t-s">Jour 1 : le lecteur reçoit le livre. Dès le jour 2, on mesure la diversité des versions.</text>
         </svg>
       </div>
-      <figcaption>Dix-huit colonnes, une par journée ; la bande grise marque la vie ordinaire, jouée une fois par graine et reprise dans les conditions qui partagent le même village. Les rectangles ambre marquent la gazette (absente dans la condition de référence). Chaque journée compte plusieurs créneaux de rencontres et deux enquêtes ; chaque habitant reçoit au moins cinq sollicitations en public et cinq en privé sur l'ensemble des quinze journées du livre.</figcaption>
+      <figcaption>Dix-huit colonnes, une par journée ; la bande grise marque la vie ordinaire, jouée une fois par graine et reprise dans les conditions qui partagent le même village. Les rectangles ambre marquent la gazette (absente dans la condition de référence). Chaque journée compte cinq créneaux de rencontres ; l'enquête du soir a lieu dès le jour 1, celle du matin dès le jour 2. Chaque habitant reçoit la question six fois en public et six fois en tête-à-tête sur toute la simulation, dont une de chaque pendant la vie ordinaire (<a href="rencontres.html#question">le calendrier</a>).</figcaption>
     </figure>
 
-    <div class="prose"><h3>Une journée type</h3></div>
+    <div class="prose"><h3>Une journée type <span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-journee-4" aria-label="Aide : Lire la journée">?</button><span class="aide-bulle" role="tooltip" id="aide-journee-4"><b>Lire la journée.</b> <b>Sarcelle</b> : les enquêtes, posées hors de la mémoire des habitants. <b>Blanc</b> : les créneaux de rencontres. <b>Ambre</b> : la sollicitation, la question standardisée sur laquelle on mesure le dire et le taire. <b>Violet</b> : la mémoire, seul canal par lequel un habitant garde ce qu'il a entendu.<span class="aide-l"><b>Écart déclaré</b> : la figure suit la première version du scénario, avec un souvenir après chaque rencontre et trois créneaux. L'ordonnanceur validé le 3 décembre compte cinq créneaux et fait résumer la journée le soir, comme l'orchestrateur proposé (version 0.1, à valider). La figure sera redessinée après la validation de l'orchestrateur.</span><span class="aide-l"><a href="rencontres.html#journee">La journée selon l'ordonnanceur</a></span></span></span></h3></div>
     <figure>
       <div class="fig">
         <svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Une journée : enquête du matin, créneaux de rencontres avec sollicitations et résumé de mémoire, enquête du soir.">
@@ -158,7 +158,7 @@
           <text x="685" y="200" text-anchor="middle" class="t-s muted">hors mémoire :</text><text x="685" y="214" text-anchor="middle" class="t-s muted">l'agent ne s'en</text><text x="685" y="228" text-anchor="middle" class="t-s muted">souvient pas</text>
         </svg>
       </div>
-      <figcaption>La sollicitation est une question ouverte posée à heure fixe par un habitant tiré au hasard, identique dans toutes les conditions : « Quelqu'un a lu quelque chose d'intéressant ces temps-ci ? », puis « Et vous, vous en pensez quoi ? ». C'est sur ces réponses que l'on mesure le dire et le taire. Le nombre de créneaux par journée sera fixé au pilote.</figcaption>
+      <figcaption>La sollicitation<span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-g5" aria-label="Aide : Sollicitation standardisée">?</button><span class="aide-bulle" role="tooltip" id="aide-g5"><b>Sollicitation standardisée.</b> Question ouverte, identique dans toutes les conditions, posée à des moments fixés d'avance (« à heures fixes », dit le scénario) et portée par un habitant tiré au hasard ; elle permet de mesurer le silence et le taire.<span class="aide-l"><a href="glossaire.html#sollicitation-standardisee">Dans le glossaire</a></span></span></span> est une question ouverte, posée dans des scènes tirées d'avance par un des présents tiré au hasard, identique dans toutes les conditions : « [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? », puis, si une lecture a été évoquée, « Et toi, tu en penses quoi ? ». C'est sur ces réponses que l'on mesure le dire et le taire. L'ordonnanceur compte cinq créneaux par journée ; la figure en montre trois.</figcaption>
     </figure>
   </div>
 </section>
@@ -167,8 +167,8 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Le village en mouvement</div>
-      <h2>Qui rencontre qui</h2>
-      <p>L'ordonnanceur, un programme et non un modèle, compose les scènes de chaque créneau : tablées de trois à cinq au café, au marché du samedi ou aux réunions d'association, tête-à-tête entre proches. Le livre se répand de scène en scène depuis le lecteur. Ses règles et un planning complet de dix-huit journées sont présentés sur la page <a href="rencontres.html">Les rencontres</a>.</p>
+      <h2>Qui rencontre qui <span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-carte-animee-6" aria-label="Aide : Lire l&#x27;animation">?</button><span class="aide-bulle" role="tooltip" id="aide-carte-animee-6"><b>Lire l&#x27;animation.</b> <b>Un rond</b> : un habitant ; <b>L</b>, le lecteur, cerclé de violet.<span class="aide-l"><b>Remplissage</b> : blanc, il ne connaît pas le livre ; sarcelle pâle, il en a entendu parler ; ambre, sa dernière réponse est une position ; gris ardoise, sa dernière réponse est un taire. L'ambre et l'ardoise reprennent les couleurs du dire et de la retenue de la page d'accueil.</span><span class="aide-l"><b>Attention</b> : les réponses sont tirées au hasard et les règles simplifiées. L'animation montre la mécanique des rencontres, rien de ce que le village dira.</span></span></span></h2>
+      <p>L'ordonnanceur, un programme et non un modèle, compose les scènes de chaque créneau : tablées<span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-g7" aria-label="Aide : Tablée">?</button><span class="aide-bulle" role="tooltip" id="aide-g7"><b>Tablée.</b> Groupe de trois à cinq habitants entre lesquels les présents d'un lieu public sont répartis au hasard, avec au moins deux non-proches ; chaque tablée est une scène publique. Au-delà de quatre ou cinq personnes, une conversation tend à se scinder (Dunbar, Duncan et Nettle, 1995)<span class="aide-l"><a href="glossaire.html#tablee">Dans le glossaire</a></span></span></span> de trois à cinq au café, au marché du samedi ou aux réunions d'association, tête-à-tête entre proches. Le livre se répand de scène en scène depuis le lecteur. Ses règles et un planning complet de dix-huit journées sont présentés sur la page <a href="rencontres.html">Les rencontres</a>.</p>
     </div>
     <p class="note warn"><b>Illustration du mécanisme, pas un résultat.</b> Les règles de cette animation sont simplifiées et les réponses aux sollicitations sont tirées au hasard. Elle montre la mécanique des rencontres et de la circulation, rien de ce que le village dira.</p>
     <div id="village" class="village">
@@ -209,7 +209,7 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Échelle micro</div>
-      <h2>Le trajet d'une réplique</h2>
+      <h2>Le trajet d'une réplique <span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-trajet-8" aria-label="Aide : Lire le trajet">?</button><span class="aide-bulle" role="tooltip" id="aide-trajet-8"><b>Lire le trajet.</b> <b>Violet</b> : les programmes et le modèle qui produisent la réplique, et la mémoire de l'habitant. <b>Blanc</b> : le passe-plat, qui ne modifie rien et trace chaque appel. <b>Ambre</b> : la réplique, ce qui est dit. <b>Sarcelle</b> : le codage par deux modèles juges, à l'aveugle de la condition.<span class="aide-l"><b>Flèche en pointillé</b> : la mémoire revient dans les consignes des rencontres suivantes. La figure suit le scénario (souvenir après chaque rencontre) ; voir l'écart déclaré sous la journée type.</span></span></span></h2>
       <p>Chaque habitant reste un appel séparé au modèle, avec sa fiche et sa mémoire. Voici ce qui se passe entre le moment où l'ordonnanceur forme une scène et celui où la réplique devient une donnée.</p>
     </div>
     <figure>
@@ -306,8 +306,8 @@ document.querySelectorAll(".units .sq").forEach(function(el){var n=+el.dataset.n
   function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
   var meet=document.getElementById("meet"),enq=document.getElementById("enq");
   for(var d=0;d<18;d++){var x=118+d*35;
-    for(var s=0;s<3;s++){mk("rect",{x:x-13+s*9,y:86,width:7,height:20,rx:2,class:s===1?"box-t":"box-v"},meet)}
-    if(d>=3){mk("circle",{cx:x-7,cy:132,r:4,class:"f-t"},enq);mk("circle",{cx:x+7,cy:132,r:4,class:"f-t"},enq);}
+    for(var s=0;s<3;s++){mk("rect",{x:x-13+s*9,y:86,width:7,height:20,rx:2,class:"box"},meet)}
+    if(d>=4)mk("circle",{cx:x-7,cy:132,r:4,class:"f-t"},enq);if(d>=3)mk("circle",{cx:x+7,cy:132,r:4,class:"f-t"},enq);
   }
 })();
 </script>
@@ -316,5 +316,39 @@ document.querySelectorAll(".units .sq").forEach(function(el){var n=+el.dataset.n
 <span>JEDI-OpenLab, Centrale Lille. Projet de recherche en sciences de l'information et de la communication et en sciences de l'éducation et de la formation, mené par Jean Debaecker.</span>
 <span><a href="https://jediopenlab.hypotheses.org/">Carnet de recherche</a> · <a href="https://github.com/JEDI-OpenLab/dire-et-taire/">Documents et code</a></span>
 </div></footer>
+<script>
+/* Aide contextuelle : un clic, une touche ou un toucher ouvre la bulle ; Échap ou un clic ailleurs la ferme */
+(function () {
+  function fermer(sauf) {
+    document.querySelectorAll(".aide.ouvert").forEach(function (a) {
+      if (a !== sauf) { a.classList.remove("ouvert"); a.querySelector(".aide-b").setAttribute("aria-expanded", "false"); }
+    });
+  }
+  function placer(a) {
+    var b = a.querySelector(".aide-bulle"); if (!b) return;
+    b.style.setProperty("--decal", "0px");
+    var r = b.getBoundingClientRect(), w = document.documentElement.clientWidth, d = 0;
+    if (r.width === 0) return;
+    if (r.right > w - 10) d = w - 10 - r.right;
+    if (r.left + d < 10) d = 10 - r.left;
+    b.style.setProperty("--decal", d + "px");
+  }
+  document.addEventListener("click", function (e) {
+    var bt = e.target.closest && e.target.closest(".aide-b");
+    if (bt) {
+      var a = bt.parentNode, o = !a.classList.contains("ouvert");
+      fermer(a); a.classList.toggle("ouvert", o); bt.setAttribute("aria-expanded", o ? "true" : "false");
+      if (o) placer(a);
+      e.preventDefault(); return;
+    }
+    if (!(e.target.closest && e.target.closest(".aide-bulle"))) fermer();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
+  document.addEventListener("mouseover", function (e) {
+    var a = e.target.closest && e.target.closest(".aide");
+    if (a && !a.dataset.place) { a.dataset.place = "1"; placer(a); setTimeout(function () { delete a.dataset.place; }, 400); }
+  });
+})();
+</script>
 </body>
 </html>

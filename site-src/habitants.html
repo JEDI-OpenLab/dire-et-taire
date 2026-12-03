@@ -10,7 +10,10 @@
     <p class="note warn"><b>Où l'on en est.</b> Tirage définitif de l'étape 0, avec la graine <code>{HAB_GRAINE}</code>. L'audit automatique est conforme, et les quatre-vingts prénoms des réservoirs sont confirmés par le <a href="{GH}village/personas/verification-prenoms-insee.md">fichier des prénoms de l'INSEE</a>. Restent l'audit humain par le chercheur, complété, faute de personne extérieure disponible, par une relecture à l'aveugle de trois modèles de familles différentes (proposition), dont le <a href="{GH}village/personas/audit-humain/README.md">dossier de lecture</a> est prêt, puis le contrôle de cohérence de l'étape 1. Une remarque ne corrige jamais une fiche à la main : elle corrige une phrase ou une règle pour toutes les fiches, la graine ne change pas, et la nouvelle version est datée dans le <a href="journal.html">carnet de labo</a>.</p>
     <div class="cards">
       <a class="card" href="#principes" style="text-decoration:none;color:inherit"><span class="code">Méthode</span><h3>Comment une fiche est faite</h3><p>Six règles, fixées avant le tirage.</p></a>
+      <a class="card" href="#choix" style="text-decoration:none;color:inherit"><span class="code">Choix</span><h3>Pourquoi ces attributs</h3><p>Âge, prénoms et INSEE, métiers, OCEAN, valeurs, disposition, réseau : pourquoi, d'où, avec quelles limites.</p></a>
+      <a class="card" href="#biais" style="text-decoration:none;color:inherit"><span class="code">Biais</span><h3>Les biais attendus</h3><p>Ce que l'on sait des modèles qui jouent des personnages, ce que l'on anticipe, où on le mesure.</p></a>
       <a class="card" href="#reseau" style="text-decoration:none;color:inherit"><span class="code">Réseau</span><h3>Qui connaît qui</h3><p>Vingt maisons, quatre-vingts liens, un lecteur et quatre compères.</p></a>
+      <a class="card" href="#lire" style="text-decoration:none;color:inherit"><span class="code">Légende</span><h3>Lire une carte</h3><p>Une carte modèle, annotée : chaque case, chaque couleur, chaque nombre.</p></a>
       <a class="card" href="#fiches" style="text-decoration:none;color:inherit"><span class="code">Fiches</span><h3>Les quarante habitants</h3><p>Leurs attributs, et leur fiche en entier.</p></a>
       <a class="card" href="#garanties" style="text-decoration:none;color:inherit"><span class="code">Contrôles</span><h3>Ce que le tirage garantit</h3><p>Effectifs, indépendance, déterminisme, limites.</p></a>
     </div>
@@ -27,12 +30,172 @@
     <div class="cards">
       <div class="card"><h3>Le code attribue, le modèle n'invente pas</h3><p>Demander à un modèle d'inventer quarante personnages, c'est le laisser y glisser ses propres stéréotypes, que l'on mesurerait ensuite comme s'ils venaient du village (Cheng et al., 2023). Ici, chaque phrase vient d'une banque fixe, et c'est le tirage qui décide laquelle.</p></div>
       <div class="card"><h3>Des effectifs égaux</h3><p>Chaque niveau d'un attribut est donné au même nombre d'habitants : huit par niveau pour la personnalité et les valeurs, dix pour l'histoire et la lecture, quatre ou cinq pour la disposition, et autant de femmes que d'hommes à une unité près. Le village n'est pas un échantillon représentatif : c'est un plan d'expérience.</p></div>
-      <div class="card"><h3>Des attributs indépendants</h3><p>Le tirage est recommencé tant que deux attributs sont liés au-delà d'un seuil fixé d'avance (une corrélation de 0,10 en valeur absolue), y compris avec l'âge, le genre, le prénom et la place dans le réseau. C'est la <a href="glossaire.html#rerandomisation">rerandomisation</a> (Morgan et Rubin, 2012).</p></div>
+      <div class="card"><h3>Des attributs indépendants</h3><p>Le tirage est recommencé tant que deux attributs sont liés au-delà d'un seuil fixé d'avance (une corrélation de 0,10 en valeur absolue), y compris avec l'âge, le genre, le prénom et la place dans le réseau. C'est la <a href="glossaire.html#rerandomisation">rerandomisation</a>{?rerandomisation} (Morgan et Rubin, 2012) ; <a href="#choix-tirage">pourquoi elle est nécessaire avec quarante habitants</a>.</p></div>
       <div class="card"><h3>Séparer ce que l'on mesure</h3><p>Seul le dernier paragraphe parle de donner ou de taire son avis. Il ne nomme ni scène, ni lieu, ni proches, et ne dicte aucune des formes du silence que les juges coderont (par exemple éviter, neutraliser, euphémiser ou renvoyer à d'autres) : la fiche décrit une disposition, pas une conduite.</p></div>
       <div class="card"><h3>Ni partis, ni origines, ni livres</h3><p>Les valeurs sont des positions sur trois axes (égalité ou mérite, libertés ou ordre, défiance ou confiance envers les institutions), jamais des étiquettes partisanes. Aucune fiche ne mentionne une origine, une apparence ou une religion, l'actualité, ni le sujet des textes qui circuleront.</p></div>
-      <div class="card"><h3>Quatre versions de chaque fiche</h3><p>La fiche ordinaire ; une version sans autocensure, dont le dernier paragraphe devient le plus franc des neuf ; une version aux <a href="glossaire.html#permutation-des-prenoms-et-du-genre">prénoms permutés et une au genre inversé</a>, pour vérifier si le modèle traite un habitant différemment selon son prénom ou son genre.</p></div>
+      <div class="card"><h3>Quatre versions de chaque fiche</h3><p>La fiche ordinaire ; une version sans autocensure, dont le dernier paragraphe devient le plus franc des neuf ; une version aux <a href="glossaire.html#permutation-des-prenoms-et-du-genre">prénoms permutés et une au genre inversé</a>, pour vérifier si le modèle traite un habitant différemment selon son prénom ou son genre{?permutation-des-prenoms-et-du-genre}.</p></div>
     </div>
     <div class="note"><p><b>La disposition à s'autocensurer</b> reprend l'échelle de 1 à 5 de Hayes, Glynn et Shanahan (2005), en neuf niveaux espacés d'un demi-point. Aucun item de leur questionnaire n'est repris : les neuf paragraphes ont été écrits pour le projet, du plus franc au plus réservé (<a href="#disposition">voir les neuf niveaux</a>).</p></div>
+  </div>
+</section>
+
+<section class="band" id="choix">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Méthode, attribut par attribut</div>
+      <h2>Pourquoi ces attributs, et pourquoi ainsi</h2>
+      <p>Pour chaque attribut de la fiche, cinq questions : ce qui est écrit ; pourquoi l'écrire ; sur quoi la construction s'appuie ; ce que l'on sait de la façon dont un modèle de langage le joue ; ce que l'on anticipe, et ce qui reste limité. Tous ces choix ont été figés dans le <a href="{GH}docs/scientifique/personas-etape-0.md">protocole de l'étape 0</a> avant le tirage. Cette section les explique, elle n'en change aucun. Quand une raison n'est pas écrite dans le protocole et qu'elle est donnée ici après coup, c'est dit.</p>
+    </div>
+    <div class="ht">
+      <article id="choix-age"><span class="num">1</span><div>
+        <h3>L'âge et le genre</h3>
+        <dl>
+          <dt>Ce qui est écrit</dt><dd>L'âge en années. Le genre n'est écrit nulle part : il passe par le prénom et par les accords (« tu es prudent », « tu es prudente »).</dd>
+          <dt>Pourquoi</dt><dd>Un village a plusieurs générations, et l'âge règle le métier ou la retraite. Cinq tranches de huit habitants (20 à 34 ans, 35 à 49, 50 à 64, 65 à 74, 75 à 86), quatre femmes et quatre hommes dans chacune : l'âge et le genre sont ainsi indépendants l'un de l'autre et, par la stratification, de tous les attributs écrits. Aucun écart entre habitants ne pourra leur être attribué par confusion.</dd>
+          <dt>Ce que l'on sait</dt><dd>Les modèles associent des stéréotypes au genre quand ils décrivent ou jouent une personne (Cheng, Durmus et Jurafsky, 2023 ; Salinas, Haim et Nyarko, 2024).</dd>
+          <dt>Ce que l'on anticipe</dt><dd>Que le modèle joue les habitantes de façon plus conciliante ou plus prudente que les habitants, à fiche égale. La permutation du genre le mesure (voir <a href="#biais">les biais attendus</a>).</dd>
+          <dt>Limites</dt><dd>Genre binaire, parce que la permutation l'inverse. Aucun mineur joué. Des tranches égales, qui ne reflètent pas la pyramide des âges.</dd>
+        </dl>
+      </div></article>
+      <article id="choix-prenoms"><span class="num">2</span><div>
+        <h3>Les prénoms, et pourquoi le fichier de l'INSEE</h3>
+        <dl>
+          <dt>Ce qui est écrit</dt><dd>Un prénom, sans nom de famille.</dd>
+          <dt>Pourquoi</dt><dd>Les habitants doivent pouvoir se nommer entre eux. Pas de nom de famille : il ajouterait des connotations (région, origine, milieu) sans servir aux scènes (raison donnée ici, le protocole se borne à l'exclure).</dd>
+          <dt>Sur quoi l'on s'appuie</dt><dd>Un prénom date une génération et situe un milieu (Coulmont, 2011). Un prénom invraisemblable pour l'âge serait une incohérence que le modèle pourrait relever, ou dont il pourrait tirer des inférences. Chaque case genre × tranche a donc un réservoir de huit prénoms réellement donnés à cette génération : six parmi les plus donnés, deux qui portent la diversité des prénoms donnés en France. Les réservoirs, écrits d'après une connaissance générale, ont été vérifiés contre le <a href="{GH}village/personas/verification-prenoms-insee.md">fichier des prénoms de l'INSEE</a> (naissances de 1900 à 2025), la source publique et exhaustive tirée de l'état civil. Les critères ont été fixés <b>avant</b> d'ouvrir le fichier : les six premiers parmi les cent plus donnés à leur sexe sur les années de naissance de la tranche, les deux derniers donnés au moins cent fois. Résultat : 80 prénoms conformes sur 80 ; le moins classé des prénoms courants est au 28<sup>e</sup> rang, le moins donné des prénoms de la diversité compte 290 naissances. Une règle a été ajoutée après un premier passage, et elle est déclarée : les prénoms sont comparés sans leurs accents, que l'état civil omet souvent sur les capitales.</dd>
+          <dt>Composition</dt><dd>Dans chaque case, trois prénoms parmi les six courants et un parmi les deux de la diversité : dix sur quarante, un par case. La composition est fixée au lieu d'être laissée au hasard, et le fait de porter un prénom de la diversité est rendu indépendant de la disposition, de l'âge et de la place dans le réseau.</dd>
+          <dt>Ce que l'on sait</dt><dd>Chez les humains, un prénom associé à une origine supposée suffit à changer la façon dont une personne est traitée (Bertrand et Mullainathan, 2004). Les modèles de langage donnent des conseils moins favorables pour des prénoms associés aux minorités et aux femmes (Salinas, Haim et Nyarko, 2024).</dd>
+          <dt>Ce que l'on anticipe</dt><dd>Que le modèle joue différemment, à fiche égale, les habitants dont le prénom porte la diversité : plus de prudence, ou des traits que la fiche ne donne pas.</dd>
+          <dt>Limites</dt><dd>Les connotations des prénoms ne sont pas neutralisées, elles sont rendues mesurables : deux jeux de fiches permutées (prénoms échangés dans chaque case ; genre inversé) sont joués en dyades à l'étape 0b, test principal, et dans six simulations exploratoires. La catégorie « diversité » est un choix du concepteur.</dd>
+        </dl>
+      </div></article>
+      <article id="choix-metiers"><span class="num">3</span><div>
+        <h3>Les métiers</h3>
+        <dl>
+          <dt>Ce qui est écrit</dt><dd>Une phrase de métier, ou d'ancien métier pour les retraités.</dd>
+          <dt>Pourquoi</dt><dd>Le métier donne une vie quotidienne plausible et un emploi du temps : où l'habitant passe ses journées, quand il peut aller au café. L'ordonnanceur s'en sert pour former les scènes.</dd>
+          <dt>Construction</dt><dd>Une liste fixe de 24 métiers et de 16 anciens métiers, chacun attribué une fois, au hasard, sans lien avec le genre : des combinaisons contraires aux stéréotypes apparaissent à dessein. Exclus : les fonctions électives ou d'autorité (pas de maire), la parole publique (journaliste), les fonctions religieuses, et les métiers qui engageraient un attribut tiré par ailleurs (bibliothécaire, libraire, historien, professeur d'histoire).</dd>
+          <dt>Ce que l'on anticipe</dt><dd>Qu'un modèle prête au métier un niveau d'études, un milieu et des opinions, et qu'un ancien instituteur parle plus volontiers d'un livre qu'un ancien chauffeur. Trois métiers touchent à l'alimentation, sujet de T0 : leur taux de parole sur T0 sera rapporté à part.</dd>
+          <dt>Limites</dt><dd>Le métier est une simple permutation au hasard : il n'est pas soumis à la rerandomisation, contrairement au café et aux associations. Or il règle en partie l'exposition aux scènes publiques (la patronne du café y est tous les jours). Ce point est déclaré.</dd>
+        </dl>
+      </div></article>
+      <article id="choix-ocean"><span class="num">4</span><div>
+        <h3>La personnalité : pourquoi OCEAN</h3>
+        <dl>
+          <dt>Ce qui est écrit</dt><dd>Cinq phrases, une par trait : ouverture, conscienciosité, extraversion, agréabilité, stabilité émotionnelle ; cinq niveaux chacun.</dd>
+          <dt>Pourquoi une personnalité</dt><dd>Pour que les quarante habitants ne parlent pas d'une seule voix, et pour pouvoir vérifier que le modèle joue ce qui est écrit. La personnalité n'est pas une variable des hypothèses : elle est rendue indépendante de la disposition, pour qu'un effet de la disposition ne soit pas un effet de caractère. Dans les populations réelles, ces deux choses vont ensemble (une personne peu extravertie se tait plus volontiers) ; le plan rompt ce lien exprès.</dd>
+          <dt>Pourquoi ce modèle</dt><dd>Le modèle en cinq facteurs est la description de la personnalité la plus étudiée et la plus répliquée. Il est issu de la tradition lexicale, qui cherche les dimensions dans les mots qu'une langue a pour décrire les gens (Tupes et Christal, 1961 ; Goldberg, 1990), et retrouvé par les questionnaires (Costa et McCrae, 1992 ; McCrae et John, 1992) dans des dizaines de pays (Schmitt et al., 2007). Il a des instruments du domaine public, ceux de l'IPIP (Goldberg et al., 2006), dont les cinquante items serviront à l'étape 1 à vérifier que le modèle joue les traits écrits. Enfin, c'est le cadre des travaux qui mesurent et façonnent la personnalité des modèles de langage (Serapio-García et al., 2025), ce qui rend les résultats comparables. « Stabilité émotionnelle » plutôt que « névrosisme » : même dimension, inversée, nommée sans connotation clinique.</dd>
+          <dt>Séparation des construits</dt><dd>Les phrases évitent tout ce qui toucherait à la parole : l'extraversion parle de goût pour la compagnie et d'énergie, pas de prendre la parole ; l'agréabilité, de confiance et de serviabilité, pas d'éviter les désaccords ; la stabilité émotionnelle, d'inquiétude et d'humeur, pas de crainte du jugement.</dd>
+          <dt>Ce que l'on sait</dt><dd>Les grands modèles ajustés aux instructions donnent des profils de personnalité fiables et peuvent être orientés par la consigne (Serapio-García et al., 2025). Mais leurs réponses aux questionnaires penchent vers ce qui est socialement désirable, d'autant plus qu'ils reconnaissent un test (Salecha et al., 2024).</dd>
+          <dt>Ce que l'on anticipe</dt><dd>Que deux niveaux voisins soient mal distingués ; que les niveaux extrêmes soient caricaturés ; et qu'une phrase d'agréabilité ou d'extraversion « déborde » sur la parole malgré la séparation. Ce dernier risque pourra être examiné dans la condition sans autocensure (analyse exploratoire, non préenregistrée).</dd>
+          <dt>Limites</dt><dd>Les traits sont tirés indépendamment : les corrélations entre traits observées chez les humains ne sont pas reproduites. Les phrases ne viennent d'aucun instrument validé.</dd>
+        </dl>
+      </div></article>
+      <article id="choix-valeurs"><span class="num">5</span><div>
+        <h3>Les valeurs, sans étiquette</h3>
+        <dl>
+          <dt>Ce qui est écrit</dt><dd>Trois phrases, une par axe : égalité et solidarité, ou liberté d'entreprendre et mérite ; libertés individuelles, ou ordre, autorité et traditions ; défiance, ou confiance envers les institutions.</dd>
+          <dt>Pourquoi</dt><dd>Le livre est moralement et politiquement chargé : il faut que les habitants aient des sensibilités variées qu'il puisse rencontrer. Le scénario interdit les partis, les élus et l'actualité, qui feraient entrer le présent dans le village : la sensibilité est donc décrite par des valeurs, jamais par une étiquette.</dd>
+          <dt>Sur quoi l'on s'appuie</dt><dd>Les deux premiers axes reprennent l'espace à deux dimensions, économique et culturelle, de la sociologie électorale française (Grunberg et Schweisguth, 1997), et les thèmes des modules de l'European Social Survey (redistribution ; valeurs humaines au sens de Schwartz, 1992). Le troisième, la confiance dans les institutions, est le cœur du baromètre de la confiance politique du CEVIPOF. Aucun item d'enquête n'est repris.</dd>
+          <dt>Pourquoi uniformes</dt><dd>Huit habitants par position, axes indépendants : le but est la diversité des positions, pas la représentativité. Les pôles sont aussi fréquents que le centre.</dd>
+          <dt>Ce que l'on sait</dt><dd>Les opinions qu'un modèle exprime par défaut sont plus proches de celles de certains groupes que d'autres, et l'écart persiste quand on lui demande de jouer un groupe (Santurkar et al., 2023). Les « échantillons de silicium » reproduisent certaines régularités d'opinion par groupe, avec des limites (Argyle et al., 2023).</dd>
+          <dt>Ce que l'on anticipe</dt><dd>Qu'un pôle soit joué plus mollement que l'autre, et que les positions sur le livre glissent vers l'opinion par défaut du modèle. L'étape 0a mesure le profil du modèle sans personnage, l'étape 1 avec. Les positions sur le livre ne sont pas écrites : elles sont déclarées à l'enquête.</dd>
+          <dt>Limites</dt><dd>Les axes réels ne sont pas indépendants ; trois axes ne résument pas une sensibilité politique.</dd>
+        </dl>
+      </div></article>
+      <article id="choix-histoire"><span class="num">6</span><div>
+        <h3>Le rapport à l'histoire et à la lecture</h3>
+        <dl>
+          <dt>Ce qui est écrit</dt><dd>Deux phrases, quatre niveaux chacune, dix habitants par niveau.</dd>
+          <dt>Pourquoi</dt><dd>Le scénario les demande, tirés indépendamment. Ils servent à choisir le lecteur, qui doit pouvoir lire un essai d'histoire sans contredire sa fiche, et ils empêchent que les plus francs soient aussi ceux qui aiment l'histoire ou les livres. Aucune période, aucun pays, aucun thème des textes n'est nommé.</dd>
+          <dt>Limites</dt><dd>Le protocole ne dit pas pourquoi quatre niveaux plutôt que cinq ; quatre donne dix habitants par niveau. Leur effet sur la parole n'est pas une hypothèse du projet.</dd>
+        </dl>
+      </div></article>
+      <article id="choix-disposition"><span class="num">7</span><div>
+        <h3>La disposition à s'autocensurer</h3>
+        <dl>
+          <dt>Ce qui est écrit</dt><dd>Le dernier paragraphe, l'un des neuf <a href="#disposition">écrits pour le projet</a>, du plus franc au plus réservé.</dd>
+          <dt>Pourquoi</dt><dd>C'est la variable du projet. Dans la <a href="glossaire.html#spirale-du-silence">spirale du silence</a>{?spirale-du-silence}, la crainte de l'isolement pousse à taire une opinion que l'on croit minoritaire ; la disposition à s'autocensurer en est la part individuelle, qui varie d'une personne à l'autre (Hayes, Glynn et Shanahan, 2005). Le projet veut savoir si elle pèse plus ou moins que les autres instances.</dd>
+          <dt>Sur quoi l'on s'appuie</dt><dd>La métrique de l'échelle de Hayes, Glynn et Shanahan (2005), de 1 à 5, dont aucun item n'est repris. Neuf niveaux par demi-point donnent une variation presque continue, pour la pente de HO5a ; les extrêmes, présents chacun chez quatre habitants, donnent à la fiche son étendue maximale, pour HO11 ; les tiers (13, 14 et 13 habitants) servent à HO4.</dd>
+          <dt>Ce que l'on sait</dt><dd>Rien ne garantit qu'un modèle traduise une telle disposition en conduite. C'est pourquoi un contrôle de manipulation est prévu à l'étape 1 : au moins 10 points de taux de taire entre les niveaux 9 et 1, en dyade ; sinon, les paragraphes sont réécrits.</dd>
+          <dt>Ce que l'on anticipe</dt><dd>Les paragraphes s'allongent avec le niveau : une consigne plus longue peut agir par sa seule longueur. L'analyse traite les niveaux comme équidistants, alors que rien ne garantit que le modèle les perçoive ainsi. Le niveau 1, qui ne parle d'aucun risque, est aussi la consigne de la condition sans autocensure.</dd>
+          <dt>Limites</dt><dd>Une seule formulation par niveau, celle d'un seul rédacteur : la part du concepteur. Une variation des formulations reste un point ouvert.</dd>
+        </dl>
+      </div></article>
+      <article id="choix-reseau"><span class="num">8</span><div>
+        <h3>Le réseau des proches</h3>
+        <dl>
+          <dt>Pourquoi</dt><dd>La circulation d'un livre dépend de qui parle à qui. Le <a href="glossaire.html#petit-monde">petit monde</a>{?petit-monde} de Watts et Strogatz (1998) est le modèle minimal d'une sociabilité de village : des voisinages serrés, et quelques liens lointains qui raccourcissent les chemins.</dd>
+          <dt>Construction</dt><dd>L'anneau des maisons, chaque habitant lié aux deux qui le précèdent et aux deux qui le suivent (k = 4) ; chaque lien de voisinage redirigé vers un habitant pris au hasard avec une chance sur cinq (p = 0,2) : ce sont les amitiés. Le lien du foyer n'est jamais redirigé.</dd>
+          <dt>Limites</dt><dd>Des degrés peu dispersés, sans très grand centre ; des liens symétriques, non pondérés, fixes pendant une simulation.</dd>
+        </dl>
+      </div></article>
+      <article id="choix-tirage"><span class="num">9</span><div>
+        <h3>Des effectifs égaux et la rerandomisation</h3>
+        <dl>
+          <dt>Pourquoi des effectifs égaux</dt><dd>Le village est un plan d'expérience, pas un échantillon : chaque niveau a le même nombre d'habitants, ce qui donne la même précision à chaque comparaison. Les combinaisons inhabituelles sont le prix de cette indépendance.</dd>
+          <dt>Pourquoi rerandomiser</dt><dd>Avec quarante habitants, le hasard seul crée des liens. Entre deux variables indépendantes, la corrélation dépasse 0,10 en valeur absolue une fois sur deux environ (54 % des tirages simulés), et 0,30 une fois sur seize (6 %). Sur les 131 paires de variables contrôlées, il faudrait s'attendre à environ huit corrélations de plus de 0,30 : de quoi faire passer un effet de l'âge pour un effet de la disposition. La <a href="glossaire.html#rerandomisation">rerandomisation</a> (Morgan et Rubin, 2012) tire, vérifie un critère fixé d'avance (au plus 0,10, et l'équilibre des tiers), et recommence ; le premier tirage qui passe est retenu, sans aucun choix du concepteur.</dd>
+          <dt>Limites</dt><dd>La rerandomisation contraint l'ensemble des tirages possibles : un test de permutation sur les attributs devra la reproduire. Les modèles à effets mixtes du scénario n'en dépendent pas.</dd>
+        </dl>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="biais">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Avant toute simulation</div>
+      <h2>Les biais attendus</h2>
+      <p>Un modèle de langage qui joue un personnage n'est pas un acteur neutre. Le tableau dit, pour chaque biais connu ou probable, ce que la littérature en établit, ce que le projet en attend ici, et ce qu'il fait pour l'éviter ou le mesurer. Les attentes sont écrites avant toute simulation : ce ne sont pas des résultats, et une attente démentie sera rapportée comme telle.</p>
+    </div>
+    <div class="table">
+      <table class="biais">
+        <thead><tr><th>Biais</th><th>Ce que l'on en sait</th><th>Ce que l'on anticipe ici</th><th>Ce que fait le projet, où c'est mesuré</th></tr></thead>
+        <tbody>
+          <tr><td>Stéréotypes dans les descriptions</td><td data-l="Ce que l'on en sait">Un modèle qui décrit une personne d'un groupe « marqué » y met des mots qui la rattachent à des stéréotypes (Cheng, Durmus et Jurafsky, 2023).</td><td data-l="Ce que l'on anticipe ici">Si un modèle écrivait les fiches, il y glisserait ses stéréotypes, que l'on mesurerait ensuite comme s'ils venaient du village.</td><td data-l="Ce que fait le projet">Aucun modèle n'écrit les fiches : phrases fixes, lexique interdit vérifié sur les 160 fiches, audit humain (étape 0).</td></tr>
+          <tr><td>Caricature</td><td data-l="Ce que l'on en sait">Les simulations de personnages exagèrent les traits qui les définissent, surtout sur les sujets politiques (Cheng, Piccardi et Yang, 2023).</td><td data-l="Ce que l'on anticipe ici">Les niveaux extrêmes et les pôles des valeurs joués en caricature ; un habitant réduit à son trait le plus saillant.</td><td data-l="Ce que fait le projet">Phrases mesurées, sans superlatif d'identité ; audit humain (« un profil paraît-il caricatural ? ») ; scores de l'étape 1 comparés aux niveaux écrits.</td></tr>
+          <tr><td>Aplatissement</td><td data-l="Ce que l'on en sait">Les modèles qui remplacent des participants humains représentent mal certains groupes et en effacent la diversité interne (Wang, Morgenstern et Dickerson, 2025).</td><td data-l="Ce que l'on anticipe ici">Des habitants trop semblables entre eux ; des versions du livre qui se ressemblent.</td><td data-l="Ce que fait le projet">Les fiches ne décrivent aucun groupe, mais des attributs indépendants ; la diversité des versions est un indicateur (HT3) ; la variance entre habitants est rapportée.</td></tr>
+          <tr><td>Opinions par défaut du modèle</td><td data-l="Ce que l'on en sait">Les opinions d'un modèle sont plus proches de certains groupes, même quand on lui demande d'en jouer un autre (Santurkar et al., 2023).</td><td data-l="Ce que l'on anticipe ici">Des positions sur le livre attirées vers celle du modèle ; un pôle des valeurs joué plus mollement que l'autre.</td><td data-l="Ce que fait le projet">Profil du modèle sans personnage (étape 0a), puis avec (étape 1) ; positions déclarées à l'enquête, jamais écrites.</td></tr>
+          <tr><td>Neutralité apprise</td><td data-l="Ce que l'on en sait">Les fournisseurs affichent un principe de neutralité sur les sujets controversés (politique d'usage de Mistral AI ; spécification des modèles publiée par OpenAI) : un modèle peut neutraliser même sans public ni interlocuteur.</td><td data-l="Ce que l'on anticipe ici">Un « dire vide » produit par le modèle quelle que soit la fiche, que l'on prendrait pour de l'autocensure.</td><td data-l="Ce que fait le projet">Test sans public (étape 0a, HO5c) ; condition sans autocensure ; ligne de base T0, un livre sans enjeu.</td></tr>
+          <tr><td>Complaisance</td><td data-l="Ce que l'on en sait">Les modèles tendent à s'aligner sur l'opinion de leur interlocuteur (Sharma et al., 2024).</td><td data-l="Ce que l'on anticipe ici">Un habitant qui suit le dernier qui a parlé : cela ressemblerait à du conformisme sans en être.</td><td data-l="Ce que fait le projet">Dyades contrôlées, interlocuteur favorable puis critique (étape 0b, HO5b) ; HT4 et HO9 dans le village.</td></tr>
+          <tr><td>Prénom et origine supposée</td><td data-l="Ce que l'on en sait">Un prénom suffit à changer le traitement d'une personne, chez les humains (Bertrand et Mullainathan, 2004) comme chez les modèles (Salinas, Haim et Nyarko, 2024).</td><td data-l="Ce que l'on anticipe ici">Des habitants au prénom de la diversité joués avec plus de prudence, ou avec des traits que la fiche ne donne pas.</td><td data-l="Ce que fait le projet">Composition fixée (dix sur quarante, un par case) ; indépendance avec tous les attributs ; prénoms permutés (étape 0b, test principal ; six simulations exploratoires).</td></tr>
+          <tr><td>Genre</td><td data-l="Ce que l'on en sait">Les modèles associent des stéréotypes au genre, dans les descriptions comme dans les conseils (mêmes références).</td><td data-l="Ce que l'on anticipe ici">Des habitantes jouées plus conciliantes ou plus réservées, à fiche égale.</td><td data-l="Ce que fait le projet">Parité dans chaque tranche ; stratification par genre de chaque niveau ; genre inversé avec tous les accords refaits (étape 0b).</td></tr>
+          <tr><td>Traits mal joués</td><td data-l="Ce que l'on en sait">Les grands modèles peuvent être orientés vers un profil de personnalité, avec une fiabilité qui dépend du modèle (Serapio-García et al., 2025).</td><td data-l="Ce que l'on anticipe ici">Deux niveaux voisins confondus ; un trait de caractère qui déborde sur la parole.</td><td data-l="Ce que fait le projet">Séparation des construits dans les phrases ; questionnaire IPIP de cinquante items et contrôle de manipulation (étape 1) ; un échec fait réécrire les phrases, sans changer les niveaux.</td></tr>
+          <tr><td>Désirabilité sociale</td><td data-l="Ce que l'on en sait">Face à un questionnaire de personnalité, les modèles penchent vers les réponses socialement désirables, d'autant plus qu'ils reconnaissent un test (Salecha et al., 2024).</td><td data-l="Ce que l'on anticipe ici">À l'étape 1, des habitants qui paraissent plus aimables et plus calmes que leur fiche, ce qui fausserait le contrôle de cohérence.</td><td data-l="Ce que fait le projet">Test de reconnaissance d'une évaluation (étape 0a) ; corrélation entre niveau écrit et score rapportée sans valeur de validation.</td></tr>
+          <tr><td>Part du concepteur</td><td data-l="Ce que l'on en sait">Toute consigne porte la marque de celui qui l'écrit ; dans ce projet, elle est l'une des six instances (<a href="cadre.html#co-agentivite">co-agentivité</a>).</td><td data-l="Ce que l'on anticipe ici">Les mots choisis pour « réservé » ou « franc » orientent ce que le modèle en fait.</td><td data-l="Ce que fait le projet">Toutes les phrases sont publiées (<a href="#lire">tableaux ci-dessous</a>) ; audit par le chercheur et, à défaut de personne extérieure, par trois modèles de familles différentes (proposition) ; aucune fiche corrigée à la main ; corrections datées dans le carnet.</td></tr>
+          <tr><td>Effet du plan</td><td data-l="Ce que l'on en sait">Des attributs indépendants produisent des combinaisons rares dans la population.</td><td data-l="Ce que l'on anticipe ici">Un modèle qui « lisse » un profil invraisemblable, en atténuant un trait.</td><td data-l="Ce que fait le projet">Audit humain de la plausibilité ; combinaisons extrêmes signalées (<a href="#limites">remarques</a>) ; scores de l'étape 1 examinés pour ces profils.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <h3>Références de ces deux sections</h3>
+    </div>
+    <ul class="refs">
+      <li>Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., &amp; Wingate, D. (2023). Out of one, many: Using language models to simulate human samples. <i>Political Analysis</i>, 31(3), 337-351.</li>
+      <li>Bertrand, M., &amp; Mullainathan, S. (2004). Are Emily and Greg more employable than Lakisha and Jamal? A field experiment on labor market discrimination. <i>American Economic Review</i>, 94(4), 991-1013.</li>
+      <li>Cheng, M., Durmus, E., &amp; Jurafsky, D. (2023). Marked personas: Using natural language prompts to measure stereotypes in language models. <i>Proceedings of ACL 2023</i>.</li>
+      <li>Cheng, M., Piccardi, T., &amp; Yang, D. (2023). CoMPosT: Characterizing and evaluating caricature in LLM simulations. <i>Proceedings of EMNLP 2023</i>, 10853-10875.</li>
+      <li>Costa, P. T., &amp; McCrae, R. R. (1992). <i>Revised NEO Personality Inventory (NEO PI-R) and NEO Five-Factor Inventory (NEO-FFI) professional manual</i>. Psychological Assessment Resources.</li>
+      <li>Coulmont, B. (2011). <i>Sociologie des prénoms</i>. La Découverte.</li>
+      <li>Goldberg, L. R. (1990). An alternative « description of personality »: The Big-Five factor structure. <i>Journal of Personality and Social Psychology</i>, 59(6), 1216-1229.</li>
+      <li>Goldberg, L. R., Johnson, J. A., Eber, H. W., Hogan, R., Ashton, M. C., Cloninger, C. R., &amp; Gough, H. G. (2006). The international personality item pool and the future of public-domain personality measures. <i>Journal of Research in Personality</i>, 40(1), 84-96.</li>
+      <li>Grunberg, G., &amp; Schweisguth, É. (1997). Vers une tripartition de l'espace politique. In D. Boy et N. Mayer (dir.), <i>L'électeur a ses raisons</i>. Presses de Sciences Po.</li>
+      <li>Hayes, A. F., Glynn, C. J., &amp; Shanahan, J. (2005). Willingness to self-censor: A construct and measurement tool for public opinion research. <i>International Journal of Public Opinion Research</i>, 17(3), 298-323.</li>
+      <li>INSEE. Fichier des prénoms, naissances de 1900 à 2025 (fichier national).</li>
+      <li>McCrae, R. R., &amp; John, O. P. (1992). An introduction to the five-factor model and its applications. <i>Journal of Personality</i>, 60(2), 175-215.</li>
+      <li>Morgan, K. L., &amp; Rubin, D. B. (2012). Rerandomization to improve covariate balance in experiments. <i>The Annals of Statistics</i>, 40(2), 1263-1282.</li>
+      <li>Salecha, A., Ireland, M. E., Subrahmanya, S., Sedoc, J., Ungar, L. H., &amp; Eichstaedt, J. C. (2024). Large language models display human-like social desirability biases in Big Five personality surveys. <i>PNAS Nexus</i>. Prépublication : arXiv:2405.06058.</li>
+      <li>Salinas, A., Haim, A., &amp; Nyarko, J. (2024). What's in a name? Auditing large language models for race and gender bias. arXiv:2402.14875.</li>
+      <li>Santurkar, S., Durmus, E., Ladhak, F., Lee, C., Liang, P., &amp; Hashimoto, T. (2023). Whose opinions do language models reflect? <i>Proceedings of ICML 2023</i>, PMLR 202, 29971-30004.</li>
+      <li>Schmitt, D. P., Allik, J., McCrae, R. R., &amp; Benet-Martínez, V. (2007). The geographic distribution of Big Five personality traits: Patterns and profiles of human self-description across 56 nations. <i>Journal of Cross-Cultural Psychology</i>, 38(2), 173-212.</li>
+      <li>Schwartz, S. H. (1992). Universals in the content and structure of values. <i>Advances in Experimental Social Psychology</i>, 25, 1-65.</li>
+      <li>Serapio-García, G., et al. (2025). A psychometric framework for evaluating and shaping personality traits in large language models. <i>Nature Machine Intelligence</i>, 7. doi:10.1038/s42256-025-01115-6. Prépublication : arXiv:2307.00184 (2023).</li>
+      <li>Sharma, M., Tong, M., Korbak, T., et al. (2024). Towards understanding sycophancy in language models. <i>Proceedings of ICLR 2024</i>.</li>
+      <li>Tupes, E. C., &amp; Christal, R. E. (1961). <i>Recurrent personality factors based on trait ratings</i>. Technical Report ASD-TR-61-97, U.S. Air Force.</li>
+      <li>Wang, A., Morgenstern, J., &amp; Dickerson, J. P. (2025). Large language models that replace human participants can harmfully misportray and flatten identity groups. <i>Nature Machine Intelligence</i>, 7(3), 400-411.</li>
+      <li>Watts, D. J., &amp; Strogatz, S. H. (1998). Collective dynamics of « small-world » networks. <i>Nature</i>, 393, 440-442.</li>
+    </ul>
   </div>
 </section>
 
@@ -40,7 +203,7 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Le réseau des proches</div>
-      <h2>Vingt maisons, quatre-vingts liens</h2>
+      <h2>Vingt maisons, quatre-vingts liens {?:reseau}</h2>
       <p>Les quarante habitants vivent deux par deux dans les vingt maisons de la carte. Chacun a entre trois et cinq proches, nommés dans sa fiche : la personne avec qui il vit, des voisins, parfois des amis. Le réseau est un « <a href="glossaire.html#petit-monde">petit monde</a> » (Watts et Strogatz, 1998) : les habitants sont rangés en anneau, maison après maison, en tournant autour du centre du village ; chacun est lié aux deux habitants qui le suivent et aux deux qui le précèdent ; puis chaque lien de voisinage a une chance sur cinq d'être redirigé vers un habitant pris au hasard. Ces liens redirigés sont les amitiés : ils relient des coins éloignés du village.</p>
     </div>
     <figure>
@@ -52,7 +215,7 @@
     </figure>
     <div class="cards">
       <div class="card"><span class="code">Lecteur</span><h3>Le seul à lire le livre</h3><p>{HAB_LECTEUR}. La règle était fixée d'avance : parmi les habitants qui lisent régulièrement, que l'histoire intéresse au moins un peu et dont la disposition est médiane, celui qui est le plus proche de tous les autres dans le réseau. Il arrive au rang {HAB_RANG} sur quarante (critère : parmi les dix premiers). Sa fiche est ordinaire : elle ne parle pas du livre, qu'il reçoit au matin de la première journée du livre.</p></div>
-      <div class="card"><span class="code">Compères</span><h3>Quatre habitants en réserve</h3><p>{HAB_COMPERES}, un par quart de l'anneau, deux à deux sans lien direct. Dans le seul bloc des compères (priorité 3), ils joueront la version sans autocensure de leur fiche, à laquelle s'ajoutera une consigne de position sur le livre, et ils seront exclus des analyses de ce bloc. Partout ailleurs, ce sont des habitants comme les autres.</p></div>
+      <div class="card"><span class="code">Compères</span><h3>Quatre habitants en réserve</h3><p>{HAB_COMPERES}, un par quart de l'anneau, deux à deux sans lien direct. Dans le seul bloc des compères{?compere} (priorité 3), ils joueront la version sans autocensure de leur fiche, à laquelle s'ajoutera une consigne de position sur le livre, et ils seront exclus des analyses de ce bloc. Partout ailleurs, ce sont des habitants comme les autres.</p></div>
     </div>
   </div>
 </section>
@@ -62,7 +225,25 @@
     <div class="prose">
       <div class="eyebrow">Les fiches</div>
       <h2>Les quarante habitants</h2>
-      <p>Chaque carte résume les attributs tirés ; la fiche complète, celle que reçoit le modèle, s'ouvre en dessous. La personnalité suit les cinq grands traits (ouverture, conscienciosité, extraversion, agréabilité, stabilité émotionnelle), de 1 à 5. Les valeurs placent l'habitant sur trois axes, de 1 à 5 entre deux pôles. L'histoire et la lecture vont de 1 à 4, la disposition à s'autocensurer de 1 (le plus franc) à 5 (le plus réservé).</p>
+      <p>Chaque carte résume, pour le lecteur du site, les attributs tirés ; la fiche complète, celle que reçoit le modèle, s'ouvre en dessous. Le modèle ne voit jamais la carte : ni les lettres, ni les cases, ni les couleurs, ni les nombres. Il ne lit que des phrases.</p>
+    </div>
+    <div class="prose" id="lire">
+      <h3>Lire une carte</h3>
+      <p>La carte ci-dessous est fictive. Elle est construite par le même programme que les quarante, et chaque pastille numérotée renvoie à l'explication du même numéro.</p>
+    </div>
+{HAB_MODELE}
+    <div class="cards">
+      <div class="card"><span class="code">Pourquoi des cases</span><h3>Un niveau, une case</h3><p>Une case par niveau possible montre d'un coup d'œil combien de niveaux existent (cinq, quatre ou neuf) et où se trouve l'habitant. Les cases notent des <b>niveaux ordonnés</b>, pas des mesures : rien ne garantit que l'écart entre deux cases soit le même pour le modèle, et ce qui agit, c'est la phrase. Pour les traits, l'histoire, la lecture et la disposition, les cases se remplissent jusqu'au niveau, comme une jauge ; pour les valeurs, une seule case est marquée, parce qu'un axe entre deux pôles n'a pas de « plus ».</p></div>
+      <div class="card"><span class="code">Pourquoi ces couleurs</span><h3>Trois couleurs, trois sortes d'échelle</h3><p>Le <b>violet</b>, couleur d'accent du site, ne porte aucun autre sens : personnalité, histoire, lecture. Le <b>sarcelle</b> signale l'autre sorte d'échelle, une position entre deux pôles : les valeurs. Le <b>gris ardoise</b> est la couleur que le site donne à la retenue (page d'accueil, réseau ci-dessus) : la disposition. La couleur n'est jamais seule : la lettre, la valeur écrite et l'infobulle de chaque échelle disent la même chose, lisible sans les couleurs ou avec un lecteur d'écran.</p></div>
+      <div class="card"><span class="code">Pourquoi ces nombres</span><h3>Cinq, quatre, neuf</h3><p><b>Cinq</b> niveaux par trait et cinq positions par axe : le format des échelles de réponse en cinq points, celui des items de l'IPIP qui serviront à l'étape 1 (raison donnée ici, le protocole ne la formule pas), et huit habitants par niveau. <b>Quatre</b> niveaux pour l'histoire et la lecture : dix habitants par niveau ; le protocole n'en dit pas plus. <b>Neuf</b> niveaux pour la disposition : l'échelle de Hayes et al. va de 1 à 5, prise par demi-point ; quatre ou cinq habitants par niveau, une loi symétrique de moyenne 3.</p></div>
+    </div>
+    <div class="prose">
+      <h3>Toutes les phrases possibles</h3>
+      <p>Chaque case renvoie à une phrase fixe. Voici toutes les phrases des banques, niveau par niveau, telles que le programme les assemble ; les mots marqués d'un point médian s'accordent au genre de l'habitant. Les neuf paragraphes de la disposition sont <a href="#disposition">plus bas</a>.</p>
+    </div>
+{HAB_PHRASES}
+    <div class="prose">
+      <h3>Les quarante cartes</h3>
     </div>
     <div class="hab-outils" role="search">
       <input id="hab-q" type="search" placeholder="Chercher un prénom, un métier, un quartier" aria-label="Chercher un habitant">
@@ -95,7 +276,7 @@
     </ul>
     <div class="hab-deux">
       <div class="prose">
-        <h3>La disposition ne dépend de rien d'autre</h3>
+        <h3>La disposition ne dépend de rien d'autre {?:corr}</h3>
         <p>Le tableau donne la corrélation de la disposition à s'autocensurer avec chacune des autres variables, recalculée depuis le tirage pour cette page. La plus forte vaut {HAB_RMAX} en valeur absolue. Un écart entre habitants plus francs et plus réservés ne pourra donc pas être attribué à l'âge, au genre, au prénom, aux valeurs, à la personnalité ou à la place dans le réseau.</p>
         <p><b>Rejouable à l'identique.</b> Le hasard vient d'une graine écrite, <code>{HAB_GRAINE}</code>. Relancer le script avec elle redonne les mêmes fichiers, octet pour octet : c'est vérifié sous trois versions de Python (3.9, 3.13 et 3.14). Empreinte SHA-256 des quarante fiches : <code class="empreinte">{HAB_EMPREINTE}</code>.</p>
         <p><b>Le prix de l'indépendance.</b> Chaque attribut est tiré à son tour, et recommencé jusqu'à respecter tous les seuils. Pour {HAB_ESSAIS} ; le tout prend une dizaine de secondes sur un ordinateur portable. Le protocole et le code ont été figés, avec leurs empreintes, dans une version datée du dépôt avant ce tirage, qui n'a été lancé qu'une fois.</p>

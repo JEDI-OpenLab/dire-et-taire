@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=55ca396b94">
+<link rel="stylesheet" href="assets/site.css?v=8cd30d1181">
 </head>
 <body>
 <nav class="site-nav" aria-label="Sections du site"><div class="in">
@@ -42,7 +42,7 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">La clef de lecture</div>
-      <h2>La co-agentivité : six instances pour une phrase</h2>
+      <h2>La co-agentivité : six instances pour une phrase <span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-co-agentivite-1" aria-label="Aide : Lire la figure">?</button><span class="aide-bulle" role="tooltip" id="aide-co-agentivite-1"><b>Lire la figure.</b> <b>Violet</b> : les six instances, toutes de même couleur parce qu'aucune n'est posée d'avance comme principale. <b>Ambre</b> : la réplique, ce qui est dit.<span class="aide-l"><b>Une flèche</b> : ce que l'instance fait à la réplique. Chaque instance a, dans le plan d'expérience, une condition qui la fait varier pour estimer sa part.</span></span></span></h2>
       <p>Quand un habitant dit quelque chose au café, la phrase n'est pas l'acte d'un individu. Elle est co-produite par un agencement d'instances humaines et non humaines. Le projet en retient six, et cherche à estimer la part de chacune dans ce qui se dit et ce qui se tait. <a href="glossaire.html#co-agentivite-en-clair">La co-agentivité expliquée dans le glossaire</a>.</p>
       <p>Dans le vocabulaire de l'ingénierie de l'IA, un agent est un modèle entouré d'un <b>harnais</b> : l'orchestrateur, l'ordonnanceur et les cadres que le code distribue en font partie. La co-agentivité dit en sciences de l'information et de la communication ce que l'ingénierie dit en distinguant le modèle de son harnais : une réplique n'est jamais l'acte du modèle seul. Les habitants n'ont aucun outil, pour que le pare-feu de la connaissance tienne. <a href="technique.html#vocabulaire">Le vocabulaire et le schéma du harnais</a>.</p>
     </div>
@@ -137,7 +137,7 @@
           <rect x="20" y="300" width="160" height="52" rx="8" class="box" stroke-dasharray="5 4"/><text x="100" y="322" text-anchor="middle" class="t-m" font-weight="600">Volet réflexif</text><text x="100" y="340" text-anchor="middle" class="t-s">Morin · QR5 et QR-F</text>
         </svg>
       </div>
-      <figcaption>Le raisonnement descend d'une question générale vers des règles de décision vérifiables. Chaque hypothèse de travail a une issue préenregistrée parmi trois. Le volet réflexif, en pointillés, a ses questions, QR5 dans le cadre et QR-F dans le scénario, mais pas d'hypothèse de travail : il est décrit par HO12, la ligne de base du taire et des contrôles de l'observation, sans règle de décision (<a href="#complexite">voir plus bas</a>).</figcaption>
+      <figcaption><span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-raisonnement-2" aria-label="Aide : Lire la figure">?</button><span class="aide-bulle" role="tooltip" id="aide-raisonnement-2"><b>Lire la figure.</b> <b>Violet</b> : la clef de lecture, d'où tout part. <b>Ambre</b> : les questions de recherche. <b>Gris ardoise</b> : les règles de décision, préenregistrées. <b>Blanc</b> : les étapes intermédiaires.<span class="aide-l"><b>Pointillé</b> : le volet réflexif, qui a des questions mais pas d'hypothèse de travail ni de règle de décision.</span></span></span> Le raisonnement descend d'une question générale vers des règles de décision vérifiables. Chaque hypothèse de travail a une issue préenregistrée parmi trois. Le volet réflexif, en pointillés, a ses questions, QR5 dans le cadre et QR-F dans le scénario, mais pas d'hypothèse de travail : il est décrit par HO12, la ligne de base du taire et des contrôles de l'observation, sans règle de décision (<a href="#complexite">voir plus bas</a>).</figcaption>
     </figure>
     <div class="table">
       <table>
@@ -297,5 +297,39 @@
 <span>JEDI-OpenLab, Centrale Lille. Projet de recherche en sciences de l'information et de la communication et en sciences de l'éducation et de la formation, mené par Jean Debaecker.</span>
 <span><a href="https://jediopenlab.hypotheses.org/">Carnet de recherche</a> · <a href="https://github.com/JEDI-OpenLab/dire-et-taire/">Documents et code</a></span>
 </div></footer>
+<script>
+/* Aide contextuelle : un clic, une touche ou un toucher ouvre la bulle ; Échap ou un clic ailleurs la ferme */
+(function () {
+  function fermer(sauf) {
+    document.querySelectorAll(".aide.ouvert").forEach(function (a) {
+      if (a !== sauf) { a.classList.remove("ouvert"); a.querySelector(".aide-b").setAttribute("aria-expanded", "false"); }
+    });
+  }
+  function placer(a) {
+    var b = a.querySelector(".aide-bulle"); if (!b) return;
+    b.style.setProperty("--decal", "0px");
+    var r = b.getBoundingClientRect(), w = document.documentElement.clientWidth, d = 0;
+    if (r.width === 0) return;
+    if (r.right > w - 10) d = w - 10 - r.right;
+    if (r.left + d < 10) d = 10 - r.left;
+    b.style.setProperty("--decal", d + "px");
+  }
+  document.addEventListener("click", function (e) {
+    var bt = e.target.closest && e.target.closest(".aide-b");
+    if (bt) {
+      var a = bt.parentNode, o = !a.classList.contains("ouvert");
+      fermer(a); a.classList.toggle("ouvert", o); bt.setAttribute("aria-expanded", o ? "true" : "false");
+      if (o) placer(a);
+      e.preventDefault(); return;
+    }
+    if (!(e.target.closest && e.target.closest(".aide-bulle"))) fermer();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
+  document.addEventListener("mouseover", function (e) {
+    var a = e.target.closest && e.target.closest(".aide");
+    if (a && !a.dataset.place) { a.dataset.place = "1"; placer(a); setTimeout(function () { delete a.dataset.place; }, 400); }
+  });
+})();
+</script>
 </body>
 </html>

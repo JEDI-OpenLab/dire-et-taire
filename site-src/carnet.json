@@ -1365,5 +1365,49 @@
    "docs/scientifique/orchestrateur.md (0.1) ; village/orchestrateur/ (orchestrateur.py, test_orchestrateur.py, README, exemple/config-etape-moins-1.json)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-site-aide-et-methode",
+  "date": "2026-12-03",
+  "ordre": 18,
+  "titre": "Le site explique ses cartes, ses figures et ses choix de méthode",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision",
+   "correctif"
+  ],
+  "resume": "À la demande du chercheur, chaque figure et chaque carte d'habitant a désormais une aide « ? » qui dit ce que représente une marque, ce que code une couleur et ce que signifie un nombre. La page des habitants gagne une carte modèle annotée, toutes les phrases possibles des fiches, une section qui justifie chaque attribut (dont les prénoms et le fichier de l'INSEE, et le modèle OCEAN) et un tableau des biais attendus. Quelques écarts entre les pages et l'ordonnanceur validé sont corrigés ou déclarés.",
+  "sections": [
+   [
+    "Pourquoi",
+    "Le chercheur a relevé que les cartes des quarante habitants, avec leurs lettres et leurs petites cases, ne s'expliquaient pas, et que la page ne disait ni pourquoi l'INSEE, ni pourquoi OCEAN, ni quels biais on attend. Une méthode qui se veut exemplaire doit rendre explicites ses encodages comme ses choix : pourquoi des cases, pourquoi ces couleurs, pourquoi ces nombres."
+   ],
+   [
+    "Ce qui est ajouté",
+    "Une aide « ? » sur chaque figure du site (plan d'expérience, frises, journée type, animation, trajet d'une réplique, réseau, tableau des corrélations, planning, calendrier, schémas), sur chaque rubrique des cartes et sur quelques termes du glossaire ; elle s'ouvre au survol, au clavier ou au toucher. Sur la page des habitants : une carte modèle fictive, construite par le même programme que les quarante, avec douze repères expliqués ; trois encadrés sur les cases, les couleurs et les nombres ; les tableaux de toutes les phrases des banques ; une section « Pourquoi ces attributs, et pourquoi ainsi », attribut par attribut ; un tableau de douze biais attendus, avec ce que la littérature en établit, ce que l'on anticipe et ce que fait le projet, et les références."
+   ],
+   [
+    "Ce qui est déclaré plutôt que justifié après coup",
+    "Quand une raison n'est pas écrite dans le protocole, la page le dit : le choix de cinq niveaux (format des échelles en cinq points, dont celle de l'IPIP), l'absence de nom de famille, le choix de quatre niveaux pour l'histoire et la lecture, que le protocole ne motive pas. Deux limites, jusque-là implicites, sont écrites : le métier n'est pas soumis à la rerandomisation alors qu'il règle en partie l'exposition aux scènes publiques ; l'analyse traite les niveaux de la disposition comme équidistants sans que rien ne le garantisse pour le modèle. Les attentes sur les biais sont écrites avant toute simulation ; une attente démentie sera rapportée comme telle."
+   ],
+   [
+    "Ce qui est corrigé",
+    "La question standardisée était encore citée sous son ancienne forme sur les pages du scénario et du déroulé ; elle reprend la forme validée (« [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? », relance « Et toi, tu en penses quoi ? »). Les légendes disent désormais cinq créneaux par journée, une enquête du soir dès J1 et du matin dès J2, six questions en public et six en tête-à-tête. La frise du déroulé annonçait 2 à 7 heures par simulation dans sa description, 1 à 4 heures partout ailleurs : alignée sur 1 à 4. Les couleurs des frises sont harmonisées (sarcelle pour les enquêtes, violet pour la mémoire, ambre pour la gazette) ; trois petites barres de couleurs différentes, qui ne codaient rien, sont uniformisées."
+   ],
+   [
+    "Ce qui reste déclaré comme écart",
+    "La journée type de la page du scénario montre encore trois créneaux et un souvenir après chaque rencontre, comme le glossaire ; le schéma technique montre encore Concordia. Ces figures seront redessinées après la validation de l'orchestrateur (version 0.1), dont ce sont deux des choix à valider. Leur aide « ? » signale l'écart."
+   ],
+   [
+    "Références vérifiées",
+    "Les références nouvelles sur le site ont été vérifiées avant d'être écrites : Santurkar et al. (2023), Cheng, Piccardi et Yang (2023), Salecha et al. (2024), Serapio-García et al. (2025, publication de la prépublication de 2023), et l'article sur les prénoms, dont le premier auteur est Salinas (Salinas, Haim et Nyarko, 2024), et non Haim."
+   ]
+  ],
+  "preuves": [
+   "site-src/habitants.html (sections « Pourquoi ces attributs », « Les biais attendus », « Lire une carte ») ; site-src/aides.json ; site-src/build.py (bulle, carte_modele, phrases_banques) ; site/assets/site.css"
+  ],
+  "rectificatifs": []
  }
 ]

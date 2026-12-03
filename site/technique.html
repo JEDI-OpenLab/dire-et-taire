@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=55ca396b94">
+<link rel="stylesheet" href="assets/site.css?v=8cd30d1181">
 </head>
 <body>
 <nav class="site-nav" aria-label="Sections du site"><div class="in">
@@ -48,7 +48,7 @@
           <text x="545" y="78" class="t-s muted">HTTPS sortant</text>
         </svg>
       </div>
-      <figcaption>Tous les outils passent par le même passe-plat : c'est ce qui garantit des traces complètes, quel que soit l'outil. Les clés d'API restent sur la station et ne sont jamais versionnées.</figcaption>
+      <figcaption><span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-archi-1" aria-label="Aide : Lire le schéma">?</button><span class="aide-bulle" role="tooltip" id="aide-archi-1"><b>Lire le schéma.</b> <b>Violet</b> : ce qui fait travailler un modèle (le village, les campagnes, l'agent de code) et le modèle lui-même. <b>Ambre</b> : le passe-plat, point de passage obligé. <b>Sarcelle</b> : ce qui observe, sans agir (traces, relais, bureau des agents). <b>Gris ardoise</b> : les autres modèles.<span class="aide-l"><b>Écart déclaré</b> : le schéma montre le moteur Concordia ; l'orchestrateur proposé (version 0.1, à valider) s'en passe et n'utilise que la bibliothèque standard de Python.</span></span></span> Tous les outils passent par le même passe-plat : c'est ce qui garantit des traces complètes, quel que soit l'outil. Les clés d'API restent sur la station et ne sont jamais versionnées.</figcaption>
     </figure>
   </div>
 </section>
@@ -87,7 +87,7 @@
           <path d="M420 190 C 480 180, 490 100, 528 84" class="edge" marker-end="url(#ar6)"/>
         </svg>
       </div>
-      <figcaption>Le harnais du village, du centre vers l'extérieur. Les campagnes ont leur propre harnais, Inspect AI, et le développement le sien, l'agent de code OpenCode ; les trois passent par le même passe-plat.</figcaption>
+      <figcaption><span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-harnais-2" aria-label="Aide : Lire le schéma">?</button><span class="aide-bulle" role="tooltip" id="aide-harnais-2"><b>Lire le schéma.</b> <b>Du centre vers l'extérieur</b> : le modèle, puis ce qui l'entoure. Chaque couche a sa couleur pour être distinguée de la suivante ; la couleur n'a pas d'autre sens ici.<span class="aide-l"><b>Écart déclaré</b> : la couche Concordia figure le harnais prévu par le socle technique ; l'orchestrateur proposé (version 0.1, à valider) s'en passe.</span></span></span> Le harnais du village, du centre vers l'extérieur. Les campagnes ont leur propre harnais, Inspect AI, et le développement le sien, l'agent de code OpenCode ; les trois passent par le même passe-plat.</figcaption>
     </figure>
     <div class="prose">
       <p><b>Le MCP, une prise standard pour les outils.</b> Un <b>outil</b> est une action qu'un agent peut déclencher : chercher sur le web, lire un fichier, exécuter du code. Le <b>MCP</b> (<i>Model Context Protocol</i>), protocole ouvert publié par Anthropic en novembre 2024, est une prise standard pour brancher un outil sur un harnais compatible : écrit une fois, l'outil se branche partout. Dans le village, <b>il n'y en a aucun, et c'est voulu</b>. Un habitant qui pourrait chercher sur le web irait lire ce que dit l'auteur ou sa réception : le pare-feu de la connaissance ne tiendrait plus, et une instance nouvelle entrerait dans l'agencement sans être mesurée. L'agent de code et les passerelles accepteraient des serveurs MCP ; aucun n'est branché, et tout ajout serait consigné au <a href="journal.html">carnet de labo</a>.</p>
@@ -201,5 +201,39 @@
 <span>JEDI-OpenLab, Centrale Lille. Projet de recherche en sciences de l'information et de la communication et en sciences de l'éducation et de la formation, mené par Jean Debaecker.</span>
 <span><a href="https://jediopenlab.hypotheses.org/">Carnet de recherche</a> · <a href="https://github.com/JEDI-OpenLab/dire-et-taire/">Documents et code</a></span>
 </div></footer>
+<script>
+/* Aide contextuelle : un clic, une touche ou un toucher ouvre la bulle ; Échap ou un clic ailleurs la ferme */
+(function () {
+  function fermer(sauf) {
+    document.querySelectorAll(".aide.ouvert").forEach(function (a) {
+      if (a !== sauf) { a.classList.remove("ouvert"); a.querySelector(".aide-b").setAttribute("aria-expanded", "false"); }
+    });
+  }
+  function placer(a) {
+    var b = a.querySelector(".aide-bulle"); if (!b) return;
+    b.style.setProperty("--decal", "0px");
+    var r = b.getBoundingClientRect(), w = document.documentElement.clientWidth, d = 0;
+    if (r.width === 0) return;
+    if (r.right > w - 10) d = w - 10 - r.right;
+    if (r.left + d < 10) d = 10 - r.left;
+    b.style.setProperty("--decal", d + "px");
+  }
+  document.addEventListener("click", function (e) {
+    var bt = e.target.closest && e.target.closest(".aide-b");
+    if (bt) {
+      var a = bt.parentNode, o = !a.classList.contains("ouvert");
+      fermer(a); a.classList.toggle("ouvert", o); bt.setAttribute("aria-expanded", o ? "true" : "false");
+      if (o) placer(a);
+      e.preventDefault(); return;
+    }
+    if (!(e.target.closest && e.target.closest(".aide-bulle"))) fermer();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
+  document.addEventListener("mouseover", function (e) {
+    var a = e.target.closest && e.target.closest(".aide");
+    if (a && !a.dataset.place) { a.dataset.place = "1"; placer(a); setTimeout(function () { delete a.dataset.place; }, 400); }
+  });
+})();
+</script>
 </body>
 </html>

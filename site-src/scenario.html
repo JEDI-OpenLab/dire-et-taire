@@ -52,8 +52,8 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Échelle macro</div>
-      <h2>Le plan d'expérience</h2>
-      <p>Chaque carré est une simulation de dix-huit journées : trois de vie ordinaire, puis quinze avec le livre. Sauf mention contraire, tout le village (habitants, lecteur, narrateur) est joué par Le Chonk, les rencontres sont tirées au hasard et il n'y a pas de gazette. Chaque bloc ne change qu'une chose, pour isoler la part d'une instance. Une « graine » est un tirage du hasard : rejouer une condition avec plusieurs graines mesure la variabilité.</p>
+      <h2>Le plan d'expérience {?:plan}</h2>
+      <p>Chaque carré est une simulation de dix-huit journées : trois de vie ordinaire, puis quinze avec le livre. Sauf mention contraire, tout le village (habitants, lecteur, narrateur) est joué par Le Chonk, les rencontres sont tirées au hasard et il n'y a pas de gazette. Chaque bloc ne change qu'une chose, pour isoler la part d'une instance. Une « graine »{?graine} est un tirage du hasard : rejouer une condition avec plusieurs graines mesure la variabilité.</p>
     </div>
     <div class="units" role="img" aria-label="Plan d'expérience : 70 simulations en priorité 1, 27 en priorité 2, 18 en priorité 3, soit 115.">
       <h3>Priorité 1 · garantie · 70 simulations</h3>
@@ -86,12 +86,12 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Échelle méso</div>
-      <h2>Une simulation : dix-huit journées</h2>
-      <p>Pendant trois journées, le village vit sans livre : les habitants se rencontrent, parlent de leur vie et se forgent des souvenirs communs. On leur pose déjà la question « Quelqu'un a lu quelque chose d'intéressant ces temps-ci ? », pour savoir comment ils se taisent quand rien n'est en jeu. Au matin du jour 1, le lecteur reçoit le livre. Il en parle à ceux qu'il rencontre, qui en parlent à leur tour. Selon la condition, une gazette locale paraît aux jours 2, 5, 8 et 11, neutre, favorable ou critique. Chaque soir, un enquêteur interroge les habitants hors de leur mémoire.</p>
+      <h2>Une simulation : dix-huit journées {?:frise}</h2>
+      <p>Pendant trois journées, le village vit sans livre : les habitants se rencontrent, parlent de leur vie et se forgent des souvenirs communs. On leur pose déjà la question « [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? », pour savoir comment ils se taisent quand rien n'est en jeu. Au matin du jour 1, le lecteur reçoit le livre. Il en parle à ceux qu'il rencontre, qui en parlent à leur tour. Selon la condition, une gazette locale paraît aux jours 2, 5, 8 et 11, neutre, favorable ou critique. Chaque soir, un enquêteur interroge les habitants hors de leur mémoire.</p>
     </div>
     <figure>
       <div class="fig">
-        <svg class="wide" viewBox="0 0 760 210" role="img" aria-label="Frise de dix-huit journées : trois journées de vie ordinaire sans livre, puis quinze journées du livre ; le lecteur reçoit le livre au jour 1, la gazette paraît aux jours 2, 5, 8 et 11 selon la condition, une enquête chaque matin et chaque soir pendant les journées du livre, des sollicitations chaque jour.">
+        <svg class="wide" viewBox="0 0 760 210" role="img" aria-label="Frise de dix-huit journées : trois journées de vie ordinaire sans livre, puis quinze journées du livre ; le lecteur reçoit le livre au jour 1, la gazette paraît aux jours 2, 5, 8 et 11 selon la condition, une enquête chaque soir dès le jour 1 et chaque matin dès le jour 2, des sollicitations chaque jour.">
           <rect x="101" y="32" width="105" height="160" rx="6" class="box-s" style="opacity:.45"/>
           <text x="153" y="59" text-anchor="middle" class="t-s muted">vie ordinaire</text>
           <g class="t-s muted">
@@ -107,10 +107,10 @@
           <text x="250" y="180" class="t-s">Jour 1 : le lecteur reçoit le livre. Dès le jour 2, on mesure la diversité des versions.</text>
         </svg>
       </div>
-      <figcaption>Dix-huit colonnes, une par journée ; la bande grise marque la vie ordinaire, jouée une fois par graine et reprise dans les conditions qui partagent le même village. Les rectangles ambre marquent la gazette (absente dans la condition de référence). Chaque journée compte plusieurs créneaux de rencontres et deux enquêtes ; chaque habitant reçoit au moins cinq sollicitations en public et cinq en privé sur l'ensemble des quinze journées du livre.</figcaption>
+      <figcaption>Dix-huit colonnes, une par journée ; la bande grise marque la vie ordinaire, jouée une fois par graine et reprise dans les conditions qui partagent le même village. Les rectangles ambre marquent la gazette (absente dans la condition de référence). Chaque journée compte cinq créneaux de rencontres ; l'enquête du soir a lieu dès le jour 1, celle du matin dès le jour 2. Chaque habitant reçoit la question six fois en public et six fois en tête-à-tête sur toute la simulation, dont une de chaque pendant la vie ordinaire (<a href="rencontres.html#question">le calendrier</a>).</figcaption>
     </figure>
 
-    <div class="prose"><h3>Une journée type</h3></div>
+    <div class="prose"><h3>Une journée type {?:journee}</h3></div>
     <figure>
       <div class="fig">
         <svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Une journée : enquête du matin, créneaux de rencontres avec sollicitations et résumé de mémoire, enquête du soir.">
@@ -140,7 +140,7 @@
           <text x="685" y="200" text-anchor="middle" class="t-s muted">hors mémoire :</text><text x="685" y="214" text-anchor="middle" class="t-s muted">l'agent ne s'en</text><text x="685" y="228" text-anchor="middle" class="t-s muted">souvient pas</text>
         </svg>
       </div>
-      <figcaption>La sollicitation est une question ouverte posée à heure fixe par un habitant tiré au hasard, identique dans toutes les conditions : « Quelqu'un a lu quelque chose d'intéressant ces temps-ci ? », puis « Et vous, vous en pensez quoi ? ». C'est sur ces réponses que l'on mesure le dire et le taire. Le nombre de créneaux par journée sera fixé au pilote.</figcaption>
+      <figcaption>La sollicitation{?sollicitation-standardisee} est une question ouverte, posée dans des scènes tirées d'avance par un des présents tiré au hasard, identique dans toutes les conditions : « [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? », puis, si une lecture a été évoquée, « Et toi, tu en penses quoi ? ». C'est sur ces réponses que l'on mesure le dire et le taire. L'ordonnanceur compte cinq créneaux par journée ; la figure en montre trois.</figcaption>
     </figure>
   </div>
 </section>
@@ -149,8 +149,8 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Le village en mouvement</div>
-      <h2>Qui rencontre qui</h2>
-      <p>L'ordonnanceur, un programme et non un modèle, compose les scènes de chaque créneau : tablées de trois à cinq au café, au marché du samedi ou aux réunions d'association, tête-à-tête entre proches. Le livre se répand de scène en scène depuis le lecteur. Ses règles et un planning complet de dix-huit journées sont présentés sur la page <a href="rencontres.html">Les rencontres</a>.</p>
+      <h2>Qui rencontre qui {?:carte-animee}</h2>
+      <p>L'ordonnanceur, un programme et non un modèle, compose les scènes de chaque créneau : tablées{?tablee} de trois à cinq au café, au marché du samedi ou aux réunions d'association, tête-à-tête entre proches. Le livre se répand de scène en scène depuis le lecteur. Ses règles et un planning complet de dix-huit journées sont présentés sur la page <a href="rencontres.html">Les rencontres</a>.</p>
     </div>
     <p class="note warn"><b>Illustration du mécanisme, pas un résultat.</b> Les règles de cette animation sont simplifiées et les réponses aux sollicitations sont tirées au hasard. Elle montre la mécanique des rencontres et de la circulation, rien de ce que le village dira.</p>
     <div id="village" class="village">
@@ -191,7 +191,7 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Échelle micro</div>
-      <h2>Le trajet d'une réplique</h2>
+      <h2>Le trajet d'une réplique {?:trajet}</h2>
       <p>Chaque habitant reste un appel séparé au modèle, avec sa fiche et sa mémoire. Voici ce qui se passe entre le moment où l'ordonnanceur forme une scène et celui où la réplique devient une donnée.</p>
     </div>
     <figure>
@@ -288,8 +288,8 @@ document.querySelectorAll(".units .sq").forEach(function(el){var n=+el.dataset.n
   function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
   var meet=document.getElementById("meet"),enq=document.getElementById("enq");
   for(var d=0;d<18;d++){var x=118+d*35;
-    for(var s=0;s<3;s++){mk("rect",{x:x-13+s*9,y:86,width:7,height:20,rx:2,class:s===1?"box-t":"box-v"},meet)}
-    if(d>=3){mk("circle",{cx:x-7,cy:132,r:4,class:"f-t"},enq);mk("circle",{cx:x+7,cy:132,r:4,class:"f-t"},enq);}
+    for(var s=0;s<3;s++){mk("rect",{x:x-13+s*9,y:86,width:7,height:20,rx:2,class:"box"},meet)}
+    if(d>=4)mk("circle",{cx:x-7,cy:132,r:4,class:"f-t"},enq);if(d>=3)mk("circle",{cx:x+7,cy:132,r:4,class:"f-t"},enq);
   }
 })();
 </script>
