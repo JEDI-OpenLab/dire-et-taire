@@ -37,7 +37,7 @@ Voir le guide de lecture : `docs/README.md`, et le glossaire : `docs/glossaire.m
 
 ## État
 
-Conception terminée, installation de la station en cours (décembre 2026). Documents en vigueur : cadre scientifique 6.8, scénario 11.9, glossaire 3.9, socle technique 4.5. La revue adversariale n° 2 est faite et ses dix-sept décisions sont consignées. Le projet ne compte plus qu'un scénario ; la rumeur de la boulangerie est gardée comme prolongement possible, selon les résultats (cadre, section 7). Un volet réflexif sur la complexité et l'incertitude, au sens d'Edgar Morin, donne au projet un intérêt pour l'ingénierie pédagogique, avec une lecture de l'émergence et de l'observateur dans l'observation (cadre, 2.6).
+Conception terminée, installation de la station en cours (décembre 2026). Documents en vigueur : cadre scientifique 6.9, scénario 11.9, glossaire 3.9, socle technique 4.5. La revue adversariale n° 2 est faite et ses dix-sept décisions sont consignées. Le projet ne compte plus qu'un scénario ; la rumeur de la boulangerie est gardée comme prolongement possible, selon les résultats (cadre, section 7). Un volet réflexif sur la complexité et l'incertitude, au sens d'Edgar Morin, donne au projet un intérêt pour l'ingénierie pédagogique, avec une lecture de l'émergence et de l'observateur dans l'observation (cadre, 2.6).
 
 **Station, au 3 décembre 2026** (détail dans le journal du socle technique, section 12) : Ubuntu 26.04.1 LTS à jour, accès par clé SSH seulement, pare-feu, Docker 29.9.1, Langfuse 4.63.0 et passe-plat LiteLLM 1.106.0 en service, clés virtuelles par usage créées ; un premier appel à un modèle ILaaS aboutit et apparaît dans les traces. Agent de code OpenCode 1.19.6 en service, par le passe-plat ; environnement Python du village (uv, Concordia 2.4.0, Inspect AI 0.3.294) prêt ; sauvegarde chiffrée chaque nuit (restic), essai de restauration réussi, mais pas encore de copie hors de la station.
 
@@ -49,4 +49,5 @@ Prochaines étapes : fin de l'installation (protection des dépôts, copie des s
 
 - Les clés d'API ne sont jamais versionnées (fichiers `.env` ignorés).
 - Les journaux bruts de simulation ne sont pas versionnés : ils peuvent contenir des extraits d'ouvrages protégés.
+- Les textes sources (T0 à T3) sont rangés dans `ressources-documentaires/`, dossier local exclu du dépôt, et sur la station ; ils ne sont jamais publiés.
 - Les documents de conception renvoient parfois à deux documents conservés hors du dépôt : le cadrage général de l'expérimentation (« prototypes-agentiques-le-chonk.md ») et le projet « multivers PISA » (« projet-multivers-PISA-numerique.md »).

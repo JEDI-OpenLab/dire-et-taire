@@ -751,5 +751,37 @@
    "scénario, 3.2 ; préenregistrement, 0.8 ; page Scénario, section « Ce qui circule »"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-accueil",
+  "date": "2026-12-03",
+  "ordre": 3,
+  "titre": "Un schéma d'accueil qui dit la question du projet",
+  "volets": [
+   "site",
+   "protocole"
+  ],
+  "natures": [
+   "correctif"
+  ],
+  "resume": "Le schéma de la page d'accueil est redessiné : une question au café, trois réponses possibles, six instances qui les produisent. Le site, le cadre et la feuille de route sont mis à jour après une journée chargée.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "L'ancien schéma de l'accueil, des courbes reliant six mots à deux bulles, était peu lisible et ne disait pas la question du projet. Les pages ne reflétaient plus l'avancement : station équipée, textes de comparaison choisis."
+   ],
+   [
+    "Ce qu'on change",
+    "Nouveau schéma : « Et vous, ce livre, vous en pensez quoi ? » ; l'habitant peut dire une position, dire sans rien dire ou se dérober ; six instances produisent la réponse (le modèle et son fournisseur, la fiche, la mémoire, les rencontres, la scène et la gazette, le concepteur). Accueil : état de décembre et frise au 3 décembre. Cadre 6.9 : textes sources retenus, connaissance préalable inégale entre T1 et les textes de comparaison (2.1, 8). Feuille de route : avancement, calendrier et versions. Les textes sources sont aussi rangés dans un dossier local de ressources documentaires, exclu du dépôt."
+   ],
+   [
+    "Reste ouvert",
+    "Copies de T0 et de T3 à déposer, depuis un téléchargement du chercheur."
+   ]
+  ],
+  "preuves": [
+   "page d'accueil ; cadre, 2.1 et 8 ; feuille de route"
+  ],
+  "rectificatifs": []
  }
 ]
