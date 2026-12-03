@@ -339,7 +339,7 @@ td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .res svg .n-sup circle.p{fill:var(--slate);stroke:var(--slate)}
 .res svg .n text{font-family:var(--f-mono);font-size:8.5px;text-anchor:middle;dominant-baseline:central}
 .res svg .n-inf text,.res svg .n-sup text{fill:var(--surface)}
-.res svg .n text.r-lab{font-family:var(--f-body);font-size:10.5px;fill:var(--violet);font-weight:600}
+.res svg text.r-lab{font-family:var(--f-body);font-size:10.5px;fill:var(--violet);font-weight:600;text-anchor:middle;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
 .res svg .anneau{fill:none;stroke:var(--violet);stroke-width:2}
 .res svg .anneau.c{stroke-dasharray:3 2.4}
 .res svg a:hover circle.p,.res svg a:focus-visible circle.p{stroke:var(--violet);stroke-width:2.6}

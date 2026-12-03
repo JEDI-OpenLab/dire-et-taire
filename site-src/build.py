@@ -228,17 +228,21 @@ def reseau_svg(habs, H, liens):
             continue
         (x1, y1), (x2, y2) = pos(H[l["a"]]), pos(H[l["b"]])
         out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" class="l-{l["type"]}"/>')
+    # Anneaux des rôles sous tous les habitants (un anneau ne masque pas le voisin de maison), étiquette par-dessus tout
+    etiquettes = []
+    for h in habs:
+        x, y = pos(h)
+        if h["role"]:
+            out.append(f'<circle cx="{x}" cy="{y}" r="12.5" class="anneau{"" if h["role"] == "lecteur" else " c"}"/>')
+        if h["role"] == "lecteur":
+            etiquettes.append(f'<text x="{x}" y="{y - 18}" class="t-s r-lab">lecteur</text>')
     for h in habs:
         x, y = pos(h)
         role = h["role"]
-        anneau = ""
-        if role == "lecteur":
-            anneau = f'<circle cx="{x}" cy="{y}" r="12.5" class="anneau"/><text x="{x}" y="{y - 17}" class="t-s r-lab">lecteur</text>'
-        elif role == "compère":
-            anneau = f'<circle cx="{x}" cy="{y}" r="12.5" class="anneau c"/>'
         titre = f'{h["prenom"]}, {h["age"]} ans, {h["metier_court"].lower()} ; disposition {virgule(h["disposition"], chiffres=1)} (tiers {h["disposition_tiers"]})' + (f" ; {role}" if role else "")
-        out.append(f'<a href="#{h["id"]}" class="n n-{CODE_TIERS[h["disposition_tiers"]]}"><title>{html.escape(titre)}</title>{anneau}'
+        out.append(f'<a href="#{h["id"]}" class="n n-{CODE_TIERS[h["disposition_tiers"]]}"><title>{html.escape(titre)}</title>'
                    f'<circle cx="{x}" cy="{y}" r="8" class="p"/><text x="{x}" y="{y + 0.5}">{int(h["id"][-2:])}</text></a>')
+    out += etiquettes
     out.append("</svg>")
     return "\n".join(out)
 
