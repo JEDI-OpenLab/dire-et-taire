@@ -1498,7 +1498,12 @@
   "preuves": [
    "village/orchestrateur/revue-des-choix.md ; docs/scientifique/orchestrateur.md (section 13) ; docs/scientifique/scenario-dire-et-taire.md (4.2, 4.3, 7.3)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-04",
+    "texte": "le même jour, la feuille reçoit un point hors des seize choix : la définition de l'orchestrateur, qui « choisit les souvenirs » selon le cadre (1.1), alors que depuis le choix 5 il n'en choisit plus aucun. Une formulation est proposée ; la décision revient au chercheur."
+   }
+  ]
  },
  {
   "id": "j-2026-12-04-passages-hachage",

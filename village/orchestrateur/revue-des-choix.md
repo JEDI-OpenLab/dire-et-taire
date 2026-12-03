@@ -249,6 +249,18 @@ Date de la revue :
 - [ ] Amendé : 
 - [ ] Écarté
 
+## Hors des seize choix : la définition de l'orchestrateur
+
+**Constat.** Le cadre scientifique (1.1, inventaire des instances), le protocole de l'orchestrateur (section 1) et le glossaire du site disent que l'orchestrateur « assemble la consigne et choisit les souvenirs qui y figurent ». Le cadre ajoute que le résumé des souvenirs est un rôle du modèle, que l'orchestrateur appelle « et dont il choisit les sorties à insérer ». Depuis le choix 5, il ne choisit plus de souvenirs : la journée est gardée mot pour mot jusqu'au soir, et tous les résumés du soir sont relus, sans sélection. Il décide toujours de ce qu'un habitant sait, c'est-à-dire de ce qui entre dans la consigne, et il choisit encore les passages du livre remis au lecteur.
+
+**Proposé.** Écrire « assemble la consigne et décide de ce qui y figure (fiche, souvenirs, scène, gazette ; pour le lecteur, notes et passages du livre), donc de ce que l'agent « sait » », et, pour le résumé, « dont il insère toutes les sorties ». Mêmes mots dans le cadre (1.1), le protocole (section 1) et le glossaire du site.
+
+**Pourquoi ce n'est pas fait.** C'est la définition canonique de l'inventaire des instances, à laquelle tous les documents renvoient : la changer touche le cadre théorique, qui relève du chercheur. Le sens ne change pas (l'orchestrateur reste une instance de production) ; seule la description de ce qu'il fait devient exacte.
+
+- [ ] Retenu
+- [ ] Amendé : 
+- [ ] Écarté
+
 ---
 
 ## Après la revue

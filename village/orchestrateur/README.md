@@ -8,7 +8,7 @@ Aucun appel à un modèle n'a encore été fait : le code est vérifié avec un 
 |---|---|
 | `orchestrateur.py` | Le programme : textes fixes des consignes, détecteur de lectures, recherche des passages du lecteur, clients de modèle (passe-plat et factice), contrôle du pare-feu, déroulé des journées, traces, essai à blanc |
 | `test_orchestrateur.py` | Vingt-cinq tests, avec le client factice ; l'un rejoue deux journées sous deux graines de hachage de Python et vérifie que les traces sont les mêmes |
-| `revue-des-choix.md` | Feuille de décision du chercheur pour les quatorze choix à valider : autres possibles, ce que chacun engage, recommandation, case à cocher |
+| `revue-des-choix.md` | Feuille de décision du chercheur pour les quatorze choix à valider : autres possibles, ce que chacun engage, recommandation, case à cocher ; plus un point de définition, hors des seize choix |
 | `exemple/config-etape-moins-1.json` | Configuration de l'étape −1 (une journée, fiches provisoires, T1, G0, M-LC), avec le modèle `le-chonk` du passe-plat et le texte de T1 archivé sur la station ; seules les notes provisoires du lecteur restent « À RENSEIGNER », selon le choix 16. Le programme refuse de partir tant qu'un champ porte cette mention |
 
 ## Essais sans appel
