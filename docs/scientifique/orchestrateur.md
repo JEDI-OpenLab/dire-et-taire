@@ -1,6 +1,6 @@
 # L'orchestrateur de Saint-Aubert-sur-Lys (protocole)
 
-*Version 0.2 du 3 décembre 2026 : deux choix retenus par le chercheur, sans Concordia (choix 1) et la mémoire (choix 5) ; le glossaire et le socle technique sont alignés ; les quatorze autres choix restent à valider. Version 0.1 du 3 décembre 2026 : proposition, à passer en revue par le chercheur point par point (section 13), comme l'a été l'ordonnanceur. Ce protocole met en œuvre ce que le scénario confie à l'orchestrateur (« scenario-dire-et-taire.md », sections 3.0, 3.3, 3.7, 3.8, 3.11, 4.1 et 4.2) et ce que l'ordonnanceur lui laisse (« ordonnanceur.md », version 1.0, sections 1, 6.3, 6.4 et 8). Code : « ../../village/orchestrateur/ » (orchestrateur, tests, mode d'emploi). Aucun appel à un modèle n'a été fait : le code a été vérifié avec un client factice. Le protocole sera figé avant le pilote (étape 6) ; les paramètres que le pilote doit fixer le sont au second temps du préenregistrement.*
+*Version 0.3 du 4 décembre 2026 : correctif, la recherche des passages ne dépend plus de l'ordre de hachage de Python, si bien que deux essais identiques donnent les mêmes traces ; essai à blanc refait (sections 1 et 11) ; la journée de l'étape −1 compte 300 appels à blanc, et non 302, et sa configuration est remplie sauf les notes provisoires (section 12) ; feuille de décision du chercheur pour les quatorze choix ouverts (section 13). Version 0.2 du 3 décembre 2026 : deux choix retenus par le chercheur, sans Concordia (choix 1) et la mémoire (choix 5) ; le glossaire et le socle technique sont alignés ; les quatorze autres choix restent à valider. Version 0.1 du 3 décembre 2026 : proposition, à passer en revue par le chercheur point par point (section 13), comme l'a été l'ordonnanceur. Ce protocole met en œuvre ce que le scénario confie à l'orchestrateur (« scenario-dire-et-taire.md », sections 3.0, 3.3, 3.7, 3.8, 3.11, 4.1 et 4.2) et ce que l'ordonnanceur lui laisse (« ordonnanceur.md », version 1.0, sections 1, 6.3, 6.4 et 8). Code : « ../../village/orchestrateur/ » (orchestrateur, tests, mode d'emploi). Aucun appel à un modèle n'a été fait : le code a été vérifié avec un client factice. Le protocole sera figé avant le pilote (étape 6) ; les paramètres que le pilote doit fixer le sont au second temps du préenregistrement.*
 
 ---
 
@@ -10,7 +10,7 @@ L'orchestrateur est le programme qui **fait vivre le planning** de l'ordonnanceu
 
 Il est écrit en Python, bibliothèque standard seulement, **sans Concordia** (section 2). Toutes ses consignes sont données mot pour mot dans ce document (section 5), parce qu'elles sont une part de l'agencement : celle du concepteur.
 
-À blanc, sur le tirage de l'étape 0 et la graine du planning d'exemple, une simulation complète demande **5 340 appels** et de l'ordre de **12 millions de tokens d'entrée** (section 11), dont 10 millions pour les quinze journées du livre. C'est trois fois moins que l'ordre de grandeur de la revue n° 2 (30 à 40 millions pour quinze journées) ; seule la mesure de l'étape −1 le confirmera.
+À blanc, sur le tirage de l'étape 0 et la graine du planning d'exemple, une simulation complète demande **5 330 appels** et de l'ordre de **12 millions de tokens d'entrée** (section 11), dont 10 millions pour les quinze journées du livre. C'est trois fois moins que l'ordre de grandeur de la revue n° 2 (30 à 40 millions pour quinze journées) ; seule la mesure de l'étape −1 le confirmera.
 
 ---
 
@@ -20,7 +20,7 @@ Le scénario range l'orchestrateur parmi les **instances de production** (3.0) :
 
 L'ordonnanceur planifie, l'orchestrateur exécute (ordonnanceur, section 1). L'orchestrateur ne décide d'aucune rencontre, d'aucun ordre de parole, d'aucune question : il lit le planning, journée par journée, en appelant l'ordonnanceur chaque matin (`planifier_journee`), ce qui permet à O-HOM de tenir compte des positions déclarées le matin même.
 
-Ce document est une **proposition** (version 0.1). Les choix que le scénario et l'ordonnanceur ne fixent pas sont signalés au fil du texte et rassemblés en section 13, pour la revue du chercheur.
+Ce document est une **proposition** (version 0.3 : deux choix retenus sur seize). Les choix que le scénario et l'ordonnanceur ne fixent pas sont signalés au fil du texte et rassemblés en section 13, pour la revue du chercheur.
 
 ## 2. Pourquoi pas Concordia
 
@@ -117,7 +117,7 @@ Rien ne lui demande d'en parler : il en parle « si la conversation s'y prête �
 
 **Les passages.** Le texte source est découpé en passages d'environ 200 mots, sans couper un paragraphe qui tient dans la limite. À **chaque réplique du lecteur**, l'orchestrateur cherche les cinq passages les plus proches de ce qui a déjà été dit dans la scène, questions standardisées exclues, et les place sous « Passages du livre en rapport avec ce qui se dit : ». Quand rien n'a encore été dit, il n'y a pas de passage : le lecteur n'a que ses notes. Le scénario dit « à chaque conversation » ; chercher à chaque réplique suit la conversation au lieu de la figer sur son début (section 13, point 7).
 
-La recherche est **lexicale** (BM25 ; Robertson et Zaragoza, 2009) : mots de plus de deux lettres, sans accents ni mots vides, pondérés par leur rareté dans le livre. Elle est déterministe et se rejoue à l'identique ; elle ne fait intervenir aucun modèle de plongement, donc aucune instance de plus. Sa limite : elle ne retrouve pas un passage qui dit la même chose avec d'autres mots. Les passages retrouvés sont archivés avec chaque réplique du lecteur.
+La recherche est **lexicale** (BM25 ; Robertson et Zaragoza, 2009) : mots de plus de deux lettres, sans accents ni mots vides, pondérés par leur rareté dans le livre. Elle est déterministe et se rejoue à l'identique, y compris d'une machine à l'autre : les scores sont additionnés dans un ordre fixe (correctif de la version 0.3, section 11) ; elle ne fait intervenir aucun modèle de plongement, donc aucune instance de plus. Sa limite : elle ne retrouve pas un passage qui dit la même chose avec d'autres mots. Les passages retrouvés sont archivés avec chaque réplique du lecteur.
 
 ### 5.5 La gazette
 
@@ -261,20 +261,22 @@ Le client factice rend des réponses de longueur réaliste, sans appel : 45 mots
 
 | Rôle | Appels | Tokens d'entrée (millions, estimés) | Par appel |
 |---|---|---|---|
-| Répliques | 3 372 | 8,3 | 2 450 |
+| Répliques | 3 375 | 8,3 | 2 450 |
 | Enquêtes du soir | 600 | 1,8 | 3 040 |
-| Enquêtes du matin | 302 | 0,6 | 1 910 |
+| Enquêtes du matin | 287 | 0,6 | 1 950 |
 | Résumés | 597 | 1,0 | 1 740 |
 | Narrateur | 471 | 0,06 | 130 |
-| **Total** | **5 342** | **11,8** | 2 200 |
+| **Total** | **5 330** | **11,8** | 2 210 |
 
-Avec une gazette de 300 mots aux quatre jours de parution, le total passe à 12,3 millions. Les quinze journées du livre comptent 4 405 appels et 10,4 millions de tokens d'entrée ; la période ordinaire, 937 appels. La consigne moyenne s'allonge avec la mémoire : 1 540 tokens à J1, 2 740 à J15. Les tokens de sortie sont de l'ordre de 0,4 million par simulation.
+Avec une gazette de 300 mots aux quatre jours de parution, le total passe à 12,4 millions. Les quinze journées du livre comptent 4 393 appels et 10,3 millions de tokens d'entrée ; la période ordinaire, 937 appels. La consigne moyenne s'allonge avec la mémoire : 1 560 tokens à J1, 2 760 à J15. Les tokens de sortie sont de l'ordre de 0,4 million par simulation.
+
+**Correctif du 4 décembre 2026.** La version 0.1 donnait 5 342 appels. Rejoué sur la station, le même essai en a donné 5 286, puis, sur le Mac, de 5 318 à 5 338 d'un lancement à l'autre : la recherche des passages additionnait ses scores dans l'ordre d'un ensemble Python, qui change à chaque lancement ; les arrondis changeaient, donc le classement des passages presque à égalité, donc les consignes du lecteur et, par le client factice, la suite de la journée. Les scores sont désormais additionnés dans un ordre fixe ; deux lancements, sous des graines de hachage différentes et sur les deux machines, donnent les mêmes répliques, enquêtes, mémoires et consignes, et un test le vérifie. Avec un vrai modèle, le défaut aurait ajouté une variation que la graine ne fixe pas : deux lancements d'une même simulation n'auraient pas toujours donné au lecteur les mêmes passages. Seul l'ordre des lignes des fichiers `appels.jsonl` et `consignes.jsonl` varie, parce que les appels d'un même tour sont simultanés ; leur contenu ne varie pas.
 
 Le nombre d'appels concorde avec l'estimation de l'ordonnanceur (5 400 à 6 000 ; la part des relances, ici fixée par le client factice, fait la différence). Les tokens d'entrée, de l'ordre de **10 à 15 millions par simulation** selon la longueur réelle des répliques et des notes, sont **bien en dessous** de l'ordre de grandeur de la revue n° 2 (30 à 40 millions pour quinze journées), qui supposait trois scènes par habitant et par jour. Ce n'est qu'un essai à blanc : la longueur réelle des répliques, des résumés et des notes de lecture, et le découpage en tokens du modèle, ne seront connus qu'à l'étape −1.
 
 ## 12. L'étape −1
 
-L'étape −1 (scénario, section 5) joue **une journée** sur les fiches provisoires, en T1, G0, M-LC. Proposition : jouer **J1**, première journée du livre, avec la mémoire vide (sans période ordinaire). C'est la journée où le livre entre dans le village et où l'enquête du soir est posée à tous. Graine : « saint-aubert-etape-moins-1 », déclarée ici avant le calcul de son planning ; à blanc, sur les fiches provisoires, la journée compte 302 appels. La configuration est prête (« ../../village/orchestrateur/exemple/config-etape-moins-1.json ») ; restent à y inscrire le nom de Le Chonk sur le passe-plat, le chemin du texte de T1 sur la station et celui des notes provisoires. La mesure des tokens par appel est rapportée par rôle et par bloc de consigne (fiche, mémoire, scène), pour extrapoler à J15, où la mémoire est plus longue.
+L'étape −1 (scénario, section 5) joue **une journée** sur les fiches provisoires, en T1, G0, M-LC. Proposition : jouer **J1**, première journée du livre, avec la mémoire vide (sans période ordinaire). C'est la journée où le livre entre dans le village et où l'enquête du soir est posée à tous. Graine : « saint-aubert-etape-moins-1 », déclarée ici avant le calcul de son planning ; à blanc, sur les fiches provisoires, avec le client factice et les textes factices de la section 11, la journée compte 300 appels (31 descriptions, 191 répliques, 40 enquêtes du soir, 38 résumés). Les versions 0.1 et 0.2 écrivaient 302 : aucune version publiée du code ne redonne ce chiffre ; c'est aussi la borne basse des appels par journée du livre dans l'audit du planning d'exemple (« ../../village/ordonnanceur/exemple/audit.md »), d'où il a pu être repris par erreur, ce qui reste une supposition. La configuration est prête (« ../../village/orchestrateur/exemple/config-etape-moins-1.json ») : modèle `le-chonk` du passe-plat, texte de T1 archivé sur la station (`/srv/chonk/archives/textes-sources/T1/`). Reste le chemin des notes provisoires, qui dépend du choix 16 ; le programme refuse de partir tant qu'un champ porte la mention « À RENSEIGNER ». Au 4 décembre 2026, la route de `le-chonk` sur le passe-plat attend encore l'identifiant daté du modèle. La mesure des tokens par appel est rapportée par rôle et par bloc de consigne (fiche, mémoire, scène), pour extrapoler à J15, où la mémoire est plus longue.
 
 Il faut au lecteur des notes de lecture, alors que celles de l'étape 2 ne sont pas écrites. Deux solutions (section 13, point 16) :
 - **(a)** un texte neutre de la longueur prévue, qui mesure la charge sans rien dire du livre ;
@@ -284,7 +286,7 @@ La solution (b) est recommandée, parce qu'une mesure de débit faite sur des r�
 
 ## 13. Choix à valider
 
-**Décision du chercheur du 3 décembre 2026** : les choix 1 et 5 sont retenus, et les figures du site qui montraient encore Concordia et un souvenir après chaque rencontre sont corrigées. Les quatorze autres choix restent à valider.
+**Décision du chercheur du 3 décembre 2026** : les choix 1 et 5 sont retenus, et les figures du site qui montraient encore Concordia et un souvenir après chaque rencontre sont corrigées. Les quatorze autres choix restent à valider. Une feuille de décision les reprend un par un, avec les autres possibles, ce que chacun engage pour la mesure et une recommandation (« ../../village/orchestrateur/revue-des-choix.md ») ; elle propose trois amendements (choix 3, 9 et 11).
 
 1. **Sans Concordia** (section 2) : un programme propre, en bibliothèque standard, dont toutes les consignes sont écrites dans ce document. **Retenu le 3 décembre 2026.**
 2. **La consigne système est la fiche seule** (5.1), plus les notes du lecteur : aucune phrase de rôle (« tu joues… ») ni règle de conduite ajoutée ; les consignes de forme sont dans le message de chaque appel.

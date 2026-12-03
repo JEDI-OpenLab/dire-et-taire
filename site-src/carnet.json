@@ -1368,6 +1368,10 @@
    {
     "date": "2026-12-03",
     "texte": "le même jour, le chercheur retient deux des seize choix, sans Concordia et la mémoire ; le protocole passe en version 0.2 (entrée « Deux choix de l'orchestrateur sont retenus »)."
+   },
+   {
+    "date": "2026-12-04",
+    "texte": "l'essai à blanc est refait après un correctif : 5 330 appels et 11,8 millions de tokens d'entrée, désormais identiques d'un lancement à l'autre. Les 5 342 appels de cette entrée étaient un tirage parmi d'autres, parce que la recherche des passages dépendait de l'ordre de hachage de Python ; vingt-cinq tests désormais (entrée « Imprévu : l'essai à blanc changeait d'un lancement à l'autre »)."
    }
   ]
  },
@@ -1458,6 +1462,149 @@
   ],
   "preuves": [
    "docs/scientifique/orchestrateur.md (version 0.2, sections 2, 6 et 13) ; docs/glossaire.md (3.17) ; docs/technique/socle-technique-le-chonk.md (4.13) ; docs/scientifique/cadre-scientifique-SIC-village.md (6.10, 1.1) ; site-src/scenario.html (journée type, trajet) ; site-src/technique.html (architecture, harnais) ; site-src/aides.json"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-feuille-de-decision",
+  "date": "2026-12-04",
+  "ordre": 0,
+  "titre": "Une feuille de décision pour les quatorze choix ouverts de l'orchestrateur",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "revue"
+  ],
+  "resume": "Pour que le chercheur puisse trancher les quatorze choix de l'orchestrateur qui restent ouverts, une feuille de décision les reprend un par un : ce qui est proposé, pourquoi, les autres possibles, ce que chacun engage, ce qui le vérifiera, une recommandation et des cases à cocher. Elle propose trois amendements. Rien n'y est décidé : la décision revient au chercheur.",
+  "sections": [
+   [
+    "Pourquoi",
+    "L'ordonnanceur a été validé point par point, sur une feuille de ce type. Le protocole de l'orchestrateur signale ses seize choix au fil du texte ; deux sont retenus (sans Concordia, la mémoire). Pour les quatorze autres, une décision éclairée demande de voir côte à côte ce qui est proposé, ce qu'on aurait pu faire autrement, et ce que chaque option engage pour les hypothèses."
+   ],
+   [
+    "Trois amendements proposés",
+    "Choix 3, la forme des répliques : « en une à quatre phrases » impose au moins une phrase, alors que le silence pur (TAC) est l'une des formes du taire et que la règle de décision de HT2 (scénario, 7.3) le met à l'épreuve ; la feuille propose « en quatre phrases au plus ». Choix 9, les enquêtes : une enquête du soir illisible ferait perdre à un habitant son statut d'informé ; la feuille propose de reporter le dernier statut valide, marqué comme tel, et de traiter l'enquête comme manquante. Choix 11, le détecteur de lectures : des essais sur des phrases construites pour l'éprouver montrent des oublis (« un essai sur… », « un ouvrage ») et des faux positifs (« le lit », « une livre de… », « passer en revue ») ; la feuille propose cinq corrections et laisse ouverts trois termes."
+   ],
+   [
+    "Ce qui est repris de l'existant plutôt qu'inventé",
+    "Pour le choix 2 (la consigne système est la fiche seule), le risque est qu'un modèle sorte de son rôle. Le scénario a déjà le code de rupture du cadre (RUP, 4.2) et son taux (4.3) : la feuille propose de l'appliquer dès l'étape −1, plutôt que de créer un nouveau décompte, et pose une précision à trancher, l'entrée des refus dans RUP."
+   ],
+   [
+    "Ce qui reste au chercheur",
+    "Cocher, amender ou écarter chacun des quatorze choix. La relecture des fiches par trois modèles et l'étape −1 demandent aussi son accord avant tout appel."
+   ]
+  ],
+  "preuves": [
+   "village/orchestrateur/revue-des-choix.md ; docs/scientifique/orchestrateur.md (section 13) ; docs/scientifique/scenario-dire-et-taire.md (4.2, 4.3, 7.3)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-passages-hachage",
+  "date": "2026-12-04",
+  "ordre": 1,
+  "titre": "Imprévu : l'essai à blanc changeait d'un lancement à l'autre",
+  "volets": [
+   "protocole",
+   "reflexif"
+  ],
+  "natures": [
+   "imprévu",
+   "correctif"
+  ],
+  "resume": "Rejoué sur la station pour vérifier qu'il y tourne, l'essai à blanc de l'orchestrateur a donné 5 286 appels, contre 5 342 publiés. Sur le Mac, quatre lancements ont donné quatre totaux. La recherche des passages du lecteur additionnait ses scores dans un ordre que Python tire au hasard à chaque lancement. C'est corrigé, avec un test ; le protocole passe en version 0.3, avec des chiffres refaits.",
+  "sections": [
+   [
+    "Ce qui a été observé",
+    "Les tests de l'orchestrateur passent sur la station (Python 3.14.4), dans un dossier temporaire supprimé ensuite. Mais l'essai à blanc y compte 5 286 appels, et, sur le Mac, de 5 318 à 5 338 selon le lancement. Avec une graine de hachage de Python fixée, le total ne bouge plus : le hasard venait de Python, non du code du projet ni de la machine."
+   ],
+   [
+    "La cause",
+    "Le score d'un passage est une somme de flottants, et cette somme était faite dans l'ordre d'un ensemble de mots, qui change à chaque lancement. Les arrondis changeaient au dernier chiffre, donc le classement des passages presque à égalité, donc les passages remis au lecteur, et, par le client factice qui ne dépend que de sa consigne, la suite de la journée. Le protocole disait la recherche « déterministe » : elle l'était dans un même lancement, pas d'un lancement à l'autre. Le test qui vérifiait que le parallélisme est sans effet tournait dans un seul processus, donc sous une seule graine de hachage, et ne pouvait pas le voir."
+   ],
+   [
+    "Le correctif et sa vérification",
+    "Les scores sont additionnés dans l'ordre alphabétique des mots. Un test rejoue deux journées dans deux processus, sous deux graines de hachage, et compare les répliques, les consignes, les enquêtes et les mémoires : il échoue trois fois sur trois sans le correctif, passe avec. Une simulation complète donne désormais 5 330 appels et 11,8 millions de tokens d'entrée à chaque lancement, sur les deux machines. Seul l'ordre des lignes des fichiers d'appels et de consignes varie, parce que les appels d'un même tour sont simultanés ; leur contenu ne varie pas. L'ordonnanceur et le tirage des habitants ont été rejoués de la même façon : ils redonnent, octet pour octet, les fichiers publiés."
+   ],
+   [
+    "Un second chiffre qui ne se retrouve pas",
+    "Le protocole annonçait 302 appels pour la journée de l'étape −1. Aucune version publiée du code ne redonne ce chiffre, avec ou sans le défaut : toutes donnent 300. C'est aussi la borne basse par journée du livre de l'audit du planning d'exemple, d'où il a pu être repris par erreur ; ce n'est qu'une supposition, et le protocole le dit."
+   ],
+   [
+    "Ce que cela dit de la méthode",
+    "Avec un vrai modèle, le défaut aurait ajouté une variation que la graine ne fixe pas : deux lancements d'une même simulation n'auraient pas toujours donné au lecteur les mêmes passages. Une propriété déclarée (« déterministe ») n'est établie que si elle est éprouvée dans les conditions où elle compte, ici d'un lancement à l'autre. Les chiffres publiés d'un essai unique (5 342) étaient un tirage parmi d'autres possibles."
+   ]
+  ],
+  "preuves": [
+   "village/orchestrateur/orchestrateur.py (Passages.chercher) ; village/orchestrateur/test_orchestrateur.py (test_independant_du_hachage) ; docs/scientifique/orchestrateur.md (version 0.3, sections 1, 5.4, 11 et 12)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-station-etape-moins-1",
+  "date": "2026-12-04",
+  "ordre": 2,
+  "titre": "La station avant l'étape −1 : ce qui est prêt, ce qui manque",
+  "volets": [
+   "station"
+  ],
+  "natures": [
+   "revue"
+  ],
+  "resume": "Une vérification en lecture seule de la station, sans rien y changer : les services tournent, les textes sources sont archivés, le modèle « le-chonk » est déclaré sur le passe-plat mais pas encore branché. La configuration de l'étape −1 est remplie, sauf les notes provisoires du lecteur, qui dépendent du choix 16.",
+  "sections": [
+   [
+    "Ce qui est prêt",
+    "Le passe-plat, Langfuse et le relais du bureau tournent et répondent. Le texte de T1 et les deux comptes rendus T2 sont archivés dans le dossier des textes sources. Les tests de l'orchestrateur et de l'ordonnanceur passent sous le Python de la station."
+   ],
+   [
+    "Ce qui manque",
+    "La route de « le-chonk » sur le passe-plat attend encore l'identifiant daté du modèle : c'est le branchement de Le Chonk sur Mistral, préalable à tout appel. Le dépôt du projet n'est pas encore copié sur la station, où l'orchestrateur devra tourner. Les notes provisoires du lecteur dépendent du choix 16 : un texte neutre, ou le compte rendu T2."
+   ],
+   [
+    "Ce qui est changé dans le dépôt",
+    "La configuration de l'étape −1 nomme le modèle « le-chonk » et le chemin du texte de T1 sur la station. Le programme refuse désormais de partir tant qu'un champ porte la mention « À RENSEIGNER », et un test le vérifie."
+   ]
+  ],
+  "preuves": [
+   "village/orchestrateur/exemple/config-etape-moins-1.json ; village/orchestrateur/orchestrateur.py (a_renseigner) ; docs/scientifique/orchestrateur.md (section 12)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-site-consignes",
+  "date": "2026-12-04",
+  "ordre": 3,
+  "titre": "Le site montre les consignes, et sa relecture corrige une quarantaine d'écarts",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision",
+   "correctif"
+  ],
+  "resume": "Une page « Les consignes » montre, mot pour mot, ce que reçoit un habitant à chaque appel. Elle n'est pas recopiée à la main : le code de l'orchestrateur la produit à chaque construction du site, et la construction s'arrête si un contrôle échoue. Une relecture des autres pages corrige une quarantaine de formulations devenues fausses ; les versions des documents sont désormais lues dans les documents eux-mêmes.",
+  "sections": [
+   [
+    "Pourquoi",
+    "Les consignes sont la part de l'agencement qui revient au concepteur (cadre, 1.1). Les montrer recopiées exposerait à un écart silencieux entre la page et le programme. La page les fait donc assembler par l'orchestrateur lui-même, sur la scène d'exemple de la page « Les rencontres », avec des marques visibles à la place des paroles, qui n'existent pas encore."
+   ],
+   [
+    "Ce que la page montre",
+    "La journée d'un habitant ; le pare-feu de la connaissance (qui reçoit quoi) ; une consigne de réplique complète, la question et la relance, la consigne du lecteur avec ses passages, la gazette, le narrateur, les enquêtes et le résumé du soir ; les plafonds de longueur ; une empreinte des textes fixes ; la règle de la relance et ses défauts connus ; la charge de l'essai à blanc ; les seize choix, avec leur statut ; les limites."
+   ],
+   [
+    "Ce qui est corrigé",
+    "Les numéros de version des documents, recopiés à la main dans quatre pages, sont désormais lus dans les documents, si bien qu'ils ne peuvent plus retarder. Plusieurs pages disaient encore que la mémoire se résume « la nuit », que l'orchestrateur n'existait pas, que Concordia servait au village, ou donnaient une charge de 30 à 40 millions de tokens sans l'essai à blanc ; la feuille de route, l'accueil, le scénario, les rencontres, le déroulé, la technique et la page du village sont alignés sur le protocole de l'orchestrateur et sur le scénario."
+   ],
+   [
+    "Ce qui est laissé tel quel, et pourquoi",
+    "Le cadre scientifique et le glossaire définissent l'orchestrateur comme ce qui « choisit les souvenirs ». Depuis le choix 5, la mémoire est relue sans sélection : l'orchestrateur décide encore de ce qu'un habitant sait, mais ne trie plus ses souvenirs. La définition théorique n'est pas changée sans le chercheur ; l'écart lui est signalé."
+   ]
+  ],
+  "preuves": [
+   "site-src/consignes.html ; site-src/build.py (consignes, version_doc) ; site-src/aides.json ; site/assets/site.css ; pages corrigées : index, scenario, rencontres, deroule, technique, village, feuille-de-route, cadre, glossaire"
   ],
   "rectificatifs": []
  }

@@ -93,6 +93,11 @@ class Outils(unittest.TestCase):
         self.assertIsNone(O.lire_enquete("je ne sais pas", "soir"))
         self.assertEqual(O.lire_enquete('{"4": 12, "5": "30"}', "matin"), {"4": 12, "5": 30})
 
+    def test_configuration_incomplete(self):
+        c = json.loads((O.ICI / "exemple" / "config-etape-moins-1.json").read_text(encoding="utf-8"))
+        self.assertEqual(O.a_renseigner(c), ["livre.notes"])
+        self.assertEqual(O.a_renseigner({"a": ["x", "À RENSEIGNER"]}), ["a[1]"])
+
     def test_passages(self):
         idx = O.Passages(["le pain et le four du boulanger", "la mairie et le conseil municipal", "le jardin"])
         self.assertEqual(idx.chercher("on parlait du conseil à la mairie")[0], 1)
@@ -245,6 +250,20 @@ class Deroule(unittest.TestCase):
         _, b = jouer(self.D, "b", ["J−3", "J1"], parallele=8)
         for f in ("repliques.jsonl", "enquetes.jsonl", "memoires.jsonl", "narrations.jsonl"):
             self.assertEqual(self.sans_mesures(lire(a, f)), self.sans_mesures(lire(b, f)), f)
+
+    def test_independant_du_hachage(self):
+        """Deux graines de hachage de Python donnent les mêmes traces : aucun ordre d'ensemble ne compte."""
+        import os
+        import subprocess
+        sorties = []
+        for h in ("1", "2"):
+            s = self.D.d / f"hachage-{h}"
+            subprocess.run([sys.executable, str(O.ICI / "orchestrateur.py"), "--estimer", "--journees", "J1", "J2",
+                            "--sortie", str(s)], check=True, capture_output=True,
+                           env={**os.environ, "PYTHONHASHSEED": h})
+            sorties.append(s / "sortie")
+        for f in ("repliques.jsonl", "consignes.jsonl", "enquetes.jsonl", "memoires.jsonl"):
+            self.assertEqual(self.sans_mesures(lire(sorties[0], f)), self.sans_mesures(lire(sorties[1], f)), f)
 
     def test_reprise(self):
         """Jouer J−3 à J−1, puis reprendre à J1, donne la même journée J1 qu'un déroulé d'une traite."""

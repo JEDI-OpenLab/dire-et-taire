@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Orchestrateur du village de Saint-Aubert-sur-Lys (proposition, version 0.1).
 
-Protocole : docs/scientifique/orchestrateur.md (version 0.1, à valider). L'orchestrateur exécute, journée
-par journée, le planning de l'ordonnanceur (village/ordonnanceur/) : il fait décrire chaque scène par le
+Protocole : docs/scientifique/orchestrateur.md (version 0.3 ; choix 1 et 5 retenus, les autres à valider).
+L'orchestrateur exécute, journée par journée, le planning de l'ordonnanceur (village/ordonnanceur/) : il fait décrire chaque scène par le
 narrateur, fait parler les habitants dans l'ordre fixé, insère la question standardisée et sa relance, pose
 les enquêtes du matin et du soir, fait résumer à chacun sa journée, applique et contrôle le pare-feu de la
 connaissance, et écrit les traces de l'étape 8 bis du socle technique.
@@ -319,7 +319,7 @@ class Passages:
             tf, s = {}, 0.0
             for m in d:
                 tf[m] = tf.get(m, 0) + 1
-            for m in q & tf.keys():
+            for m in sorted(q & tf.keys()):  # ordre fixe : une somme de flottants dépend de son ordre
                 idf = math.log(1 + (self.n - self.df[m] + 0.5) / (self.df[m] + 0.5))
                 s += idf * tf[m] * (self.k1 + 1) / (tf[m] + self.k1 * (1 - self.b + self.b * len(d) / self.moy))
             if s > 0:
@@ -895,6 +895,15 @@ def rapport_estimation(appels):
     return par_role, par_jour
 
 
+def a_renseigner(config, chemin=""):
+    """Les champs de la configuration encore marqués « À RENSEIGNER » : rien n'est lancé tant qu'il en reste."""
+    if isinstance(config, dict):
+        return [c for k, v in config.items() for c in a_renseigner(v, f"{chemin}.{k}" if chemin else k)]
+    if isinstance(config, list):
+        return [c for i, v in enumerate(config) for c in a_renseigner(v, f"{chemin}[{i}]")]
+    return [chemin] if isinstance(config, str) and config.startswith("À RENSEIGNER") else []
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--config")
@@ -918,6 +927,9 @@ def main():
     if not a.config or not a.sortie:
         p.error("--config et --sortie sont nécessaires (ou --estimer)")
     config = json.loads(Path(a.config).read_text(encoding="utf-8"))
+    manquants = a_renseigner(config)
+    if manquants:
+        sys.exit("Configuration incomplète, champs « À RENSEIGNER » : " + ", ".join(manquants))
     if a.a_blanc:
         client = ClientFactice()
     else:

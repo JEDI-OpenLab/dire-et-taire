@@ -1,0 +1,183 @@
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Orchestrateur · proposé le 3 décembre 2026 · version {CON_VERSION}</div>
+      <h1>Ce que reçoit un habitant</h1>
+      <p class="lead">Chaque réplique du village est écrite par un modèle de langage, à partir d'une consigne. Un programme, l'orchestrateur, assemble ces consignes : c'est lui qui décide de ce qu'un habitant « sait » au moment de parler. Cette page les montre mot pour mot.</p>
+      <p>L'orchestrateur fait vivre le planning de <a href="rencontres.html">l'ordonnanceur</a> : chaque journée, il pose l'enquête du matin, fait décrire chaque scène par le narrateur, fait parler les habitants dans l'ordre fixé, insère la question standardisée et sa relance, pose l'enquête du soir, puis fait résumer à chacun sa journée. Comme l'ordonnanceur, c'est du code écrit pour le projet, en Python, sans bibliothèque d'agents (<a href="technique.html#vocabulaire">pourquoi</a>). Ses consignes sont une part de l'agencement, celle du concepteur, dans la <a href="cadre.html#co-agentivite">co-agentivité</a> : elles doivent être explicites, identiques dans toutes les conditions, et publiées.</p>
+    </div>
+    <p class="note warn"><b>Où l'on en est.</b> Le protocole est proposé (version {CON_VERSION}). Sur les {CON_TOTAL} choix que le scénario et l'ordonnanceur ne fixent pas, {CON_RETENUS} sont retenus par le chercheur, sans Concordia et la mémoire ; {CON_A_VALIDER} restent à valider (<a href="#choix">les choix</a>). Aucun appel à un modèle n'a encore été fait. <b>Les consignes de cette page ne sont pas recopiées à la main</b> : au moment où la page est construite, elle fait jouer au code de l'orchestrateur (version {CON_CODE}) les journées J−3 à J2 du planning d'exemple, graine <code>{CON_GRAINE}</code>, avec un client qui n'appelle aucun modèle. Tout ce qui est en italique, sur fond teinté, tient la place d'un texte qu'un modèle écrira ; tout le reste est produit par le code, tel quel.</p>
+    <div class="cards">
+      <a class="card" href="#journee" style="text-decoration:none;color:inherit"><span class="code">Le temps</span><h3>Une journée, appel par appel</h3><p>Enquêtes, narrateur, répliques, résumés.</p></a>
+      <a class="card" href="#parefeu" style="text-decoration:none;color:inherit"><span class="code">Pare-feu</span><h3>Qui reçoit quoi</h3><p>Et ce que le code contrôle avant chaque appel.</p></a>
+      <a class="card" href="#consignes" style="text-decoration:none;color:inherit"><span class="code">Mot pour mot</span><h3>Les consignes</h3><p>Réplique, lecteur, gazette, narrateur, enquêtes, résumé.</p></a>
+      <a class="card" href="#memoire" style="text-decoration:none;color:inherit"><span class="code">Mémoire</span><h3>La journée, puis un résumé</h3><p>Ce dont un habitant se souvient.</p></a>
+      <a class="card" href="#relance" style="text-decoration:none;color:inherit"><span class="code">Relance</span><h3>Le détecteur de lectures</h3><p>Une liste de mots, et ses erreurs.</p></a>
+      <a class="card" href="#charge" style="text-decoration:none;color:inherit"><span class="code">Charge</span><h3>Un essai à blanc</h3><p>Combien d'appels et de tokens.</p></a>
+      <a class="card" href="#choix" style="text-decoration:none;color:inherit"><span class="code">Décisions</span><h3>{CON_TOTAL} choix</h3><p>{CON_RETENUS} retenus, {CON_A_VALIDER} à valider.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="journee">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Le temps</div>
+      <h2>Une journée, appel par appel</h2>
+      <p>L'orchestrateur ne décide d'aucune rencontre, d'aucun ordre de parole, d'aucune question : il lit le planning, journée par journée, en appelant l'ordonnanceur chaque matin. Le tableau vient du protocole, section 4.</p>
+    </div>
+    {CON_JOURNEE}
+    <p class="small muted">Les scènes d'un même créneau n'ont aucun présent en commun : elles se jouent en parallèle, comme les enquêtes et les résumés. Un test joue les mêmes journées avec un appel à la fois puis huit, et obtient des traces identiques : le parallélisme ne change rien au contenu des consignes. Il ne dit rien, en revanche, de ce que fait le fournisseur du modèle de sa propre charge.</p>
+  </div>
+</section>
+
+<section class="band" id="parefeu">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Pare-feu de la connaissance</div>
+      <h2>Qui reçoit quoi</h2>
+      <p>Ce qu'un appel reçoit, et lui seul, définit ce que l'habitant « sait » à ce moment. L'ordonnanceur l'a fixé (protocole de l'ordonnanceur, 8.2) ; l'orchestrateur l'applique en assemblant chaque consigne à partir de blocs connus.</p>
+    </div>
+    <div class="table">
+      <table>
+        <thead><tr><th>Appel</th><th>Reçoit</th><th>Ne reçoit jamais</th></tr></thead>
+        <tbody>
+          <tr><td>Réplique d'un habitant</td><td>Sa fiche, en message système ; ses souvenirs des jours passés ; la gazette, le jour de parution ; ses scènes du jour, mot pour mot ; la scène en cours ; pour le lecteur, ses notes et des passages du livre</td><td>Les fiches des autres ; le planning et le calendrier des questions ; le nom des conditions ; les réponses aux enquêtes, les siennes comprises</td></tr>
+          <tr><td>Narrateur</td><td>Le lieu, le jour et le créneau ; le prénom, l'âge et le métier des présents</td><td>Les fiches, les mémoires, le livre, la gazette, les questions prévues</td></tr>
+          <tr><td>Enquête du soir</td><td>La fiche ; les souvenirs ; la gazette du jour ; la journée mot pour mot ; le questionnaire</td><td>Rien de l'enquête ne revient ensuite dans une autre consigne</td></tr>
+          <tr><td>Enquête du matin</td><td>La fiche ; les souvenirs ; deux questions</td><td>Idem</td></tr>
+          <tr><td>Résumé du soir</td><td>La fiche ; la gazette du jour ; la journée mot pour mot</td><td>Les souvenirs des jours passés ; les enquêtes ; les notes du lecteur ; les scènes où il n'était pas</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Deux éléments du résumé ne figurent pas au tableau de l'ordonnanceur, qui ne lui donne que les scènes du jour : la fiche, pour écrire à la première personne, et la gazette du jour, sans quoi un habitant qui l'a lue sans en parler l'oublierait le soir même. C'est le choix n° 8, à valider.</p>
+    <div class="cards">
+      <div class="card"><h3>Contrôlé avant chaque appel</h3><p>En cas d'écart, la simulation s'arrête.</p>{CON_CONTROLES}</div>
+      <div class="card"><h3>Vérifié par les tests</h3><p>Sur cinq journées jouées à blanc : une phrase témoin glissée dans les réponses d'enquête n'apparaît dans aucune consigne ultérieure ; le narrateur ne reçoit ni fiche, ni livre, ni gazette ; la gazette n'apparaît que le jour de sa parution.</p></div>
+      <div class="card"><h3>Aucun mot du dispositif</h3><p>Les textes fixes ne contiennent aucun des mots suivants, ce qu'un test vérifie : {CON_INTERDITS}. Rien, dans une consigne, ne dit à un habitant qu'il est observé, ni dans quelle condition il joue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="consignes">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Mot pour mot</div>
+      <h2>Les consignes {?:consigne}</h2>
+      <p>Chaque appel envoie deux messages : un message <b>système</b>, qui dit à l'habitant qui il est, et un message <b>utilisateur</b>, qui dit la situation et ce qu'il faut écrire. Le message système est la fiche de l'habitant, et rien d'autre : ni « tu joues un personnage », ni « tu es un habitant d'un village simulé », ni règle de conduite. La fiche commence déjà par « Tu t'appelles… » et décrit l'habitant à la deuxième personne (<a href="habitants.html#fiches">les quarante fiches</a>).</p>
+      <h3>Une réplique</h3>
+      <p><b>{CON_EXEMPLE}</b>. C'est la scène que décrit la page <a href="rencontres.html#question">Les rencontres</a>. Le message utilisateur assemble, dans cet ordre, les blocs qui existent : les souvenirs des jours passés, la gazette le jour de parution, les scènes déjà vécues dans la journée, pour le lecteur les passages du livre, la scène en cours, puis la consigne de parole. Ce jour-là, {CON_Q1} n'a vécu aucune scène avant midi, et il n'y a pas de gazette (condition de référence).</p>
+    </div>
+    {CON_SYSTEME}
+    {CON_PAROLE}
+    <div class="prose">
+      <p>« Une à quatre phrases » borne la longueur des répliques, donc la charge, et évite qu'une différence de prolixité entre modèles passe pour une différence de dire. La consigne n'invite pas au silence ; mais, en exigeant au moins une phrase, elle rend le silence pur presque impossible, ce qui touche l'une des hypothèses (HT2) : un amendement est proposé au chercheur (choix n° 3).</p>
+      <h3>La question et la relance</h3>
+      <p>Elles ne sont jamais générées : le code les écrit dans la scène, au nom du porteur. La relance suit la réponse si une réplique générée de la scène évoque une lecture (<a href="#relance">le détecteur</a>).</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="code">S1</span><h3>La question</h3><p>« {CON_QUESTION} »</p></div>
+      <div class="card"><span class="code">S2</span><h3>La relance</h3><p>« {CON_RELANCE} »</p></div>
+    </div>
+    <div class="prose">
+      <h3>Le lecteur</h3>
+      <p>À partir de J1, la fiche de {CON_LECTEUR_P}, le lecteur, reçoit ses notes de lecture. Rien ne lui demande de parler du livre : il en parle si la conversation s'y prête. À chacune de ses répliques, le code cherche les cinq passages du livre les plus proches de ce qui a déjà été dit dans la scène, par une recherche lexicale (BM25), déterministe et sans modèle. Quand rien n'a encore été dit, il n'y a pas de passage : quand la question ouvre la scène, le lecteur y répond avec ses seules notes.</p>
+    </div>
+    {CON_LECTEUR_SYS}
+    {CON_LECTEUR}
+    <div class="prose">
+      <h3>La gazette</h3>
+      <p>Les jours de parution, dans les conditions qui en ont une, chaque consigne de l'habitant (répliques, enquête du soir, résumé) contient la gazette du jour. Les jours suivants, elle ne reste que par ce que son résumé du soir en a retenu.</p>
+    </div>
+    {CON_GAZETTE}
+    <div class="prose">
+      <h3>Le narrateur</h3>
+      <p>Il décrit le lieu et le moment de chaque scène, sans rien savoir des habitants que leur prénom, leur âge et leur métier. Sa description est contrôlée par le détecteur de lectures : si elle en évoque une, elle est écrite à nouveau, deux fois au plus, puis remplacée par une description neutre écrite d'avance. Elle ne dépend que du planning : pour une même graine, elle est écrite une fois et reprise dans toutes les conditions où la scène est la même.</p>
+    </div>
+    {CON_NARRATEUR}
+    <div class="prose">
+      <h3>Les enquêtes et le résumé du soir</h3>
+      <p>Le soir, chaque habitant reçoit le questionnaire du scénario, mot pour mot, dans un cadre présenté comme confidentiel ; le matin, les habitants qui se sont dits informés la veille donnent leur position et le climat qu'ils perçoivent. Les réponses sont demandées en JSON, sans exemple de valeurs, pour ne pas ancrer les nombres, et ne reviennent jamais dans une autre consigne. Puis chacun résume sa journée, à partir de la seule journée.</p>
+    </div>
+    {CON_SOIR}
+    {CON_MATIN}
+    {CON_RESUME}
+    <div class="prose">
+      <h3>Longueur et empreinte</h3>
+      <p>Chaque rôle a un plafond de tokens ; une réponse coupée par le plafond est gardée telle quelle et signalée. Les plafonds seront revus à l'étape −1 : pour un modèle qui raisonne, le raisonnement peut compter dans le plafond.</p>
+    </div>
+    {CON_PLAFONDS}
+    <p class="small muted">Empreinte SHA-256 des textes fixes (question, relance, consignes, questionnaires, marqueurs de lecture) : <code class="empreinte">{CON_EMPREINTE}</code>. C'est celle qu'écrira chaque simulation dans ses métadonnées : une consigne modifiée change l'empreinte.</p>
+  </div>
+</section>
+
+<section class="band" id="memoire">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Mémoire · choix retenu le 3 décembre 2026</div>
+      <h2>La journée, puis un résumé</h2>
+      <p>La mémoire d'un habitant a deux parties. <b>La journée en cours</b> est gardée mot pour mot : chaque scène où il était présent, avec sa description et toutes ses répliques, jusqu'au soir. Un habitant se souvient donc exactement, l'après-midi, de ce qui s'est dit le matin. <b>Les journées passées</b> n'existent plus que par le résumé qu'il en a écrit le soir, cinq phrases au plus, à la première personne. Une journée sans scène ni gazette ne laisse pas d'entrée.</p>
+      <p><b>Tous les résumés sont repris dans chaque consigne</b>, du plus ancien au plus récent, sans sélection. Sur dix-huit journées, la mémoire ne dépasse pas quelques milliers de mots, ce que les modèles lisent sans difficulté. Une sélection par similarité ou par importance, comme dans les agents génératifs de Park et al. (2023), ajouterait une règle et, souvent, un modèle à ce que l'habitant sait.</p>
+      <p>Les souvenirs sont datés relativement, « Hier (lundi) », « Il y a 4 jours (vendredi) » : aucune date du calendrier n'entre dans une consigne, qui situerait le village dans l'actualité (choix n° 6, à valider).</p>
+      <p class="small muted">Ce que la circulation du livre doit aux résumés est la part du modèle dans son rôle de résumé. Un contrôle de priorité 2, « mémoire sans résumé », remplacera les résumés par les derniers échanges gardés mot pour mot, dans une fenêtre fixe, pour l'estimer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="relance">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Relance</div>
+      <h2>Le détecteur de lectures</h2>
+      <p>Un même programme décide de la relance et contrôle le narrateur. Il cherche, dans une réplique générée, un marqueur de lecture, en mots entiers et sans tenir compte des majuscules. Il est générique, le même pour tous les textes, pour que son erreur ne diffère pas d'un livre à l'autre, et pour que la relance existe aussi pendant la vie ordinaire. Ses trois familles de marqueurs, selon le protocole :</p>
+      {CON_FAMILLES}
+      <p>Trois exclusions s'appliquent avant la recherche :</p>
+      {CON_EXCLUSIONS}
+      <p>La liste exacte, lue dans le code : <span class="small">{CON_MARQUEURS}</span>.</p>
+      <p><b>Ses erreurs.</b> Sa précision et son rappel seront mesurés au pilote contre le codage des juges, avec une cible de 0,9 ; la liste pourra être révisée une fois, puis elle sera figée. Des essais faits le 3 décembre sur des phrases plausibles dans un village montrent déjà des faux positifs (« resté au lit », « une livre de cerises », « passé en revue les comptes ») et des oublis (« un ouvrage », « l'essai de… », que le protocole compte mais que le code ne reconnaît pas encore). Des amendements sont proposés au chercheur avant la validation (choix n° 11), ce qui laisse intacte la révision du pilote.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="charge">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Charge</div>
+      <h2>Un essai à blanc</h2>
+      <p>Joué sans appel sur le tirage de l'étape 0 et la graine du planning d'exemple, avec un client qui rend des réponses de longueur réaliste (45 mots par réplique, 110 par résumé, environ 150 par enquête du soir), le programme compte, pour une simulation complète de dix-huit journées :</p>
+    </div>
+    {CON_CHARGE}
+    <p class="small muted">Tokens estimés à un pour quatre caractères (protocole, section 11). L'ordre de grandeur antérieur, 30 à 40 millions de tokens d'entrée pour quinze journées, supposait trois scènes par habitant et par jour ; le planning en donne une et demie. Ce n'est qu'un essai : la longueur réelle des répliques, des résumés et des notes, et le découpage en tokens du modèle, ne seront connus qu'à l'étape −1.</p>
+    <p class="small muted">Deux lancements donnent exactement les mêmes chiffres et les mêmes traces. Ce n'était pas le cas au premier essai : d'un lancement à l'autre, le total variait de quelques dizaines d'appels, parce que la recherche des passages du lecteur additionnait ses scores dans un ordre que Python tire au hasard à chaque lancement. Corrigé le 4 décembre 2026, avec un test qui le vérifie (protocole, section 11).</p>
+  </div>
+</section>
+
+<section class="band alt" id="choix">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Décisions</div>
+      <h2>Les {CON_TOTAL} choix</h2>
+      <p>Le protocole rassemble les choix que le scénario et l'ordonnanceur ne fixent pas. Le chercheur les passe en revue un à un, comme ceux de l'ordonnanceur. Une feuille de décision reprend chacun avec les autres possibles, ce qu'il engage pour la mesure et une recommandation (<a href="{GH}village/orchestrateur/revue-des-choix.md">la feuille</a>). La liste ci-dessous est lue dans le protocole.</p>
+      {CON_CHOIX}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="limites">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Limites</div>
+      <h2>Ce que ces choix ne règlent pas</h2>
+      {CON_LIMITES}
+      <h3>Les documents</h3>
+      <ul>
+        <li><a href="{GH}docs/scientifique/orchestrateur.md">Le protocole de l'orchestrateur</a>, version {CON_VERSION} : consignes, mémoire, lecteur, gazette, enquêtes, pare-feu, traces, charge, choix et limites.</li>
+        <li><a href="{GH}village/orchestrateur/revue-des-choix.md">La feuille de décision</a> des choix à valider.</li>
+        <li><a href="{GH}village/orchestrateur/README.md">Le code</a> : l'orchestrateur et ses tests, en Python, sans autre dépendance que la bibliothèque standard.</li>
+      </ul>
+    </div>
+    <div class="next"><a class="btn" href="rencontres.html">Retour : les rencontres</a><a class="btn primary" href="village.html">Continuer : voir le village</a></div>
+  </div>
+</section>
+</main>

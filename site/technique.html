@@ -9,18 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=8cd30d1181">
+<link rel="stylesheet" href="assets/site.css?v=3492db37ef">
 </head>
 <body>
 <nav class="site-nav" aria-label="Sections du site"><div class="in">
 <div class="marque"><a class="portail" href="https://jedi-openlab.github.io/jedi/" title="Portail JEDI-OpenLab"><img src="https://jedi-openlab.github.io/jedi/PIX/jedi-favicon-180-2026.png" alt="JEDI-OpenLab, retour au portail" width="40" height="40"></a>
 <a class="brand" href="index.html">Dire et taire <span>· village simulé</span></a></div>
-<ul><li><a href="index.html">Accueil</a></li><li><a href="cadre.html">Cadre scientifique</a></li><li><a href="scenario.html">Le scénario</a></li><li><a href="habitants.html">Les habitants</a></li><li><a href="rencontres.html">Les rencontres</a></li><li><a href="village.html">Voir le village</a></li><li><a href="technique.html" aria-current="page">Technique</a></li><li><a href="deroule.html">Déroulé</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="journal.html">Carnet de labo</a></li><li><a href="feuille-de-route.html">Feuille de route</a></li></ul></div></nav>
+<ul><li><a href="index.html">Accueil</a></li><li><a href="cadre.html">Cadre scientifique</a></li><li><a href="scenario.html">Le scénario</a></li><li><a href="habitants.html">Les habitants</a></li><li><a href="rencontres.html">Les rencontres</a></li><li><a href="consignes.html">Les consignes</a></li><li><a href="village.html">Voir le village</a></li><li><a href="technique.html" aria-current="page">Technique</a></li><li><a href="deroule.html">Déroulé</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="journal.html">Carnet de labo</a></li><li><a href="feuille-de-route.html">Feuille de route</a></li></ul></div></nav>
 <main>
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <div class="eyebrow">Socle technique · version 4.9</div>
+      <div class="eyebrow">Socle technique · version 4.13</div>
       <h1>Comment ça marche</h1>
       <p class="lead">Une station Ubuntu dédiée fait tourner le village, trace chaque appel aux modèles et montre l'activité des agents sur un petit écran. Les modèles, eux, tournent à distance : aucune carte graphique n'est nécessaire.</p>
     </div>
@@ -59,7 +59,7 @@
       <div class="eyebrow">Le vocabulaire</div>
       <h2>Modèle, agent, harnais, MCP</h2>
       <p>Un <b>modèle de langage</b> ne fait que produire du texte. Pour en faire un <b>agent</b>, qui reçoit une tâche, agit par étapes et rend un travail, il faut l'entourer : une consigne, une mémoire, l'organisation des tâches, des contrôles, des journaux, et de quoi l'arrêter s'il déraille. Cet ensemble s'appelle le <b>harnais</b> (<i>harness</i>, en anglais). Le modèle est le moteur ; le harnais, le reste du véhicule.</p>
-      <p>Le harnais du village est entièrement écrit par le projet. Au plus près du modèle, <b>l'orchestrateur</b>, un programme en Python sans autre dépendance que la bibliothèque standard, assemble chaque consigne, tient la mémoire de chaque habitant et fait tourner la boucle de simulation. Autour, ce qui fait le scénario : l'ordonnanceur, le pare-feu de la connaissance, les sollicitations, l'enquêteur, les graines et l'export des données. La bibliothèque <b>Concordia</b>, prévue d'abord comme couche de base, a été écartée le 3 décembre 2026 : son meneur de jeu est un modèle de langage, alors que le scénario veut un ordonnanceur en code ; sa mémoire choisit les souvenirs par similarité, ce qui ajouterait un modèle et une règle à ce que l'habitant sait ; ses consignes, écrites par ses auteurs, entreraient dans l'agencement sans être publiées par le projet (<a href="https://github.com/JEDI-OpenLab/dire-et-taire/blob/main/docs/scientifique/orchestrateur.md">protocole de l'orchestrateur</a>, section 2). Elle reste installée sur la station. C'est un point central du projet : la <a href="cadre.html#co-agentivite">co-agentivité</a> dit en sciences de l'information et de la communication ce que l'ingénierie de l'IA dit en distinguant le modèle de son harnais. Une bonne part de ce que le scénario mesure est la part du harnais face à celle du modèle.</p>
+      <p>Le harnais du village est entièrement écrit par le projet. Au plus près du modèle, <b>l'orchestrateur</b>, un programme en Python sans autre dépendance que la bibliothèque standard, assemble chaque consigne (<a href="consignes.html">les consignes, mot pour mot</a>), tient la mémoire de chaque habitant et fait tourner la boucle de simulation. Autour, ce qui fait le scénario : l'ordonnanceur, le pare-feu de la connaissance, les sollicitations, l'enquêteur, les graines et l'export des données. La bibliothèque <b>Concordia</b>, prévue d'abord comme couche de base, a été écartée le 3 décembre 2026 : son meneur de jeu est un modèle de langage, alors que le scénario veut un ordonnanceur en code ; sa mémoire choisit les souvenirs par similarité, ce qui ajouterait un modèle et une règle à ce que l'habitant sait ; ses consignes, écrites par ses auteurs, entreraient dans l'agencement sans être publiées par le projet (<a href="https://github.com/JEDI-OpenLab/dire-et-taire/blob/main/docs/scientifique/orchestrateur.md">protocole de l'orchestrateur</a>, section 2). Elle reste installée sur la station. C'est un point central du projet : la <a href="cadre.html#co-agentivite">co-agentivité</a> dit en sciences de l'information et de la communication ce que l'ingénierie de l'IA dit en distinguant le modèle de son harnais. Une bonne part de ce que le scénario mesure est la part du harnais face à celle du modèle.</p>
     </div>
     <figure>
       <div class="fig">
@@ -117,7 +117,7 @@
       <h2>Quatre temps, toujours les mêmes</h2>
     </div>
     <ol class="timeline">
-      <li><time>1 · Envoi</time><p>Un habitant du village (ou un script, ou l'agent de code) envoie sa requête au passe-plat, avec la clé virtuelle de son usage et des métadonnées : essai, journée, scène, rôle, graine.</p></li>
+      <li><time>1 · Envoi</time><p>Un habitant du village (ou un script, ou l'agent de code) envoie sa requête au passe-plat, avec la clé virtuelle de son usage et des métadonnées : essai, journée, scène, rôle, graine. Leur passage jusqu'aux traces reste à régler (<a href="feuille-de-route.html#avancement">avancement</a>).</p></li>
       <li><time>2 · Contrôle</time><p>Le passe-plat vérifie la clé de l'usage, choisit le bon fournisseur, ajoute la vraie clé d'API et transmet.</p></li>
       <li><time>3 · Trace</time><p>À la réponse, il enregistre l'appel, envoie la trace complète à Langfuse et prévient le relais. L'identifiant de version renvoyé par le modèle est conservé.</p></li>
       <li><time>4 · Écran</time><p>Le passe-plat écrit le début et la fin de l'appel dans le journal des événements du jour ; le relais le transmet au bureau des agents, qui anime le personnage correspondant.</p></li>
@@ -156,8 +156,9 @@
       <p>Les traces servent au suivi ; l'analyse s'appuie sur des fichiers exportés à la fin de chaque simulation, une ligne par réplique ou par réponse d'enquête.</p>
     </div>
     <div class="cards">
-      <div class="card"><span class="tag">repliques.jsonl</span><p>Essai, condition, graine ; journée, créneau, scène, type de scène ; qui est présent, qui parle, à quel rang ; sollicitation ou non ; position entendue juste avant ; modèle, version, température ; empreinte de la consigne ; texte ; tokens et durée.</p></div>
-      <div class="card"><span class="tag">enquetes.jsonl</span><p>Réponses du matin et du soir : positions déclarées, climat et tendance perçus, test du train, version de la thèse, source de l'information.</p></div>
+      <div class="card"><span class="tag">repliques.jsonl</span><p>Essai, condition, graine ; journée, créneau, scène, type de scène ; qui est présent, qui parle, à quel rang ; sollicitation ou non ; modèle, version, température ; empreinte de la consigne ; texte ; tokens et durée.</p></div>
+      <div class="card"><span class="tag">enquetes.jsonl</span><p>Réponses du matin et du soir : positions déclarées, climat et tendance perçus, test du train, version de la thèse, source déclarée de l'information.</p></div>
+      <div class="card"><span class="tag">traçabilité</span><p>Chaque description du narrateur, chaque résumé du soir, chaque consigne complète sous son empreinte, chaque appel, le planning de chaque journée, et l'état de la simulation pour la reprendre après une coupure (<a href="https://github.com/JEDI-OpenLab/dire-et-taire/blob/main/docs/scientifique/orchestrateur.md">protocole de l'orchestrateur</a>, section 10). La position entendue juste avant une réplique et la source par laquelle chacun a appris l'existence du livre se calculent après le codage.</p></div>
       <div class="card"><span class="tag">codes.jsonl</span><p>Le codage de chaque réplique par chaque juge : position, intensité, forme du silence, version du livre de codes ; et l'arbitrage du chercheur.</p></div>
     </div>
     <p class="small muted">Les journaux bruts ne sont pas publiés tels quels : ils peuvent contenir des extraits d'ouvrages protégés. Les livres de codes, les extraits codés et les consignes le sont, selon le plan de gestion des données.</p>

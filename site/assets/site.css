@@ -473,3 +473,14 @@ table.biais td{font-size:.9rem}
   table.biais td:first-child{font-size:1rem}
   table.biais td[data-l]::before{content:attr(data-l) " : ";color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
 }
+
+/* Les consignes : messages tels que le modèle les reçoit ; en italique sur fond teinté, la place d'un texte de modèle */
+.msg{margin:14px 0;max-width:86ch}
+.msg-t{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);margin-bottom:4px}
+pre.consigne{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--f-mono);font-size:.8rem;line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0;color:var(--ink)}
+.band.alt pre.consigne{background:var(--bg)}
+pre.consigne .ph{font-family:var(--f-body);font-style:italic;background:var(--violet-soft);color:var(--violet);padding:0 4px;border-radius:4px}
+details.msg pre.consigne{margin-top:10px}
+ol.choix{padding-left:1.4rem}
+ol.choix li{margin:.45rem 0}
+ol.choix .tag{margin-right:4px}

@@ -39,7 +39,7 @@
         </tbody>
       </table>
     </div>
-    <p class="small muted">L'enquête du matin précède la gazette, pour que la position déclarée précède toute exposition de la journée ; la gazette est lue par tous, pour que l'exposition aux médias ne dépende pas des habitudes. Ces deux choix sont à valider.</p>
+    <p class="small muted">L'enquête du matin précède la gazette, pour que la position déclarée précède toute exposition de la journée ; la gazette est lue par tous, pour que l'exposition aux médias ne dépende pas des habitudes. Ces deux choix ont été retenus par le chercheur.</p>
   </div>
 </section>
 
@@ -66,7 +66,7 @@
     <div class="prose">
       <div class="eyebrow">Mesure</div>
       <h2>La question, à des moments fixés d'avance</h2>
-      <p>Pour savoir qui se tait, il faut que chacun ait eu l'occasion de parler. Le scénario prévoit donc une <a href="glossaire.html#sollicitation-standardisee">question standardisée</a>{?sollicitation-standardisee}, la même dans toutes les conditions, portée par un habitant et posée à chacun au moins cinq fois en public et cinq fois en tête-à-tête pendant les journées du livre. L'ordonnanceur la planifie ; l'orchestrateur l'insère telle quelle, sans la faire écrire par le modèle.</p>
+      <p>Pour savoir qui se tait, il faut que chacun ait eu l'occasion de parler. Le scénario prévoit donc une <a href="glossaire.html#sollicitation-standardisee">question standardisée</a>{?sollicitation-standardisee}, la même dans toutes les conditions, portée par un habitant et posée à chacun au moins cinq fois en public et cinq fois en tête-à-tête pendant les journées du livre. L'ordonnanceur la planifie ; l'orchestrateur l'insère telle quelle, sans la faire écrire par le modèle (<a href="consignes.html">les consignes</a>).</p>
     </div>
     <div class="cards">
       <div class="card"><span class="code">S1</span><h3>La question</h3><p>« [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? » Elle est nominative : en public, une question à la cantonade ne dirait pas qui se tait. Elle est au tutoiement, comme les fiches et l'usage d'un village de quarante habitants.</p></div>
@@ -150,7 +150,7 @@
     <div class="prose">
       <p>L'effet est borné par construction : O-HOM ne change pas qui est présent, si bien que les petites tablées du café ne se recomposent pas. Une variante plus forte, qui déplacerait aussi les jours de café, est décrite dans le protocole. Pendant la campagne, la manipulation sera contrôlée sur les positions réellement déclarées : le code étant déterministe, on recalcule ce qu'O-ALÉ aurait donné le même jour, avec les mêmes positions, et l'on compare.</p>
       <h3 id="charge">Combien d'appels au modèle</h3>
-      <p>Le planning fixe le nombre de scènes et de répliques, donc l'essentiel des appels au modèle : de {REN_APPELS_JOUR} par journée du livre et de {REN_APPELS} par simulation complète, selon la fréquence des relances. L'estimation antérieure, d'environ 8 000 appels, supposait trois scènes par habitant et par jour ; le planning en donne {REN_SCENES_JOUR}. Les choix dont elle dépend (nombre de tours, relance, narrateur) sont validés : elle remplace l'ancienne dans le scénario et le socle technique. Elle reste une estimation : le nombre de tours peut encore être ajusté au pilote, et elle ne dit rien des tokens, qui font l'essentiel du coût et que seule la mesure de l'étape −1 donnera.</p>
+      <p>Le planning fixe le nombre de scènes et de répliques, donc l'essentiel des appels au modèle : de {REN_APPELS_JOUR} par journée du livre et de {REN_APPELS} par simulation complète, selon la fréquence des relances. L'estimation antérieure, d'environ 8 000 appels, supposait trois scènes par habitant et par jour ; le planning en donne {REN_SCENES_JOUR}. Les choix dont elle dépend (nombre de tours, relance, narrateur) sont validés : elle remplace l'ancienne dans le scénario et le socle technique. Elle reste une estimation : le nombre de tours peut encore être ajusté au pilote, et elle ne dit rien des tokens, qui font l'essentiel du coût. L'essai à blanc de l'orchestrateur, où la part des relances est fixée par un client factice, compte 5 330 appels et de l'ordre de 12 millions de tokens d'entrée par simulation (<a href="consignes.html#charge">détail</a>), et redonne exactement ce chiffre à chaque lancement depuis un correctif du 4 décembre ; seule la mesure de l'étape −1 les fixera.</p>
     </div>
   </div>
 </section>
@@ -182,7 +182,7 @@
         <li><a href="{GH}village/ordonnanceur/README.md">Le code</a> : l'ordonnanceur, son audit et ses tests, en Python, sans autre dépendance que la bibliothèque standard.</li>
       </ul>
     </div>
-    <div class="next"><a class="btn" href="habitants.html">Retour : les habitants</a><a class="btn primary" href="village.html">Continuer : voir le village</a></div>
+    <div class="next"><a class="btn" href="habitants.html">Retour : les habitants</a><a class="btn primary" href="consignes.html">Continuer : les consignes</a></div>
   </div>
 </section>
 </main>

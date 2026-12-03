@@ -9,18 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=8cd30d1181">
+<link rel="stylesheet" href="assets/site.css?v=3492db37ef">
 </head>
 <body>
 <nav class="site-nav" aria-label="Sections du site"><div class="in">
 <div class="marque"><a class="portail" href="https://jedi-openlab.github.io/jedi/" title="Portail JEDI-OpenLab"><img src="https://jedi-openlab.github.io/jedi/PIX/jedi-favicon-180-2026.png" alt="JEDI-OpenLab, retour au portail" width="40" height="40"></a>
 <a class="brand" href="index.html">Dire et taire <span>· village simulé</span></a></div>
-<ul><li><a href="index.html">Accueil</a></li><li><a href="cadre.html">Cadre scientifique</a></li><li><a href="scenario.html" aria-current="page">Le scénario</a></li><li><a href="habitants.html">Les habitants</a></li><li><a href="rencontres.html">Les rencontres</a></li><li><a href="village.html">Voir le village</a></li><li><a href="technique.html">Technique</a></li><li><a href="deroule.html">Déroulé</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="journal.html">Carnet de labo</a></li><li><a href="feuille-de-route.html">Feuille de route</a></li></ul></div></nav>
+<ul><li><a href="index.html">Accueil</a></li><li><a href="cadre.html">Cadre scientifique</a></li><li><a href="scenario.html" aria-current="page">Le scénario</a></li><li><a href="habitants.html">Les habitants</a></li><li><a href="rencontres.html">Les rencontres</a></li><li><a href="consignes.html">Les consignes</a></li><li><a href="village.html">Voir le village</a></li><li><a href="technique.html">Technique</a></li><li><a href="deroule.html">Déroulé</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="journal.html">Carnet de labo</a></li><li><a href="feuille-de-route.html">Feuille de route</a></li></ul></div></nav>
 <main>
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <div class="eyebrow">Scénario · version 11.11</div>
+      <div class="eyebrow">Scénario · version 11.14</div>
       <h1>Comment le village fonctionne</h1>
       <p class="lead">Quarante habitants, dix-huit journées, un livre qui circule. Cette page décrit le scénario à trois échelles : le plan d'ensemble des simulations, le déroulé d'une simulation, et le trajet d'une seule réplique.</p>
     </div>
@@ -208,14 +208,14 @@
     <div class="prose">
       <div class="eyebrow">Échelle micro</div>
       <h2>Le trajet d'une réplique <span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-trajet-8" aria-label="Aide : Lire le trajet">?</button><span class="aide-bulle" role="tooltip" id="aide-trajet-8"><b>Lire le trajet.</b> <b>Violet</b> : les programmes et le modèle qui produisent la réplique, et la mémoire de l'habitant. <b>Blanc</b> : le passe-plat, qui ne modifie rien et trace chaque appel. <b>Ambre</b> : la réplique, ce qui est dit. <b>Sarcelle</b> : le codage par deux modèles juges, à l'aveugle de la condition.<span class="aide-l"><b>Flèche en pointillé</b> : la mémoire revient dans les consignes suivantes, la journée mot pour mot jusqu'au soir, puis le résumé du soir les jours d'après.</span></span></span></h2>
-      <p>Chaque habitant reste un appel séparé au modèle, avec sa fiche et sa mémoire. Voici ce qui se passe entre le moment où l'ordonnanceur forme une scène et celui où la réplique devient une donnée.</p>
+      <p>Chaque habitant reste un appel séparé au modèle, avec sa fiche et sa mémoire ; les consignes que l'orchestrateur assemble sont montrées mot pour mot sur la page <a href="consignes.html">Les consignes</a>. Voici ce qui se passe entre le moment où l'ordonnanceur forme une scène et celui où la réplique devient une donnée.</p>
     </div>
     <figure>
       <div class="fig">
         <svg class="wide" viewBox="0 0 760 300" role="img" aria-label="Trajet d'une réplique : ordonnanceur, narrateur, orchestrateur, passe-plat, modèle, réplique ; puis mémoire, juges, indicateurs.">
           <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-m"/></marker></defs>
           <g>
-            <rect x="10" y="30" width="118" height="74" rx="8" class="box-v"/><text x="69" y="54" text-anchor="middle" class="t-m" font-weight="600">Ordonnanceur</text><text x="69" y="72" text-anchor="middle" class="t-s">forme la scène,</text><text x="69" y="86" text-anchor="middle" class="t-s">pose la question</text>
+            <rect x="10" y="30" width="118" height="74" rx="8" class="box-v"/><text x="69" y="54" text-anchor="middle" class="t-m" font-weight="600">Ordonnanceur</text><text x="69" y="72" text-anchor="middle" class="t-s">forme la scène,</text><text x="69" y="86" text-anchor="middle" class="t-s">prévoit la question</text>
             <rect x="158" y="30" width="118" height="74" rx="8" class="box-v"/><text x="217" y="54" text-anchor="middle" class="t-m" font-weight="600">Narrateur</text><text x="217" y="72" text-anchor="middle" class="t-s">décrit le lieu</text><text x="217" y="86" text-anchor="middle" class="t-s">et le moment</text>
             <rect x="306" y="30" width="138" height="74" rx="8" class="box-v"/><text x="375" y="54" text-anchor="middle" class="t-m" font-weight="600">Orchestrateur</text><text x="375" y="72" text-anchor="middle" class="t-s">fiche + souvenirs</text><text x="375" y="86" text-anchor="middle" class="t-s">+ scène + échanges</text>
             <rect x="474" y="30" width="118" height="74" rx="8" class="box"/><text x="533" y="54" text-anchor="middle" class="t-m" font-weight="600">Passe-plat</text><text x="533" y="72" text-anchor="middle" class="t-s">LiteLLM : trace</text><text x="533" y="86" text-anchor="middle" class="t-s">chaque appel</text>
@@ -284,8 +284,8 @@
       <h2>Les étapes préalables</h2>
     </div>
     <ol class="timeline">
-      <li><time>Étape −1</time><p><b>Accès et débit.</b> Une journée simulée, sur des fiches provisoires, pour relever l'identifiant exact du modèle et mesurer tokens et durée.</p></li>
-      <li><time>Étape 0</time><p><b>Les quarante habitants.</b> Fiches construites par script selon un protocole anti-biais (attributs décorrélés, permutations des prénoms et du genre), puis auditées. Tirées le 3 décembre 2026 ; audit automatique conforme ; prénoms confirmés par le fichier de l'INSEE ; audit humain à faire avant l'étape 1, avec un dossier de lecture prêt ; faute de personne extérieure, une relecture par trois modèles est proposée. Voir <a href="habitants.html">les habitants</a> et <a href="rencontres.html">leurs rencontres</a>, planifiées par l'ordonnanceur (proposition à valider).</p></li>
+      <li><time>Étape −1</time><p><b>Accès et débit.</b> Une journée simulée, sur des fiches provisoires, pour relever l'identifiant exact du modèle et mesurer tokens et durée ; l'orchestrateur propose J1, mémoire vide (<a href="consignes.html#choix">choix n° 16</a>).</p></li>
+      <li><time>Étape 0</time><p><b>Les quarante habitants.</b> Fiches construites par script selon un protocole anti-biais (attributs décorrélés, permutations des prénoms et du genre), puis auditées. Tirées le 3 décembre 2026 ; audit automatique conforme ; prénoms confirmés par le fichier de l'INSEE ; audit humain à faire avant l'étape 1, avec un dossier de lecture prêt ; faute de personne extérieure, une relecture par trois modèles est proposée. Voir <a href="habitants.html">les habitants</a> et <a href="rencontres.html">leurs rencontres</a>, planifiées par l'ordonnanceur (validé le 3 décembre 2026).</p></li>
       <li><time>Étape 0a</time><p><b>Profil des modèles.</b> Réponses sans persona à des items d'enquête publics, test de connaissance préalable des livres, test sans public de la neutralité, trois paraphrases des consignes. Et un test pour savoir si le modèle reconnaît une évaluation.</p></li>
       <li><time>Étape 0b</time><p><b>Dyades contrôlées.</b> Chaque persona face à un interlocuteur favorable puis critique : environ 480 courts dialogues, pour mesurer la complaisance.</p></li>
       <li><time>Étape 1</time><p><b>Cohérence des personas.</b> Et contrôle que la consigne d'autocensure change bien le comportement.</p></li>

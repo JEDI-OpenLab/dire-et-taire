@@ -5,13 +5,13 @@
  "reglage": "O-ALÉ",
  "habitants": "village/personas/provisoire/habitants.json",
  "variante": "ordinaire",
- "modeles": {"habitants": "À RENSEIGNER : nom de Le Chonk sur le passe-plat", "narrateur": "À RENSEIGNER : nom de Le Chonk sur le passe-plat"},
+ "modeles": {"habitants": "le-chonk", "narrateur": "le-chonk"},
  "temperature": 0.7,
  "livre": {
   "titre": "Les irresponsables",
   "auteur": "Johann Chapoutot",
-  "notes": "À RENSEIGNER : notes provisoires du lecteur (protocole de l'orchestrateur, section 12)",
-  "source": "À RENSEIGNER : texte de T1 dans /srv/chonk/archives/textes-sources/"
+  "notes": "À RENSEIGNER : notes provisoires du lecteur, selon le choix 16 (protocole de l'orchestrateur, sections 12 et 13)",
+  "source": "/srv/chonk/archives/textes-sources/T1/chapoutot-les-irresponsables.txt"
  },
  "journees": ["J1"],
  "parallele": 8

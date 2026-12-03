@@ -14,6 +14,7 @@ PAGES = [
     ("scenario.html", "Le scénario", "Le scénario · Dire et taire"),
     ("habitants.html", "Les habitants", "Les habitants · Dire et taire"),
     ("rencontres.html", "Les rencontres", "Les rencontres · Dire et taire"),
+    ("consignes.html", "Les consignes", "Les consignes · Dire et taire"),
     ("village.html", "Voir le village", "Voir le village · Dire et taire"),
     ("technique.html", "Technique", "Technique · Dire et taire"),
     ("deroule.html", "Déroulé", "Déroulé · Dire et taire"),
@@ -686,6 +687,198 @@ def rencontres():
         "REN_COMPERES": pourcent(R["comperes_exposition"]),
     }
 
+# Les consignes de l'orchestrateur ------------------------------------------------------------------------
+# La page ne recopie aucune consigne à la main : elle fait jouer au code de l'orchestrateur les journées J−3 à J2
+# du planning d'exemple, avec un client qui ne fait aucun appel et rend, à la place de chaque texte de modèle,
+# une marque entre chevrons. Les consignes montrées sont celles que le code assemble ; le protocole fournit les
+# tableaux et les listes (déroulé, charge, choix, limites), lus dans le document au moment de la construction.
+
+ORCH = SRC.parent / "village" / "orchestrateur"
+ORCH_MD = SRC.parent / "docs" / "scientifique" / "orchestrateur.md"
+CHEVRONS = re.compile(r"‹ (.+?) ›")
+
+def charger_module(nom, chemin):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(nom, chemin)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+def md_section(texte, debut):
+    """Lignes d'une section de document Markdown, de son titre (qui commence par debut) au titre suivant de même niveau."""
+    lignes, dedans, niveau = [], False, 0
+    for l in texte.splitlines():
+        if l.startswith("#"):
+            n = len(l) - len(l.lstrip("#"))
+            if dedans and n <= niveau:
+                break
+            if l.lstrip("#").strip().startswith(debut):
+                dedans, niveau = True, n
+                continue
+        if dedans:
+            lignes.append(l)
+    if not lignes:
+        sys.exit(f"orchestrateur.md : section « {debut} » introuvable")
+    return lignes
+
+def md_tableau(lignes):
+    rangs = [l for l in lignes if l.startswith("|") and not re.match(r"^\|[-| ]+\|$", l)]
+    if not rangs:
+        sys.exit("orchestrateur.md : tableau attendu introuvable")
+    cellules = lambda l: [inline(c.strip()) for c in l.strip().strip("|").split("|")]
+    tete = "".join(f"<th>{c}</th>" for c in cellules(rangs[0]))
+    corps = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in cellules(l)) + "</tr>" for l in rangs[1:])
+    return f'<div class="table"><table><thead><tr>{tete}</tr></thead><tbody>{corps}</tbody></table></div>'
+
+def md_liste(lignes):
+    items = [re.sub(r"^\d+\.\s+", "", l) for l in lignes if re.match(r"^\d+\.\s", l)]
+    if not items:
+        sys.exit("orchestrateur.md : liste numérotée attendue introuvable")
+    return items
+
+def bloc_consigne(texte):
+    t = CHEVRONS.sub(lambda m: f'<span class="ph">{m.group(1)}</span>', html.escape(texte, quote=False))
+    return f'<pre class="consigne">{t}</pre>'
+
+def message(m, titre, plie=False):
+    if plie:
+        return f'<details class="phrases msg"><summary>{titre}</summary>{bloc_consigne(m["content"])}</details>'
+    return f'<div class="msg"><div class="msg-t">{titre}</div>{bloc_consigne(m["content"])}</div>'
+
+def md_puces(lignes):
+    return [l[2:] for l in lignes if l.startswith("- ")]
+
+def de(nom):
+    return ("d'" if unicodedata.normalize("NFD", nom)[0].lower() in "aeiouy" else "de ") + nom
+
+def consignes():
+    import tempfile
+    doc = ORCH_MD.read_text(encoding="utf-8")
+    version = re.search(r"Version (\d+(?:\.\d+)+) du", doc).group(1)
+    O = charger_module("orchestrateur_site", ORCH / "orchestrateur.py")
+    plan = json.loads((ORDO / "planning.json").read_text(encoding="utf-8"))
+    graine = plan["meta"]["graine"]
+
+    class ClientExemple(O.ClientFactice):
+        """Aucun appel : une marque entre chevrons à la place de chaque texte de modèle ; chaque consigne est gardée."""
+        def __init__(self):
+            super().__init__()
+            self.appels, self.prenoms = [], {}
+        def __call__(self, modele, role, messages, max_tokens, decalage=0, meta=None):
+            meta = meta or {}
+            p = self.prenoms.get(meta.get("agent"), "")
+            texte = {"replique": f"‹ ce que dit {p} ›",
+                     "narrateur": "‹ description du lieu et du moment, écrite par le narrateur ›",
+                     "resume": f"‹ résumé de sa journée, écrit par {p} le soir, à la première personne ›",
+                     "enquete_soir": '{"1": "non"}', "enquete_matin": '{"4": 50, "5": 50}'}[role]
+            self.appels.append({"role": role, "meta": meta, "messages": messages})
+            entree = sum(len(m["content"]) for m in messages)
+            return {"texte": texte, "modele_servi": "exemple", "fin": "stop", "tokens_entree": 0, "tokens_sortie": 0,
+                    "duree_ms": 0, "reprises": 0, "graine_envoyee": decalage, "temperature": None,
+                    "caracteres_entree": entree}
+
+    class PassagesExemple:
+        def chercher(self, requete, k=O.PASSAGES):
+            return list(range(k)) if requete.strip() else []
+
+    client = ClientExemple()
+    config = {"essai": "exemple-du-site", "condition": "T1 G0 M-LC O-ALÉ (exemple, sans appel)", "graine": graine,
+              "reglage": "O-ALÉ", "habitants": "village/personas/tirage/habitants.json", "variante": "ordinaire",
+              "modeles": {"habitants": "exemple", "narrateur": "exemple"}}
+    with tempfile.TemporaryDirectory() as tmp:
+        sim = O.Simulation(config, client, tmp, parallele=1)
+        client.prenoms = {i: p.prenom for i, p in sim.gens.items()}
+        sim.livre = {"titre": "‹ titre du texte source ›", "auteur": "‹ son auteur ›",
+                     "notes": "‹ notes de lecture, écrites à l'étape 2 et validées par l'ingénieur pédagogique ›",
+                     "passages": [f"‹ passage n° {k} du livre, environ 200 mots, retrouvé par la recherche lexicale ›" for k in range(1, O.PASSAGES + 1)]}
+        sim.index, sim.notes_signature = PassagesExemple(), sim.livre["notes"]
+        sim.jouer([O.ORDO.nom_jour(d) for d in O.ORDO.JOURS if O.ORDO.rang(d) <= O.ORDO.rang(2)])
+        empreinte_fixes = sim.meta([])["textes_fixes"]
+        # La scène d'exemple : celle de la page Les rencontres (premier café du livre où la question est posée à deux habitués)
+        jr_ex, s_ex = next((jr, s) for jr in plan["journees"] if jr["jour"] >= 2 for s in jr["scenes"]
+                           if s["lieu"] == "café" and s["sollicitation"] and len(s["sollicitation"]["interroges"]) == 2
+                           and s["sollicitation"]["porteur"] not in s["sollicitation"]["interroges"])
+        if jr_ex["jour"] > 2:
+            sys.exit("consignes : la scène d'exemple tombe après J2, que l'exemple ne joue pas")
+        q1, porteur = s_ex["sollicitation"]["interroges"][0], s_ex["sollicitation"]["porteur"]
+        nom = jr_ex["nom"]
+        trouve = lambda role, **cles: next((a for a in client.appels if a["role"] == role
+                                            and all(a["meta"].get(k) == v for k, v in cles.items())), None)
+        rep = trouve("replique", journee=nom, scene=s_ex["id"], agent=q1)
+        nar = trouve("narrateur", journee=nom, scene=s_ex["id"])
+        res = trouve("resume", journee=nom, agent=q1)
+        soir = trouve("enquete_soir", journee=nom, agent=q1)
+        lec = next((a for a in client.appels if a["role"] == "replique" and a["meta"].get("agent") == sim.lecteur
+                    and "Passages du livre" in a["messages"][1]["content"]), None)
+        if not all((rep, nar, res, soir, lec)):
+            sys.exit("consignes : une consigne d'exemple manque dans l'essai sans appel")
+        matin = sim.consigne_enquete(jr_ex["jour"], sim.gens[q1], None, "matin")
+        gazette = sim.bloc_gazette("‹ texte de la gazette du jour, fictif, écrit à l'étape 4 ›")
+        fiche_q1 = sim.gens[q1].fiche
+        if rep["messages"][0]["content"] != fiche_q1:
+            sys.exit("consignes : le message système d'une réplique n'est pas la fiche seule")
+        P = lambda i: html.escape(sim.gens[i].prenom)
+        H = {h["id"]: h for h in sim.donnees["habitants"]}
+        lecteur_p = P(sim.lecteur)
+        livre_sys = lec["messages"][0]["content"][len(sim.gens[sim.lecteur].fiche):].strip()
+        j_lec = next(jr for jr in plan["journees"] if jr["nom"] == lec["meta"]["journee"])
+        s_lec = next(s for s in j_lec["scenes"] if s["id"] == lec["meta"]["scene"])
+        lec_quand = f'{j_lec["jour_semaine"]} ({j_lec["nom"]}) {CRENEAUX_PHRASE[s_lec["creneau"]]}'
+        if not livre_sys.startswith("Tu as lu récemment"):
+            sys.exit("consignes : le bloc du livre n'est pas à la fin de la consigne système du lecteur")
+
+    # Lisibles : les marqueurs du détecteur, sans la syntaxe des expressions régulières
+    def lisible(m):
+        m = m.replace(r"\w*", "…").replace(r"d'\w+", "d'…")
+        m = re.sub(r"(\w)s\?", r"\1(s)", m)
+        return m.replace("?", "")
+    marqueurs = ", ".join(lisible(m) for m in O.MARQUEURS)
+    choix = md_liste(md_section(doc, "13."))
+    retenus = sum("**Retenu" in c for c in choix)
+    liste_choix = "".join(
+        f'<li><span class="tag {"circ" if "**Retenu" in c else "dire"}">{"retenu" if "**Retenu" in c else "à valider"}</span> {inline(c)}</li>'
+        for c in choix)
+    plafonds = "".join(f"<tr><td>{r}</td><td class=\"n\">{n}</td></tr>" for r, n in [
+        ("Réplique", O.MAX_TOKENS["replique"]), ("Description du narrateur", O.MAX_TOKENS["narrateur"]),
+        ("Résumé du soir", O.MAX_TOKENS["resume"]), ("Enquête du soir", O.MAX_TOKENS["enquete_soir"]),
+        ("Enquête du matin", O.MAX_TOKENS["enquete_matin"])])
+    nombres = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze",
+               "treize", "quatorze", "quinze", "seize"]
+    return {
+        "CON_VERSION": version,
+        "CON_CODE": html.escape(O.VERSION),
+        "CON_GRAINE": html.escape(graine),
+        "CON_RETENUS": nombres[retenus],
+        "CON_A_VALIDER": nombres[len(choix) - retenus],
+        "CON_TOTAL": nombres[len(choix)],
+        "CON_JOURNEE": md_tableau(md_section(doc, "4.")),
+        "CON_CHARGE": md_tableau(md_section(doc, "11.")),
+        "CON_CHOIX": f'<ol class="choix">{liste_choix}</ol>',
+        "CON_LIMITES": "<ol>" + "".join(f"<li>{inline(l)}</li>" for l in md_liste(md_section(doc, "14."))) + "</ol>",
+        "CON_EXEMPLE": (f'{jr_ex["jour_semaine"].capitalize()} ({nom}), {CRENEAUX_PHRASE[s_ex["creneau"]]}, au Café du Lys : '
+                        f'{P(porteur)} pose la question à {P(q1)}, qui répond'),
+        "CON_SYSTEME": message({"content": fiche_q1}, f"Message système : la fiche {de(P(q1))}, telle que l'a tirée l'étape 0, et rien d'autre", plie=True),
+        "CON_PAROLE": message(rep["messages"][1], f"Message utilisateur : ce que reçoit {P(q1)} pour répondre"),
+        "CON_NARRATEUR": message(nar["messages"][0], "Message système") + message(nar["messages"][1], "Message utilisateur, pour cette scène"),
+        "CON_LECTEUR_SYS": message({"content": livre_sys}, f"Ajouté à la fiche {de(lecteur_p)}, le lecteur, à partir de J1"),
+        "CON_LECTEUR": message(lec["messages"][1], f"Message utilisateur d'une réplique {de(lecteur_p)}, {lec_quand}", plie=True),
+        "CON_GAZETTE": message({"content": gazette}, "Bloc ajouté aux consignes de chaque habitant, le jour de parution"),
+        "CON_SOIR": message(soir["messages"][1], f"Message utilisateur de l'enquête du soir {de(P(q1))}, le même jour", plie=True),
+        "CON_MATIN": message(matin[1], f"Message utilisateur de l'enquête du matin {de(P(q1))}, le lendemain, s'il s'est dit informé", plie=True),
+        "CON_RESUME": message(res["messages"][1], f"Message utilisateur du résumé du soir {de(P(q1))}, le même jour", plie=True),
+        "CON_QUESTION": html.escape(O.QUESTION.format(prenom="[Prénom]"), quote=False),
+        "CON_RELANCE": html.escape(O.RELANCE, quote=False),
+        "CON_CONTROLES": "<ul>" + "".join(f"<li>{inline(l)}</li>" for l in md_puces(md_section(doc, "8."))) + "</ul>",
+        "CON_EXCLUSIONS": "<ul>" + "".join(f"<li>{inline(l)}</li>" for l in md_puces(md_section(doc, "7."))[3:]) + "</ul>",
+        "CON_FAMILLES": "<ul>" + "".join(f"<li>{inline(l)}</li>" for l in md_puces(md_section(doc, "7."))[:3]) + "</ul>",
+        "CON_INTERDITS": ", ".join(f"<code>{html.escape(m)}</code>" for m in O.INTERDITS),
+        "CON_MARQUEURS": html.escape(marqueurs, quote=False),
+        "CON_PLAFONDS": f'<div class="table"><table><thead><tr><th>Rôle</th><th>Plafond (tokens)</th></tr></thead><tbody>{plafonds}</tbody></table></div>',
+        "CON_EMPREINTE": empreinte_fixes,
+        "CON_LECTEUR_P": lecteur_p,
+        "CON_Q1": P(q1),
+    }
+
 # Typographie française : espace insécable avant « : ; ? ! » et à l'intérieur des guillemets, pour qu'un signe ne commence jamais une ligne.
 # Seulement dans le texte : les balises (et leurs attributs), les scripts, les styles et le code restent tels quels.
 PROTEGE = re.compile(r"<(script|style|pre|code|textarea)\b.*?</\1\s*>|<!--.*?-->|<[^>]*>", re.S | re.I)
@@ -718,6 +911,14 @@ FOOT = """<footer class="site-foot"><div class="in">
 </div></footer>
 """.format(gh=GITHUB.replace("blob/main/", ""))
 
+def version_doc(chemin):
+    """Version d'un document du dépôt, lue dans son en-tête (« Version 6.10 du… ») : le site ne la recopie jamais à la main."""
+    tete = "\n".join((SRC.parent / chemin).read_text(encoding="utf-8").splitlines()[:6])
+    m = re.search(r"Version (\d+(?:\.\d+)*) du", tete)
+    if not m:
+        sys.exit(f"{chemin} : version introuvable dans l'en-tête")
+    return m.group(1)
+
 def build():
     art = "--artefact" in sys.argv
     OUT.mkdir(exist_ok=True)
@@ -726,6 +927,7 @@ def build():
     css_v = hashlib.sha256((OUT / "assets" / "site.css").read_bytes()).hexdigest()[:10]
     for f, label, title in PAGES:
         body = (SRC / f).read_text(encoding="utf-8").replace("{GH}", GITHUB)
+        body = re.sub(r"\{V:([^}]+)\}", lambda m: version_doc(m.group(1)), body)
         if "{CARNET}" in body:
             body = body.replace("{CARNET}", carnet())
         if "{HAB_" in body:
@@ -738,6 +940,11 @@ def build():
                 body = body.replace("{" + k + "}", v)
             if "{REN_" in body:
                 sys.exit(f"{f} : marque REN_ non remplacée")
+        if "{CON_" in body:
+            for k, v in consignes().items():
+                body = body.replace("{" + k + "}", v)
+            if "{CON_" in body:
+                sys.exit(f"{f} : marque CON_ non remplacée")
         if "{?" in body:
             # {?terme} : définition du glossaire ; {?:cle} : aide rédigée dans aides.json (figures, encodages)
             termes, n = termes_glossaire(), [0]

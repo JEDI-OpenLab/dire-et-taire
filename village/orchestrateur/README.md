@@ -1,14 +1,15 @@
 # L'orchestrateur (proposition, version 0.1)
 
-Le programme qui fait vivre le planning de l'ordonnanceur : narrateur, répliques, question et relance, enquêtes du matin et du soir, résumé de la journée, pare-feu de la connaissance, traces. Protocole : « ../../docs/scientifique/orchestrateur.md » (version 0.2 : choix 1, sans Concordia, et 5, la mémoire, retenus par le chercheur ; quatorze autres à valider). Bibliothèque standard de Python seulement, sans Concordia.
+Le programme qui fait vivre le planning de l'ordonnanceur : narrateur, répliques, question et relance, enquêtes du matin et du soir, résumé de la journée, pare-feu de la connaissance, traces. Protocole : « ../../docs/scientifique/orchestrateur.md » (version 0.3 : choix 1, sans Concordia, et 5, la mémoire, retenus par le chercheur ; quatorze autres à valider). Bibliothèque standard de Python seulement, sans Concordia.
 
 Aucun appel à un modèle n'a encore été fait : le code est vérifié avec un client factice, déterministe, qui ne dépend que de la consigne reçue.
 
 | Fichier | Contenu |
 |---|---|
 | `orchestrateur.py` | Le programme : textes fixes des consignes, détecteur de lectures, recherche des passages du lecteur, clients de modèle (passe-plat et factice), contrôle du pare-feu, déroulé des journées, traces, essai à blanc |
-| `test_orchestrateur.py` | Vingt-trois tests, avec le client factice |
-| `exemple/config-etape-moins-1.json` | Configuration de l'étape −1 (une journée, fiches provisoires, T1, G0, M-LC), dont les champs « À RENSEIGNER » sont à remplir sur la station |
+| `test_orchestrateur.py` | Vingt-cinq tests, avec le client factice ; l'un rejoue deux journées sous deux graines de hachage de Python et vérifie que les traces sont les mêmes |
+| `revue-des-choix.md` | Feuille de décision du chercheur pour les quatorze choix à valider : autres possibles, ce que chacun engage, recommandation, case à cocher |
+| `exemple/config-etape-moins-1.json` | Configuration de l'étape −1 (une journée, fiches provisoires, T1, G0, M-LC), avec le modèle `le-chonk` du passe-plat et le texte de T1 archivé sur la station ; seules les notes provisoires du lecteur restent « À RENSEIGNER », selon le choix 16. Le programme refuse de partir tant qu'un champ porte cette mention |
 
 ## Essais sans appel
 

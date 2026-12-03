@@ -137,5 +137,13 @@
       "<b>Du centre vers l'extérieur</b> : le modèle, puis ce qui l'entoure. Chaque couche a sa couleur pour être distinguée de la suivante ; la couleur n'a pas d'autre sens ici.",
       "<b>Deux couches de code du projet</b> : au centre, l'orchestrateur, qui assemble les consignes et tient la mémoire ; autour, le reste du harnais du scénario. Aucune bibliothèque d'agents (Concordia a été écarté le 3 décembre 2026)."
     ]
+  },
+  "consigne": {
+    "titre": "Lire une consigne",
+    "texte": [
+      "<b>Un cadre</b> : un message tel que le modèle le reçoit, avec ses sauts de ligne. <b>Texte droit</b> : ce que le code écrit lui-même, les textes fixes et ce qu'il tire de la fiche, du planning et de la mémoire. <b>Italique sur fond teinté</b> : la place d'un texte qu'un modèle écrira (réplique, description, résumé) ; sur la page, l'exemple est joué sans appel, si bien que ces places restent vides.",
+      "<b>Pourquoi un exemple joué par le code</b> : une consigne recopiée à la main pourrait diverger de celle du programme. Ici, la page fait jouer au code les journées J−3 à J2 du planning d'exemple et affiche les consignes qu'il assemble ; la construction s'arrête si le message système d'une réplique n'est pas la fiche seule.",
+      "<b>Plié, déplié</b> : les messages longs sont pliés ; un clic les ouvre."
+    ]
   }
 }
