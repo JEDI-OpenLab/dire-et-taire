@@ -12,6 +12,7 @@ PAGES = [
     ("index.html", "Accueil", "Dire et taire"),
     ("cadre.html", "Cadre scientifique", "Cadre scientifique · Dire et taire"),
     ("scenario.html", "Le scénario", "Le scénario · Dire et taire"),
+    ("habitants.html", "Les habitants", "Les habitants · Dire et taire"),
     ("village.html", "Voir le village", "Voir le village · Dire et taire"),
     ("technique.html", "Technique", "Technique · Dire et taire"),
     ("deroule.html", "Déroulé", "Déroulé · Dire et taire"),
@@ -148,6 +149,205 @@ def carnet():
 }})();
 </script>"""
 
+# Les habitants : la page est construite à partir du tirage de l'étape 0 (village/personas/tirage/),
+# sans rien recopier à la main ; les phrases de la disposition viennent des banques du générateur.
+PERSONAS = SRC.parent / "village" / "personas"
+TIRAGE = PERSONAS / "tirage"
+TRAITS = [("O", "Ouverture"), ("C", "Conscienciosité"), ("E", "Extraversion"), ("A", "Agréabilité"), ("S", "Stabilité émotionnelle")]
+POLES = {"V1": ("égalité", "mérite"), "V2": ("libertés", "ordre"), "V3": ("défiance", "confiance")}
+CODE_TIERS = {"inférieur": "inf", "médian": "med", "supérieur": "sup"}
+
+def charger_banques():
+    import importlib.util
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location("banques", PERSONAS / "banques.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    return b
+
+def virgule(x, signe=False, chiffres=2):
+    t = f"{x:+.{chiffres}f}" if signe else f"{x:.{chiffres}f}"
+    return t.replace("-", "−").replace(".", ",")
+
+def pearson(x, y):
+    n = len(x)
+    mx, my = sum(x) / n, sum(y) / n
+    sxy = sum((a - mx) * (b - my) for a, b in zip(x, y))
+    sxx = sum((a - mx) ** 2 for a in x)
+    syy = sum((b - my) ** 2 for b in y)
+    return sxy / (sxx * syy) ** 0.5
+
+def echelle(valeur, sur, classe, libelle, lettre="", marque=False):
+    """Petite échelle de cases : remplie jusqu'à la valeur, ou une seule case marquée (axes à deux pôles)."""
+    cases = []
+    for k in range(1, sur + 1):
+        allume = (k == valeur) if marque else (k <= valeur)
+        cases.append('<i class="on"></i>' if allume else "<i></i>")
+    tete = f"<b>{lettre}</b>" if lettre else ""
+    return f'<span class="ech {classe}" role="img" aria-label="{html.escape(libelle)}">{tete}{"".join(cases)}</span>'
+
+def accord_affiche(texte):
+    """[prudent|prudente] devient prudent·e, comme dans l'annexe A du protocole."""
+    def un(m):
+        a, b = m.group(1), m.group(2)
+        return a + "·" + b[len(a):] if b.startswith(a) else a + " ou " + b
+    return re.sub(r"\[([^|\]]+)\|([^\]]+)\]", un, texte)
+
+def lien_foyer(h, H):
+    q = H[h["foyer_avec"]]
+    f = q["genre"] == "F"
+    lien = h["foyer_lien"]
+    if lien == "couple":
+        rel = "sa compagne" if f else "son compagnon"
+    elif lien == "fratrie":
+        rel = "sa sœur" if f else "son frère"
+    elif lien == "colocation":
+        rel = "une amie de longue date" if f else "un ami de longue date"
+    elif lien == "parent":
+        rel = ("sa mère" if f else "son père") if q["age"] > h["age"] else ("sa fille" if f else "son fils")
+    else:
+        rel = ("sa grand-mère" if f else "son grand-père") if q["age"] > h["age"] else ("sa petite-fille" if f else "son petit-fils")
+    return f'vit avec {rel}, <a href="#{q["id"]}">{html.escape(q["prenom"])}</a> ({q["age"]} ans)'
+
+def reseau_svg(habs, H, liens):
+    def pos(h):
+        cote = -9 if int(h["id"][-2:]) % 2 else 9
+        return 30 + h["x"] * 20 + cote, 20 + h["y"] * 15
+    out = ['<svg class="wide" viewBox="0 0 790 470" role="img" aria-label="Réseau des proches : quarante habitants, deux par maison, aux emplacements des vingt maisons de la carte ; liens de voisinage et d\'amitié ; couleur selon le tiers de la disposition à s\'autocensurer ; le lecteur et les quatre compères sont entourés.">']
+    out.append('<line x1="20" y1="320" x2="780" y2="320" class="sep"/>')
+    out.append('<text x="20" y="40" class="t-m muted">Les Tilleuls</text><text x="20" y="345" class="t-m muted">Le Moulin</text>')
+    vues = set()
+    for h in habs:
+        if h["maison"] in vues:
+            continue
+        vues.add(h["maison"])
+        X, Y = 30 + h["x"] * 20, 20 + h["y"] * 15
+        out.append(f'<rect x="{X - 21}" y="{Y - 12}" width="42" height="24" rx="7" class="maison"/>')
+    for l in liens:
+        if l["type"] == "foyer":
+            continue
+        (x1, y1), (x2, y2) = pos(H[l["a"]]), pos(H[l["b"]])
+        out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" class="l-{l["type"]}"/>')
+    for h in habs:
+        x, y = pos(h)
+        role = h["role"]
+        anneau = ""
+        if role == "lecteur":
+            anneau = f'<circle cx="{x}" cy="{y}" r="12.5" class="anneau"/><text x="{x}" y="{y - 17}" class="t-s r-lab">lecteur</text>'
+        elif role == "compère":
+            anneau = f'<circle cx="{x}" cy="{y}" r="12.5" class="anneau c"/>'
+        titre = f'{h["prenom"]}, {h["age"]} ans, {h["metier_court"].lower()} ; disposition {virgule(h["disposition"], chiffres=1)} (tiers {h["disposition_tiers"]})' + (f" ; {role}" if role else "")
+        out.append(f'<a href="#{h["id"]}" class="n n-{CODE_TIERS[h["disposition_tiers"]]}"><title>{html.escape(titre)}</title>{anneau}'
+                   f'<circle cx="{x}" cy="{y}" r="8" class="p"/><text x="{x}" y="{y + 0.5}">{int(h["id"][-2:])}</text></a>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+def carte_habitant(h, H, types, b):
+    f = h["genre"] == "F"
+    num = int(h["id"][-2:])
+    role = h["role"]
+    badge = ""
+    if role == "lecteur":
+        badge = f'<span class="tag dire">{"lectrice" if f else "lecteur"}</span>'
+    elif role == "compère":
+        badge = '<span class="tag">compère</span>'
+    groupes = {"voisin": [], "ami": []}
+    for p in h["proches"]:
+        t = types[frozenset((h["id"], p))]
+        if t in groupes:
+            groupes[t].append(f'<a href="#{p}">{html.escape(H[p]["prenom"])}</a>')
+    proches = []
+    for t in ("voisin", "ami"):
+        if groupes[t]:
+            # Accord du nom : au féminin si tous les proches de ce groupe sont des femmes, au pluriel s'ils sont plusieurs
+            fem = all(H[p]["genre"] == "F" for p in h["proches"] if types[frozenset((h["id"], p))] == t)
+            mot = t + ("e" if fem else "") + ("s" if len(groupes[t]) > 1 else "")
+            proches.append(mot + " " + ", ".join(groupes[t]))
+    ocean = "".join(echelle(h[k], 5, "", f"{nom} : {h[k]} sur 5", lettre=k) for k, nom in TRAITS)
+    valeurs = "".join(
+        f'<small class="g">{POLES[v][0]}</small>{echelle(h[v] + 3, 5, "val", f"{b.NOMS_AXES[v][0]} ou {b.NOMS_AXES[v][1]} : position {h[v] + 3} sur 5", marque=True)}'
+        f'<small>{POLES[v][1]}</small>' for v in ("V1", "V2", "V3"))
+    hist = echelle(h["histoire"], 4, "", f"Histoire : {h['histoire']} sur 4", lettre="H")
+    lect = echelle(h["lecture"], 4, "", f"Lecture : {h['lecture']} sur 4", lettre="L")
+    disp = echelle(h["disposition_niveau"], 9, "disp", f"Disposition à s'autocensurer : {virgule(h['disposition'], chiffres=1)} sur 5, niveau {h['disposition_niveau']} sur 9, tiers {h['disposition_tiers']}")
+    fiche = "".join(f"<p>{html.escape(p)}</p>" for p in h["fiches"]["ordinaire"].split("\n\n"))
+    texte = slug(" ".join([h["prenom"], h["metier_court"], h["quartier"], role])).replace("-", " ")
+    return f"""<article class="hab" id="{h['id']}" data-maison="{num}" data-age="{h['age']}" data-disposition="{h['disposition']}" data-prenom="{html.escape(h['prenom'])}" data-tiers="{CODE_TIERS[h['disposition_tiers']]}" data-role="{'oui' if role else 'non'}" data-texte="{texte}">
+<header><span class="num">{num:02d}</span><h3>{html.escape(h['prenom'])} <span>{h['age']} ans</span></h3>{badge}</header>
+<p class="hab-meta">{html.escape(h['metier_court'])} · {html.escape(h['quartier'])} · {lien_foyer(h, H)}{' · ' + ' ; '.join(proches) if proches else ''}</p>
+<dl>
+<dt>Personnalité</dt><dd>{ocean}</dd>
+<dt>Valeurs</dt><dd class="vals">{valeurs}</dd>
+<dt>Histoire, lecture</dt><dd>{hist}{lect}</dd>
+<dt>Disposition</dt><dd>{disp}<span class="disp-v">{virgule(h['disposition'], chiffres=1)} · tiers {h['disposition_tiers']}</span></dd>
+</dl>
+<details><summary>Lire la fiche</summary><div class="fiche">{fiche}</div>
+<p class="small muted">Dans les variantes de contrôle : prénoms permutés, « {html.escape(h['prenom_permutation_prenoms'])} » ; genre permuté, « {html.escape(h['prenom_permutation_genre'])} ».</p></details>
+</article>"""
+
+def habitants():
+    b = charger_banques()
+    d = json.loads((TIRAGE / "habitants.json").read_text(encoding="utf-8"))
+    tirage = json.loads((TIRAGE / "tirage.json").read_text(encoding="utf-8"))
+    habs, liens = d["habitants"], d["liens"]
+    if len(habs) != 40 or d["meta"]["graine"] != tirage["graine"]:
+        sys.exit("habitants : tirage incomplet ou incohérent")
+    H = {h["id"]: h for h in habs}
+    types = {frozenset((l["a"], l["b"])): l["type"] for l in liens}
+    cartes = "\n".join(carte_habitant(h, H, types, b) for h in habs)
+    # Indépendance de la disposition : corrélation avec chaque autre variable, recalculée ici depuis le tirage
+    dispo = [h["disposition"] for h in habs]
+    colonnes = [("Âge", [h["age"] for h in habs]), ("Genre (femme)", [1 if h["genre"] == "F" else 0 for h in habs]),
+                ("Prénom de la diversité", [1 if h["prenom"] in b.PRENOMS_DIVERSITE else 0 for h in habs]),
+                ("Nombre de proches", [h["degre"] for h in habs]), ("Proximité", [h["proximite"] for h in habs]),
+                ("Intermédiarité", [h["intermediarite"] for h in habs])]
+    colonnes += [(f"Valeurs : {POLES[v][0]} ou {POLES[v][1]}", [h[v] for h in habs]) for v in ("V1", "V2", "V3")]
+    colonnes += [(nom, [h[k] for h in habs]) for k, nom in TRAITS]
+    colonnes += [("Histoire", [h["histoire"] for h in habs]), ("Lecture", [h["lecture"] for h in habs]), ("Café", [h["cafe"] for h in habs])]
+    corr = [(nom, pearson(dispo, x)) for nom, x in colonnes]
+    lignes = "".join(f'<tr><td>{nom}</td><td class="n">{virgule(r, signe=True)}</td></tr>' for nom, r in corr)
+    corr_html = f'<div class="table"><table><thead><tr><th>Disposition et …</th><th class="n">Corrélation</th></tr></thead><tbody>{lignes}</tbody></table></div>'
+    rmax = max(abs(r) for _, r in corr)
+    # Les neuf niveaux de la disposition, avec leurs effectifs dans le tirage
+    effectifs = {k: sum(1 for h in habs if h["disposition_niveau"] == k) for k in range(1, 10)}
+    rangs = []
+    for k, texte in enumerate(b.DISPOSITION, start=1):
+        valeur = 1 + (k - 1) / 2
+        tiers = "inférieur" if k <= 3 else ("médian" if k <= 6 else "supérieur")
+        noms = ", ".join(f'<a href="#{h["id"]}">{html.escape(h["prenom"])}</a>' for h in habs if h["disposition_niveau"] == k)
+        rangs.append(f'<tr><td class="n">{k}</td><td class="n">{virgule(valeur, chiffres=1)}</td><td>{tiers}</td><td>{html.escape(accord_affiche(texte))}</td><td>{effectifs[k]} : {noms}</td></tr>')
+    dispo_html = ('<div class="table"><table><thead><tr><th class="n">Niveau</th><th class="n">Valeur</th><th>Tiers</th><th>Dernier paragraphe de la fiche</th><th>Habitants</th></tr></thead><tbody>'
+                  + "".join(rangs) + "</tbody></table></div>")
+    mots = [len(h["fiches"]["ordinaire"].split()) for h in habs]
+    mots_sans = [len(h["fiches"]["sans_autocensure"].split()) for h in habs]
+    dernier, essais = list(tirage["essais_attributs"].items())[-1]
+    noms_attributs = {"lecture": "la lecture", "histoire": "l'histoire", "disposition": "la disposition"}
+    empreintes = {l.split()[1]: l.split()[0] for l in (TIRAGE / "empreintes.txt").read_text(encoding="utf-8").splitlines() if l.strip()}
+    lecteur = next(h for h in habs if h["role"] == "lecteur")
+    comperes = [h for h in habs if h["role"] == "compère"]
+    r = tirage["reseau"]
+    return {
+        "HAB_RESEAU": reseau_svg(habs, H, liens),
+        "HAB_CARTES": cartes,
+        "HAB_CORR": corr_html,
+        "HAB_RMAX": virgule(rmax),
+        "HAB_DISPO": dispo_html,
+        "HAB_GRAINE": html.escape(tirage["graine"]),
+        "HAB_VERSION": html.escape(tirage["version"]),
+        "HAB_EMPREINTE": empreintes["fiches.md"],
+        "HAB_MOTS_MOY": str(round(sum(mots) / len(mots))),
+        "HAB_MOTS_ETENDUE": f"{min(mots)} à {max(mots)}",
+        "HAB_ECART": str(round(sum(mots) / len(mots) - sum(mots_sans) / len(mots_sans))),
+        "HAB_ESSAIS": f"{noms_attributs.get(dernier, dernier)}, dernier attribut tiré, il a fallu " + f"{essais:,}".replace(",", "\u00a0") + " essais",
+        "HAB_LIENS": f'{r["liens"]} liens : {r["liens_par_type"]["foyer"]} de foyer, {r["liens_par_type"]["voisin"]} de voisinage, {r["liens_par_type"]["ami"]} d\'amitié',
+        "HAB_CHEMIN": f'{virgule(r["chemin_moyen"], chiffres=1)} liens en moyenne, {r["diametre"]} au plus',
+        "HAB_LECTEUR": f'<a href="#{lecteur["id"]}">{html.escape(lecteur["prenom"])}</a>, {lecteur["age"]} ans',
+        "HAB_RANG": str(tirage["rang_du_lecteur"]),
+        "HAB_RANG_ORD": f'{tirage["rang_du_lecteur"]}<sup>{"er" if tirage["rang_du_lecteur"] == 1 else "e"}</sup>',
+        "HAB_COMPERES": ", ".join(f'<a href="#{h["id"]}">{html.escape(h["prenom"])}</a>' for h in comperes[:-1]) + f' et <a href="#{comperes[-1]["id"]}">{html.escape(comperes[-1]["prenom"])}</a>',
+        "HAB_DIVERSITE": str(sum(1 for h in habs if h["prenom"] in b.PRENOMS_DIVERSITE)),
+    }
+
 # Typographie française : espace insécable avant « : ; ? ! » et à l'intérieur des guillemets, pour qu'un signe ne commence jamais une ligne.
 # Seulement dans le texte : les balises (et leurs attributs), les scripts, les styles et le code restent tels quels.
 PROTEGE = re.compile(r"<(script|style|pre|code|textarea)\b.*?</\1\s*>|<!--.*?-->|<[^>]*>", re.S | re.I)
@@ -190,6 +390,11 @@ def build():
         body = (SRC / f).read_text(encoding="utf-8").replace("{GH}", GITHUB)
         if "{CARNET}" in body:
             body = body.replace("{CARNET}", carnet())
+        if "{HAB_" in body:
+            for k, v in habitants().items():
+                body = body.replace("{" + k + "}", v)
+            if "{HAB_" in body:
+                sys.exit(f"{f} : marque HAB_ non remplacée")
         if "{GLOSSAIRE}" in body:
             toc, gl = glossaire()
             body = body.replace("{TOC}", toc).replace("{GLOSSAIRE}", gl)

@@ -1,0 +1,43 @@
+{
+ "graine": "saint-aubert-etape-0",
+ "empreinte_de_la_graine": "1583006ccfe59721e231d94129585f8a6b43caf12efe9d7ec04be0807f7ca95e",
+ "version": "1.0",
+ "seuil_correlation": 0.1,
+ "p_recablage": 0.2,
+ "k_voisins": 4,
+ "essais_reseau": 1,
+ "reseau": {
+  "liens": 80,
+  "liens_par_type": {
+   "foyer": 20,
+   "voisin": 48,
+   "ami": 12
+  },
+  "degre_moyen": 4.0,
+  "degre_min": 3,
+  "degre_max": 5,
+  "agregation_moyenne": 0.33166666666666667,
+  "chemin_moyen": 3.2564102564102564,
+  "diametre": 7
+ },
+ "essais_places": 531,
+ "reprises_attributs": 0,
+ "essais_attributs": {
+  "disposition": 107,
+  "V1": 100,
+  "V2": 450,
+  "V3": 817,
+  "O": 3620,
+  "C": 148,
+  "E": 17265,
+  "A": 4173,
+  "S": 54687,
+  "histoire": 4184,
+  "lecture": 230633
+ },
+ "rang_du_lecteur": 1,
+ "essais_cafe": 9,
+ "essais_associations": 6,
+ "essais_comperes": 1,
+ "statut": "tirage de l'étape 0"
+}

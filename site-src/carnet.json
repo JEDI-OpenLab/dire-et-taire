@@ -1120,5 +1120,46 @@
    "docs/scientifique/personas-etape-0.md (version 1.0, graine et empreintes du code) ; village/personas/ (générateur, banques de phrases, audit, grille d'audit humain) ; village/personas/provisoire/ (fiches de l'étape −1 et leur audit)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-personas-tirage",
+  "date": "2026-12-03",
+  "ordre": 12,
+  "titre": "Les quarante habitants sont tirés, audités et publiés",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "décision",
+   "revue"
+  ],
+  "resume": "Le tirage de l'étape 0 a eu lieu, une seule fois, avec la graine déclarée. L'audit automatique est conforme et le tirage se rejoue à l'identique. Une première relecture relève huit points pour l'audit humain, dont deux appellent une décision du chercheur. Les habitants ont leur page sur le site.",
+  "sections": [
+   [
+    "Ce qui est fait",
+    "Juste après l'enregistrement du protocole et du code, le générateur a tiré les quarante habitants avec la graine « saint-aubert-etape-0 ». L'audit automatique est conforme sur ses huit sections : aucun mot du lexique interdit dans les 160 fiches, effectifs exacts, corrélations sous les seuils, réseau, lecteur et compères conformes, longueurs dans la cible, fiches fidèles au tableau, déterminisme. Rejoué dans un dossier séparé sous Python 3.9, 3.13 et 3.14, le tirage redonne les mêmes fichiers, octet pour octet. Aucune fiche n'a été retouchée."
+   ],
+   [
+    "Ce que montre le tirage",
+    "Vingt femmes et vingt hommes, huit par tranche d'âge. Sur les 131 paires soumises au seuil de 0,10, la plus forte corrélation vaut 0,10 ; la disposition à s'autocensurer n'est liée à aucune des dix-sept autres variables au-delà de 0,10. Le réseau compte 80 liens ; il faut en moyenne 3,3 liens pour aller d'un habitant à un autre. Le lecteur est Alain, 73 ans, instituteur retraité, au premier rang de la proximité parmi sept habitants admissibles ; les compères sont Clara, Gérard, Christophe et Évelyne. Les fiches comptent de 280 à 345 mots. L'indépendance a un prix : pour la lecture, dernier attribut tiré, 230 633 essais avant un tirage acceptable."
+   ],
+   [
+    "Ce que la relecture relève",
+    "Relues le jour même, les fiches appellent huit remarques, transmises à l'audit humain : deux phrases de suite en « Pour toi » dans trois fiches ; une fréquence de café sans effet pour la patronne du café ; des combinaisons de traits extrêmes, voulues par le plan ; des prénoms d'un même foyer tirés sans lien ; quatre couples sur huit de même genre, conséquence de l'indépendance entre genre et foyer ; des fiches plus longues aux niveaux de disposition élevés ; un lecteur instituteur et grand lecteur, par hasard ; des compères dont la disposition n'est pas contrôlée. Le tiers médian est un peu plus nombreux aux Tilleuls, le quartier n'étant pas un critère. Deux coquilles dans le texte du rapport d'audit, sans effet sur les contrôles, attendront la prochaine version du code pour ne pas changer l'empreinte figée."
+   ],
+   [
+    "Ce qui revient au chercheur",
+    "Christophe, compère, est au niveau le plus réservé : dans le bloc des compères, sa consigne de position contredira le dernier paragraphe de sa fiche. Il faudra dire, en écrivant cette consigne, laquelle l'emporte, ou donner aux compères la version sans autocensure dans ce bloc. Il reste aussi à décider où jouer les permutations des prénoms et du genre, que le plan d'expérience ne prévoit pas encore, et à faire l'audit humain, avec une personne extérieure."
+   ],
+   [
+    "Sur le site et dans les documents",
+    "Nouvelle page « Les habitants », construite à chaque assemblage du site depuis le tirage lui-même : le réseau des proches sur le plan du village, les quarante cartes avec leur fiche complète, les neuf niveaux de la disposition, les contrôles, les limites et les remarques. La fiche de documentation des personas décrit le tirage sur le modèle des Datasheets for Datasets. Le scénario passe en version 11.11, le glossaire en 3.13 (rerandomisation, petit monde, permutations), le préenregistrement en ébauche 0.9 avec l'empreinte des fiches ; la feuille de route et l'accueil sont mis à jour."
+   ]
+  ],
+  "preuves": [
+   "village/personas/tirage/ (fiches, tableau, réseau, journal du tirage, audit, empreintes) ; docs/scientifique/personas-fiche-de-documentation.md ; site/habitants.html ; docs/scientifique/scenario-dire-et-taire.md (11.11) ; docs/glossaire.md (3.13) ; docs/scientifique/preenregistrement-premier-temps.md (0.9)"
+  ],
+  "rectificatifs": []
  }
 ]

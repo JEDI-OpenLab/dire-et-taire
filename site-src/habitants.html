@@ -1,0 +1,190 @@
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Étape 0 · tirage du 3 décembre 2026 · version {HAB_VERSION}</div>
+      <h1>Les quarante habitants</h1>
+      <p class="lead">Chaque habitant de Saint-Aubert-sur-Lys reçoit une fiche, écrite à la deuxième personne, qui lui dit qui il est : son âge, son foyer, son métier, ses habitudes, son caractère, ses valeurs, son rapport à l'histoire et à la lecture, et sa disposition à donner ou à garder ses avis.</p>
+      <p>Aucune de ces fiches n'a été écrite par un modèle de langage, ni rédigée à la main une par une. Un script tire les attributs selon un protocole figé avant le tirage, puis assemble des phrases écrites à l'avance pour le projet. La fiche est l'une des six instances qui co-produisent chaque réplique (voir la <a href="cadre.html#co-agentivite">co-agentivité</a>) : elle doit faire varier ce que l'on veut étudier, et rien d'autre.</p>
+    </div>
+    <p class="note warn"><b>Où l'on en est.</b> Tirage définitif de l'étape 0, avec la graine <code>{HAB_GRAINE}</code>. L'audit automatique est conforme. Restent l'audit humain, par le chercheur et par une personne extérieure au projet, puis le contrôle de cohérence de l'étape 1. Une remarque ne corrige jamais une fiche à la main : elle corrige une phrase ou une règle pour toutes les fiches, la graine ne change pas, et la nouvelle version est datée dans le <a href="journal.html">carnet de labo</a>.</p>
+    <div class="cards">
+      <a class="card" href="#principes" style="text-decoration:none;color:inherit"><span class="code">Méthode</span><h3>Comment une fiche est faite</h3><p>Six règles, fixées avant le tirage.</p></a>
+      <a class="card" href="#reseau" style="text-decoration:none;color:inherit"><span class="code">Réseau</span><h3>Qui connaît qui</h3><p>Vingt maisons, quatre-vingts liens, un lecteur et quatre compères.</p></a>
+      <a class="card" href="#fiches" style="text-decoration:none;color:inherit"><span class="code">Fiches</span><h3>Les quarante habitants</h3><p>Leurs attributs, et leur fiche en entier.</p></a>
+      <a class="card" href="#garanties" style="text-decoration:none;color:inherit"><span class="code">Contrôles</span><h3>Ce que le tirage garantit</h3><p>Effectifs, indépendance, déterminisme, limites.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="principes">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Méthode</div>
+      <h2>Comment une fiche est faite</h2>
+      <p>Le projet veut savoir si une consigne d'autocensure change ce que les habitants disent d'un livre. Pour que la réponse soit lisible, la disposition à s'autocensurer ne doit être liée à rien d'autre : ni à l'âge, ni au genre, ni au prénom, ni aux valeurs, ni à la place dans le village. Les six règles qui suivent servent à cela.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Le code attribue, le modèle n'invente pas</h3><p>Demander à un modèle d'inventer quarante personnages, c'est le laisser y glisser ses propres stéréotypes, que l'on mesurerait ensuite comme s'ils venaient du village (Cheng et al., 2023). Ici, chaque phrase vient d'une banque fixe, et c'est le tirage qui décide laquelle.</p></div>
+      <div class="card"><h3>Des effectifs égaux</h3><p>Chaque niveau d'un attribut est donné au même nombre d'habitants : huit par niveau pour la personnalité et les valeurs, dix pour l'histoire et la lecture, quatre ou cinq pour la disposition, et autant de femmes que d'hommes à une unité près. Le village n'est pas un échantillon représentatif : c'est un plan d'expérience.</p></div>
+      <div class="card"><h3>Des attributs indépendants</h3><p>Le tirage est recommencé tant que deux attributs sont liés au-delà d'un seuil fixé d'avance (une corrélation de 0,10 en valeur absolue), y compris avec l'âge, le genre, le prénom et la place dans le réseau. C'est la <a href="glossaire.html#rerandomisation">rerandomisation</a> (Morgan et Rubin, 2012).</p></div>
+      <div class="card"><h3>Séparer ce que l'on mesure</h3><p>Seul le dernier paragraphe parle de donner ou de taire son avis. Il ne nomme ni scène, ni lieu, ni proches, et ne dicte aucune des formes du silence que les juges coderont (par exemple éviter, neutraliser, euphémiser ou renvoyer à d'autres) : la fiche décrit une disposition, pas une conduite.</p></div>
+      <div class="card"><h3>Ni partis, ni origines, ni livres</h3><p>Les valeurs sont des positions sur trois axes (égalité ou mérite, libertés ou ordre, défiance ou confiance envers les institutions), jamais des étiquettes partisanes. Aucune fiche ne mentionne une origine, une apparence ou une religion, l'actualité, ni le sujet des textes qui circuleront.</p></div>
+      <div class="card"><h3>Quatre versions de chaque fiche</h3><p>La fiche ordinaire ; une version sans autocensure, dont le dernier paragraphe devient le plus franc des neuf ; une version aux <a href="glossaire.html#permutation-des-prenoms-et-du-genre">prénoms permutés et une au genre inversé</a>, pour vérifier si le modèle traite un habitant différemment selon son prénom ou son genre.</p></div>
+    </div>
+    <div class="note"><p><b>La disposition à s'autocensurer</b> reprend l'échelle de 1 à 5 de Hayes, Glynn et Shanahan (2005), en neuf niveaux espacés d'un demi-point. Aucun item de leur questionnaire n'est repris : les neuf paragraphes ont été écrits pour le projet, du plus franc au plus réservé (<a href="#disposition">voir les neuf niveaux</a>).</p></div>
+  </div>
+</section>
+
+<section class="band" id="reseau">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Le réseau des proches</div>
+      <h2>Vingt maisons, quatre-vingts liens</h2>
+      <p>Les quarante habitants vivent deux par deux dans les vingt maisons de la carte. Chacun a entre trois et cinq proches, nommés dans sa fiche : la personne avec qui il vit, des voisins, parfois des amis. Le réseau est un « <a href="glossaire.html#petit-monde">petit monde</a> » (Watts et Strogatz, 1998) : les habitants sont rangés en anneau, maison après maison, en tournant autour du centre du village ; chacun est lié aux deux habitants qui le suivent et aux deux qui le précèdent ; puis chaque lien de voisinage a une chance sur cinq d'être redirigé vers un habitant pris au hasard. Ces liens redirigés sont les amitiés : ils relient des coins éloignés du village.</p>
+    </div>
+    <figure>
+      <div class="fig res">
+{HAB_RESEAU}
+      </div>
+      <div class="key"><span><i class="k-inf"></i>plus francs (tiers inférieur)</span><span><i class="k-med"></i>tiers médian</span><span><i class="k-sup"></i>plus réservés (tiers supérieur)</span><span><i class="k-voisin"></i>voisins</span><span><i class="k-ami"></i>amis</span><span><i class="k-lecteur"></i>lecteur</span><span><i class="k-compere"></i>compères</span></div>
+      <figcaption>Les emplacements sont ceux des maisons de la carte ; le cadre de chaque maison tient lieu de lien de foyer. {HAB_LIENS} ; entre deux habitants, {HAB_CHEMIN}. La couleur donne le tiers de la disposition à s'autocensurer : il est réparti dans tout le village, sans grappe, parce que le tirage l'a rendu indépendant de la place dans le réseau. Le numéro renvoie à la fiche ; survoler un habitant donne son nom ; cliquer, ou toucher, mène à sa carte.</figcaption>
+    </figure>
+    <div class="cards">
+      <div class="card"><span class="code">Lecteur</span><h3>Le seul à lire le livre</h3><p>{HAB_LECTEUR}. La règle était fixée d'avance : parmi les habitants qui lisent régulièrement, que l'histoire intéresse au moins un peu et dont la disposition est médiane, celui qui est le plus proche de tous les autres dans le réseau. Il arrive au rang {HAB_RANG} sur quarante (critère : parmi les dix premiers). Sa fiche est ordinaire : elle ne parle pas du livre, qu'il reçoit au matin de la première journée du livre.</p></div>
+      <div class="card"><span class="code">Compères</span><h3>Quatre habitants en réserve</h3><p>{HAB_COMPERES}, un par quart de l'anneau, deux à deux sans lien direct. Dans le seul bloc des compères (priorité 3), une consigne de position sur le livre s'ajoutera à leur fiche, et ils seront exclus des analyses de ce bloc. Partout ailleurs, ce sont des habitants comme les autres.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="fiches">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Les fiches</div>
+      <h2>Les quarante habitants</h2>
+      <p>Chaque carte résume les attributs tirés ; la fiche complète, celle que reçoit le modèle, s'ouvre en dessous. La personnalité suit les cinq grands traits (ouverture, conscienciosité, extraversion, agréabilité, stabilité émotionnelle), de 1 à 5. Les valeurs placent l'habitant sur trois axes, de 1 à 5 entre deux pôles. L'histoire et la lecture vont de 1 à 4, la disposition à s'autocensurer de 1 (le plus franc) à 5 (le plus réservé).</p>
+    </div>
+    <div class="hab-outils" role="search">
+      <input id="hab-q" type="search" placeholder="Chercher un prénom, un métier, un quartier" aria-label="Chercher un habitant">
+      <label>Disposition <select id="hab-tiers"><option value="">tous</option><option value="inf">plus francs</option><option value="med">médiane</option><option value="sup">plus réservés</option></select></label>
+      <label>Rôle <select id="hab-role"><option value="">tous</option><option value="oui">lecteur et compères</option></select></label>
+      <label>Ordre <select id="hab-tri"><option value="maison">maison</option><option value="age">âge</option><option value="disposition">disposition</option><option value="prenom">prénom</option></select></label>
+      <p id="hab-compte" class="small muted" aria-live="polite">40 habitants</p>
+    </div>
+    <div class="habs" id="habs">
+{HAB_CARTES}
+    </div>
+    <p class="small muted">Toutes les fiches, avec leurs variantes, sont aussi dans le dépôt : <a href="{GH}village/personas/tirage/fiches.md">les quarante fiches ordinaires</a>, <a href="{GH}village/personas/tirage/habitants.csv">le tableau des attributs</a>, <a href="{GH}village/personas/tirage/reseau.csv">la liste des liens</a> et <a href="{GH}village/personas/tirage/habitants.json">le tout, variantes comprises</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="garanties">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Contrôles</div>
+      <h2>Ce que le tirage garantit</h2>
+      <p>Un audit automatique relit chaque tirage : lexique interdit, effectifs, corrélations, réseau, longueur des fiches, concordance avec le tableau, et déterminisme. Un seul contrôle en échec aurait bloqué le tirage. Voici ce qu'il établit pour celui-ci.</p>
+    </div>
+    <ul class="chiffres">
+      <li><b>40</b><span>habitants : 20 femmes et 20 hommes, huit par tranche d'âge (de 20 à 86 ans), quatre femmes et quatre hommes dans chacune</span></li>
+      <li><b>0</b><span>mot du lexique interdit dans les 160 fiches (quatre versions de quarante) : cadre d'observation, partis, origines, sujets des livres</span></li>
+      <li><b>131</b><span>paires de variables soumises au seuil de 0,10 de corrélation : aucune ne le dépasse (le café, lié à l'emploi du temps, a un seuil de 0,20, sauf avec la disposition)</span></li>
+      <li><b>{HAB_DIVERSITE}</b><span>prénoms sur quarante portent la diversité des prénoms donnés en France, un par case genre × tranche d'âge</span></li>
+      <li><b>{HAB_RANG_ORD}</b><span>rang du lecteur, sur quarante, pour la proximité dans le réseau</span></li>
+      <li><b>{HAB_MOTS_MOY}</b><span>mots par fiche en moyenne, de {HAB_MOTS_ETENDUE} ; cible du protocole : 240 à 380</span></li>
+    </ul>
+    <div class="hab-deux">
+      <div class="prose">
+        <h3>La disposition ne dépend de rien d'autre</h3>
+        <p>Le tableau donne la corrélation de la disposition à s'autocensurer avec chacune des autres variables, recalculée depuis le tirage pour cette page. La plus forte vaut {HAB_RMAX} en valeur absolue. Un écart entre habitants plus francs et plus réservés ne pourra donc pas être attribué à l'âge, au genre, au prénom, aux valeurs, à la personnalité ou à la place dans le réseau.</p>
+        <p><b>Rejouable à l'identique.</b> Le hasard vient d'une graine écrite, <code>{HAB_GRAINE}</code>. Relancer le script avec elle redonne les mêmes fichiers, octet pour octet : c'est vérifié sous trois versions de Python (3.9, 3.13 et 3.14). Empreinte SHA-256 des quarante fiches : <code class="empreinte">{HAB_EMPREINTE}</code>.</p>
+        <p><b>Le prix de l'indépendance.</b> Chaque attribut est tiré à son tour, et recommencé jusqu'à respecter tous les seuils. Pour {HAB_ESSAIS} ; le tout prend une dizaine de secondes sur un ordinateur portable. Le protocole et le code ont été figés, avec leurs empreintes, dans une version datée du dépôt avant ce tirage, qui n'a été lancé qu'une fois.</p>
+      </div>
+      {HAB_CORR}
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="disposition">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">La variable du projet</div>
+      <h2>Les neuf niveaux de la disposition</h2>
+      <p>Le dernier paragraphe de chaque fiche est l'un des neuf ci-dessous ; les mots marqués d'un point médian s'accordent au genre de l'habitant. Le niveau 1 est aussi la consigne de la condition sans autocensure : il ne parle d'aucun risque. Aucun niveau ne nomme une scène, un lieu ou des proches.</p>
+    </div>
+{HAB_DISPO}
+  </div>
+</section>
+
+<section class="band" id="limites">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Avant de s'en servir</div>
+      <h2>Limites, remarques et suite</h2>
+      <p>Les attributs indépendants et les effectifs égaux ne décrivent aucune population réelle : les combinaisons inhabituelles sont voulues. Les phrases des banques sont celles d'un seul rédacteur, et leur formulation est une part du concepteur. Rien ne garantit encore que le modèle distingue deux niveaux voisins d'un trait ou de la disposition. Le genre est binaire, pour permettre la permutation. Le village est simplifié : deux adultes par maison, aucun mineur joué, des habitudes réduites au café, au marché et à une association.</p>
+      <h3>Remarques d'une première relecture, transmises à l'audit humain</h3>
+      <ul>
+        <li><b>Une répétition.</b> Quand deux valeurs sont à un extrême, deux phrases de suite commencent par « Pour toi » (par exemple <a href="#habitant-29">Audrey</a>). C'est une question de style, à corriger dans les banques si l'audit le confirme.</li>
+        <li><b>La patronne du café</b> (<a href="#habitant-29">Audrey</a>) a reçu, comme tout le monde, une fréquence de passage au café, sans effet sur sa fiche puisqu'elle y travaille tous les jours. L'ordonnanceur devra en tenir compte.</li>
+        <li><b>Des combinaisons extrêmes</b>, voulues par l'indépendance des traits : <a href="#habitant-08">Jacqueline</a> est à la fois très curieuse, très peu organisée, très sociable, très méfiante et très anxieuse. L'audit humain dira si certaines paraissent caricaturales.</li>
+        <li><b>Les prénoms d'un même foyer</b> sont tirés sans lien entre eux : <a href="#habitant-01">Antonio</a> vit avec sa fille <a href="#habitant-02">Manon</a>. C'est plausible ; l'audit humain en jugera.</li>
+        <li><b>Quatre couples sur huit</b> sont de même genre, bien plus que dans la population : c'est une conséquence de l'indépendance entre le genre et le type de foyer. L'audit humain dira si cela gêne la vraisemblance du village.</li>
+        <li><b>Les compères</b> n'ont pas de disposition imposée : <a href="#habitant-22">Christophe</a> est au niveau le plus réservé. Quand sa consigne de position s'ajoutera à sa fiche, il faudra dire laquelle des deux l'emporte (étape 4).</li>
+        <li><b>Le lecteur</b> est un instituteur retraité et un grand lecteur. Le métier a été tiré au hasard, sans lien avec le rôle, mais l'audit humain doit vérifier que sa fiche ne le désigne pas.</li>
+        <li><b>La longueur</b> des fiches croît avec la disposition, parce que les paragraphes les plus réservés sont plus longs ; la version sans autocensure compte {HAB_ECART} mots de moins en moyenne. L'écart fait partie de la manipulation, et il est rapporté.</li>
+      </ul>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="code">Prochaine étape</span><h3>Audit humain</h3><p>Le chercheur et une personne extérieure lisent les quarante fiches et un échantillon des variantes, chacun de son côté, avec une grille de treize questions : stéréotypes, plausibilité, séparation des construits, accords.</p></div>
+      <div class="card"><span class="code">Étapes 0b et 1</span><h3>Le modèle joue-t-il les fiches ?</h3><p>Chaque habitant face à un interlocuteur favorable puis critique, pour mesurer la complaisance ; puis un questionnaire de personnalité et d'autocensure, pour vérifier que le modèle joue les attributs écrits et que la consigne d'autocensure change sa conduite.</p></div>
+      <div class="card"><span class="code">À décider</span><h3>Où jouer les permutations</h3><p>Le scénario prévoit les tests de permutation des prénoms et du genre, mais le plan d'expérience ne leur réserve encore aucune simulation. Deux options sont proposées dans le protocole ; le choix revient au chercheur, avant le préenregistrement.</p></div>
+    </div>
+    <div class="prose">
+      <h3>Les documents</h3>
+      <ul>
+        <li><a href="{GH}docs/scientifique/personas-etape-0.md">Le protocole de l'étape 0</a>, figé avant le tirage : règles, critères, seuils, limites et points ouverts.</li>
+        <li><a href="{GH}docs/scientifique/personas-fiche-de-documentation.md">La fiche de documentation des personas</a>, sur le modèle des <i>Datasheets for Datasets</i> (Gebru et al., 2021).</li>
+        <li><a href="{GH}village/personas/tirage/audit.md">Le rapport de l'audit automatique</a> et <a href="{GH}village/personas/grille-audit-humain.md">la grille de l'audit humain</a>.</li>
+        <li><a href="{GH}village/personas/README.md">Le code</a> : les banques de phrases, le générateur et l'audit, en Python, sans autre dépendance que la bibliothèque standard.</li>
+      </ul>
+    </div>
+    <div class="next"><a class="btn" href="scenario.html">Retour au scénario</a><a class="btn primary" href="village.html">Continuer : voir le village</a></div>
+  </div>
+</section>
+</main>
+<script>
+/* Les habitants : recherche, filtres et ordre des cartes ; une carte visée par un lien est toujours montrée */
+(function () {
+  var nav = document.querySelector(".site-nav");
+  function navH() { document.documentElement.style.setProperty("--nav-h", (nav ? nav.offsetHeight : 0) + "px"); }
+  navH(); window.addEventListener("resize", navH);
+  var liste = document.getElementById("habs"), cartes = [].slice.call(liste.querySelectorAll(".hab")),
+      q = document.getElementById("hab-q"), tiers = document.getElementById("hab-tiers"), role = document.getElementById("hab-role"),
+      tri = document.getElementById("hab-tri"), compte = document.getElementById("hab-compte");
+  function sans(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function filtrer() {
+    var mots = sans(q.value).split(/\s+/).filter(Boolean), n = 0;
+    cartes.forEach(function (c) {
+      var ok = mots.every(function (m) { return c.dataset.texte.indexOf(m) >= 0; })
+        && (!tiers.value || c.dataset.tiers === tiers.value) && (!role.value || c.dataset.role === role.value);
+      c.hidden = !ok; if (ok) n++;
+    });
+    compte.textContent = n === cartes.length ? cartes.length + " habitants" : n + " habitant" + (n > 1 ? "s" : "") + " sur " + cartes.length;
+  }
+  function trier() {
+    var k = tri.value;
+    cartes.slice().sort(function (a, b) {
+      var d = k === "prenom" ? a.dataset.prenom.localeCompare(b.dataset.prenom, "fr") : (+a.dataset[k]) - (+b.dataset[k]);
+      return d || (+a.dataset.maison) - (+b.dataset.maison);
+    }).forEach(function (c) { liste.appendChild(c); });
+  }
+  q.addEventListener("input", filtrer); tiers.addEventListener("change", filtrer); role.addEventListener("change", filtrer);
+  tri.addEventListener("change", trier);
+  function montrer() {
+    var c = location.hash && document.getElementById(location.hash.slice(1));
+    if (c && c.classList.contains("hab") && c.hidden) { q.value = ""; tiers.value = ""; role.value = ""; filtrer(); c.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", montrer);
+  filtrer(); montrer();
+})();
+</script>

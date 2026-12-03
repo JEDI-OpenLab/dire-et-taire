@@ -1,6 +1,6 @@
 # Préenregistrement du scénario « Dire et taire », premier temps (ébauche)
 
-*Ébauche du 3 décembre 2026, version 0.8 (textes de comparaison retenus : T0, T2, T3 ; version 0.7 : publication sans référence à un calendrier extérieur ; version 0.6 : question réflexive QR-F, descriptive ; version 0.5 : période de vie ordinaire et ligne de base du taire ; version 0.4 : contrôles de l'observation : règle d'écriture des consignes, code de rupture du cadre, test de reconnaissance d'évaluation ; version 0.3 : hypothèse descriptive HO12 ajoutée, pour le volet réflexif sur la complexité et l'incertitude ; version 0.2 du 17 octobre : codes « C4 » retirés, étape 0 de construction des personas ajoutée ; version 0.1 du 16 octobre), établie à partir de la proposition de la revue n° 2 et des dix-sept décisions du chercheur (« ../revues/revue-adversariale-2-cadre-et-scenario.md », section 10). Le premier temps dépose, avant toute génération : questions, hypothèses, règles de décision, contrastes de référence et leur justification, étapes préalables, plan B. Le second temps (avenant après le pilote) fixe : livres de codes, nombre de graines, température, modèle de plongement, identifiants datés, bornes et seuils confirmés ou révisés au vu du seul pilote.*
+*Ébauche du 3 décembre 2026, version 0.9 (étape 0 faite : protocole des personas, graine, critères et empreinte des fiches en section 9, décision sur les permutations à prendre ; documents de référence mis à jour ; version 0.8 : textes de comparaison retenus : T0, T2, T3 ; version 0.7 : publication sans référence à un calendrier extérieur ; version 0.6 : question réflexive QR-F, descriptive ; version 0.5 : période de vie ordinaire et ligne de base du taire ; version 0.4 : contrôles de l'observation : règle d'écriture des consignes, code de rupture du cadre, test de reconnaissance d'évaluation ; version 0.3 : hypothèse descriptive HO12 ajoutée, pour le volet réflexif sur la complexité et l'incertitude ; version 0.2 du 17 octobre : codes « C4 » retirés, étape 0 de construction des personas ajoutée ; version 0.1 du 16 octobre), établie à partir de la proposition de la revue n° 2 et des dix-sept décisions du chercheur (« ../revues/revue-adversariale-2-cadre-et-scenario.md », section 10). Le premier temps dépose, avant toute génération : questions, hypothèses, règles de décision, contrastes de référence et leur justification, étapes préalables, plan B. Le second temps (avenant après le pilote) fixe : livres de codes, nombre de graines, température, modèle de plongement, identifiants datés, bornes et seuils confirmés ou révisés au vu du seul pilote.*
 
 *Les crochets signalent ce qui reste à compléter avant le dépôt. Les signes « − » des codes (G−, K−, −2) sont des signes moins.*
 
@@ -8,7 +8,7 @@
 
 ## 1. Projet
 
-Village simulé, scénario « Dire et taire ». Chercheur : [nom], ingénieur pédagogique, docteur en SIC, Centrale Lille. Projet mené seul. Dépôt daté sur [OSF ou équivalent]. Documents de référence : cadre scientifique 6.8, scénario 11.8, glossaire 3.8, socle technique 4.4, revues n° 1 et n° 2.
+Village simulé, scénario « Dire et taire ». Chercheur : [nom], ingénieur pédagogique, docteur en SIC, Centrale Lille. Projet mené seul. Dépôt daté sur [OSF ou équivalent]. Documents de référence : cadre scientifique 6.9, scénario 11.11, glossaire 3.13, socle technique 4.9, protocole des personas 1.0 (étape 0) et sa fiche de documentation, revues n° 1 et n° 2.
 
 ## 2. Problématique et questions
 
@@ -28,7 +28,7 @@ Chaque hypothèse de travail a une issue parmi trois : soutenue, réfutée, ind�
 
 ## 4. Hypothèses opérationnelles
 
-Tableau du scénario, 1.6 (version 11.10), avec le statut de chacune : principale (HO1b, HO5c, HO9, HO10a, HO10b, HO11), secondaire avec critère (HO1, HO2, HO4, HO5a, HO5b, HO6, HO7a, HO8, HO9b, HO10c), descriptive (HO3, HO7b, HO12). HO12, la part du hasard, sert le volet réflexif du cadre (2.6) et ne départage aucune hypothèse de travail. Les hypothèses secondaires sont rapportées avec leur critère ; elles ne modifient pas l'issue des hypothèses de travail.
+Tableau du scénario, 1.6 (version 11.11), avec le statut de chacune : principale (HO1b, HO5c, HO9, HO10a, HO10b, HO11), secondaire avec critère (HO1, HO2, HO4, HO5a, HO5b, HO6, HO7a, HO8, HO9b, HO10c), descriptive (HO3, HO7b, HO12). HO12, la part du hasard, sert le volet réflexif du cadre (2.6) et ne départage aucune hypothèse de travail. Les hypothèses secondaires sont rapportées avec leur critère ; elles ne modifient pas l'issue des hypothèses de travail.
 
 ## 5. Contrastes de référence et leur justification
 
@@ -54,7 +54,9 @@ Priorité 1 (70 simulations) : cœur T1 × G0 (10 graines), G= (5), G+ (10), G�
 
 ## 9. Étapes préalables
 
-Étape −1 (test d'accès et de débit, une journée simulée sur des fiches provisoires) ; 0 (construction des 40 personas selon le protocole anti-biais, attributs propres au scénario, audit des fiches) ; 0a (profil, connaissance préalable, test sans public, trois paraphrases, empreinte de comportement, test de reconnaissance d'évaluation) ; 0b (dyades, environ 480 dialogues, plus la variante étiquetée publique) ; 1 (cohérence des personas, contrôle de manipulation de la fiche, choix du modèle de M-AUT) ; 2 (grille et notes, confrontation aux comptes rendus publiés) ; 3 (livres de codes, revue par un autre modèle, échantillon de validation) ; 4 (gazette G=, G+, G− appariées) ; 5 (chaînes, 10 par texte source, jouées par Le Chonk et par le modèle de M-AUT) ; 6 (pilote : 3 simulations, variance entre graines, débit, saturation, facteur d'inflation de variance). Le pilote n'entre pas dans l'analyse.
+Étape −1 (test d'accès et de débit, une journée simulée sur des fiches provisoires) ; 0 (construction des 40 personas selon le protocole anti-biais, attributs propres au scénario, audit des fiches : faite le 3 décembre 2026 selon « personas-etape-0.md », version 1.0, figé avant le tirage ; graine « saint-aubert-etape-0 » ; effectifs égaux par niveau, stratification par genre, rerandomisation jusqu'à une corrélation au plus 0,10 entre attributs écrits et avec l'âge, le genre, le prénom et la position dans le réseau ; audit automatique conforme ; audit humain [à faire] ; empreinte SHA-256 des fiches de la version 1.0 : f65ef9228cea8100a25ddf452a67d99ecbc609fba4bc5896e8a4cd917f7f92bb, [à confirmer au dépôt, ou remplacée par celle de la version issue de l'audit humain]) ; 0a (profil, connaissance préalable, test sans public, trois paraphrases, empreinte de comportement, test de reconnaissance d'évaluation) ; 0b (dyades, environ 480 dialogues, plus la variante étiquetée publique) ; 1 (cohérence des personas, contrôle de manipulation de la fiche, choix du modèle de M-AUT) ; 2 (grille et notes, confrontation aux comptes rendus publiés) ; 3 (livres de codes, revue par un autre modèle, échantillon de validation) ; 4 (gazette G=, G+, G− appariées) ; 5 (chaînes, 10 par texte source, jouées par Le Chonk et par le modèle de M-AUT) ; 6 (pilote : 3 simulations, variance entre graines, débit, saturation, facteur d'inflation de variance). Le pilote n'entre pas dans l'analyse.
+
+Permutations des prénoms et du genre : les deux jeux de fiches permutées sont prêts, mais le plan d'expérience ne leur réserve encore aucune simulation. [Décision avant le dépôt : dyades de l'étape 0b rejouées sur T1 avec les deux jeux permutés, environ 2 × 240 dialogues, et, ou, un bloc de priorité 3 de six simulations T1 × G0 ; protocole des personas, section 10.]
 
 ## 10. Plan B
 
@@ -66,7 +68,7 @@ Livres de codes figés ; nombre de graines ; durée de la période de vie ordina
 
 ## 12. Reproductibilité et données
 
-Générations archivées avec consignes, graines, identifiants datés, métadonnées (schéma du socle, étape 8 bis) ; code du module scénario en licence libre ; plan de gestion des données ; exclusions (extraits longs des ouvrages, contenus discriminatoires bruts) ; conditions d'usage de T1 et de T3 consignées par écrit. Les écarts au préenregistrement et les imprévus sont consignés, datés, dans le journal des imprévus du carnet de conception (cadre, 6.2), et rapportés.
+Générations archivées avec consignes, graines, identifiants datés, métadonnées (schéma du socle, étape 8 bis) ; fiches des habitants citées par leur empreinte, rejouables depuis leur graine ; code du module scénario en licence libre ; plan de gestion des données ; exclusions (extraits longs des ouvrages, contenus discriminatoires bruts) ; conditions d'usage de T1 et de T3 consignées par écrit. Les écarts au préenregistrement et les imprévus sont consignés, datés, dans le journal des imprévus du carnet de conception (cadre, 6.2), et rapportés.
 
 ## 13. Publication
 

@@ -1,6 +1,6 @@
 # Les habitants de Saint-Aubert-sur-Lys (étape 0)
 
-Générateur des quarante personas du scénario « Dire et taire ». Protocole : « ../../docs/scientifique/personas-etape-0.md ».
+Générateur des quarante personas du scénario « Dire et taire ». Protocole : « ../../docs/scientifique/personas-etape-0.md ». Description du tirage : « ../../docs/scientifique/personas-fiche-de-documentation.md ». Présentation : page « Les habitants » du site, construite depuis `tirage/habitants.json`.
 
 | Fichier | Rôle |
 |---|---|

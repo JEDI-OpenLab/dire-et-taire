@@ -7,6 +7,7 @@
 | 0 | `glossaire.md` | Définitions, paternité des notions, références d'origine | Que veut dire ce terme, et d'où vient-il ? (à consulter en continu) |
 | 1 | `scientifique/cadre-scientifique-SIC-village.md` | Cadre théorique général du village | Quel est l'objet de recherche, et avec quels concepts l'étudie-t-on ? |
 | 2 | `scientifique/scenario-dire-et-taire.md` | Protocole du scénario « Dire et taire » | Que cherche-t-on précisément, comment, avec quelles mesures ? |
+| 2 bis | `scientifique/personas-etape-0.md` et `scientifique/personas-fiche-de-documentation.md` | Protocole de construction des quarante habitants, et description du tirage | Comment les personas sont-ils construits sans biais, et qu'a donné le tirage ? |
 | 3 | `scientifique/preenregistrement-premier-temps.md` | Ébauche du premier temps du préenregistrement | Qu'est-ce qui sera déposé avant toute génération ? |
 | 4 | `scientifique/projet-spirale-du-silence-formalisation.md` | Formalisations de la spirale du silence | Quelles versions de la théorie servent d'étalon au scénario ? |
 | 5 | `revues/revue-adversariale-1-cadre-et-scenario.md` et `revues/revue-adversariale-2-cadre-et-scenario.md` | Revues critiques n° 1 et n° 2, avec les décisions prises | Quelles faiblesses ont été repérées, et comment ont-elles été corrigées ? |
