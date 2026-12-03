@@ -1080,5 +1080,45 @@
    "page Déroulé, #pourquoi-pas-plus-vite ; socle technique, 7.6 ; feuille de route ; page d'accueil et pied de page (site-src/build.py)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-personas-protocole",
+  "date": "2026-12-03",
+  "ordre": 11,
+  "titre": "Étape 0 : le protocole des personas est figé avant le tirage",
+  "volets": [
+   "protocole",
+   "reflexif"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Les quarante habitants seront tirés par un script, jamais inventés par un modèle. Avant de tirer, on fige tout : la loi de chaque attribut, les critères d'équilibre, les phrases des fiches, l'audit et la graine. Le tirage n'aura lieu qu'une fois, après cet enregistrement.",
+  "sections": [
+   [
+    "Ce qu'on décide",
+    "Le chercheur demande d'avancer sur les personas sans attendre. Le scénario fixait les attributs propres à « Dire et taire » (disposition à s'autocensurer, valeurs, rapport à l'histoire et à la lecture), et le cadre général un protocole anti-biais ; il restait à les traduire en règles exactes. C'est l'objet du protocole de l'étape 0, version 1.0, avec son générateur, ses banques de phrases, son audit automatique et sa grille d'audit humain."
+   ],
+   [
+    "Les choix qui comptent",
+    "Les fiches sont assemblées à partir de phrases fixes, rédigées pour le projet : aucun modèle n'écrit de biographie, ce qui supprime à la source les stéréotypes qu'un modèle ajoute quand il décrit une personne. Chaque attribut a des effectifs égaux par niveau, partagés à parts égales entre femmes et hommes ; on retire au hasard jusqu'à ce que les attributs soient presque indépendants les uns des autres et de la position dans le réseau (corrélation au plus 0,10) et équilibrés entre les tiers de la disposition (rerandomisation). La disposition à s'autocensurer a neuf niveaux, de la franchise sans condition à la réserve forte ; elle n'est dite que dans le dernier paragraphe, et aucune autre phrase ne parle d'avis, de désaccord, de public ou d'inconnus : sans cette séparation, la condition sans autocensure ne serait pas sans autocensure."
+   ],
+   [
+    "Ce qu'on fige",
+    "La graine du tirage (« saint-aubert-etape-0 ») est déclarée dans le protocole, avec les empreintes du code. Pendant l'écriture, le générateur n'a tourné que sur quatre graines d'essai, déclarées elles aussi ; sur l'une d'elles, les sorties sont identiques octet pour octet sous trois versions de Python. Les fiches provisoires de l'étape −1, tirées avec une autre graine, sont prêtes pour le test de débit. Le scénario plaçait l'étape 0 après le dépôt du premier temps du préenregistrement ; elle vient avant, ce qui ne change rien puisque rien n'y dépend d'une génération, et le premier temps citera l'empreinte des fiches."
+   ],
+   [
+    "Ce que l'audit a corrigé avant le gel",
+    "Sur les graines d'essai, l'audit automatique a trouvé deux métiers dont le nom heurtait le lexique interdit (« agent technique », « infirmier libéral »), une part de prénoms de la diversité laissée au hasard (de 10 à 17 sur 40 selon la graine), trop de foyers parent et enfant, et des écarts entre les tiers de disposition. Les règles ont été resserrées avant le gel : dix prénoms de la diversité, un par case genre et âge ; au moins dix foyers d'âges voisins ; équilibre entre tiers ; intermédiarité et prénoms ajoutés aux critères."
+   ],
+   [
+    "Ce qui reste",
+    "Le tirage et son audit, puis l'audit humain ; à l'étape 1, le contrôle de cohérence et le contrôle de manipulation ; une décision sur l'endroit où jouer les permutations des prénoms et du genre, que le plan d'expérience ne prévoit pas encore."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/personas-etape-0.md (version 1.0, graine et empreintes du code) ; village/personas/ (générateur, banques de phrases, audit, grille d'audit humain) ; village/personas/provisoire/ (fiches de l'étape −1 et leur audit)"
+  ],
+  "rectificatifs": []
  }
 ]

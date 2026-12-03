@@ -1,0 +1,43 @@
+{
+ "graine": "saint-aubert-etape-moins-1",
+ "empreinte_de_la_graine": "d4e888df72730b3a3bba6806d90bb36b86afa2522db0b245c30a73ad9cc5678f",
+ "version": "1.0",
+ "seuil_correlation": 0.1,
+ "p_recablage": 0.2,
+ "k_voisins": 4,
+ "essais_reseau": 3,
+ "reseau": {
+  "liens": 80,
+  "liens_par_type": {
+   "foyer": 20,
+   "voisin": 47,
+   "ami": 13
+  },
+  "degre_moyen": 4.0,
+  "degre_min": 3,
+  "degre_max": 6,
+  "agregation_moyenne": 0.36583333333333334,
+  "chemin_moyen": 3.2653846153846153,
+  "diametre": 7
+ },
+ "essais_places": 567,
+ "reprises_attributs": 1,
+ "essais_attributs": {
+  "disposition": 47,
+  "V1": 5,
+  "V2": 319,
+  "V3": 122,
+  "O": 672,
+  "C": 451,
+  "E": 2913,
+  "A": 2983,
+  "S": 62057,
+  "histoire": 129195,
+  "lecture": 34959
+ },
+ "rang_du_lecteur": 9,
+ "essais_cafe": 90,
+ "essais_associations": 2,
+ "essais_comperes": 1,
+ "statut": "provisoire : étape −1, mesure du débit seulement"
+}
