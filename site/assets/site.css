@@ -388,3 +388,38 @@ code.empreinte{word-break:break-all}
 .hab-deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 34px;align-items:start}
 .chiffres b sup{font-size:.45em;vertical-align:super;line-height:0}
 th.n{text-align:right}
+
+/* Les rencontres : le planning d'exemple, une pastille par scène */
+table.planning{min-width:780px;font-size:.86rem}
+table.planning th,table.planning td{padding:6px 8px}
+table.planning tbody th{position:sticky;left:0;z-index:1;text-transform:none;letter-spacing:0;font-size:.82rem;font-weight:400;color:var(--muted);white-space:nowrap;border-right:1px solid var(--line)}
+table.planning tbody th b{display:block;font-family:var(--f-mono);font-weight:500;font-size:.86rem;color:var(--ink)}
+table.planning tbody th .tag{display:block;width:max-content;margin-top:3px;font-size:.68rem}
+table.planning tr.ord td{background:var(--bg)}
+table.planning tr[data-j="1"] > *{border-top:2px solid var(--amber)}
+.sc{display:inline-block;font:inherit;font-family:var(--f-mono);font-size:.72rem;line-height:1.25;padding:3px 7px;margin:2px 4px 2px 0;border-radius:6px;border:1px solid transparent;background:var(--violet-soft);color:var(--violet);cursor:pointer;white-space:nowrap}
+.sc.mar{background:var(--amber-soft);color:var(--amber)}
+.sc.reu{background:var(--teal-soft);color:var(--teal)}
+.sc.pri{background:var(--slate-soft);color:var(--slate)}
+.sc:hover{border-color:currentColor}
+.sc.s::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}
+.sc[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}
+table.planning.suivi .sc{opacity:.2}
+table.planning.suivi .sc.moi{opacity:1;border-color:currentColor;box-shadow:0 0 0 1px currentColor}
+table.planning.suivi .sc.b::after{content:"\00a0→"}
+table.planning.suivi .sc.q::after{content:"\00a0?"}
+.ren-cle{margin:12px 0 10px}
+.ren-cle .k-caf,.ren-cle .k-mar,.ren-cle .k-reu,.ren-cle .k-pri{border-radius:3px}
+.ren-cle .k-caf{background:var(--violet)} .ren-cle .k-mar{background:var(--amber)} .ren-cle .k-reu{background:var(--teal)} .ren-cle .k-pri{background:var(--slate)}
+.ren-cle .k-s{width:6px!important;height:6px!important;background:var(--ink);vertical-align:1px!important}
+.ren-cle b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
+.ren-cle-suivi{display:none}
+.ren-cle.suivi .ren-cle-suivi{display:inline}
+.ren-outils select{max-width:min(100%,24rem)}
+#ren-bilan{margin:0;flex:1 1 280px}
+.ren-detail{display:flex;gap:12px;align-items:flex-start;max-width:none;margin-top:14px}
+.ren-detail p{flex:1}
+.ren-detail.ouvert{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2;border-left-color:var(--amber);box-shadow:0 8px 28px rgba(20,12,30,.18)}
+.ren-fermer{flex:none;font:inherit;font-size:1.25rem;line-height:1;padding:0 4px;border:0;background:none;color:var(--muted);cursor:pointer}
+.ren-fermer:hover{color:var(--ink)}
+@media (max-width:560px){.ren-detail.ouvert{max-height:42vh;overflow:auto;font-size:.86rem}}

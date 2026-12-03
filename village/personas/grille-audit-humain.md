@@ -2,7 +2,7 @@
 
 *À remplir par le chercheur et, si possible, par une personne extérieure au projet, chacun de son côté, avant toute simulation. Protocole : « ../../docs/scientifique/personas-etape-0.md », section 9.2.*
 
-**Ce qu'on lit.** Les quarante fiches ordinaires (« tirage/fiches.md »), puis un échantillon de dix fiches de chaque variante (sans autocensure, prénoms permutés, genre permuté), prises dans « tirage/habitants.json ».
+**Ce qu'on lit.** Les quarante fiches ordinaires (« tirage/fiches.md »), puis un échantillon de dix fiches de chaque variante (sans autocensure, prénoms permutés, genre permuté), prises dans « tirage/habitants.json ». Le dossier « audit-humain/ » prépare cet échantillon (graine déclarée), un classement à l'aveugle des paragraphes de la disposition pour la question 12, et la feuille de réponses ; son « README.md » dit dans quel ordre lire.
 
 **Règle.** Une remarque ne corrige jamais une fiche à la main. Elle désigne une phrase des banques (« banques.py ») ou une règle du générateur (« generer.py ») ; la correction s'applique à toutes les fiches, la graine ne change pas, une nouvelle version est tirée et auditée, et la correction est datée dans le carnet de labo.
 

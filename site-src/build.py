@@ -13,6 +13,7 @@ PAGES = [
     ("cadre.html", "Cadre scientifique", "Cadre scientifique · Dire et taire"),
     ("scenario.html", "Le scénario", "Le scénario · Dire et taire"),
     ("habitants.html", "Les habitants", "Les habitants · Dire et taire"),
+    ("rencontres.html", "Les rencontres", "Les rencontres · Dire et taire"),
     ("village.html", "Voir le village", "Voir le village · Dire et taire"),
     ("technique.html", "Technique", "Technique · Dire et taire"),
     ("deroule.html", "Déroulé", "Déroulé · Dire et taire"),
@@ -352,6 +353,150 @@ def habitants():
         "HAB_DIVERSITE": str(sum(1 for h in habs if h["prenom"] in b.PRENOMS_DIVERSITE)),
     }
 
+# Les rencontres : la page est construite à partir du planning d'exemple de l'ordonnanceur et du résumé de son
+# audit (village/ordonnanceur/exemple/), sans rien recopier à la main.
+ORDO = SRC.parent / "village" / "ordonnanceur" / "exemple"
+CRENEAUX_JOUR = ["matin", "midi", "après-midi", "fin de journée", "soirée"]
+CRENEAUX_PHRASE = dict(zip(CRENEAUX_JOUR, ["le matin", "à midi", "l'après-midi", "en fin de journée", "en soirée"]))
+ASSOC_COURT = {"fetes": "fêtes", "chorale": "chorale", "petanque": "pétanque", "jardins": "jardins", "marche": "marcheurs"}
+
+def pourcent(x, chiffres=0):
+    return virgule(100 * x, chiffres=chiffres) + "\u00a0%"
+
+def arrondi_dizaine(x):
+    return str(int(round(x, -1)))
+
+def arrondi_centaine(x):
+    return f"{int(round(x, -2)):,}".replace(",", "\u00a0")
+
+def suite(noms):
+    return noms[0] if len(noms) == 1 else ", ".join(noms[:-1]) + " et " + noms[-1]
+
+def lieu_scene(s, H, noms_assoc):
+    """Étiquette courte, classe et description d'une scène du planning."""
+    lieu = s["lieu"]
+    if s["type"] == "privée":
+        return "à deux", "pri", "à la maison" if s["hote"] is None else f"chez {H[s['hote']]['prenom']}"
+    if lieu.startswith("réunion:"):
+        code = lieu.split(":")[1]
+        return ASSOC_COURT[code], "reu", f"réunion, {noms_assoc[code].lower()}"
+    if lieu == "café, jour de marché":
+        return "café", "mar", "au café, jour de marché"
+    if lieu == "marché":
+        return "marché", "mar", "au marché"
+    return "café", "caf", "au Café du Lys"
+
+def rencontres():
+    b = charger_banques()
+    plan = json.loads((ORDO / "planning.json").read_text(encoding="utf-8"))
+    R = json.loads((ORDO / "resume.json").read_text(encoding="utf-8"))
+    octets = (TIRAGE / "habitants.json").read_bytes()
+    H = {h["id"]: h for h in json.loads(octets.decode("utf-8"))["habitants"]}
+    empreinte = (ORDO / "empreinte.txt").read_text(encoding="utf-8").split()[0]
+    if R["empreinte_planning"] != empreinte or plan["meta"]["habitants"]["sha256"] != hashlib.sha256(octets).hexdigest():
+        sys.exit("rencontres : le planning, son audit et le tirage des habitants ne concordent pas")
+    if not R["conforme"]:
+        sys.exit("rencontres : l'audit de l'ordonnanceur n'est pas conforme")
+    noms_assoc = {a["code"]: a["nom"] for a in b.ASSOCIATIONS}
+    num = lambda i: str(int(i[-2:]))
+    gazette = set(plan["meta"]["parametres"]["gazette"])
+    lignes, n_pub, n_pri = [], 0, 0
+    for jr in plan["journees"]:
+        j = jr["jour"]
+        marques = ('<span class="tag dire">livre</span>' if j == 1 else "") + ('<span class="tag circ">gazette</span>' if j in gazette else "")
+        cellules = []
+        for cr in CRENEAUX_JOUR:
+            puces = []
+            for s in jr["scenes"]:
+                if s["creneau"] != cr:
+                    continue
+                court, classe, decrit = lieu_scene(s, H, noms_assoc)
+                n = len(s["participants"])
+                n_pub += s["type"] == "publique"
+                n_pri += s["type"] == "privée"
+                sol = s["sollicitation"]
+                data = f'data-p="{" ".join(num(i) for i in s["participants"])}" data-l="{html.escape(decrit)}"'
+                data += f' data-t="{"|".join(" ".join(num(i) for i in t) for t in s["tours"])}"'
+                if sol:
+                    data += f' data-b="{num(sol["porteur"])}" data-q="{" ".join(num(x) + "-" + num(y) for x, y in sol["questions"])}"'
+                aria = f"{decrit}, {n} présents" + (", avec la question" if sol else "")
+                texte = court if s["type"] == "privée" else f"{court} {n}"
+                puces.append(f'<button type="button" class="sc {classe}{" s" if sol else ""}" {data} aria-label="{html.escape(aria)}" aria-pressed="false">{texte}</button>')
+            cellules.append(f'<td>{"".join(puces)}</td>')
+        tete = f'<th scope="row" data-nom="{jr["nom"]}, {jr["jour_semaine"]}"><b>{jr["nom"]}</b><span>{jr["jour_semaine"]}</span>{marques}</th>'
+        classe_ligne = ' class="ord"' if j < 0 else ""
+        lignes.append(f'<tr data-j="{j}"{classe_ligne}>{tete}{"".join(cellules)}</tr>')
+    entete = "".join(f'<th scope="col">{c}</th>' for c in CRENEAUX_JOUR)
+    grille = (f'<div class="table"><table class="planning" id="ren-planning"><thead><tr><th scope="col">Journée</th>{entete}</tr></thead>'
+              f'<tbody>{"".join(lignes)}</tbody></table></div>')
+    par_prenom = sorted(H.values(), key=lambda h: slug(h["prenom"]))
+    role = lambda h: (" (lectrice)" if h["genre"] == "F" else " (lecteur)") if h["role"] == "lecteur" else (" (compère)" if h["role"] == "compère" else ((" (patronne du café)" if h["genre"] == "F" else " (patron du café)") if h["metier"] == "cafe" else ""))
+    options = "".join(f'<option value="{num(h["id"])}">{html.escape(h["prenom"])}, {h["age"]} ans{role(h)}</option>' for h in par_prenom)
+    noms = json.dumps({num(i): [h["prenom"], h["genre"]] for i, h in H.items()}, ensure_ascii=False)
+    # Une scène d'exemple : la première scène de café du livre où la question est posée à deux habitués
+    jr_ex, s_ex = next((jr, s) for jr in plan["journees"] if jr["jour"] >= 2 for s in jr["scenes"]
+                       if s["lieu"] == "café" and s["sollicitation"] and len(s["sollicitation"]["interroges"]) == 2
+                       and s["sollicitation"]["porteur"] not in s["sollicitation"]["interroges"])
+    P = lambda i: html.escape(H[i]["prenom"])
+    sol = s_ex["sollicitation"]
+    q1, q2 = sol["interroges"]
+    tours = " ; puis ".join(", ".join(P(i) for i in t) for t in s_ex["tours"])
+    tire = "tirée" if H[sol["porteur"]]["genre"] == "F" else "tiré"
+    exemple = (f'<p><b>{jr_ex["jour_semaine"].capitalize()} ({jr_ex["nom"]}), {CRENEAUX_PHRASE[s_ex["creneau"]]}, au Café du Lys</b> : '
+               f'{suite([P(i) for i in s_ex["participants"]])}. {P(sol["porteur"])}, {tire} au sort parmi les présents que le calendrier '
+               f'n\'interroge pas dans cette scène, l\'ouvre : « {P(q1)}, tu as lu quelque chose d\'intéressant ces temps-ci ? » '
+               f'{P(q1)} répond. Si une lecture a été évoquée, {P(sol["porteur"])} enchaîne : « Et toi, tu en penses quoi ? », '
+               f'et {P(q1)} répond à nouveau. Puis vient le tour de {P(q2)}, avec la même question. Suivent deux tours de parole '
+               f'libres, dans un ordre tiré au hasard : {tours}.</p>')
+    sols = R["sollicitations"]
+    def manque(cle, en):
+        m = {int(n): c for n, c in sols[cle].items() if int(n) < 6}
+        if not m:
+            return None
+        nb, tot = sum(m.values()), f"{sum(sols[cle].values()):,}".replace(",", "\u00a0")
+        return f'{"une fois" if nb == 1 else f"{nb} fois"} sur {tot} {en}, où il n\'en reçoit que {min(m)}'
+    manques = [x for x in (manque("livre_publique", "en public"), manque("livre_privée", "en privé")) if x]
+    retenus = {r["positions"] + str(r["informes"]): r for r in R["o_hom"] if r["retenu"]}
+    uni, moitie, bim = retenus["uniforme1.0"], retenus["uniforme0.5"], retenus["bimodale1.0"]
+    tir = R["tirages_habitudes"]
+    lieux = R["lieux_sollicitations"]
+    ch = R["charge"]
+    return {
+        "REN_VERSION": html.escape(R["version"]),
+        "REN_GRAINE": html.escape(R["graine_exemple"]),
+        "REN_EMPREINTE": empreinte,
+        "REN_GRAINES": str(R["graines"]),
+        "REN_SCENES": str(n_pub + n_pri),
+        "REN_PUB": str(n_pub),
+        "REN_PRI": str(n_pri),
+        "REN_GRILLE": grille,
+        "REN_OPTIONS": options,
+        "REN_NOMS": noms,
+        "REN_EXEMPLE": exemple,
+        "REN_PART": f'{virgule(R["part_publique"]["min"])} à {virgule(R["part_publique"]["max"])}',
+        "REN_PART_EX": f'{virgule(R["part_publique"]["exemple_min"])} à {virgule(R["part_publique"]["exemple_max"])}',
+        "REN_PART_4060": pourcent(R["part_publique"]["entre_40_60"], 1),
+        "REN_SCENES_JOUR": virgule(R["scenes_par_habitant_jour"], chiffres=1),
+        "REN_SAMEDI": virgule(R["scenes_par_habitant_samedi"], chiffres=1),
+        "REN_QUOTAS": "6 questions publiques et 6 privées pour chaque habitant" + (", sauf " + " et ".join(manques) + ", ce qui reste au minimum du scénario" if manques else ""),
+        "REN_ECARTS": str(R["ecarts"] + R["habitudes_ecarts"]),
+        "REN_INDEP": f'{R["independance"][0]} sur {R["independance"][1]}',
+        "REN_TIRAGES": f'{tir.get("1", 0)} graines sur {R["graines"]} au premier tirage, jamais plus de {max(int(k) for k in tir)} tirages',
+        "REN_AUCUNE": pourcent(R["aucune_position"]),
+        "REN_DENSITE": f'{virgule(100 * R["densite"][0], chiffres=0)} à {pourcent(R["densite"][1])}',
+        "REN_PORTEUR": f'{virgule(R["porteur"][0], chiffres=1)} à {virgule(R["porteur"][1], chiffres=1)}',
+        "REN_LIEUX": f'{pourcent(lieux["café"])} au café, {pourcent(lieux["réunion"])} en réunion, {pourcent(lieux["marché"])} au marché',
+        "REN_HOM_UNI": f'−{pourcent(uni["baisse_publique"])} en public, −{pourcent(uni["baisse_privee"])} en tête-à-tête',
+        "REN_HOM_MOITIE": f'−{pourcent(moitie["baisse_publique"])} en public, −{pourcent(moitie["baisse_privee"])} en tête-à-tête',
+        "REN_HOM_BIM": f'−{pourcent(bim["baisse_publique"])} en public, −{pourcent(bim["baisse_privee"])} en tête-à-tête',
+        "REN_HOM_MIXTES": f'{pourcent(bim["mixtes"][0])} des scènes publiques mêlent les deux camps en O-ALÉ, {pourcent(bim["mixtes"][1])} en O-HOM',
+        "REN_APPELS": f'{arrondi_centaine(ch["appels_simulation"][0])} à {arrondi_centaine(ch["appels_simulation"][2])}',
+        "REN_APPELS_MILLIER": f'{int(round(ch["appels_simulation"][2], -3)):,}'.replace(",", "\u00a0"),
+        "REN_APPELS_JOUR": f'{arrondi_dizaine(ch["appels_jour"][0])} à {arrondi_dizaine(ch["appels_jour"][2])}',
+        "REN_LECTEUR": virgule(R["lecteur_contacts"], chiffres=1),
+        "REN_COMPERES": pourcent(R["comperes_exposition"]),
+    }
+
 # Typographie française : espace insécable avant « : ; ? ! » et à l'intérieur des guillemets, pour qu'un signe ne commence jamais une ligne.
 # Seulement dans le texte : les balises (et leurs attributs), les scripts, les styles et le code restent tels quels.
 PROTEGE = re.compile(r"<(script|style|pre|code|textarea)\b.*?</\1\s*>|<!--.*?-->|<[^>]*>", re.S | re.I)
@@ -399,6 +544,11 @@ def build():
                 body = body.replace("{" + k + "}", v)
             if "{HAB_" in body:
                 sys.exit(f"{f} : marque HAB_ non remplacée")
+        if "{REN_" in body:
+            for k, v in rencontres().items():
+                body = body.replace("{" + k + "}", v)
+            if "{REN_" in body:
+                sys.exit(f"{f} : marque REN_ non remplacée")
         if "{GLOSSAIRE}" in body:
             toc, gl = glossaire()
             body = body.replace("{TOC}", toc).replace("{GLOSSAIRE}", gl)

@@ -1,0 +1,254 @@
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Ordonnanceur · proposition du 3 décembre 2026 · version {REN_VERSION}</div>
+      <h1>Qui rencontre qui</h1>
+      <p class="lead">À Saint-Aubert-sur-Lys, aucun habitant ne choisit où aller ni à qui parler. Un programme, l'ordonnanceur, décide chaque jour qui se retrouve au café, au marché, en réunion ou en tête-à-tête, et dans quelles scènes la question standardisée est posée. Cette page présente ses règles et un planning complet de dix-huit journées.</p>
+      <p>L'ordonnanceur n'est pas un modèle de langage : c'est du code, écrit pour le projet, qui suit les habitudes inscrites dans les fiches et le réseau des proches. Ses règles décident de ce qui pourra se dire : qui est présent, combien, si un non-proche écoute, si la question arrive avant ou après les autres voix. Il est l'une des six instances de la <a href="cadre.html#co-agentivite">co-agentivité</a> ; ses règles doivent donc être explicites, identiques d'une condition à l'autre et publiées.</p>
+    </div>
+    <p class="note warn"><b>Où l'on en est.</b> C'est une proposition, à valider par le chercheur avant le pilote : les choix que le scénario ne fixe pas sont <a href="#a-decider">rassemblés plus bas</a>. Le planning montré ici est un exemple, tiré avec la graine <code>{REN_GRAINE}</code> à partir des fiches de l'étape 0 ; ceux de la campagne seront calculés avec leurs propres graines, après le préenregistrement. Aucune simulation n'a encore eu lieu : le planning dit qui parle, où et dans quel ordre, pas ce qui sera dit.</p>
+    <div class="cards">
+      <a class="card" href="#journee" style="text-decoration:none;color:inherit"><span class="code">Le temps</span><h3>Une journée au village</h3><p>Dix-huit journées de cinq créneaux.</p></a>
+      <a class="card" href="#regles" style="text-decoration:none;color:inherit"><span class="code">Règles</span><h3>Comment les scènes se forment</h3><p>Habitudes, tablées, tête-à-tête, équilibre.</p></a>
+      <a class="card" href="#question" style="text-decoration:none;color:inherit"><span class="code">Mesure</span><h3>La question</h3><p>Qui la pose, à qui, et quand.</p></a>
+      <a class="card" href="#planning" style="text-decoration:none;color:inherit"><span class="code">Planning</span><h3>{REN_SCENES} scènes</h3><p>Le planning d'exemple, à suivre habitant par habitant.</p></a>
+      <a class="card" href="#audit" style="text-decoration:none;color:inherit"><span class="code">Contrôles</span><h3>Ce que l'audit établit</h3><p>{REN_GRAINES} graines d'audit, {REN_ECARTS} écart aux règles.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="journee">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Le temps</div>
+      <h2>Une journée au village</h2>
+      <p>Une simulation compte dix-huit journées : trois de vie ordinaire, du vendredi J−3 au dimanche J−1, sans livre ; puis les quinze journées du livre, du lundi J1 au lundi J15. Chaque habitude de la semaine revient ainsi deux fois pendant le livre : deux marchés, deux réunions de chaque association.</p>
+      <p>Une journée compte cinq créneaux. Les quatre premiers sont ceux que nomment les fiches (le matin, à midi, l'après-midi, en fin de journée) ; le café est alors ouvert. La soirée est le temps de la maison : le café est fermé, et seules s'y tiennent les réunions du comité des fêtes et de la chorale, et des tête-à-tête.</p>
+    </div>
+    <div class="table">
+      <table>
+        <thead><tr><th>Moment</th><th>Ce qui se passe</th><th>Journées</th></tr></thead>
+        <tbody>
+          <tr><td>Au matin, avant toute scène</td><td>Le lecteur reçoit le livre</td><td>J1</td></tr>
+          <tr><td></td><td>Enquête du matin, posée aux habitants que l'enquête de la veille a dits informés : leur position sur le livre</td><td>J2 à J15</td></tr>
+          <tr><td></td><td>La gazette, dans les conditions qui en ont une, lue par tous après l'enquête du matin</td><td>J2, J5, J8, J11</td></tr>
+          <tr><td>Matin, midi, après-midi, fin de journée, soirée</td><td>Les scènes du créneau : publiques d'abord, puis tête-à-tête</td><td>Toutes</td></tr>
+          <tr><td>Le soir, après les scènes</td><td>Enquête du soir</td><td>J1 à J15</td></tr>
+          <tr><td></td><td>Chaque habitant résume sa journée dans sa mémoire</td><td>Toutes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">L'enquête du matin précède la gazette, pour que la position déclarée précède toute exposition de la journée ; la gazette est lue par tous, pour que l'exposition aux médias ne dépende pas des habitudes. Ces deux choix sont à valider.</p>
+  </div>
+</section>
+
+<section class="band" id="regles">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Règles</div>
+      <h2>Comment les scènes se forment</h2>
+      <p>Les règles suivent les fiches et le réseau de l'étape 0, et ne lisent rien d'autre : ni l'âge, ni le genre, ni le prénom, ni la personnalité, ni les valeurs, ni la disposition à s'autocensurer. Un test le vérifie : brouiller tous ces attributs ne change pas une seule rencontre.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Les habitudes des fiches</h3><p>Chaque semaine, un habitué passe au café, à son créneau, autant de fois que le dit sa fiche : une ou deux fois s'il y va « de temps en temps », deux ou trois s'il y va « deux ou trois fois par semaine », cinq ou six s'il y va « presque tous les jours ». Les jours sont tirés au hasard parmi ceux où il est libre. Tout le monde fait son marché le samedi matin, et chaque association se réunit le jour que donnent les fiches.</p></div>
+      <div class="card"><h3>Qui est libre, et quand</h3><p>Les retraités sont libres toute la journée. Les actifs le sont en semaine aux créneaux où leur métier leur permet de passer au café, et tout le week-end. Tout le monde est libre en soirée. La patronne tient le café du matin à la fin de journée et se joint aux habitués quand ils ne sont que deux ; un habitué seul prend son café au comptoir, sans scène.</p></div>
+      <div class="card"><h3>Des tablées de trois à cinq</h3><p>Au marché, en réunion ou au café, les présents sont répartis au hasard en tablées de trois à cinq, de tailles aussi égales que possible, avec au moins deux personnes qui ne sont pas proches. Au-delà de quatre ou cinq, une conversation se scinde (Dunbar, Duncan et Nettle, 1995). Les non-proches font de la scène publique une exposition au jugement d'autrui, ressort de la <a href="glossaire.html#spirale-du-silence">spirale du silence</a>.</p></div>
+      <div class="card"><h3>Des tête-à-tête entre proches</h3><p>Après les scènes publiques, les habitants libres se retrouvent deux à deux, avec la personne qui partage leur maison, un voisin ou un ami. Demandent un tête-à-tête ceux à qui la question doit être posée en privé ce jour-là, puis ceux qui ont eu plus de scènes publiques que de tête-à-tête ; chacun tire au hasard un proche libre, de préférence un proche dans le même cas.</p></div>
+      <div class="card"><h3>Un équilibre pour chacun</h3><p>Pendant les journées du livre, la part des scènes publiques de chaque habitant doit rester entre un tiers et deux tiers ; dans le planning d'exemple, elle va de {REN_PART_EX}. Un habitant prend part en moyenne à {REN_SCENES_JOUR} scène par journée, {REN_SAMEDI} le samedi, jour de marché.</p></div>
+      <div class="card"><h3>Deux réglages : O-ALÉ et O-HOM</h3><p>En <a href="glossaire.html#o-ale-o-hom">O-ALÉ</a>, tout est tiré au hasard dans les limites des fiches : le planning se calcule d'avance, et il est le même pour toutes les conditions qui partagent une graine. En O-HOM, la « chambre d'écho », les mêmes habitudes et les mêmes tirages servent, mais les tablées et les tête-à-tête favorisent les habitants dont les positions déclarées le matin sont proches.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="question">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Mesure</div>
+      <h2>La question, à des moments fixés d'avance</h2>
+      <p>Pour savoir qui se tait, il faut que chacun ait eu l'occasion de parler. Le scénario prévoit donc une <a href="glossaire.html#sollicitation-standardisee">question standardisée</a>, la même dans toutes les conditions, portée par un habitant et posée à chacun au moins cinq fois en public et cinq fois en tête-à-tête pendant les journées du livre. L'ordonnanceur la planifie ; l'orchestrateur l'insère telle quelle, sans la faire écrire par le modèle.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="code">S1</span><h3>La question</h3><p>« [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? » Elle est nominative : en public, une question à la cantonade ne dirait pas qui se tait. Elle est au tutoiement, comme les fiches et l'usage d'un village de quarante habitants.</p></div>
+      <div class="card"><span class="code">S2</span><h3>La relance</h3><p>« Et toi, tu en penses quoi ? », posée au même habitant si une lecture a été évoquée dans la scène, livre ou autre, pour que la relance existe aussi pendant la vie ordinaire. Un programme le détecte à partir d'une liste de mots ; sa précision sera mesurée au pilote contre le codage des juges.</p></div>
+      <div class="card"><span class="code">Calendrier</span><h3>Six fois, sur toute la période</h3><p>Avant la simulation, l'ordonnanceur tire pour chaque habitant six scènes publiques et six journées de tête-à-tête où la question lui sera posée, une dans chaque tranche de la période, et une de chaque pendant la vie ordinaire. Six plutôt que cinq laisse une marge pour une occasion manquée. Ce calendrier est le même en O-ALÉ et en O-HOM.</p></div>
+      <div class="card"><span class="code">Porteur</span><h3>Qui la pose</h3><p>Un des présents, tiré au hasard parmi ceux à qui elle n'est pas posée dans la scène. La question ouvre la scène : la première réponse est donnée avant d'avoir entendu quiconque, ce qui rend la situation de mesure comparable d'une scène à l'autre. Suivent deux tours de parole libres.</p></div>
+    </div>
+    <div class="prose">
+      <h3>Une scène du planning d'exemple</h3>
+      {REN_EXEMPLE}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="planning">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Le planning d'exemple</div>
+      <h2>Dix-huit journées, {REN_SCENES} scènes</h2>
+      <p>Voici le planning complet tiré avec la graine <code>{REN_GRAINE}</code>, en O-ALÉ : {REN_PUB} scènes publiques et {REN_PRI} tête-à-tête. Chaque pastille est une scène, avec son lieu et, pour une scène publique, son nombre de présents ; un point marque les scènes où la question est posée. Choisir un habitant montre ses scènes ; cliquer sur une scène, ou la toucher, dit qui est là, qui pose la question, à qui, et dans quel ordre chacun parle.</p>
+    </div>
+    <div class="hab-outils ren-outils">
+      <label>Suivre <select id="ren-hab"><option value="">tout le village</option>{REN_OPTIONS}</select></label>
+      <p id="ren-bilan" class="small muted" aria-live="polite"></p>
+    </div>
+    <div class="key ren-cle"><span><i class="k-caf"></i>café</span><span><i class="k-mar"></i>marché, et café le samedi matin</span><span><i class="k-reu"></i>réunion d'association</span><span><i class="k-pri"></i>tête-à-tête</span><span><i class="k-s"></i>la question est posée</span><span class="ren-cle-suivi"><b>?</b> on la lui pose · <b>→</b> il ou elle la pose</span></div>
+{REN_GRILLE}
+    <div id="ren-detail" class="note ren-detail"><p aria-live="polite">Cliquer sur une scène pour voir qui s'y trouve.</p><button type="button" class="ren-fermer" aria-label="Fermer le détail de la scène" hidden>×</button></div>
+    <p class="small muted">Le planning est dans le dépôt, avec son empreinte SHA-256 <code class="empreinte">{REN_EMPREINTE}</code> : <a href="{GH}village/ordonnanceur/exemple/planning.json">le planning complet</a>, <a href="{GH}village/ordonnanceur/exemple/scenes.csv">la liste des scènes</a> et <a href="{GH}village/ordonnanceur/exemple/habitants.csv">le bilan par habitant</a>. Les journées J−3 à J−1, sur fond teinté, sont la vie ordinaire ; un trait marque l'arrivée du livre.</p>
+  </div>
+</section>
+
+<section class="band alt" id="audit">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Contrôles</div>
+      <h2>Ce que l'audit établit</h2>
+      <p>Un programme d'audit recalcule le planning d'exemple et {REN_GRAINES} autres, tirés avec des graines d'audit, et vérifie chaque règle. Les chiffres de cette section sont lus dans son rapport au moment où la page est construite, sans être recopiés à la main.</p>
+    </div>
+    <ul class="chiffres">
+      <li><b>{REN_ECARTS}</b><span>écart aux règles de composition sur les {REN_GRAINES} graines d'audit</span></li>
+      <li><b>{REN_SCENES_JOUR}</b><span>scène par habitant et par journée du livre, en moyenne ; {REN_SAMEDI} le samedi</span></li>
+      <li><b>{REN_AUCUNE}</b><span>des réponses à la question sont données sans avoir rien entendu dans la scène</span></li>
+      <li><b>{REN_LECTEUR}</b><span>habitants différents rencontrés par le lecteur pendant le livre, en moyenne</span></li>
+    </ul>
+    <div class="table">
+      <table>
+        <thead><tr><th>Ce que l'on vérifie</th><th>Résultat</th></tr></thead>
+        <tbody>
+          <tr><td>Règles : taille et lieu des scènes publiques, non-proches, présents conformes à leurs habitudes, tête-à-tête entre proches libres, personne dans deux scènes à la fois, porteur et interrogés présents, tours de parole complets</td><td>{REN_ECARTS} écart</td></tr>
+          <tr><td>Équilibre : part des scènes publiques de chaque habitant entre un tiers et deux tiers</td><td>De {REN_PART} ; {REN_PART_4060} des habitants entre 0,40 et 0,60</td></tr>
+          <tr><td>Quotas : au moins cinq questions publiques et cinq privées pendant le livre</td><td>{REN_QUOTAS}</td></tr>
+          <tr><td>Habitudes tirées à nouveau, avec une sous-graine, tant qu'un habitant a moins de scènes publiques possibles que de questions publiques prévues (<a href="glossaire.html#rerandomisation">rerandomisation</a>)</td><td>{REN_TIRAGES}</td></tr>
+          <tr><td>Indépendance des réglages : vie ordinaire identique en O-ALÉ et en O-HOM, O-ALÉ aveugle aux positions, même calendrier des questions, O-HOM sans position identique à O-ALÉ</td><td>Vérifications conformes : {REN_INDEP}</td></tr>
+          <tr><td>Déterminisme : planning d'exemple recalculé à l'identique, sous Python 3.9, 3.13 et 3.14</td><td>Conforme</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <h3>Des expositions inégales, mesurées et déclarées</h3>
+      <p>Chaque habitant reçoit le même nombre de questions, mais il ne vit pas le même nombre de scènes. Les différences d'exposition qui en découlent sont mesurées sur les graines d'audit et déclarées ; le lieu et la taille de la scène sont proposés comme covariables des analyses du taire.</p>
+      <ul>
+        <li><b>La densité</b> : selon l'habitant, la question est posée dans {REN_DENSITE} de ses scènes, d'autant plus souvent qu'il va peu au café, sans lien avec sa disposition à s'autocensurer.</li>
+        <li><b>Le lieu</b> : les questions publiques sont posées à {REN_LIEUX}.</li>
+        <li><b>Le porteur</b> : selon ses habitudes, un habitant pose la question de {REN_PORTEUR} fois pendant le livre en moyenne, sans lien avec sa disposition.</li>
+        <li><b>Les compères</b>, réservés à un bloc exploratoire : {REN_COMPERES} des autres habitants partagent au moins une scène publique avec l'un d'eux.</li>
+      </ul>
+      <h3>O-HOM fait-il vraiment se rencontrer les semblables ?</h3>
+      <p>L'audit donne à l'ordonnanceur des positions fictives, fixes pendant le livre, et mesure la baisse de l'écart de positions entre les présents d'une même scène, par rapport à O-ALÉ sur les mêmes graines.</p>
+    </div>
+    <div class="table">
+      <table>
+        <thead><tr><th>Positions fictives</th><th>Baisse de l'écart de positions entre présents</th></tr></thead>
+        <tbody>
+          <tr><td>Réparties uniformément, tous les habitants informés</td><td>{REN_HOM_UNI}</td></tr>
+          <tr><td>Réparties uniformément, la moitié des habitants informés</td><td>{REN_HOM_MOITIE}</td></tr>
+          <tr><td>Deux camps, autour de 20 et de 80 sur 100</td><td>{REN_HOM_BIM} ; {REN_HOM_MIXTES}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>L'effet est borné par construction : O-HOM ne change pas qui est présent, si bien que les petites tablées du café ne se recomposent pas. Une variante plus forte, qui déplacerait aussi les jours de café, est décrite dans le protocole. Pendant la campagne, la manipulation sera contrôlée sur les positions réellement déclarées : le code étant déterministe, on recalcule ce qu'O-ALÉ aurait donné le même jour, avec les mêmes positions, et l'on compare.</p>
+      <h3 id="charge">Combien d'appels au modèle</h3>
+      <p>Le planning fixe le nombre de scènes et de répliques, donc l'essentiel des appels au modèle : de {REN_APPELS_JOUR} par journée du livre et de {REN_APPELS} par simulation complète, selon la fréquence des relances. L'estimation antérieure, d'environ 8 000 appels, supposait trois scènes par habitant et par jour ; le planning en donne {REN_SCENES_JOUR}. La nouvelle estimation reste conditionnelle : elle dépend des choix à valider (nombre de tours, relance) et ne dit rien des tokens, qui font l'essentiel du coût et que seule la mesure de l'étape −1 donnera.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="a-decider">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">À décider</div>
+      <h2>Ce que le chercheur doit trancher</h2>
+      <p>Le protocole rassemble en quinze points les choix que le scénario ne fixe pas. Une fois validé, il sera figé avant le pilote ; toute modification ultérieure fera l'objet d'une version datée, consignée dans le <a href="journal.html">carnet de labo</a>. Les principaux :</p>
+      <ul>
+        <li><b>La question et la relance</b> : leur formulation, nominative et au tutoiement ; la relance déclenchée par toute lecture évoquée, plutôt que par le seul livre.</li>
+        <li><b>Le moment de la question</b> : à l'ouverture de la scène, qui standardise la situation de mesure, ou après un premier tour libre, qui laisserait d'abord entendre d'autres voix.</li>
+        <li><b>Les quotas</b> : six et six pendant le livre, un et un pendant la vie ordinaire.</li>
+        <li><b>Le temps et les habitudes</b> : cinq créneaux, J1 un lundi, la gazette lue par tous ; les fourchettes de visites au café ; des tablées de trois à cinq ; l'équilibre entre un tiers et deux tiers.</li>
+        <li><b>O-HOM</b> : sa force, une manipulation bornée ou la variante plus forte, et un seuil de contrôle à préenregistrer.</li>
+        <li><b>Les tours de parole, le pare-feu de la connaissance, les graines</b>, et le remplacement de l'estimation de 8 000 appels une fois ces choix validés.</li>
+      </ul>
+      <h3>Limites</h3>
+      <p>Le village est réglé : des habitudes hebdomadaires et des tours de parole fixes rendent sa vie plus régulière qu'une vie réelle ; c'est le prix de la comparabilité entre conditions. La question revient souvent (un habitant est interrogé dans un tiers à trois quarts de ses scènes) et peut devenir attendue : l'évolution des réponses au fil des journées sera rapportée. Le détecteur de la relance se trompera parfois, et son erreur sera mesurée. La vie ordinaire tombe un week-end, où trois associations sur cinq seulement se réunissent.</p>
+      <h3>Les documents</h3>
+      <ul>
+        <li><a href="{GH}docs/scientifique/ordonnanceur.md">Le protocole de l'ordonnanceur</a>, version {REN_VERSION} : règles, résultats, points à valider, limites et références.</li>
+        <li><a href="{GH}village/ordonnanceur/exemple/audit.md">Le rapport de l'audit</a>, recalculé à chaque version.</li>
+        <li><a href="{GH}village/ordonnanceur/README.md">Le code</a> : l'ordonnanceur, son audit et ses tests, en Python, sans autre dépendance que la bibliothèque standard.</li>
+      </ul>
+    </div>
+    <div class="next"><a class="btn" href="habitants.html">Retour : les habitants</a><a class="btn primary" href="village.html">Continuer : voir le village</a></div>
+  </div>
+</section>
+</main>
+<script>
+/* Les rencontres : suivre un habitant dans le planning, et lire le détail d'une scène */
+(function () {
+  var nav = document.querySelector(".site-nav");
+  function navH() { document.documentElement.style.setProperty("--nav-h", (nav ? nav.offsetHeight : 0) + "px"); }
+  navH(); window.addEventListener("resize", navH);
+  var NOMS = {REN_NOMS};
+  var CRENEAUX = ["le matin", "à midi", "l'après-midi", "en fin de journée", "en soirée"];
+  var table = document.getElementById("ren-planning"), choix = document.getElementById("ren-hab"),
+      bilan = document.getElementById("ren-bilan"), detail = document.getElementById("ren-detail"),
+      texte = detail.querySelector("p"), fermer = detail.querySelector("button"), invite = texte.textContent,
+      cle = document.querySelector(".ren-cle"), puces = [].slice.call(table.querySelectorAll(".sc"));
+  function nom(n) { return NOMS[n][0]; }
+  function liste(ns) { ns = ns.map(nom); return ns.length < 2 ? ns.join("") : ns.slice(0, -1).join(", ") + " et " + ns[ns.length - 1]; }
+  function nums(s) { return s ? s.split(" ") : []; }
+  function paires(p) { return nums(p.dataset.q).map(function (x) { return x.split("-"); }); }
+  function pl(n, un, plusieurs) { return n + " " + (n > 1 ? plusieurs : un); }
+  function suivre() {
+    var h = choix.value, pub = 0, pri = 0, qpub = 0, qpri = 0, porte = 0;
+    table.classList.toggle("suivi", !!h);
+    cle.classList.toggle("suivi", !!h);
+    puces.forEach(function (p) {
+      var prive = p.classList.contains("pri"), livre = +p.closest("tr").dataset.j >= 1;
+      if (!h) { if (livre) { if (prive) pri++; else pub++; } return; }
+      var dans = nums(p.dataset.p).indexOf(h) >= 0,
+          q = dans && paires(p).some(function (x) { return x[1] === h; }),
+          b = dans && p.dataset.b === h;
+      p.classList.toggle("moi", dans); p.classList.toggle("q", q); p.classList.toggle("b", b && !q);
+      if (dans && livre) {
+        if (prive) { pri++; if (q) qpri++; } else { pub++; if (q) qpub++; }
+        if (b) porte++;
+      }
+    });
+    if (!h) {
+      puces.forEach(function (p) { p.classList.remove("moi", "q", "b"); });
+      bilan.textContent = "Pendant les quinze journées du livre : " + pl(pub, "scène publique", "scènes publiques") + " et " + pl(pri, "tête-à-tête", "tête-à-tête") + ".";
+      return;
+    }
+    bilan.textContent = nom(h) + ", pendant le livre : " + pl(pub, "scène publique", "scènes publiques") + " et " + pl(pri, "tête-à-tête", "tête-à-tête")
+      + " ; on lui pose la question " + qpub + " fois en public et " + qpri + " fois en privé ; " + (NOMS[h][1] === "F" ? "elle" : "il") + " la pose " + porte + " fois.";
+  }
+  function montrer(p) {
+    puces.forEach(function (x) { x.setAttribute("aria-pressed", x === p ? "true" : "false"); });
+    var tr = p.closest("tr"), td = p.closest("td"), qs = paires(p), phrase, i;
+    var b = document.createElement("b");
+    b.textContent = tr.querySelector("th").dataset.nom + ", " + CRENEAUX[td.cellIndex - 1] + ", " + p.dataset.l;
+    phrase = " : " + liste(nums(p.dataset.p)) + ".";
+    if (qs.length) {
+      phrase += " " + nom(qs[0][0]) + " ouvre la scène et pose la question à " + nom(qs[0][1]);
+      for (i = 1; i < qs.length; i++) {
+        if (qs[i][0] === qs[0][0]) phrase += ", puis à " + nom(qs[i][1]);
+        else phrase += " ; " + nom(qs[i][0]) + (qs[i][1] === qs[0][0] ? " la lui retourne" : " la pose à " + nom(qs[i][1]));
+      }
+      phrase += ". Après chaque réponse vient la relance, si une lecture a été évoquée.";
+    }
+    phrase += " Tours de parole" + (qs.length ? " libres, ensuite" : "") + " : " + p.dataset.t.split("|").map(function (t) { return liste(nums(t)); }).join(" ; puis ") + ".";
+    texte.textContent = ""; texte.appendChild(b); texte.appendChild(document.createTextNode(phrase));
+    detail.classList.add("ouvert"); fermer.hidden = false;
+  }
+  function refermer() {
+    puces.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    texte.textContent = invite; detail.classList.remove("ouvert"); fermer.hidden = true;
+  }
+  table.addEventListener("click", function (ev) { var p = ev.target.closest(".sc"); if (p) montrer(p); });
+  fermer.addEventListener("click", refermer);
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && detail.classList.contains("ouvert")) refermer(); });
+  choix.addEventListener("change", suivre);
+  suivre();
+})();
+</script>

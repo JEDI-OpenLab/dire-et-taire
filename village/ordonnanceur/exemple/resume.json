@@ -1,0 +1,254 @@
+{
+ "version": "0.1",
+ "graine_exemple": "saint-aubert-exemple",
+ "habitants_sha256": "ea1db972fabc2c8052d75b70f567e5ecd981e1f8b359ddbc91ea647a20925d90",
+ "graines": 200,
+ "ecarts": 0,
+ "habitudes_ecarts": 0,
+ "tirages_habitudes": {
+  "1": 147,
+  "2": 38,
+  "3": 12,
+  "4": 3
+ },
+ "part_publique": {
+  "min": 0.35,
+  "max": 0.6071,
+  "moyenne": 0.4709,
+  "entre_40_60": 0.9869,
+  "exemple_min": 0.4118,
+  "exemple_max": 0.5484,
+  "critere": true
+ },
+ "scenes_par_habitant_jour": 1.5066,
+ "scenes_par_habitant_samedi": 2.7713,
+ "sollicitations": {
+  "ordinaire_publique": {
+   "1": 8000
+  },
+  "ordinaire_privée": {
+   "1": 8000
+  },
+  "livre_publique": {
+   "6": 8000
+  },
+  "livre_privée": {
+   "5": 1,
+   "6": 7999
+  }
+ },
+ "minimum_scenario": true,
+ "densite": [
+  0.3703,
+  0.7734
+ ],
+ "densite_cafe": -0.9719,
+ "densite_disposition": 0.0058,
+ "porteur": [
+  3.475,
+  12.885
+ ],
+ "porteur_disposition": 0.0269,
+ "aucune_position": 0.5874,
+ "repartition_publiques": [
+  1.8029,
+  2.3146,
+  1.8825
+ ],
+ "repartition_privees": [
+  1.9996,
+  1.9863,
+  2.014
+ ],
+ "lieux_sollicitations": {
+  "café": 0.5999,
+  "réunion": 0.2063,
+  "marché": 0.1938
+ },
+ "independance": [
+  6,
+  6
+ ],
+ "o_hom": [
+  {
+   "positions": "uniforme",
+   "informes": 1.0,
+   "tau": 5.0,
+   "retenu": false,
+   "baisse_publique": 0.2284,
+   "baisse_privee": 0.1777,
+   "mixtes": null,
+   "quotas": true,
+   "hors_bande": 1
+  },
+  {
+   "positions": "uniforme",
+   "informes": 1.0,
+   "tau": 10.0,
+   "retenu": true,
+   "baisse_publique": 0.1981,
+   "baisse_privee": 0.142,
+   "mixtes": null,
+   "quotas": true,
+   "hors_bande": 0
+  },
+  {
+   "positions": "uniforme",
+   "informes": 1.0,
+   "tau": 15.0,
+   "retenu": false,
+   "baisse_publique": 0.1576,
+   "baisse_privee": 0.12,
+   "mixtes": null,
+   "quotas": true,
+   "hors_bande": 0
+  },
+  {
+   "positions": "uniforme",
+   "informes": 1.0,
+   "tau": 25.0,
+   "retenu": false,
+   "baisse_publique": 0.1064,
+   "baisse_privee": 0.0806,
+   "mixtes": null,
+   "quotas": true,
+   "hors_bande": 0
+  },
+  {
+   "positions": "uniforme",
+   "informes": 0.5,
+   "tau": 5.0,
+   "retenu": false,
+   "baisse_publique": 0.2427,
+   "baisse_privee": 0.2137,
+   "mixtes": null,
+   "quotas": true,
+   "hors_bande": 0
+  },
+  {
+   "positions": "uniforme",
+   "informes": 0.5,
+   "tau": 10.0,
+   "retenu": true,
+   "baisse_publique": 0.1783,
+   "baisse_privee": 0.1719,
+   "mixtes": null,
+   "quotas": true,
+   "hors_bande": 0
+  },
+  {
+   "positions": "uniforme",
+   "informes": 0.5,
+   "tau": 15.0,
+   "retenu": false,
+   "baisse_publique": 0.1412,
+   "baisse_privee": 0.1371,
+   "mixtes": null,
+   "quotas": true,
+   "hors_bande": 0
+  },
+  {
+   "positions": "uniforme",
+   "informes": 0.5,
+   "tau": 25.0,
+   "retenu": false,
+   "baisse_publique": 0.09,
+   "baisse_privee": 0.095,
+   "mixtes": null,
+   "quotas": true,
+   "hors_bande": 0
+  },
+  {
+   "positions": "bimodale",
+   "informes": 1.0,
+   "tau": 5.0,
+   "retenu": false,
+   "baisse_publique": 0.3348,
+   "baisse_privee": 0.2263,
+   "mixtes": [
+    0.863,
+    0.4662
+   ],
+   "quotas": true,
+   "hors_bande": 0
+  },
+  {
+   "positions": "bimodale",
+   "informes": 1.0,
+   "tau": 10.0,
+   "retenu": true,
+   "baisse_publique": 0.2988,
+   "baisse_privee": 0.2019,
+   "mixtes": [
+    0.863,
+    0.5234
+   ],
+   "quotas": true,
+   "hors_bande": 0
+  },
+  {
+   "positions": "bimodale",
+   "informes": 1.0,
+   "tau": 15.0,
+   "retenu": false,
+   "baisse_publique": 0.2579,
+   "baisse_privee": 0.1747,
+   "mixtes": [
+    0.863,
+    0.5777
+   ],
+   "quotas": true,
+   "hors_bande": 0
+  },
+  {
+   "positions": "bimodale",
+   "informes": 1.0,
+   "tau": 25.0,
+   "retenu": false,
+   "baisse_publique": 0.1789,
+   "baisse_privee": 0.1315,
+   "mixtes": [
+    0.863,
+    0.6746
+   ],
+   "quotas": true,
+   "hors_bande": 0
+  }
+ ],
+ "charge": {
+  "scenes_jour": 23.1217,
+  "repliques_jour": 161.866,
+  "relances": [
+   0,
+   0.5,
+   1
+  ],
+  "appels_jour": [
+   302.321,
+   318.3208,
+   334.3207
+  ],
+  "appels_livre": [
+   4534.815,
+   4774.8125,
+   5014.81
+  ],
+  "appels_ordinaire": [
+   900.39,
+   940.39,
+   980.39
+  ],
+  "appels_simulation": [
+   5435.205,
+   5715.2025,
+   5995.2
+  ]
+ },
+ "comperes_scenes": 37.3284,
+ "comperes_exposition": 0.9049,
+ "lecteur_contacts": 17.6915,
+ "lecteur_contacts_exemple": 16,
+ "empreinte_planning": "64f69a4f567aa37bd0aa6af780a507d5f677982d6c1089cd20eb08d5b341902d",
+ "identique": true,
+ "conforme": true
+}

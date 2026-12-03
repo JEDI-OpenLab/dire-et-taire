@@ -1161,5 +1161,50 @@
    "village/personas/tirage/ (fiches, tableau, réseau, journal du tirage, audit, empreintes) ; docs/scientifique/personas-fiche-de-documentation.md ; site/habitants.html ; docs/scientifique/scenario-dire-et-taire.md (11.11) ; docs/glossaire.md (3.13) ; docs/scientifique/preenregistrement-premier-temps.md (0.9)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-ordonnanceur",
+  "date": "2026-12-03",
+  "ordre": 13,
+  "titre": "Qui rencontre qui : l'ordonnanceur est proposé, avec son audit",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "décision",
+   "revue"
+  ],
+  "resume": "L'ordonnanceur décide qui rencontre qui, où et quand, et à qui la question standardisée est posée. Son protocole est proposé, codé, audité sur deux cents graines et publié avec un planning d'exemple ; quinze choix attendent la décision du chercheur. Le dossier de l'audit humain des fiches est prêt.",
+  "sections": [
+   [
+    "Ce qu'on propose",
+    "Le chercheur demande d'avancer sans l'attendre. Le scénario confie quatre tâches à l'ordonnanceur (décider des rencontres, insérer les sollicitations, faire respecter le pare-feu de la connaissance, consigner l'ordre des prises de parole) sans en fixer les règles ; c'était aussi le point ouvert n° 5 de l'étape 0. Le protocole de l'ordonnanceur, version 0.1, en propose une mise en œuvre complète, codée et auditée, à valider par le chercheur avant le pilote. Les choix que le scénario ne fixe pas sont rassemblés en quinze points (section 11)."
+   ],
+   [
+    "Les choix qui comptent",
+    "Un programme, pas un modèle, et aveugle aux attributs des fiches : un test brouille tout ce qui n'est ni routine ni réseau et vérifie que pas une rencontre ne change. Les habitudes sont tirées dans les fourchettes des fiches, puis tirées à nouveau, mécaniquement, tant qu'un habitant a moins de scènes publiques possibles que de questions publiques prévues (rerandomisation). Les scènes publiques sont des tablées de trois à cinq, avec au moins deux non-proches ; les tête-à-tête réunissent des proches et rééquilibrent les scènes publiques. La question est nominative, au tutoiement, et ouvre la scène ; son calendrier est tiré avant la simulation, six fois en public et six fois en privé par habitant pendant le livre, et il est le même en O-ALÉ et en O-HOM. O-HOM garde les habitudes, le calendrier et les tirages d'O-ALÉ (nombres aléatoires communs) et n'agit que sur la répartition en tablées et le choix du partenaire des tête-à-tête."
+   ],
+   [
+    "Ce que montre l'audit",
+    "Sur deux cents graines d'audit : aucun écart aux règles ; une part des scènes publiques comprise entre 0,35 et 0,61 pour chaque habitant ; six questions publiques et six privées pour chacun, sauf une fois cinq privées sur 8 000 ; 59 % des réponses données sans avoir rien entendu dans la scène. Deux expositions inégales sont déclarées : la question est posée dans 37 à 77 % des scènes d'un habitant selon qu'il va plus ou moins au café (corrélation −0,97 avec la fréquence, 0,01 avec la disposition), et 60 % des questions publiques sont posées au café. Sur des positions fictives, O-HOM réduit l'écart de positions entre présents de 20 % en public et de 14 % en tête-à-tête ; avec deux camps, la part des scènes publiques qui les mêlent passe de 86 à 52 %. La manipulation est bornée par construction, puisque O-HOM ne change pas qui est présent ; un contrôle sur les positions réellement déclarées est proposé pour la campagne. Le planning d'exemple se rejoue à l'identique, et dix-sept tests vérifient les règles."
+   ],
+   [
+    "Ce qui change ailleurs",
+    "Le planning compte une scène et demie par habitant et par journée, et non trois : d'où une estimation conditionnelle de 5 400 à 6 000 appels par simulation complète, au lieu d'environ 8 000. Elle ne remplacera celle de la revue n° 2 dans le scénario et le socle technique qu'une fois les choix validés, et elle ne dit rien des tokens. Le dossier de l'audit humain des fiches est prêt : dix fiches de chaque variante, cinq femmes et cinq hommes, tirées avec une graine déclarée (« saint-aubert-audit-humain »), avec ce qui change par rapport à la fiche ordinaire ; le classement à l'aveugle des neuf paragraphes de la disposition, dont la clé s'affiche à part ; une feuille de réponses par relecteur."
+   ],
+   [
+    "Ce qui revient au chercheur",
+    "Les quinze points du protocole, dont la formulation de la question, le déclencheur de la relance (toute lecture évoquée, plutôt que le seul livre), le moment de la question (à l'ouverture de la scène ou après un premier tour), les quotas, la force d'O-HOM et le seuil de son contrôle, à préenregistrer. Le protocole de l'étape 0, figé, n'est pas modifié : celui de l'ordonnanceur indique qu'il répond à son point ouvert n° 5."
+   ],
+   [
+    "Sur le site et dans les documents",
+    "Nouvelle page « Les rencontres », construite à chaque assemblage du site depuis le planning d'exemple et le résumé de l'audit : les règles, la question, les dix-huit journées du planning, à suivre habitant par habitant, les contrôles et les points à décider. Le scénario passe en version 11.12 (renvois), le glossaire en 3.14, le socle technique en 4.10 ; l'accueil, le déroulé, les pages des habitants et du village et la feuille de route sont mis à jour."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/ordonnanceur.md (0.1) ; village/ordonnanceur/ (ordonnanceur, audit, tests, exemple/) ; village/personas/audit-humain/ ; site/rencontres.html ; docs/scientifique/scenario-dire-et-taire.md (11.12) ; docs/glossaire.md (3.14) ; docs/technique/socle-technique-le-chonk.md (4.10)"
+  ],
+  "rectificatifs": []
  }
 ]

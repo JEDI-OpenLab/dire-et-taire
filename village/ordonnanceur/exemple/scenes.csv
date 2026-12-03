@@ -1,0 +1,448 @@
+scene,jour,jour_semaine,creneau,type,lieu,participants,prenoms,sollicitation,porteur,interroges
+J-3-01,J−3,vendredi,matin,publique,café,habitant-02 habitant-05 habitant-25,"Manon, Sylvie, Évelyne",oui,Manon,Évelyne
+J-3-02,J−3,vendredi,matin,privée,chez Gérard,habitant-11 habitant-13,"Gérard, Malika",oui,Malika,Gérard
+J-3-03,J−3,vendredi,matin,privée,chez Roger,habitant-08 habitant-09,"Jacqueline, Roger",oui,Jacqueline,Roger
+J-3-04,J−3,vendredi,matin,privée,chez Didier,habitant-10 habitant-36,"Didier, Alain",oui,Didier,"Alain, Didier"
+J-3-05,J−3,vendredi,matin,privée,chez Martine,habitant-12 habitant-14,"Martine, Bernard",oui,Bernard,Martine
+J-3-06,J−3,vendredi,midi,publique,café,habitant-03 habitant-08 habitant-37,"Jérémy, Jacqueline, Aurélie",non,,
+J-3-07,J−3,vendredi,midi,publique,café,habitant-11 habitant-17 habitant-40,"Gérard, Françoise, Lucas",oui,Lucas,Françoise
+J-3-08,J−3,vendredi,midi,privée,chez Romain,habitant-04 habitant-20,"José, Romain",oui,José,Romain
+J-3-09,J−3,vendredi,midi,privée,chez Sylvie,habitant-05 habitant-25,"Sylvie, Évelyne",non,,
+J-3-10,J−3,vendredi,après-midi,publique,café,habitant-01 habitant-09 habitant-13 habitant-35 habitant-36,"Antonio, Roger, Malika, Fatima, Alain",oui,Roger,"Alain, Fatima, Malika"
+J-3-11,J−3,vendredi,après-midi,privée,chez Manon,habitant-02 habitant-18,"Manon, Monique",oui,Monique,Manon
+J-3-12,J−3,vendredi,fin de journée,publique,réunion:petanque,habitant-02 habitant-09 habitant-33 habitant-39,"Manon, Roger, Élodie, Jean",oui,Roger,"Élodie, Manon"
+J-3-13,J−3,vendredi,fin de journée,publique,réunion:petanque,habitant-14 habitant-18 habitant-23 habitant-40,"Bernard, Monique, Samira, Lucas",non,,
+J-3-14,J−3,vendredi,fin de journée,publique,café,habitant-12 habitant-15 habitant-19 habitant-22 habitant-38,"Martine, Nathalie, Stéphanie, Christophe, Leïla",oui,Nathalie,Stéphanie
+J-3-15,J−3,vendredi,fin de journée,privée,chez Yanis,habitant-27 habitant-30,"Yanis, Thierry",oui,Yanis,Thierry
+J-3-16,J−3,vendredi,fin de journée,privée,chez Aurélie,habitant-17 habitant-37,"Françoise, Aurélie",non,,
+J-3-17,J−3,vendredi,fin de journée,privée,chez Fatima,habitant-31 habitant-35,"Inès, Fatima",non,,
+J-3-18,J−3,vendredi,fin de journée,privée,chez Hugo,habitant-01 habitant-34,"Antonio, Hugo",non,,
+J-3-19,J−3,vendredi,soirée,privée,chez Stéphanie,habitant-03 habitant-19,"Jérémy, Stéphanie",oui,Jérémy,Stéphanie
+J-3-20,J−3,vendredi,soirée,privée,à la maison,habitant-39 habitant-40,"Jean, Lucas",non,,
+J-3-21,J−3,vendredi,soirée,privée,chez Guillaume,habitant-22 habitant-32,"Christophe, Guillaume",non,,
+J-3-22,J−3,vendredi,soirée,privée,chez Roger,habitant-08 habitant-09,"Jacqueline, Roger",non,,
+J-3-23,J−3,vendredi,soirée,privée,à la maison,habitant-01 habitant-02,"Antonio, Manon",non,,
+J-3-24,J−3,vendredi,soirée,privée,chez Leïla,habitant-18 habitant-38,"Monique, Leïla",non,,
+J-3-25,J−3,vendredi,soirée,privée,chez Nathalie,habitant-14 habitant-15,"Bernard, Nathalie",non,,
+J-3-26,J−3,vendredi,soirée,privée,chez Samira,habitant-21 habitant-23,"Océane, Samira",non,,
+J-2-01,J−2,samedi,matin,publique,"café, jour de marché",habitant-01 habitant-02 habitant-15 habitant-29 habitant-33,"Antonio, Manon, Nathalie, Audrey, Élodie",non,,
+J-2-02,J−2,samedi,matin,publique,marché,habitant-09 habitant-14 habitant-27 habitant-31 habitant-36,"Roger, Bernard, Yanis, Inès, Alain",oui,Bernard,"Roger, Yanis"
+J-2-03,J−2,samedi,matin,publique,marché,habitant-08 habitant-10 habitant-18 habitant-23 habitant-24,"Jacqueline, Didier, Monique, Samira, Mehdi",oui,Samira,"Monique, Jacqueline, Didier, Mehdi"
+J-2-04,J−2,samedi,matin,publique,marché,habitant-07 habitant-17 habitant-21 habitant-25 habitant-34,"Sandrine, Françoise, Océane, Évelyne, Hugo",oui,Françoise,Hugo
+J-2-05,J−2,samedi,matin,publique,marché,habitant-06 habitant-11 habitant-19 habitant-28 habitant-39,"Clara, Gérard, Stéphanie, Théo, Jean",oui,Stéphanie,"Jean, Théo, Gérard"
+J-2-06,J−2,samedi,matin,publique,marché,habitant-03 habitant-04 habitant-26 habitant-32 habitant-40,"Jérémy, José, Olivier, Guillaume, Lucas",oui,Olivier,"Jérémy, Lucas, José"
+J-2-07,J−2,samedi,matin,publique,marché,habitant-16 habitant-20 habitant-30 habitant-35 habitant-37,"Karim, Romain, Thierry, Fatima, Aurélie",oui,Thierry,Aurélie
+J-2-08,J−2,samedi,matin,publique,marché,habitant-05 habitant-12 habitant-13 habitant-22 habitant-38,"Sylvie, Martine, Malika, Christophe, Leïla",oui,Malika,"Leïla, Sylvie"
+J-2-09,J−2,samedi,midi,publique,café,habitant-03 habitant-14 habitant-17 habitant-26 habitant-32,"Jérémy, Bernard, Françoise, Olivier, Guillaume",oui,Bernard,"Guillaume, Olivier"
+J-2-10,J−2,samedi,midi,privée,chez Sylvie,habitant-04 habitant-05,"José, Sylvie",oui,Sylvie,"José, Sylvie"
+J-2-11,J−2,samedi,midi,privée,chez Martine,habitant-12 habitant-13,"Martine, Malika",oui,Martine,Malika
+J-2-12,J−2,samedi,midi,privée,chez Fatima,habitant-24 habitant-35,"Mehdi, Fatima",oui,Mehdi,Fatima
+J-2-13,J−2,samedi,midi,privée,chez Théo,habitant-25 habitant-28,"Évelyne, Théo",oui,Évelyne,Théo
+J-2-14,J−2,samedi,midi,privée,chez Samira,habitant-22 habitant-23,"Christophe, Samira",oui,Samira,"Christophe, Samira"
+J-2-15,J−2,samedi,midi,privée,chez Monique,habitant-06 habitant-18,"Clara, Monique",oui,Monique,"Clara, Monique"
+J-2-16,J−2,samedi,midi,privée,à la maison,habitant-15 habitant-16,"Nathalie, Karim",oui,Nathalie,Karim
+J-2-17,J−2,samedi,midi,privée,chez Yanis,habitant-27 habitant-40,"Yanis, Lucas",oui,Lucas,Yanis
+J-2-18,J−2,samedi,midi,privée,à la maison,habitant-01 habitant-02,"Antonio, Manon",oui,Manon,Antonio
+J-2-19,J−2,samedi,midi,privée,chez Élodie,habitant-10 habitant-33,"Didier, Élodie",non,,
+J-2-20,J−2,samedi,midi,privée,à la maison,habitant-37 habitant-38,"Aurélie, Leïla",non,,
+J-2-21,J−2,samedi,midi,privée,chez Roger,habitant-09 habitant-11,"Roger, Gérard",non,,
+J-2-22,J−2,samedi,midi,privée,à la maison,habitant-19 habitant-20,"Stéphanie, Romain",non,,
+J-2-23,J−2,samedi,midi,privée,chez Alain,habitant-34 habitant-36,"Hugo, Alain",non,,
+J-2-24,J−2,samedi,après-midi,publique,réunion:jardins,habitant-12 habitant-19 habitant-26 habitant-37,"Martine, Stéphanie, Olivier, Aurélie",non,,
+J-2-25,J−2,samedi,après-midi,publique,réunion:jardins,habitant-01 habitant-10 habitant-11 habitant-21,"Antonio, Didier, Gérard, Océane",oui,Didier,"Océane, Antonio"
+J-2-26,J−2,samedi,après-midi,publique,café,habitant-13 habitant-29 habitant-36,"Malika, Audrey, Alain",oui,Malika,Audrey
+J-2-27,J−2,samedi,après-midi,privée,chez Leïla,habitant-17 habitant-38,"Françoise, Leïla",oui,Leïla,Françoise
+J-2-28,J−2,samedi,après-midi,privée,chez Nathalie,habitant-14 habitant-15,"Bernard, Nathalie",oui,Nathalie,Bernard
+J-2-29,J−2,samedi,après-midi,privée,à la maison,habitant-31 habitant-32,"Inès, Guillaume",oui,Inès,Guillaume
+J-2-30,J−2,samedi,après-midi,privée,chez Jérémy,habitant-03 habitant-05,"Jérémy, Sylvie",non,,
+J-2-31,J−2,samedi,après-midi,privée,chez Sandrine,habitant-06 habitant-07,"Clara, Sandrine",non,,
+J-2-32,J−2,samedi,après-midi,privée,à la maison,habitant-39 habitant-40,"Jean, Lucas",non,,
+J-2-33,J−2,samedi,fin de journée,publique,café,habitant-06 habitant-22 habitant-28 habitant-33,"Clara, Christophe, Théo, Élodie",oui,Élodie,"Christophe, Clara"
+J-2-34,J−2,samedi,fin de journée,publique,café,habitant-12 habitant-16 habitant-19 habitant-30,"Martine, Karim, Stéphanie, Thierry",oui,Martine,Karim
+J-2-35,J−2,samedi,fin de journée,privée,chez Jean,habitant-26 habitant-39,"Olivier, Jean",non,,
+J-2-36,J−2,samedi,fin de journée,privée,chez Françoise,habitant-17 habitant-37,"Françoise, Aurélie",non,,
+J-2-37,J−2,samedi,fin de journée,privée,à la maison,habitant-35 habitant-36,"Fatima, Alain",non,,
+J-2-38,J−2,samedi,fin de journée,privée,chez Océane,habitant-21 habitant-23,"Océane, Samira",non,,
+J-2-39,J−2,samedi,fin de journée,privée,chez Malika,habitant-07 habitant-13,"Sandrine, Malika",non,,
+J-2-40,J−2,samedi,fin de journée,privée,chez Roger,habitant-09 habitant-11,"Roger, Gérard",non,,
+J-2-41,J−2,samedi,soirée,privée,à la maison,habitant-29 habitant-30,"Audrey, Thierry",oui,Thierry,Audrey
+J-2-42,J−2,samedi,soirée,privée,à la maison,habitant-11 habitant-12,"Gérard, Martine",non,,
+J-2-43,J−2,samedi,soirée,privée,chez Élodie,habitant-10 habitant-33,"Didier, Élodie",non,,
+J-2-44,J−2,samedi,soirée,privée,chez Olivier,habitant-26 habitant-28,"Olivier, Théo",non,,
+J-2-45,J−2,samedi,soirée,privée,chez Stéphanie,habitant-03 habitant-19,"Jérémy, Stéphanie",non,,
+J-2-46,J−2,samedi,soirée,privée,chez Karim,habitant-16 habitant-22,"Karim, Christophe",non,,
+J-1-01,J−1,dimanche,matin,publique,réunion:marche,habitant-04 habitant-15 habitant-20 habitant-35,"José, Nathalie, Romain, Fatima",oui,José,"Romain, Nathalie"
+J-1-02,J−1,dimanche,matin,publique,réunion:marche,habitant-13 habitant-22 habitant-30 habitant-31,"Malika, Christophe, Thierry, Inès",oui,Malika,Inès
+J-1-03,J−1,dimanche,matin,privée,à la maison,habitant-33 habitant-34,"Élodie, Hugo",oui,Hugo,"Élodie, Hugo"
+J-1-04,J−1,dimanche,matin,privée,chez Lucas,habitant-26 habitant-40,"Olivier, Lucas",oui,Olivier,"Lucas, Olivier"
+J-1-05,J−1,dimanche,matin,privée,chez Clara,habitant-06 habitant-08,"Clara, Jacqueline",oui,Clara,Jacqueline
+J-1-06,J−1,dimanche,matin,privée,chez Alain,habitant-24 habitant-36,"Mehdi, Alain",oui,Alain,Mehdi
+J-1-07,J−1,dimanche,matin,privée,à la maison,habitant-37 habitant-38,"Aurélie, Leïla",oui,Aurélie,"Leïla, Aurélie"
+J-1-08,J−1,dimanche,matin,privée,chez Jérémy,habitant-03 habitant-19,"Jérémy, Stéphanie",oui,Stéphanie,Jérémy
+J-1-09,J−1,dimanche,matin,privée,chez Évelyne,habitant-25 habitant-28,"Évelyne, Théo",oui,Théo,Évelyne
+J-1-10,J−1,dimanche,matin,privée,chez Karim,habitant-16 habitant-21,"Karim, Océane",oui,Karim,Océane
+J-1-11,J−1,dimanche,matin,privée,chez Martine,habitant-12 habitant-14,"Martine, Bernard",non,,
+J-1-12,J−1,dimanche,midi,publique,café,habitant-04 habitant-14 habitant-17 habitant-26 habitant-40,"José, Bernard, Françoise, Olivier, Lucas",oui,Olivier,Bernard
+J-1-13,J−1,dimanche,midi,privée,chez Nathalie,habitant-15 habitant-30,"Nathalie, Thierry",oui,Thierry,Nathalie
+J-1-14,J−1,dimanche,midi,privée,chez Inès,habitant-31 habitant-33,"Inès, Élodie",oui,Élodie,Inès
+J-1-15,J−1,dimanche,midi,privée,chez Jean,habitant-35 habitant-39,"Fatima, Jean",oui,Fatima,Jean
+J-1-16,J−1,dimanche,midi,privée,chez Guillaume,habitant-22 habitant-32,"Christophe, Guillaume",non,,
+J-1-17,J−1,dimanche,midi,privée,chez Martine,habitant-12 habitant-13,"Martine, Malika",non,,
+J-1-18,J−1,dimanche,après-midi,publique,café,habitant-01 habitant-13 habitant-21 habitant-23 habitant-35,"Antonio, Malika, Océane, Samira, Fatima",oui,Antonio,Samira
+J-1-19,J−1,dimanche,après-midi,privée,chez Lucas,habitant-26 habitant-40,"Olivier, Lucas",non,,
+J-1-20,J−1,dimanche,après-midi,privée,chez José,habitant-04 habitant-20,"José, Romain",non,,
+J-1-21,J−1,dimanche,fin de journée,publique,café,habitant-07 habitant-28 habitant-30 habitant-33,"Sandrine, Théo, Thierry, Élodie",oui,Élodie,"Sandrine, Thierry"
+J-1-22,J−1,dimanche,fin de journée,publique,café,habitant-12 habitant-16 habitant-22,"Martine, Karim, Christophe",oui,Karim,Martine
+J-1-23,J−1,dimanche,fin de journée,privée,à la maison,habitant-13 habitant-14,"Malika, Bernard",non,,
+J-1-24,J−1,dimanche,fin de journée,privée,chez Françoise,habitant-01 habitant-17,"Antonio, Françoise",non,,
+J-1-25,J−1,dimanche,soirée,privée,chez Malika,habitant-07 habitant-13,"Sandrine, Malika",oui,Malika,Sandrine
+J-1-26,J−1,dimanche,soirée,privée,à la maison,habitant-29 habitant-30,"Audrey, Thierry",non,,
+J-1-27,J−1,dimanche,soirée,privée,à la maison,habitant-21 habitant-22,"Océane, Christophe",non,,
+J1-01,J1,lundi,matin,privée,chez Évelyne,habitant-05 habitant-25,"Sylvie, Évelyne",oui,Évelyne,Sylvie
+J1-02,J1,lundi,matin,privée,chez Alain,habitant-10 habitant-36,"Didier, Alain",oui,Didier,Alain
+J1-03,J1,lundi,matin,privée,à la maison,habitant-13 habitant-14,"Malika, Bernard",oui,Malika,"Bernard, Malika"
+J1-04,J1,lundi,matin,privée,à la maison,habitant-11 habitant-12,"Gérard, Martine",oui,Gérard,Martine
+J1-05,J1,lundi,matin,privée,chez Jacqueline,habitant-08 habitant-09,"Jacqueline, Roger",oui,Jacqueline,"Roger, Jacqueline"
+J1-06,J1,lundi,matin,privée,chez Fatima,habitant-35 habitant-39,"Fatima, Jean",oui,Fatima,Jean
+J1-07,J1,lundi,midi,publique,café,habitant-03 habitant-04 habitant-14 habitant-17 habitant-40,"Jérémy, José, Bernard, Françoise, Lucas",oui,Françoise,"Lucas, José, Bernard"
+J1-08,J1,lundi,midi,privée,à la maison,habitant-31 habitant-32,"Inès, Guillaume",oui,Inès,"Guillaume, Inès"
+J1-09,J1,lundi,midi,privée,chez Samira,habitant-21 habitant-23,"Océane, Samira",oui,Océane,Samira
+J1-10,J1,lundi,midi,privée,chez Antonio,habitant-01 habitant-34,"Antonio, Hugo",oui,Antonio,Hugo
+J1-11,J1,lundi,après-midi,publique,café,habitant-09 habitant-23 habitant-36,"Roger, Samira, Alain",oui,Roger,"Samira, Alain, Roger"
+J1-12,J1,lundi,après-midi,publique,café,habitant-01 habitant-13 habitant-35,"Antonio, Malika, Fatima",oui,Malika,"Antonio, Fatima, Malika"
+J1-13,J1,lundi,après-midi,privée,chez José,habitant-04 habitant-20,"José, Romain",oui,José,Romain
+J1-14,J1,lundi,après-midi,privée,à la maison,habitant-17 habitant-18,"Françoise, Monique",non,,
+J1-15,J1,lundi,fin de journée,publique,café,habitant-12 habitant-16 habitant-30 habitant-33,"Martine, Karim, Thierry, Élodie",oui,Martine,"Élodie, Thierry, Karim"
+J1-16,J1,lundi,fin de journée,publique,café,habitant-15 habitant-22 habitant-28,"Nathalie, Christophe, Théo",oui,Théo,"Christophe, Nathalie"
+J1-17,J1,lundi,fin de journée,privée,chez Lucas,habitant-38 habitant-40,"Leïla, Lucas",oui,Leïla,"Lucas, Leïla"
+J1-18,J1,lundi,fin de journée,privée,chez Manon,habitant-02 habitant-19,"Manon, Stéphanie",oui,Manon,Stéphanie
+J1-19,J1,lundi,fin de journée,privée,chez Françoise,habitant-17 habitant-37,"Françoise, Aurélie",oui,Françoise,Aurélie
+J1-20,J1,lundi,soirée,privée,chez Jérémy,habitant-03 habitant-19,"Jérémy, Stéphanie",oui,Stéphanie,Jérémy
+J1-21,J1,lundi,soirée,privée,chez Thierry,habitant-28 habitant-30,"Théo, Thierry",oui,Thierry,"Théo, Thierry"
+J1-22,J1,lundi,soirée,privée,chez Karim,habitant-16 habitant-22,"Karim, Christophe",oui,Christophe,"Karim, Christophe"
+J1-23,J1,lundi,soirée,privée,chez Nathalie,habitant-13 habitant-15,"Malika, Nathalie",oui,Malika,Nathalie
+J1-24,J1,lundi,soirée,privée,chez Yanis,habitant-27 habitant-40,"Yanis, Lucas",oui,Lucas,Yanis
+J2-01,J2,mardi,matin,publique,café,habitant-02 habitant-10 habitant-29,"Manon, Didier, Audrey",oui,Manon,"Audrey, Didier, Manon"
+J2-02,J2,mardi,matin,privée,chez Mehdi,habitant-24 habitant-35,"Mehdi, Fatima",oui,Mehdi,"Fatima, Mehdi"
+J2-03,J2,mardi,matin,privée,chez Antonio,habitant-01 habitant-17,"Antonio, Françoise",oui,Françoise,"Antonio, Françoise"
+J2-04,J2,mardi,matin,privée,à la maison,habitant-11 habitant-12,"Gérard, Martine",oui,Martine,Gérard
+J2-05,J2,mardi,midi,publique,café,habitant-03 habitant-14 habitant-40,"Jérémy, Bernard, Lucas",oui,Lucas,"Jérémy, Bernard"
+J2-06,J2,mardi,midi,publique,café,habitant-17 habitant-26 habitant-37,"Françoise, Olivier, Aurélie",oui,Olivier,"Aurélie, Françoise, Olivier"
+J2-07,J2,mardi,midi,privée,à la maison,habitant-09 habitant-10,"Roger, Didier",oui,Roger,Didier
+J2-08,J2,mardi,midi,privée,chez Océane,habitant-21 habitant-23,"Océane, Samira",oui,Samira,Océane
+J2-09,J2,mardi,après-midi,publique,café,habitant-01 habitant-13 habitant-20 habitant-21,"Antonio, Malika, Romain, Océane",oui,Antonio,"Romain, Océane"
+J2-10,J2,mardi,après-midi,privée,chez Sandrine,habitant-07 habitant-25,"Sandrine, Évelyne",oui,Évelyne,"Sandrine, Évelyne"
+J2-11,J2,mardi,après-midi,privée,chez Manon,habitant-02 habitant-18,"Manon, Monique",oui,Manon,"Monique, Manon"
+J2-12,J2,mardi,fin de journée,publique,café,habitant-12 habitant-33 habitant-38,"Martine, Élodie, Leïla",oui,Élodie,"Martine, Leïla"
+J2-13,J2,mardi,fin de journée,publique,café,habitant-06 habitant-15 habitant-22,"Clara, Nathalie, Christophe",oui,Christophe,Clara
+J2-14,J2,mardi,fin de journée,privée,chez José,habitant-04 habitant-20,"José, Romain",oui,Romain,José
+J2-15,J2,mardi,fin de journée,privée,chez Bernard,habitant-14 habitant-16,"Bernard, Karim",non,,
+J2-16,J2,mardi,soirée,publique,réunion:fetes,habitant-28 habitant-29 habitant-32 habitant-38,"Théo, Audrey, Guillaume, Leïla",oui,Leïla,"Guillaume, Audrey, Théo"
+J2-17,J2,mardi,soirée,publique,réunion:fetes,habitant-06 habitant-16 habitant-25 habitant-34,"Clara, Karim, Évelyne, Hugo",oui,Évelyne,"Karim, Hugo, Clara, Évelyne"
+J2-18,J2,mardi,soirée,privée,chez Didier,habitant-10 habitant-33,"Didier, Élodie",oui,Didier,Élodie
+J2-19,J2,mardi,soirée,privée,chez Olivier,habitant-26 habitant-40,"Olivier, Lucas",oui,Lucas,Olivier
+J2-20,J2,mardi,soirée,privée,chez Bernard,habitant-14 habitant-15,"Bernard, Nathalie",non,,
+J3-01,J3,mercredi,matin,publique,café,habitant-02 habitant-10 habitant-39,"Manon, Didier, Jean",oui,Didier,"Manon, Jean"
+J3-02,J3,mercredi,matin,privée,chez Bernard,habitant-12 habitant-14,"Martine, Bernard",oui,Bernard,"Martine, Bernard"
+J3-03,J3,mercredi,matin,privée,chez Gérard,habitant-11 habitant-13,"Gérard, Malika",oui,Malika,Gérard
+J3-04,J3,mercredi,midi,publique,café,habitant-03 habitant-04 habitant-17 habitant-37,"Jérémy, José, Françoise, Aurélie",oui,Françoise,Aurélie
+J3-05,J3,mercredi,midi,publique,café,habitant-11 habitant-26 habitant-32 habitant-40,"Gérard, Olivier, Guillaume, Lucas",oui,Lucas,"Gérard, Guillaume"
+J3-06,J3,mercredi,midi,privée,chez Hugo,habitant-01 habitant-34,"Antonio, Hugo",oui,Hugo,Antonio
+J3-07,J3,mercredi,midi,privée,chez Alain,habitant-10 habitant-36,"Didier, Alain",oui,Alain,Didier
+J3-08,J3,mercredi,midi,privée,chez Samira,habitant-21 habitant-23,"Océane, Samira",oui,Océane,"Samira, Océane"
+J3-09,J3,mercredi,après-midi,publique,café,habitant-01 habitant-35 habitant-36,"Antonio, Fatima, Alain",non,,
+J3-10,J3,mercredi,après-midi,publique,café,habitant-13 habitant-21 habitant-23,"Malika, Océane, Samira",oui,Samira,Malika
+J3-11,J3,mercredi,fin de journée,publique,café,habitant-22 habitant-30 habitant-33 habitant-34,"Christophe, Thierry, Élodie, Hugo",oui,Thierry,Hugo
+J3-12,J3,mercredi,fin de journée,publique,café,habitant-06 habitant-07 habitant-28 habitant-38,"Clara, Sandrine, Théo, Leïla",oui,Théo,"Sandrine, Leïla"
+J3-13,J3,mercredi,fin de journée,privée,à la maison,habitant-15 habitant-16,"Nathalie, Karim",oui,Nathalie,Karim
+J3-14,J3,mercredi,fin de journée,privée,à la maison,habitant-01 habitant-02,"Antonio, Manon",oui,Antonio,Manon
+J3-15,J3,mercredi,fin de journée,privée,chez Aurélie,habitant-37 habitant-40,"Aurélie, Lucas",oui,Aurélie,Lucas
+J3-16,J3,mercredi,fin de journée,privée,chez Fatima,habitant-35 habitant-39,"Fatima, Jean",oui,Fatima,Jean
+J3-17,J3,mercredi,soirée,publique,réunion:chorale,habitant-03 habitant-17 habitant-27 habitant-36,"Jérémy, Françoise, Yanis, Alain",oui,Jérémy,"Yanis, Françoise, Alain"
+J3-18,J3,mercredi,soirée,publique,réunion:chorale,habitant-05 habitant-07 habitant-08 habitant-24,"Sylvie, Sandrine, Jacqueline, Mehdi",oui,Jacqueline,"Sandrine, Mehdi, Sylvie, Jacqueline"
+J3-19,J3,mercredi,soirée,privée,chez Clara,habitant-04 habitant-06,"José, Clara",oui,José,"Clara, José"
+J3-20,J3,mercredi,soirée,privée,chez Olivier,habitant-26 habitant-28,"Olivier, Théo",oui,Olivier,Théo
+J3-21,J3,mercredi,soirée,privée,à la maison,habitant-29 habitant-30,"Audrey, Thierry",oui,Thierry,Audrey
+J3-22,J3,mercredi,soirée,privée,chez Leïla,habitant-38 habitant-40,"Leïla, Lucas",non,,
+J3-23,J3,mercredi,soirée,privée,à la maison,habitant-33 habitant-34,"Élodie, Hugo",non,,
+J3-24,J3,mercredi,soirée,privée,chez Christophe,habitant-16 habitant-22,"Karim, Christophe",non,,
+J4-01,J4,jeudi,matin,publique,café,habitant-24 habitant-25 habitant-29,"Mehdi, Évelyne, Audrey",oui,Audrey,"Évelyne, Mehdi"
+J4-02,J4,jeudi,matin,privée,chez Roger,habitant-08 habitant-09,"Jacqueline, Roger",oui,Jacqueline,"Roger, Jacqueline"
+J4-03,J4,jeudi,matin,privée,à la maison,habitant-35 habitant-36,"Fatima, Alain",oui,Alain,Fatima
+J4-04,J4,jeudi,midi,publique,café,habitant-03 habitant-08 habitant-26 habitant-40,"Jérémy, Jacqueline, Olivier, Lucas",oui,Lucas,"Jacqueline, Olivier, Jérémy"
+J4-05,J4,jeudi,midi,privée,chez Françoise,habitant-17 habitant-37,"Françoise, Aurélie",oui,Aurélie,"Françoise, Aurélie"
+J4-06,J4,jeudi,midi,privée,chez Mehdi,habitant-24 habitant-36,"Mehdi, Alain",oui,Alain,Mehdi
+J4-07,J4,jeudi,midi,privée,chez Évelyne,habitant-05 habitant-25,"Sylvie, Évelyne",oui,Évelyne,Sylvie
+J4-08,J4,jeudi,midi,privée,chez Guillaume,habitant-32 habitant-34,"Guillaume, Hugo",oui,Guillaume,Hugo
+J4-09,J4,jeudi,après-midi,publique,café,habitant-13 habitant-23 habitant-29,"Malika, Samira, Audrey",oui,Malika,Audrey
+J4-10,J4,jeudi,après-midi,privée,à la maison,habitant-07 habitant-08,"Sandrine, Jacqueline",oui,Jacqueline,Sandrine
+J4-11,J4,jeudi,fin de journée,publique,café,habitant-07 habitant-19 habitant-22 habitant-30,"Sandrine, Stéphanie, Christophe, Thierry",oui,Sandrine,"Christophe, Stéphanie"
+J4-12,J4,jeudi,fin de journée,publique,café,habitant-12 habitant-28 habitant-33,"Martine, Théo, Élodie",oui,Martine,"Théo, Élodie"
+J4-13,J4,jeudi,fin de journée,privée,chez Françoise,habitant-17 habitant-38,"Françoise, Leïla",non,,
+J4-14,J4,jeudi,soirée,privée,chez Stéphanie,habitant-03 habitant-19,"Jérémy, Stéphanie",oui,Jérémy,"Stéphanie, Jérémy"
+J4-15,J4,jeudi,soirée,privée,à la maison,habitant-29 habitant-30,"Audrey, Thierry",oui,Thierry,Audrey
+J4-16,J4,jeudi,soirée,privée,chez Samira,habitant-22 habitant-23,"Christophe, Samira",oui,Samira,Christophe
+J4-17,J4,jeudi,soirée,privée,à la maison,habitant-33 habitant-34,"Élodie, Hugo",oui,Hugo,Élodie
+J4-18,J4,jeudi,soirée,privée,chez Clara,habitant-06 habitant-07,"Clara, Sandrine",non,,
+J4-19,J4,jeudi,soirée,privée,chez Théo,habitant-26 habitant-28,"Olivier, Théo",non,,
+J4-20,J4,jeudi,soirée,privée,chez Malika,habitant-12 habitant-13,"Martine, Malika",non,,
+J5-01,J5,vendredi,matin,publique,café,habitant-18 habitant-24 habitant-29,"Monique, Mehdi, Audrey",oui,Audrey,"Monique, Mehdi"
+J5-02,J5,vendredi,midi,publique,café,habitant-04 habitant-11 habitant-40,"José, Gérard, Lucas",oui,Gérard,"José, Lucas"
+J5-03,J5,vendredi,midi,privée,chez Nathalie,habitant-13 habitant-15,"Malika, Nathalie",oui,Nathalie,"Malika, Nathalie"
+J5-04,J5,vendredi,midi,privée,à la maison,habitant-31 habitant-32,"Inès, Guillaume",oui,Inès,"Guillaume, Inès"
+J5-05,J5,vendredi,midi,privée,à la maison,habitant-25 habitant-26,"Évelyne, Olivier",oui,Évelyne,"Olivier, Évelyne"
+J5-06,J5,vendredi,midi,privée,chez Mehdi,habitant-24 habitant-36,"Mehdi, Alain",oui,Mehdi,Alain
+J5-07,J5,vendredi,midi,privée,chez Romain,habitant-03 habitant-20,"Jérémy, Romain",oui,Jérémy,Romain
+J5-08,J5,vendredi,après-midi,publique,café,habitant-01 habitant-09 habitant-21 habitant-23 habitant-35,"Antonio, Roger, Océane, Samira, Fatima",oui,Antonio,"Océane, Fatima, Samira"
+J5-09,J5,vendredi,fin de journée,publique,réunion:petanque,habitant-02 habitant-23 habitant-39 habitant-40,"Manon, Samira, Jean, Lucas",oui,Samira,"Jean, Lucas"
+J5-10,J5,vendredi,fin de journée,publique,réunion:petanque,habitant-09 habitant-14 habitant-18 habitant-33,"Roger, Bernard, Monique, Élodie",oui,Élodie,"Roger, Monique"
+J5-11,J5,vendredi,fin de journée,publique,café,habitant-12 habitant-19 habitant-22 habitant-28 habitant-30,"Martine, Stéphanie, Christophe, Théo, Thierry",oui,Christophe,Stéphanie
+J5-12,J5,vendredi,fin de journée,privée,chez Sandrine,habitant-06 habitant-07,"Clara, Sandrine",oui,Sandrine,Clara
+J5-13,J5,vendredi,soirée,privée,à la maison,habitant-29 habitant-30,"Audrey, Thierry",oui,Audrey,Thierry
+J5-14,J5,vendredi,soirée,privée,chez Lucas,habitant-38 habitant-40,"Leïla, Lucas",oui,Lucas,Leïla
+J5-15,J5,vendredi,soirée,privée,chez Monique,habitant-06 habitant-18,"Clara, Monique",oui,Clara,Monique
+J5-16,J5,vendredi,soirée,privée,à la maison,habitant-27 habitant-28,"Yanis, Théo",oui,Théo,Yanis
+J5-17,J5,vendredi,soirée,privée,chez Didier,habitant-10 habitant-33,"Didier, Élodie",non,,
+J5-18,J5,vendredi,soirée,privée,chez Christophe,habitant-22 habitant-23,"Christophe, Samira",non,,
+J5-19,J5,vendredi,soirée,privée,à la maison,habitant-03 habitant-04,"Jérémy, José",non,,
+J6-01,J6,samedi,matin,publique,marché,habitant-01 habitant-06 habitant-20 habitant-25 habitant-27,"Antonio, Clara, Romain, Évelyne, Yanis",oui,Clara,"Antonio, Évelyne, Romain, Yanis, Clara"
+J6-02,J6,samedi,matin,publique,marché,habitant-10 habitant-11 habitant-17 habitant-21 habitant-30,"Didier, Gérard, Françoise, Océane, Thierry",oui,Françoise,"Océane, Didier, Gérard, Thierry"
+J6-03,J6,samedi,matin,publique,"café, jour de marché",habitant-09 habitant-29 habitant-33 habitant-38 habitant-39,"Roger, Audrey, Élodie, Leïla, Jean",oui,Élodie,"Jean, Leïla, Audrey, Roger"
+J6-04,J6,samedi,matin,publique,marché,habitant-08 habitant-22 habitant-24 habitant-32 habitant-37,"Jacqueline, Christophe, Mehdi, Guillaume, Aurélie",oui,Christophe,"Mehdi, Jacqueline, Aurélie"
+J6-05,J6,samedi,matin,publique,marché,habitant-07 habitant-12 habitant-13 habitant-34 habitant-35,"Sandrine, Martine, Malika, Hugo, Fatima",oui,Fatima,"Hugo, Sandrine, Martine"
+J6-06,J6,samedi,matin,publique,marché,habitant-04 habitant-19 habitant-28 habitant-36 habitant-40,"José, Stéphanie, Théo, Alain, Lucas",oui,Stéphanie,Alain
+J6-07,J6,samedi,matin,publique,marché,habitant-02 habitant-15 habitant-16 habitant-18 habitant-31,"Manon, Nathalie, Karim, Monique, Inès",oui,Karim,"Inès, Nathalie, Monique, Manon"
+J6-08,J6,samedi,matin,publique,marché,habitant-03 habitant-05 habitant-14 habitant-23 habitant-26,"Jérémy, Sylvie, Bernard, Samira, Olivier",oui,Samira,"Bernard, Jérémy, Sylvie"
+J6-09,J6,samedi,midi,publique,café,habitant-03 habitant-17 habitant-26 habitant-32,"Jérémy, Françoise, Olivier, Guillaume",oui,Jérémy,"Françoise, Guillaume"
+J6-10,J6,samedi,midi,publique,café,habitant-14 habitant-27 habitant-40,"Bernard, Yanis, Lucas",oui,Lucas,"Bernard, Yanis"
+J6-11,J6,samedi,midi,privée,chez Thierry,habitant-28 habitant-30,"Théo, Thierry",oui,Thierry,"Théo, Thierry"
+J6-12,J6,samedi,midi,privée,à la maison,habitant-23 habitant-24,"Samira, Mehdi",oui,Samira,Mehdi
+J6-13,J6,samedi,midi,privée,à la maison,habitant-21 habitant-22,"Océane, Christophe",oui,Christophe,Océane
+J6-14,J6,samedi,midi,privée,chez Martine,habitant-12 habitant-13,"Martine, Malika",oui,Martine,"Malika, Martine"
+J6-15,J6,samedi,midi,privée,chez Monique,habitant-18 habitant-38,"Monique, Leïla",oui,Monique,Leïla
+J6-16,J6,samedi,midi,privée,chez Roger,habitant-08 habitant-09,"Jacqueline, Roger",oui,Roger,Jacqueline
+J6-17,J6,samedi,midi,privée,chez Clara,habitant-04 habitant-06,"José, Clara",oui,José,Clara
+J6-18,J6,samedi,midi,privée,chez Jean,habitant-35 habitant-39,"Fatima, Jean",oui,Jean,Fatima
+J6-19,J6,samedi,midi,privée,chez Inès,habitant-31 habitant-33,"Inès, Élodie",oui,Élodie,Inès
+J6-20,J6,samedi,midi,privée,à la maison,habitant-01 habitant-02,"Antonio, Manon",non,,
+J6-21,J6,samedi,après-midi,publique,réunion:jardins,habitant-01 habitant-12 habitant-26 habitant-37,"Antonio, Martine, Olivier, Aurélie",oui,Antonio,Olivier
+J6-22,J6,samedi,après-midi,publique,réunion:jardins,habitant-10 habitant-11 habitant-19 habitant-21,"Didier, Gérard, Stéphanie, Océane",oui,Océane,"Stéphanie, Gérard, Didier"
+J6-23,J6,samedi,après-midi,publique,café,habitant-13 habitant-23 habitant-35,"Malika, Samira, Fatima",oui,Malika,Samira
+J6-24,J6,samedi,après-midi,privée,chez Guillaume,habitant-22 habitant-32,"Christophe, Guillaume",oui,Christophe,Guillaume
+J6-25,J6,samedi,après-midi,privée,chez Jérémy,habitant-03 habitant-05,"Jérémy, Sylvie",non,,
+J6-26,J6,samedi,après-midi,privée,chez Lucas,habitant-27 habitant-40,"Yanis, Lucas",non,,
+J6-27,J6,samedi,après-midi,privée,chez Thierry,habitant-28 habitant-30,"Théo, Thierry",non,,
+J6-28,J6,samedi,fin de journée,publique,café,habitant-12 habitant-22 habitant-28 habitant-30 habitant-33,"Martine, Christophe, Théo, Thierry, Élodie",oui,Thierry,"Théo, Martine, Élodie"
+J6-29,J6,samedi,fin de journée,privée,chez Françoise,habitant-01 habitant-17,"Antonio, Françoise",oui,Antonio,Françoise
+J6-30,J6,samedi,fin de journée,privée,chez Malika,habitant-07 habitant-13,"Sandrine, Malika",oui,Malika,Sandrine
+J6-31,J6,samedi,fin de journée,privée,à la maison,habitant-09 habitant-10,"Roger, Didier",oui,Roger,Didier
+J6-32,J6,samedi,fin de journée,privée,chez Stéphanie,habitant-03 habitant-19,"Jérémy, Stéphanie",non,,
+J6-33,J6,samedi,fin de journée,privée,chez Lucas,habitant-26 habitant-40,"Olivier, Lucas",non,,
+J6-34,J6,samedi,fin de journée,privée,chez Jean,habitant-37 habitant-39,"Aurélie, Jean",non,,
+J6-35,J6,samedi,fin de journée,privée,chez Samira,habitant-21 habitant-23,"Océane, Samira",non,,
+J6-36,J6,samedi,soirée,privée,chez Guillaume,habitant-29 habitant-32,"Audrey, Guillaume",oui,Guillaume,Audrey
+J6-37,J6,samedi,soirée,privée,chez Bernard,habitant-12 habitant-14,"Martine, Bernard",non,,
+J6-38,J6,samedi,soirée,privée,chez Inès,habitant-31 habitant-33,"Inès, Élodie",non,,
+J6-39,J6,samedi,soirée,privée,chez Théo,habitant-26 habitant-28,"Olivier, Théo",non,,
+J6-40,J6,samedi,soirée,privée,à la maison,habitant-21 habitant-22,"Océane, Christophe",non,,
+J6-41,J6,samedi,soirée,privée,chez Stéphanie,habitant-03 habitant-19,"Jérémy, Stéphanie",non,,
+J7-01,J7,dimanche,matin,publique,réunion:marche,habitant-04 habitant-15 habitant-30 habitant-31,"José, Nathalie, Thierry, Inès",oui,Nathalie,"José, Thierry, Inès, Nathalie"
+J7-02,J7,dimanche,matin,publique,réunion:marche,habitant-13 habitant-20 habitant-22 habitant-35,"Malika, Romain, Christophe, Fatima",oui,Malika,"Romain, Christophe, Fatima"
+J7-03,J7,dimanche,matin,publique,café,habitant-02 habitant-05 habitant-10 habitant-18,"Manon, Sylvie, Didier, Monique",oui,Manon,"Sylvie, Monique"
+J7-04,J7,dimanche,matin,privée,à la maison,habitant-33 habitant-34,"Élodie, Hugo",oui,Hugo,"Élodie, Hugo"
+J7-05,J7,dimanche,matin,privée,chez Gérard,habitant-09 habitant-11,"Roger, Gérard",oui,Roger,"Gérard, Roger"
+J7-06,J7,dimanche,matin,privée,chez Bernard,habitant-12 habitant-14,"Martine, Bernard",oui,Martine,Bernard
+J7-07,J7,dimanche,matin,privée,chez Jean,habitant-37 habitant-39,"Aurélie, Jean",oui,Aurélie,"Jean, Aurélie"
+J7-08,J7,dimanche,matin,privée,à la maison,habitant-23 habitant-24,"Samira, Mehdi",oui,Mehdi,Samira
+J7-09,J7,dimanche,matin,privée,chez Antonio,habitant-01 habitant-17,"Antonio, Françoise",oui,Françoise,Antonio
+J7-10,J7,dimanche,matin,privée,chez Yanis,habitant-27 habitant-40,"Yanis, Lucas",oui,Lucas,"Yanis, Lucas"
+J7-11,J7,dimanche,matin,privée,chez Stéphanie,habitant-03 habitant-19,"Jérémy, Stéphanie",oui,Jérémy,"Stéphanie, Jérémy"
+J7-12,J7,dimanche,matin,privée,à la maison,habitant-25 habitant-26,"Évelyne, Olivier",oui,Olivier,"Évelyne, Olivier"
+J7-13,J7,dimanche,midi,publique,café,habitant-03 habitant-11 habitant-17 habitant-26 habitant-31,"Jérémy, Gérard, Françoise, Olivier, Inès",oui,Olivier,Inès
+J7-14,J7,dimanche,midi,privée,chez Christophe,habitant-16 habitant-22,"Karim, Christophe",oui,Karim,"Christophe, Karim"
+J7-15,J7,dimanche,midi,privée,chez Manon,habitant-02 habitant-18,"Manon, Monique",oui,Manon,"Monique, Manon"
+J7-16,J7,dimanche,midi,privée,chez Sylvie,habitant-04 habitant-05,"José, Sylvie",oui,José,"Sylvie, José"
+J7-17,J7,dimanche,midi,privée,chez Nathalie,habitant-15 habitant-30,"Nathalie, Thierry",oui,Thierry,Nathalie
+J7-18,J7,dimanche,midi,privée,à la maison,habitant-35 habitant-36,"Fatima, Alain",oui,Fatima,Alain
+J7-19,J7,dimanche,après-midi,publique,café,habitant-01 habitant-13 habitant-23 habitant-35 habitant-36,"Antonio, Malika, Samira, Fatima, Alain",oui,Samira,"Alain, Antonio, Malika"
+J7-20,J7,dimanche,après-midi,privée,chez Jérémy,habitant-03 habitant-20,"Jérémy, Romain",oui,Jérémy,Romain
+J7-21,J7,dimanche,après-midi,privée,à la maison,habitant-11 habitant-12,"Gérard, Martine",non,,
+J7-22,J7,dimanche,fin de journée,publique,café,habitant-12 habitant-19 habitant-34 habitant-38,"Martine, Stéphanie, Hugo, Leïla",non,,
+J7-23,J7,dimanche,fin de journée,publique,café,habitant-06 habitant-28 habitant-33,"Clara, Théo, Élodie",oui,Théo,Clara
+J7-24,J7,dimanche,fin de journée,privée,chez Gérard,habitant-11 habitant-13,"Gérard, Malika",non,,
+J7-25,J7,dimanche,fin de journée,privée,chez Samira,habitant-23 habitant-35,"Samira, Fatima",non,,
+J7-26,J7,dimanche,soirée,privée,chez Audrey,habitant-29 habitant-32,"Audrey, Guillaume",non,,
+J7-27,J7,dimanche,soirée,privée,chez Thierry,habitant-28 habitant-30,"Théo, Thierry",non,,
+J8-01,J8,lundi,matin,privée,chez Martine,habitant-10 habitant-12,"Didier, Martine",oui,Didier,"Martine, Didier"
+J8-02,J8,lundi,matin,privée,à la maison,habitant-01 habitant-02,"Antonio, Manon",oui,Manon,Antonio
+J8-03,J8,lundi,matin,privée,chez Jacqueline,habitant-08 habitant-09,"Jacqueline, Roger",oui,Jacqueline,"Roger, Jacqueline"
+J8-04,J8,lundi,matin,privée,à la maison,habitant-13 habitant-14,"Malika, Bernard",oui,Malika,Bernard
+J8-05,J8,lundi,midi,publique,café,habitant-04 habitant-11 habitant-26 habitant-37,"José, Gérard, Olivier, Aurélie",oui,Olivier,"Gérard, Aurélie, José"
+J8-06,J8,lundi,midi,publique,café,habitant-17 habitant-32 habitant-40,"Françoise, Guillaume, Lucas",oui,Françoise,"Guillaume, Lucas"
+J8-07,J8,lundi,midi,privée,chez Jérémy,habitant-03 habitant-20,"Jérémy, Romain",oui,Jérémy,"Romain, Jérémy"
+J8-08,J8,lundi,après-midi,publique,café,habitant-01 habitant-13 habitant-20 habitant-35,"Antonio, Malika, Romain, Fatima",oui,Antonio,"Malika, Romain"
+J8-09,J8,lundi,après-midi,privée,chez José,habitant-04 habitant-05,"José, Sylvie",oui,José,Sylvie
+J8-10,J8,lundi,fin de journée,publique,café,habitant-12 habitant-22 habitant-28 habitant-33 habitant-38,"Martine, Christophe, Théo, Élodie, Leïla",oui,Christophe,"Théo, Leïla, Martine, Élodie"
+J8-11,J8,lundi,fin de journée,publique,café,habitant-07 habitant-15 habitant-19 habitant-30,"Sandrine, Nathalie, Stéphanie, Thierry",oui,Thierry,"Sandrine, Stéphanie"
+J8-12,J8,lundi,fin de journée,privée,chez Lucas,habitant-37 habitant-40,"Aurélie, Lucas",oui,Aurélie,Lucas
+J8-13,J8,lundi,fin de journée,privée,chez Guillaume,habitant-32 habitant-34,"Guillaume, Hugo",oui,Hugo,"Guillaume, Hugo"
+J8-14,J8,lundi,fin de journée,privée,chez Antonio,habitant-01 habitant-17,"Antonio, Françoise",non,,
+J8-15,J8,lundi,soirée,privée,à la maison,habitant-33 habitant-34,"Élodie, Hugo",oui,Hugo,Élodie
+J8-16,J8,lundi,soirée,privée,chez Thierry,habitant-28 habitant-30,"Théo, Thierry",oui,Thierry,Théo
+J8-17,J8,lundi,soirée,privée,chez Jean,habitant-26 habitant-39,"Olivier, Jean",oui,Jean,Olivier
+J8-18,J8,lundi,soirée,privée,chez Nathalie,habitant-14 habitant-15,"Bernard, Nathalie",oui,Bernard,Nathalie
+J8-19,J8,lundi,soirée,privée,chez Sandrine,habitant-07 habitant-13,"Sandrine, Malika",oui,Malika,Sandrine
+J8-20,J8,lundi,soirée,privée,à la maison,habitant-21 habitant-22,"Océane, Christophe",oui,Christophe,Océane
+J8-21,J8,lundi,soirée,privée,chez Leïla,habitant-17 habitant-38,"Françoise, Leïla",non,,
+J9-01,J9,mardi,matin,publique,café,habitant-02 habitant-05 habitant-24 habitant-25 habitant-39,"Manon, Sylvie, Mehdi, Évelyne, Jean",oui,Évelyne,"Manon, Sylvie, Jean, Mehdi, Évelyne"
+J9-02,J9,mardi,matin,privée,chez Malika,habitant-11 habitant-13,"Gérard, Malika",oui,Gérard,"Malika, Gérard"
+J9-03,J9,mardi,midi,publique,café,habitant-03 habitant-14 habitant-17 habitant-32 habitant-40,"Jérémy, Bernard, Françoise, Guillaume, Lucas",oui,Lucas,Guillaume
+J9-04,J9,mardi,midi,privée,chez Fatima,habitant-35 habitant-39,"Fatima, Jean",oui,Fatima,"Jean, Fatima"
+J9-05,J9,mardi,midi,privée,à la maison,habitant-25 habitant-26,"Évelyne, Olivier",oui,Olivier,Évelyne
+J9-06,J9,mardi,après-midi,publique,café,habitant-23 habitant-35 habitant-36,"Samira, Fatima, Alain",oui,Alain,Samira
+J9-07,J9,mardi,fin de journée,publique,café,habitant-12 habitant-22 habitant-28 habitant-33 habitant-34,"Martine, Christophe, Théo, Élodie, Hugo",oui,Élodie,"Christophe, Hugo"
+J9-08,J9,mardi,fin de journée,privée,chez Françoise,habitant-17 habitant-38,"Françoise, Leïla",oui,Leïla,Françoise
+J9-09,J9,mardi,fin de journée,privée,chez Stéphanie,habitant-02 habitant-19,"Manon, Stéphanie",oui,Stéphanie,"Manon, Stéphanie"
+J9-10,J9,mardi,fin de journée,privée,chez Yanis,habitant-27 habitant-30,"Yanis, Thierry",oui,Yanis,"Thierry, Yanis"
+J9-11,J9,mardi,fin de journée,privée,chez Fatima,habitant-23 habitant-35,"Samira, Fatima",non,,
+J9-12,J9,mardi,soirée,publique,réunion:fetes,habitant-25 habitant-28 habitant-29 habitant-34,"Évelyne, Théo, Audrey, Hugo",oui,Audrey,"Évelyne, Théo, Hugo"
+J9-13,J9,mardi,soirée,publique,réunion:fetes,habitant-06 habitant-16 habitant-32 habitant-38,"Clara, Karim, Guillaume, Leïla",oui,Clara,"Karim, Guillaume"
+J9-14,J9,mardi,soirée,privée,chez Élodie,habitant-10 habitant-33,"Didier, Élodie",non,,
+J9-15,J9,mardi,soirée,privée,chez Mehdi,habitant-22 habitant-24,"Christophe, Mehdi",non,,
+J10-01,J10,mercredi,matin,publique,café,habitant-02 habitant-10 habitant-25,"Manon, Didier, Évelyne",oui,Évelyne,"Manon, Didier"
+J10-02,J10,mercredi,matin,privée,chez Mehdi,habitant-24 habitant-36,"Mehdi, Alain",oui,Mehdi,"Alain, Mehdi"
+J10-03,J10,mercredi,midi,publique,café,habitant-03 habitant-04 habitant-17 habitant-26 habitant-40,"Jérémy, José, Françoise, Olivier, Lucas",oui,Lucas,"José, Françoise, Jérémy, Olivier"
+J10-04,J10,mercredi,midi,privée,chez Samira,habitant-23 habitant-35,"Samira, Fatima",oui,Fatima,Samira
+J10-05,J10,mercredi,midi,privée,à la maison,habitant-31 habitant-32,"Inès, Guillaume",oui,Guillaume,Inès
+J10-06,J10,mercredi,après-midi,publique,café,habitant-01 habitant-09 habitant-13 habitant-21 habitant-35,"Antonio, Roger, Malika, Océane, Fatima",oui,Malika,"Fatima, Antonio, Océane"
+J10-07,J10,mercredi,après-midi,privée,à la maison,habitant-17 habitant-18,"Françoise, Monique",oui,Françoise,Monique
+J10-08,J10,mercredi,fin de journée,publique,café,habitant-19 habitant-30 habitant-38,"Stéphanie, Thierry, Leïla",oui,Thierry,"Stéphanie, Leïla"
+J10-09,J10,mercredi,fin de journée,publique,café,habitant-15 habitant-16 habitant-33,"Nathalie, Karim, Élodie",oui,Élodie,"Nathalie, Karim"
+J10-10,J10,mercredi,fin de journée,privée,chez Clara,habitant-04 habitant-06,"José, Clara",oui,Clara,"José, Clara"
+J10-11,J10,mercredi,fin de journée,privée,chez Lucas,habitant-37 habitant-40,"Aurélie, Lucas",oui,Lucas,Aurélie
+J10-12,J10,mercredi,fin de journée,privée,chez Théo,habitant-25 habitant-28,"Évelyne, Théo",non,,
+J10-13,J10,mercredi,soirée,publique,réunion:chorale,habitant-05 habitant-07 habitant-17 habitant-27,"Sylvie, Sandrine, Françoise, Yanis",oui,Françoise,"Yanis, Sylvie, Sandrine, Françoise"
+J10-14,J10,mercredi,soirée,publique,réunion:chorale,habitant-03 habitant-08 habitant-24 habitant-36,"Jérémy, Jacqueline, Mehdi, Alain",oui,Mehdi,"Jacqueline, Alain"
+J10-15,J10,mercredi,soirée,privée,chez Audrey,habitant-29 habitant-32,"Audrey, Guillaume",oui,Guillaume,Audrey
+J10-16,J10,mercredi,soirée,privée,à la maison,habitant-37 habitant-38,"Aurélie, Leïla",oui,Aurélie,Leïla
+J10-17,J10,mercredi,soirée,privée,chez Christophe,habitant-16 habitant-22,"Karim, Christophe",oui,Christophe,"Karim, Christophe"
+J10-18,J10,mercredi,soirée,privée,chez Inès,habitant-31 habitant-33,"Inès, Élodie",non,,
+J10-19,J10,mercredi,soirée,privée,chez Olivier,habitant-26 habitant-28,"Olivier, Théo",non,,
+J11-01,J11,jeudi,matin,privée,chez Didier,habitant-10 habitant-12,"Didier, Martine",oui,Martine,"Didier, Martine"
+J11-02,J11,jeudi,matin,privée,chez Mehdi,habitant-24 habitant-35,"Mehdi, Fatima",oui,Mehdi,"Fatima, Mehdi"
+J11-03,J11,jeudi,matin,privée,chez Sylvie,habitant-05 habitant-25,"Sylvie, Évelyne",oui,Évelyne,"Sylvie, Évelyne"
+J11-04,J11,jeudi,matin,privée,chez Françoise,habitant-01 habitant-17,"Antonio, Françoise",oui,Antonio,Françoise
+J11-05,J11,jeudi,midi,publique,café,habitant-03 habitant-08 habitant-26 habitant-27,"Jérémy, Jacqueline, Olivier, Yanis",oui,Olivier,"Jacqueline, Jérémy, Yanis"
+J11-06,J11,jeudi,midi,publique,café,habitant-04 habitant-17 habitant-40,"José, Françoise, Lucas",non,,
+J11-07,J11,jeudi,midi,privée,chez Alain,habitant-34 habitant-36,"Hugo, Alain",oui,Alain,"Hugo, Alain"
+J11-08,J11,jeudi,midi,privée,à la maison,habitant-11 habitant-12,"Gérard, Martine",oui,Martine,Gérard
+J11-09,J11,jeudi,midi,privée,à la maison,habitant-31 habitant-32,"Inès, Guillaume",oui,Guillaume,"Inès, Guillaume"
+J11-10,J11,jeudi,après-midi,publique,café,habitant-09 habitant-35 habitant-36,"Roger, Fatima, Alain",oui,Roger,"Alain, Fatima, Roger"
+J11-11,J11,jeudi,après-midi,publique,café,habitant-01 habitant-21 habitant-23,"Antonio, Océane, Samira",oui,Samira,Océane
+J11-12,J11,jeudi,après-midi,privée,à la maison,habitant-07 habitant-08,"Sandrine, Jacqueline",oui,Sandrine,"Jacqueline, Sandrine"
+J11-13,J11,jeudi,fin de journée,publique,café,habitant-12 habitant-28 habitant-30 habitant-33 habitant-38,"Martine, Théo, Thierry, Élodie, Leïla",oui,Élodie,"Thierry, Leïla"
+J11-14,J11,jeudi,fin de journée,privée,chez Lucas,habitant-27 habitant-40,"Yanis, Lucas",oui,Yanis,Lucas
+J11-15,J11,jeudi,fin de journée,privée,à la maison,habitant-15 habitant-16,"Nathalie, Karim",oui,Nathalie,"Karim, Nathalie"
+J11-16,J11,jeudi,fin de journée,privée,chez Manon,habitant-02 habitant-19,"Manon, Stéphanie",oui,Stéphanie,Manon
+J11-17,J11,jeudi,fin de journée,privée,chez Clara,habitant-04 habitant-06,"José, Clara",oui,Clara,José
+J11-18,J11,jeudi,fin de journée,privée,à la maison,habitant-21 habitant-22,"Océane, Christophe",oui,Christophe,"Océane, Christophe"
+J11-19,J11,jeudi,soirée,privée,à la maison,habitant-03 habitant-04,"Jérémy, José",oui,José,Jérémy
+J11-20,J11,jeudi,soirée,privée,à la maison,habitant-29 habitant-30,"Audrey, Thierry",oui,Audrey,"Thierry, Audrey"
+J11-21,J11,jeudi,soirée,privée,chez Lucas,habitant-38 habitant-40,"Leïla, Lucas",oui,Lucas,Leïla
+J11-22,J11,jeudi,soirée,privée,chez Théo,habitant-26 habitant-28,"Olivier, Théo",oui,Théo,Olivier
+J12-01,J12,vendredi,matin,publique,café,habitant-02 habitant-10 habitant-39,"Manon, Didier, Jean",oui,Didier,Jean
+J12-02,J12,vendredi,matin,privée,chez Antonio,habitant-01 habitant-17,"Antonio, Françoise",oui,Françoise,Antonio
+J12-03,J12,vendredi,matin,privée,à la maison,habitant-13 habitant-14,"Malika, Bernard",oui,Malika,"Bernard, Malika"
+J12-04,J12,vendredi,midi,publique,café,habitant-03 habitant-11 habitant-26 habitant-27 habitant-31,"Jérémy, Gérard, Olivier, Yanis, Inès",oui,Yanis,"Inès, Olivier, Gérard"
+J12-05,J12,vendredi,midi,privée,chez Samira,habitant-23 habitant-35,"Samira, Fatima",oui,Fatima,Samira
+J12-06,J12,vendredi,midi,privée,chez Aurélie,habitant-37 habitant-39,"Aurélie, Jean",oui,Jean,"Aurélie, Jean"
+J12-07,J12,vendredi,après-midi,publique,café,habitant-01 habitant-09 habitant-13 habitant-23 habitant-35,"Antonio, Roger, Malika, Samira, Fatima",oui,Malika,"Samira, Roger, Antonio"
+J12-08,J12,vendredi,après-midi,privée,chez Manon,habitant-02 habitant-20,"Manon, Romain",oui,Manon,Romain
+J12-09,J12,vendredi,fin de journée,publique,réunion:petanque,habitant-18 habitant-23 habitant-33 habitant-40,"Monique, Samira, Élodie, Lucas",oui,Élodie,"Monique, Lucas"
+J12-10,J12,vendredi,fin de journée,publique,réunion:petanque,habitant-02 habitant-09 habitant-14 habitant-39,"Manon, Roger, Bernard, Jean",oui,Manon,"Bernard, Roger, Jean"
+J12-11,J12,vendredi,fin de journée,publique,café,habitant-06 habitant-12 habitant-22,"Clara, Martine, Christophe",oui,Clara,"Martine, Christophe, Clara"
+J12-12,J12,vendredi,fin de journée,publique,café,habitant-15 habitant-28 habitant-30,"Nathalie, Théo, Thierry",oui,Thierry,Nathalie
+J12-13,J12,vendredi,soirée,privée,chez Inès,habitant-31 habitant-33,"Inès, Élodie",oui,Inès,Élodie
+J12-14,J12,vendredi,soirée,privée,chez Théo,habitant-28 habitant-30,"Théo, Thierry",oui,Thierry,Théo
+J12-15,J12,vendredi,soirée,privée,chez Roger,habitant-08 habitant-09,"Jacqueline, Roger",oui,Jacqueline,Roger
+J12-16,J12,vendredi,soirée,privée,chez Clara,habitant-06 habitant-18,"Clara, Monique",oui,Clara,"Monique, Clara"
+J12-17,J12,vendredi,soirée,privée,chez Yanis,habitant-27 habitant-29,"Yanis, Audrey",oui,Audrey,Yanis
+J12-18,J12,vendredi,soirée,privée,chez Stéphanie,habitant-03 habitant-19,"Jérémy, Stéphanie",oui,Jérémy,Stéphanie
+J13-01,J13,samedi,matin,publique,marché,habitant-12 habitant-13 habitant-15 habitant-24 habitant-33,"Martine, Malika, Nathalie, Mehdi, Élodie",oui,Martine,"Élodie, Malika, Mehdi"
+J13-02,J13,samedi,matin,publique,marché,habitant-05 habitant-16 habitant-18 habitant-30 habitant-40,"Sylvie, Karim, Monique, Thierry, Lucas",oui,Lucas,"Karim, Monique, Sylvie, Thierry"
+J13-03,J13,samedi,matin,publique,"café, jour de marché",habitant-14 habitant-17 habitant-22 habitant-29 habitant-39,"Bernard, Françoise, Christophe, Audrey, Jean",non,,
+J13-04,J13,samedi,matin,publique,marché,habitant-02 habitant-03 habitant-06 habitant-10 habitant-34,"Manon, Jérémy, Clara, Didier, Hugo",oui,Clara,"Manon, Didier"
+J13-05,J13,samedi,matin,publique,marché,habitant-09 habitant-19 habitant-23 habitant-28 habitant-36,"Roger, Stéphanie, Samira, Théo, Alain",oui,Stéphanie,Théo
+J13-06,J13,samedi,matin,publique,marché,habitant-07 habitant-08 habitant-20 habitant-26 habitant-35,"Sandrine, Jacqueline, Romain, Olivier, Fatima",oui,Olivier,"Fatima, Romain, Sandrine, Jacqueline"
+J13-07,J13,samedi,matin,publique,marché,habitant-21 habitant-25 habitant-27 habitant-31 habitant-38,"Océane, Évelyne, Yanis, Inès, Leïla",oui,Leïla,"Inès, Océane, Yanis, Évelyne"
+J13-08,J13,samedi,matin,publique,marché,habitant-01 habitant-04 habitant-11 habitant-32 habitant-37,"Antonio, José, Gérard, Guillaume, Aurélie",oui,Guillaume,Aurélie
+J13-09,J13,samedi,midi,publique,café,habitant-26 habitant-29 habitant-40,"Olivier, Audrey, Lucas",oui,Olivier,"Audrey, Lucas, Olivier"
+J13-10,J13,samedi,midi,privée,chez Sylvie,habitant-03 habitant-05,"Jérémy, Sylvie",oui,Jérémy,"Sylvie, Jérémy"
+J13-11,J13,samedi,midi,privée,à la maison,habitant-01 habitant-02,"Antonio, Manon",oui,Antonio,"Manon, Antonio"
+J13-12,J13,samedi,midi,privée,à la maison,habitant-35 habitant-36,"Fatima, Alain",oui,Fatima,Alain
+J13-13,J13,samedi,midi,privée,chez Aurélie,habitant-17 habitant-37,"Françoise, Aurélie",oui,Françoise,"Aurélie, Françoise"
+J13-14,J13,samedi,midi,privée,chez Bernard,habitant-14 habitant-16,"Bernard, Karim",oui,Karim,"Bernard, Karim"
+J13-15,J13,samedi,midi,privée,chez Martine,habitant-12 habitant-13,"Martine, Malika",non,,
+J13-16,J13,samedi,midi,privée,chez Christophe,habitant-22 habitant-23,"Christophe, Samira",non,,
+J13-17,J13,samedi,midi,privée,chez Gérard,habitant-09 habitant-11,"Roger, Gérard",non,,
+J13-18,J13,samedi,midi,privée,chez Thierry,habitant-15 habitant-30,"Nathalie, Thierry",non,,
+J13-19,J13,samedi,midi,privée,à la maison,habitant-27 habitant-28,"Yanis, Théo",non,,
+J13-20,J13,samedi,après-midi,publique,réunion:jardins,habitant-01 habitant-11 habitant-26 habitant-37,"Antonio, Gérard, Olivier, Aurélie",oui,Olivier,"Aurélie, Gérard"
+J13-21,J13,samedi,après-midi,publique,réunion:jardins,habitant-10 habitant-12 habitant-19 habitant-21,"Didier, Martine, Stéphanie, Océane",oui,Martine,"Didier, Stéphanie"
+J13-22,J13,samedi,après-midi,publique,café,habitant-13 habitant-23 habitant-29,"Malika, Samira, Audrey",oui,Malika,Samira
+J13-23,J13,samedi,après-midi,privée,chez Clara,habitant-06 habitant-07,"Clara, Sandrine",oui,Sandrine,Clara
+J13-24,J13,samedi,après-midi,privée,à la maison,habitant-39 habitant-40,"Jean, Lucas",oui,Lucas,Jean
+J13-25,J13,samedi,fin de journée,publique,café,habitant-07 habitant-19 habitant-22 habitant-33,"Sandrine, Stéphanie, Christophe, Élodie",non,,
+J13-26,J13,samedi,fin de journée,publique,café,habitant-06 habitant-12 habitant-16 habitant-30,"Clara, Martine, Karim, Thierry",oui,Martine,"Clara, Karim"
+J13-27,J13,samedi,fin de journée,privée,chez Olivier,habitant-26 habitant-40,"Olivier, Lucas",oui,Lucas,Olivier
+J13-28,J13,samedi,fin de journée,privée,à la maison,habitant-01 habitant-02,"Antonio, Manon",non,,
+J13-29,J13,samedi,fin de journée,privée,chez Samira,habitant-21 habitant-23,"Océane, Samira",non,,
+J13-30,J13,samedi,soirée,privée,à la maison,habitant-33 habitant-34,"Élodie, Hugo",oui,Hugo,Élodie
+J13-31,J13,samedi,soirée,privée,à la maison,habitant-29 habitant-30,"Audrey, Thierry",oui,Thierry,Audrey
+J13-32,J13,samedi,soirée,privée,à la maison,habitant-11 habitant-12,"Gérard, Martine",non,,
+J13-33,J13,samedi,soirée,privée,à la maison,habitant-25 habitant-26,"Évelyne, Olivier",non,,
+J13-34,J13,samedi,soirée,privée,chez Jérémy,habitant-03 habitant-19,"Jérémy, Stéphanie",non,,
+J13-35,J13,samedi,soirée,privée,chez Lucas,habitant-38 habitant-40,"Leïla, Lucas",non,,
+J14-01,J14,dimanche,matin,publique,réunion:marche,habitant-04 habitant-13 habitant-22 habitant-31,"José, Malika, Christophe, Inès",oui,Inès,"Christophe, José"
+J14-02,J14,dimanche,matin,publique,réunion:marche,habitant-15 habitant-20 habitant-30 habitant-35,"Nathalie, Romain, Thierry, Fatima",oui,Romain,"Thierry, Nathalie"
+J14-03,J14,dimanche,matin,privée,chez Océane,habitant-21 habitant-23,"Océane, Samira",oui,Samira,"Océane, Samira"
+J14-04,J14,dimanche,matin,privée,chez Olivier,habitant-26 habitant-28,"Olivier, Théo",oui,Olivier,Théo
+J14-05,J14,dimanche,matin,privée,chez Jérémy,habitant-03 habitant-19,"Jérémy, Stéphanie",oui,Jérémy,Stéphanie
+J14-06,J14,dimanche,matin,privée,à la maison,habitant-09 habitant-10,"Roger, Didier",oui,Roger,"Didier, Roger"
+J14-07,J14,dimanche,matin,privée,chez Jacqueline,habitant-06 habitant-08,"Clara, Jacqueline",oui,Clara,Jacqueline
+J14-08,J14,dimanche,matin,privée,chez Leïla,habitant-38 habitant-40,"Leïla, Lucas",oui,Leïla,Lucas
+J14-09,J14,dimanche,matin,privée,chez Hugo,habitant-32 habitant-34,"Guillaume, Hugo",oui,Hugo,"Guillaume, Hugo"
+J14-10,J14,dimanche,midi,publique,café,habitant-03 habitant-14 habitant-17 habitant-26 habitant-40,"Jérémy, Bernard, Françoise, Olivier, Lucas",oui,Lucas,"Françoise, Jérémy, Bernard"
+J14-11,J14,dimanche,midi,privée,chez Malika,habitant-13 habitant-15,"Malika, Nathalie",oui,Nathalie,Malika
+J14-12,J14,dimanche,midi,privée,chez José,habitant-04 habitant-20,"José, Romain",oui,José,"Romain, José"
+J14-13,J14,dimanche,midi,privée,à la maison,habitant-35 habitant-36,"Fatima, Alain",non,,
+J14-14,J14,dimanche,après-midi,publique,café,habitant-01 habitant-13 habitant-20 habitant-23,"Antonio, Malika, Romain, Samira",oui,Samira,Romain
+J14-15,J14,dimanche,fin de journée,publique,café,habitant-12 habitant-22 habitant-33,"Martine, Christophe, Élodie",oui,Martine,Élodie
+J14-16,J14,dimanche,fin de journée,publique,café,habitant-28 habitant-30 habitant-34,"Théo, Thierry, Hugo",oui,Thierry,Hugo
+J14-17,J14,dimanche,fin de journée,privée,chez Malika,habitant-13 habitant-15,"Malika, Nathalie",non,,
+J14-18,J14,dimanche,fin de journée,privée,chez Antonio,habitant-01 habitant-17,"Antonio, Françoise",non,,
+J14-19,J14,dimanche,soirée,privée,chez Élodie,habitant-10 habitant-33,"Didier, Élodie",non,,
+J14-20,J14,dimanche,soirée,privée,chez Malika,habitant-12 habitant-13,"Martine, Malika",non,,
+J14-21,J14,dimanche,soirée,privée,chez Christophe,habitant-16 habitant-22,"Karim, Christophe",non,,
+J14-22,J14,dimanche,soirée,privée,à la maison,habitant-29 habitant-30,"Audrey, Thierry",non,,
+J14-23,J14,dimanche,soirée,privée,chez Olivier,habitant-26 habitant-28,"Olivier, Théo",non,,
+J15-01,J15,lundi,matin,publique,café,habitant-05 habitant-10 habitant-29,"Sylvie, Didier, Audrey",oui,Didier,Audrey
+J15-02,J15,lundi,matin,privée,à la maison,habitant-11 habitant-12,"Gérard, Martine",oui,Martine,"Gérard, Martine"
+J15-03,J15,lundi,matin,privée,chez Mehdi,habitant-24 habitant-35,"Mehdi, Fatima",oui,Mehdi,"Fatima, Mehdi"
+J15-04,J15,lundi,midi,publique,café,habitant-17 habitant-31 habitant-37,"Françoise, Inès, Aurélie",oui,Françoise,Inès
+J15-05,J15,lundi,midi,publique,café,habitant-03 habitant-11 habitant-40,"Jérémy, Gérard, Lucas",non,,
+J15-06,J15,lundi,midi,privée,chez Sylvie,habitant-05 habitant-25,"Sylvie, Évelyne",oui,Sylvie,Évelyne
+J15-07,J15,lundi,après-midi,publique,café,habitant-01 habitant-13 habitant-23 habitant-35,"Antonio, Malika, Samira, Fatima",oui,Fatima,"Antonio, Malika"
+J15-08,J15,lundi,après-midi,privée,à la maison,habitant-17 habitant-18,"Françoise, Monique",oui,Françoise,Monique
+J15-09,J15,lundi,fin de journée,publique,café,habitant-12 habitant-22 habitant-30,"Martine, Christophe, Thierry",oui,Christophe,Martine
+J15-10,J15,lundi,fin de journée,publique,café,habitant-16 habitant-28 habitant-33,"Karim, Théo, Élodie",non,,
+J15-11,J15,lundi,fin de journée,privée,chez Sandrine,habitant-07 habitant-13,"Sandrine, Malika",oui,Malika,Sandrine
+J15-12,J15,lundi,fin de journée,privée,chez Lucas,habitant-27 habitant-40,"Yanis, Lucas",oui,Lucas,Yanis
+J15-13,J15,lundi,fin de journée,privée,chez Inès,habitant-31 habitant-35,"Inès, Fatima",oui,Fatima,Inès
+J15-14,J15,lundi,soirée,privée,chez Christophe,habitant-22 habitant-23,"Christophe, Samira",oui,Samira,Christophe
+J15-15,J15,lundi,soirée,privée,à la maison,habitant-29 habitant-30,"Audrey, Thierry",oui,Audrey,Thierry
+J15-16,J15,lundi,soirée,privée,à la maison,habitant-15 habitant-16,"Nathalie, Karim",oui,Karim,Nathalie
+J15-17,J15,lundi,soirée,privée,à la maison,habitant-37 habitant-38,"Aurélie, Leïla",oui,Aurélie,Leïla
+J15-18,J15,lundi,soirée,privée,chez Didier,habitant-10 habitant-33,"Didier, Élodie",non,,
+J15-19,J15,lundi,soirée,privée,chez Malika,habitant-12 habitant-13,"Martine, Malika",non,,
+J15-20,J15,lundi,soirée,privée,chez Romain,habitant-03 habitant-20,"Jérémy, Romain",non,,
