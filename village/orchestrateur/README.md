@@ -1,6 +1,6 @@
 # L'orchestrateur (proposition, version 0.1)
 
-Le programme qui fait vivre le planning de l'ordonnanceur : narrateur, répliques, question et relance, enquêtes du matin et du soir, résumé de la journée, pare-feu de la connaissance, traces. Protocole : « ../../docs/scientifique/orchestrateur.md » (version 0.1, à valider par le chercheur). Bibliothèque standard de Python seulement, sans Concordia.
+Le programme qui fait vivre le planning de l'ordonnanceur : narrateur, répliques, question et relance, enquêtes du matin et du soir, résumé de la journée, pare-feu de la connaissance, traces. Protocole : « ../../docs/scientifique/orchestrateur.md » (version 0.2 : choix 1, sans Concordia, et 5, la mémoire, retenus par le chercheur ; quatorze autres à valider). Bibliothèque standard de Python seulement, sans Concordia.
 
 Aucun appel à un modèle n'a encore été fait : le code est vérifié avec un client factice, déterministe, qui ne dépend que de la consigne reçue.
 

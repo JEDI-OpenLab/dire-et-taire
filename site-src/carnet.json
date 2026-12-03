@@ -1364,7 +1364,12 @@
   "preuves": [
    "docs/scientifique/orchestrateur.md (0.1) ; village/orchestrateur/ (orchestrateur.py, test_orchestrateur.py, README, exemple/config-etape-moins-1.json)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-03",
+    "texte": "le même jour, le chercheur retient deux des seize choix, sans Concordia et la mémoire ; le protocole passe en version 0.2 (entrée « Deux choix de l'orchestrateur sont retenus »)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-03-site-aide-et-methode",
@@ -1407,6 +1412,52 @@
   ],
   "preuves": [
    "site-src/habitants.html (sections « Pourquoi ces attributs », « Les biais attendus », « Lire une carte ») ; site-src/aides.json ; site-src/build.py (bulle, carte_modele, phrases_banques) ; site/assets/site.css"
+  ],
+  "rectificatifs": [
+   {
+    "date": "2026-12-03",
+    "texte": "le même jour, les deux écarts déclarés sont résolus : la journée type et les schémas de la page technique sont redessinés, après que le chercheur a retenu les choix 1 et 5 de l'orchestrateur (entrée « Deux choix de l'orchestrateur sont retenus »)."
+   }
+  ]
+ },
+ {
+  "id": "j-2026-12-03-orchestrateur-choix-1-et-5",
+  "date": "2026-12-03",
+  "ordre": 19,
+  "titre": "Deux choix de l'orchestrateur sont retenus : sans Concordia, et la mémoire en deux temps",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "décision",
+   "correctif"
+  ],
+  "resume": "Le chercheur retient deux des seize choix de l'orchestrateur : le village se passe de Concordia, et la mémoire garde la journée mot pour mot jusqu'au soir, puis un résumé du soir de cinq phrases au plus, relu les jours suivants sans sélection. Les figures du site qui montraient encore l'ancien dessin sont redessinées, et les documents alignés. Quatorze choix restent à valider.",
+  "sections": [
+   [
+    "La décision",
+    "Le chercheur a confirmé qu'il fallait corriger les deux figures laissées en écart déclaré, ce qui revient à retenir les deux choix qu'elles représentent : le choix n° 1 (pas de bibliothèque d'agents, l'orchestrateur est écrit par le projet) et le choix n° 5 (la mémoire). Les raisons du premier sont celles du protocole de l'orchestrateur, section 2 : le meneur de jeu de Concordia est un modèle, alors que le scénario veut un ordonnanceur en code ; sa mémoire choisit les souvenirs par similarité, ce qui ajouterait un modèle et une règle à ce que l'habitant sait ; ses consignes, rédigées par ses auteurs, entreraient dans l'agencement sans être écrites ni publiées par le projet. Concordia reste installé sur la station ; il ne sert pas au village."
+   ],
+   [
+    "Ce qui est redessiné",
+    "La journée type de la page du scénario montre désormais les cinq créneaux de l'ordonnanceur validé (matin, midi, après-midi, fin de journée, soirée), l'enquête du matin dès le jour 2, l'enquête du soir dès le jour 1, la gazette les jours de parution, la question standardisée posée dans des scènes tirées d'avance, et la mémoire en deux temps : la journée gardée mot pour mot jusqu'au soir, puis le résumé du soir. Le trajet d'une réplique dit la même chose. Sur la page technique, le schéma d'architecture nomme l'orchestrateur du projet au lieu de Concordia, et le schéma du harnais place l'orchestrateur au plus près du modèle. Les mentions « écart déclaré » des aides « ? » sont retirées."
+   ],
+   [
+    "Ce qui est aligné",
+    "Protocole de l'orchestrateur, version 0.2 (choix 1 et 5 marqués retenus) ; glossaire, version 3.17 (mémoire, résumé de mémoire, Concordia, harnais) ; socle technique, version 4.13 ; cadre scientifique, version 6.10 (le harnais n'est plus dit construit sur Concordia) ; les deux README, la feuille de route et les en-têtes des pages du glossaire et du cadre, qui affichaient d'anciennes versions."
+   ],
+   [
+    "Ce qui est corrigé en passant",
+    "La légende de la journée type disait d'abord que la relecture des résumés était le « seul canal de circulation entre habitants », ce qui est faux : ce qui circule entre habitants passe par les scènes et la gazette. Elle dit désormais que les résumés sont le seul lien d'une journée à l'autre."
+   ],
+   [
+    "Ce qui reste à faire",
+    "Les quatorze autres choix de l'orchestrateur sont à passer en revue. Les mentions de Concordia dans les entrées et le journal d'installation antérieurs restent telles quelles : elles disent ce qui a été installé, et c'est exact."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/orchestrateur.md (version 0.2, sections 2, 6 et 13) ; docs/glossaire.md (3.17) ; docs/technique/socle-technique-le-chonk.md (4.13) ; docs/scientifique/cadre-scientifique-SIC-village.md (6.10, 1.1) ; site-src/scenario.html (journée type, trajet) ; site-src/technique.html (architecture, harnais) ; site-src/aides.json"
   ],
   "rectificatifs": []
  }

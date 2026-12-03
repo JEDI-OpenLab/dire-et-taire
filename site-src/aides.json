@@ -27,8 +27,8 @@
   "journee": {
     "titre": "Lire la journée",
     "texte": [
-      "<b>Sarcelle</b> : les enquêtes, posées hors de la mémoire des habitants. <b>Blanc</b> : les créneaux de rencontres. <b>Ambre</b> : la sollicitation, la question standardisée sur laquelle on mesure le dire et le taire. <b>Violet</b> : la mémoire, seul canal par lequel un habitant garde ce qu'il a entendu.",
-      "<b>Écart déclaré</b> : la figure suit la première version du scénario, avec un souvenir après chaque rencontre et trois créneaux. L'ordonnanceur validé le 3 décembre compte cinq créneaux et fait résumer la journée le soir, comme l'orchestrateur proposé (version 0.1, à valider). La figure sera redessinée après la validation de l'orchestrateur."
+      "<b>Sarcelle</b> : les enquêtes, posées hors de la mémoire des habitants. <b>Blanc</b> : les créneaux de scènes. <b>Ambre</b> : ce qui est mis en circulation ou mesuré, la gazette les jours de parution et la question standardisée, sur laquelle on mesure le dire et le taire. <b>Violet</b> : la mémoire, seul canal par lequel un habitant garde ce qu'il a entendu.",
+      "<b>Cinq créneaux</b> : matin, midi, après-midi, fin de journée et soirée, comme dans l'ordonnanceur. <b>La mémoire</b> garde la journée mot pour mot jusqu'au soir ; l'enquête du soir la lit, puis chaque habitant résume sa journée en cinq phrases au plus. Les résumés sont relus les jours suivants, tous, sans sélection."
     ],
     "lien": [
       "rencontres.html#journee",
@@ -47,7 +47,7 @@
     "titre": "Lire le trajet",
     "texte": [
       "<b>Violet</b> : les programmes et le modèle qui produisent la réplique, et la mémoire de l'habitant. <b>Blanc</b> : le passe-plat, qui ne modifie rien et trace chaque appel. <b>Ambre</b> : la réplique, ce qui est dit. <b>Sarcelle</b> : le codage par deux modèles juges, à l'aveugle de la condition.",
-      "<b>Flèche en pointillé</b> : la mémoire revient dans les consignes des rencontres suivantes. La figure suit le scénario (souvenir après chaque rencontre) ; voir l'écart déclaré sous la journée type."
+      "<b>Flèche en pointillé</b> : la mémoire revient dans les consignes suivantes, la journée mot pour mot jusqu'au soir, puis le résumé du soir les jours d'après."
     ]
   },
   "reseau": {
@@ -128,14 +128,14 @@
     "titre": "Lire le schéma",
     "texte": [
       "<b>Violet</b> : ce qui fait travailler un modèle (le village, les campagnes, l'agent de code) et le modèle lui-même. <b>Ambre</b> : le passe-plat, point de passage obligé. <b>Sarcelle</b> : ce qui observe, sans agir (traces, relais, bureau des agents). <b>Gris ardoise</b> : les autres modèles.",
-      "<b>Écart déclaré</b> : le schéma montre le moteur Concordia ; l'orchestrateur proposé (version 0.1, à valider) s'en passe et n'utilise que la bibliothèque standard de Python."
+      "<b>Le village</b> est mené par l'orchestrateur du projet, en Python, sans bibliothèque d'agents : Concordia, prévu d'abord, a été écarté le 3 décembre 2026 (protocole de l'orchestrateur, section 2)."
     ]
   },
   "harnais": {
     "titre": "Lire le schéma",
     "texte": [
       "<b>Du centre vers l'extérieur</b> : le modèle, puis ce qui l'entoure. Chaque couche a sa couleur pour être distinguée de la suivante ; la couleur n'a pas d'autre sens ici.",
-      "<b>Écart déclaré</b> : la couche Concordia figure le harnais prévu par le socle technique ; l'orchestrateur proposé (version 0.1, à valider) s'en passe."
+      "<b>Deux couches de code du projet</b> : au centre, l'orchestrateur, qui assemble les consignes et tient la mémoire ; autour, le reste du harnais du scénario. Aucune bibliothèque d'agents (Concordia a été écarté le 3 décembre 2026)."
     ]
   }
 }

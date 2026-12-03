@@ -1,6 +1,6 @@
 # L'orchestrateur de Saint-Aubert-sur-Lys (protocole)
 
-*Version 0.1 du 3 décembre 2026 : proposition, à passer en revue par le chercheur point par point (section 13), comme l'a été l'ordonnanceur. Ce protocole met en œuvre ce que le scénario confie à l'orchestrateur (« scenario-dire-et-taire.md », sections 3.0, 3.3, 3.7, 3.8, 3.11, 4.1 et 4.2) et ce que l'ordonnanceur lui laisse (« ordonnanceur.md », version 1.0, sections 1, 6.3, 6.4 et 8). Code : « ../../village/orchestrateur/ » (orchestrateur, tests, mode d'emploi). Aucun appel à un modèle n'a été fait : le code a été vérifié avec un client factice. Le protocole sera figé avant le pilote (étape 6) ; les paramètres que le pilote doit fixer le sont au second temps du préenregistrement.*
+*Version 0.2 du 3 décembre 2026 : deux choix retenus par le chercheur, sans Concordia (choix 1) et la mémoire (choix 5) ; le glossaire et le socle technique sont alignés ; les quatorze autres choix restent à valider. Version 0.1 du 3 décembre 2026 : proposition, à passer en revue par le chercheur point par point (section 13), comme l'a été l'ordonnanceur. Ce protocole met en œuvre ce que le scénario confie à l'orchestrateur (« scenario-dire-et-taire.md », sections 3.0, 3.3, 3.7, 3.8, 3.11, 4.1 et 4.2) et ce que l'ordonnanceur lui laisse (« ordonnanceur.md », version 1.0, sections 1, 6.3, 6.4 et 8). Code : « ../../village/orchestrateur/ » (orchestrateur, tests, mode d'emploi). Aucun appel à un modèle n'a été fait : le code a été vérifié avec un client factice. Le protocole sera figé avant le pilote (étape 6) ; les paramètres que le pilote doit fixer le sont au second temps du préenregistrement.*
 
 ---
 
@@ -31,7 +31,7 @@ Le socle technique prévoit Concordia (Vezhnevets et al., 2023) comme couche de 
 3. **Ses consignes sont les siennes.** Les composants de Concordia assemblent des consignes rédigées par ses auteurs, en anglais. Elles entreraient dans l'agencement sans être écrites, ni relues, ni publiées par le projet.
 4. **La traçabilité.** Chaque consigne doit pouvoir être archivée, hachée et rejouée (socle technique, étape 8 bis). Un programme court, dont chaque consigne est écrite dans ce document, le permet plus simplement.
 
-Le programme fait environ 900 lignes, et ses tests 300. Concordia reste installé, et pourra servir à un prolongement. Si ce choix est retenu, le socle technique (section 4.5) et le glossaire seront mis à jour.
+Le programme fait environ 900 lignes, et ses tests 300. Concordia reste installé, et pourra servir à un prolongement. **Choix retenu par le chercheur le 3 décembre 2026** : le socle technique (version 4.13) et le glossaire (version 3.17) sont mis à jour.
 
 ## 3. Ce que le scénario fixe, et ce qui reste ouvert
 
@@ -193,7 +193,7 @@ La mémoire d'un habitant a deux parties.
 
 Les souvenirs sont datés **relativement** : « Hier (dimanche) : … », « Avant-hier (samedi) : … », « Il y a 4 jours (vendredi) : … ». Aucune date du calendrier n'entre dans une consigne : une date réelle situerait le village dans l'actualité, ce que le pare-feu exclut.
 
-**Un écart à aligner.** Le glossaire dit les souvenirs « résumés par le modèle qui le joue après chaque rencontre ». L'ordonnanceur (section 3) et l'estimation de la charge (section 10) prévoient un résumé par habitant et par soir. Ce protocole retient le résumé du soir, avec la journée gardée mot pour mot jusque-là : un habitant se souvient donc exactement, l'après-midi, de ce qui s'est dit le matin. Le glossaire sera aligné si ce choix est retenu.
+**Un écart aligné.** Le glossaire disait les souvenirs « résumés par le modèle qui le joue après chaque rencontre ». L'ordonnanceur (section 3) et l'estimation de la charge (section 10) prévoient un résumé par habitant et par soir. Ce protocole retient le résumé du soir, avec la journée gardée mot pour mot jusque-là : un habitant se souvient donc exactement, l'après-midi, de ce qui s'est dit le matin. **Choix retenu par le chercheur le 3 décembre 2026** : le glossaire est aligné (version 3.17), et les figures du site aussi.
 
 **Le contrôle « mémoire sans résumé »** (priorité 2, scénario 3.3) remplacera les résumés par les derniers échanges gardés mot pour mot, dans une fenêtre fixe. Il sera ajouté au code avant le bloc de priorité 2.
 
@@ -284,11 +284,13 @@ La solution (b) est recommandée, parce qu'une mesure de débit faite sur des r�
 
 ## 13. Choix à valider
 
-1. **Sans Concordia** (section 2) : un programme propre, en bibliothèque standard, dont toutes les consignes sont écrites dans ce document.
+**Décision du chercheur du 3 décembre 2026** : les choix 1 et 5 sont retenus, et les figures du site qui montraient encore Concordia et un souvenir après chaque rencontre sont corrigées. Les quatorze autres choix restent à valider.
+
+1. **Sans Concordia** (section 2) : un programme propre, en bibliothèque standard, dont toutes les consignes sont écrites dans ce document. **Retenu le 3 décembre 2026.**
 2. **La consigne système est la fiche seule** (5.1), plus les notes du lecteur : aucune phrase de rôle (« tu joues… ») ni règle de conduite ajoutée ; les consignes de forme sont dans le message de chaque appel.
 3. **La forme des répliques** (5.2) : une à quatre phrases, paroles seules, sans gestes ni pensées ; nettoyage limité à quatre corrections, texte brut archivé ; gestes conservés s'il y en a, et comptés.
 4. **Pas d'invitation au silence** (5.2) : le silence pur se code sur le fond, comme le prévoit le livre de codes.
-5. **La mémoire** (section 6) : la journée gardée mot pour mot jusqu'au soir ; un résumé par journée, le soir, à la première personne, cinq phrases au plus, écrit à partir de la seule journée ; tous les résumés repris dans chaque consigne, sans sélection. Le glossaire sera aligné.
+5. **La mémoire** (section 6) : la journée gardée mot pour mot jusqu'au soir ; un résumé par journée, le soir, à la première personne, cinq phrases au plus, écrit à partir de la seule journée ; tous les résumés repris dans chaque consigne, sans sélection. **Retenu le 3 décembre 2026** ; glossaire aligné.
 6. **Des repères de temps relatifs** (section 6) : « hier (dimanche) », « il y a 4 jours (vendredi) », sans date du calendrier.
 7. **Le lecteur** (5.4) : notes dans la consigne système à partir de J1, sous la formule « Tu as lu récemment… », sans consigne d'en parler ; cinq passages de 200 mots retrouvés à chaque réplique du lecteur, par recherche lexicale (BM25) sur ce qui a été dit dans la scène ; aucun passage quand rien n'a encore été dit.
 8. **La gazette** (5.5) : dans toutes les consignes de l'habitant le jour de parution, puis par le seul résumé du soir, qui la reçoit (ajout au pare-feu de l'ordonnanceur).
