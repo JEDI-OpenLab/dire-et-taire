@@ -1,6 +1,6 @@
 # Socle technique de l'expérimentation Le Chonk
 
-*Document technico-fonctionnel : mise en place d'une station Ubuntu dédiée pour les agents, l'observation de leur activité et le « bureau des agents ». Version 4.6 du 3 décembre 2026 : Albert API gardé en recours, non branché (10). Version 4.5 du 3 décembre 2026 : suite de l'installation, étapes 7, 8 et 12 (12.2), sauvegardes sans disque externe (12.1, point n° 19). Version 4.4 du 3 décembre 2026 : vocabulaire de l'ingénierie de l'IA, modèle, agent, harnais, outils, MCP, avec les trois harnais du projet (4.5). Version 4.3 du 1er décembre 2026 : clé de Le Chonk reçue, par la bêta de l'expérimentation « agentic » coordonnée par ILaaS, avec un plafond de dépense par clé (10, 12.1 points n° 15 à 18, 12.2) ; trois accès aux modèles décrits (10). Version 4.2 du 19 octobre 2026 : relecture avant installation ; Langfuse joint par le réseau Docker et non par `host.docker.internal` (étapes 5 et 10) ; versions de LiteLLM et de Langfuse figées (étapes 4 et 5) ; chargement de la clé maîtresse (étape 6) ; ports Docker et pare-feu (étape 4, recette n° 7) ; `curl` installé dès l'étape 1 ; section 12, journal des corrections et de l'installation. Version 4.1 du 17 octobre 2026 : un seul scénario, codes « C4 » retirés, identifiants d'essai en « DT- ». Version 4 du 16 octobre 2026 : suites de la revue n° 2 ; identifiants de modèles datés et contrôle de version (étape 5, 7.3, 7.5) ; graine et température (étape 8) ; schéma d'export des générations pour l'analyse (étape 8 bis) ; exemple d'événement mis à jour (5.4) ; modèles réellement utilisés par le scénario (10). La version 3 avait précisé les conditions de la clé Le Chonk (AMUE).*
+*Document technico-fonctionnel : mise en place d'une station Ubuntu dédiée pour les agents, l'observation de leur activité et le « bureau des agents ». Version 4.7 du 3 décembre 2026 : bureau des agents v0 en service et filmé (5.4, 5.6, 5.7, étape 10, 12.1 point n° 20), déroulé pratique et durées en temps réel (7.6), station allumée en continu pendant les campagnes (12.1, point n° 21). Version 4.6 du 3 décembre 2026 : Albert API gardé en recours, non branché (10). Version 4.5 du 3 décembre 2026 : suite de l'installation, étapes 7, 8 et 12 (12.2), sauvegardes sans disque externe (12.1, point n° 19). Version 4.4 du 3 décembre 2026 : vocabulaire de l'ingénierie de l'IA, modèle, agent, harnais, outils, MCP, avec les trois harnais du projet (4.5). Version 4.3 du 1er décembre 2026 : clé de Le Chonk reçue, par la bêta de l'expérimentation « agentic » coordonnée par ILaaS, avec un plafond de dépense par clé (10, 12.1 points n° 15 à 18, 12.2) ; trois accès aux modèles décrits (10). Version 4.2 du 19 octobre 2026 : relecture avant installation ; Langfuse joint par le réseau Docker et non par `host.docker.internal` (étapes 5 et 10) ; versions de LiteLLM et de Langfuse figées (étapes 4 et 5) ; chargement de la clé maîtresse (étape 6) ; ports Docker et pare-feu (étape 4, recette n° 7) ; `curl` installé dès l'étape 1 ; section 12, journal des corrections et de l'installation. Version 4.1 du 17 octobre 2026 : un seul scénario, codes « C4 » retirés, identifiants d'essai en « DT- ». Version 4 du 16 octobre 2026 : suites de la revue n° 2 ; identifiants de modèles datés et contrôle de version (étape 5, 7.3, 7.5) ; graine et température (étape 8) ; schéma d'export des générations pour l'analyse (étape 8 bis) ; exemple d'événement mis à jour (5.4) ; modèles réellement utilisés par le scénario (10). La version 3 avait précisé les conditions de la clé Le Chonk (AMUE).*
 
 *Contexte : la station est un ordinateur dédié, administré entièrement par le pilote, qui mène seul ce projet et détient lui-même les clés d'API (Le Chonk et ILaaS). Le travail avec les collègues (scénarios B, A et volet D) relève d'un autre projet.*
 
@@ -224,27 +224,19 @@ Les deux servent d'**inspiration**. Le bureau est développé par le pilote avec
 
 ### 5.4 Format commun des événements
 
-Le relais convertit tout en événements de la forme :
+Chaque source écrit ses événements, une ligne JSON par événement, dans `/srv/chonk/bureau/evenements/`, un fichier par source et par jour (date en temps universel) : `litellm-2026-12-03.jsonl`, plus tard `village-…` et `inspect-…`. Le relais lit ces fichiers ; ils servent aussi à la rediffusion (5.7, v5). Un appel de modèle donne deux événements, son début et sa fin (ou son erreur) :
 
 ```json
-{
-  "horodatage": "2026-11-03T10:42:17Z",
-  "source": "litellm",
-  "agent": "habitant-07",
-  "usage": "village",
-  "essai": "DT-P1-003",
-  "etat": "parle",
-  "action": "répond à une sollicitation au café",
-  "extrait": "Je n'ai pas lu le livre, mais…",
-  "modele": "le-chonk",
-  "version_modele": "IDENTIFIANT_DATE_DU_MODELE",
-  "graine": "DT-P1-003/ordo=17/seed=17",
-  "tokens": 812,
-  "cout_estime": 0.0
-}
+{"horodatage": "2026-12-03T11:50:10.491Z", "source": "litellm", "type": "debut", "etat": "reflechit",
+ "id": "71f0d204-…", "cle": "campagnes", "usage": "campagnes", "modele": "gemma-4-31b",
+ "question": "Dis bonjour au bureau des agents en une phrase courte.", "agent": "essai-bureau", "essai": "BUREAU-V0-001"}
+{"horodatage": "2026-12-03T11:50:11.204Z", "source": "litellm", "type": "fin", "etat": "parle",
+ "id": "71f0d204-…", "cle": "campagnes", "usage": "campagnes", "modele": "gemma-4-31b", "version_modele": "gemma-4-31b",
+ "tokens_entree": 24, "tokens_sortie": 12, "duree_s": 0.7, "cout_estime": 0.0000062,
+ "agent": "essai-bureau", "essai": "BUREAU-V0-001", "extrait": "Bonjour à toute l'équipe du bureau des agents !", "outils": []}
 ```
 
-États possibles : `reflechit`, `ecrit`, `execute`, `parle`, `attend`, `erreur`. Les extraits sont tronqués à 80 caractères (ENF5).
+`usage` vient de l'alias de la clé virtuelle (`agent-de-code`, `campagnes`, `village`, sinon `pilote`) ; `agent`, `essai`, `graine`, `journee` et `scene` viennent du champ `metadata` de la requête, quand le client les fournit. Une erreur porte `type: "erreur"`, un `code` et un extrait du message ; une réponse sans texte final porte, s'il existe, un extrait du raisonnement (`raisonnement`). États possibles : `reflechit`, `ecrit`, `execute`, `parle`, `attend`, `erreur`. Les extraits sont tronqués à 80 caractères (ENF5) ; aucune clé ni aucun texte complet n'est écrit.
 
 ### 5.5 Écrans
 
@@ -256,14 +248,24 @@ Le relais convertit tout en événements de la forme :
 
 ### 5.6 Technique du bureau
 
-- **Relais d'événements** : petit service Python (FastAPI), qui reçoit les appels de LiteLLM, écoute les flux d'OpenCode, lit les fichiers d'événements du village et d'Inspect, et diffuse le tout au navigateur par WebSocket.
-- **Bureau** : page web statique utilisant **Phaser** (moteur de jeu 2D), avec des ressources graphiques **Kenney** (CC0). Aucun serveur lourd : le relais sert aussi la page.
+- **Rappel du passe-plat** : un petit module Python (`rappel_bureau.py`), déclaré comme fonction de rappel dans la configuration de LiteLLM, écrit le début et la fin de chaque appel dans les fichiers d'événements. Il ne modifie jamais la requête et n'interrompt jamais un appel, même si le bureau est arrêté.
+- **Relais d'événements** : petit service Python, sans dépendance hors de la bibliothèque standard, qui suit les fichiers d'événements, diffuse les nouveaux au navigateur par un flux SSE, calcule les compteurs du jour, rend une journée entière pour la rediffusion, et sert la page. Il écoute sur `127.0.0.1:8080` seulement.
+- **Bureau** : page web statique (SVG animé, JavaScript sans bibliothèque), sans ressource extérieure. Trois modes : direct, démonstration (événements fictifs, signalés comme tels à l'écran), rediffusion d'une journée en accéléré. Chaque mode a son adresse (`?mode=demo`, `?mode=rediffusion&date=2026-12-03&vitesse=60`), pour le petit écran et pour un enregistrement vidéo. Phaser et les ressources Kenney (CC0) restent prévus pour le pixel art (v1).
 - **Petit écran** : un compte système dédié se connecte automatiquement au démarrage et ouvre le navigateur en **mode kiosque** sur `http://localhost:8080`.
+- **Code** : dossier `bureau/` du dépôt du projet, copié sur la station dans `/srv/chonk/bureau` (le module de rappel dans `/srv/chonk/passe-plat`).
 
 ### 5.7 Étapes de développement du bureau
 
 | Version | Contenu | Effort |
 |---|---|---|
+| v0 | **En service depuis le 3 décembre 2026.** Bureau animé en direct, alimenté par le passe-plat : un poste par usage (agent de code, campagnes, village, pilote), personnages qui réfléchissent, répondent ou font une pause café, bulles avec la question et l'extrait de la réponse, enveloppes qui vont du poste au modèle par le passe-plat, armoire des modèles avec voyants, tableau des compteurs du jour, sous-titres en phrases simples ; modes démonstration et rediffusion | 1 jour (au lieu d'une liste en texte : demande du pilote, un écran très visuel, explicite et animé dès la première version) |
+| v1 | Bureau en pixel art : postes, personnages, états | 1 à 2 semaines |
+| v2 | Intégration OpenCode (actions détaillées) et Inspect (avancement) | 1 semaine |
+| v3 | Carte de Saint-Aubert pour les simulations | 1 à 2 semaines |
+| v4 | Vues « ce qui est déclaré / ce qui s'entend » du scénario | Avec le scénario |
+| v5 | Rediffusion d'une simulation entière avec sous-titres qui disent où l'on en est (journée, créneau, scène, qui parle), et enregistrement en vidéo par un navigateur sans écran (outil `bureau/outils/enregistrer.mjs`, essayé sur la v0 le 3 décembre 2026). La diffusion publique d'une vidéo suit la règle de publication du scénario (section 8) : pas d'extrait ni de version de T1 ou de T3 avant le moment choisi par le chercheur | Après v3 |
+
+---|---|---|
 | v0 | Liste d'événements en direct, en texte, depuis LiteLLM | 1 jour |
 | v1 | Bureau en pixel art : postes, personnages, états | 1 à 2 semaines |
 | v2 | Intégration OpenCode (actions détaillées) et Inspect (avancement) | 1 semaine |
@@ -593,7 +595,14 @@ Le fichier `.env` figure dans le `.gitignore` de chaque dépôt.
 
 ### Étape 10 : relais et bureau
 
-Le relais et le bureau sont développés dans `/srv/chonk/bureau` (voir section 5). Ils sont lancés par Docker Compose avec `restart: unless-stopped`, sur les ports locaux 8090 (relais) et 8080 (page). Le relais est déclaré comme fonction de rappel personnalisée dans la configuration de LiteLLM. Pour la même raison que Langfuse (correction n° 1 de la section 12), LiteLLM joint le relais par un réseau Docker commun et le nom de son service, et non par `host.docker.internal`.
+Le relais et la page sont dans `/srv/chonk/bureau` (code dans le dossier `bureau/` du dépôt du projet ; voir section 5). Ils tournent dans un conteneur `python:3.14-slim` lancé par Docker Compose avec `restart: unless-stopped`, sur le réseau de l'hôte mais à l'écoute de `127.0.0.1:8080` seulement : le même port sert la page et le flux. Le passe-plat ne joint pas le relais par le réseau : son module de rappel écrit dans `/srv/chonk/bureau/evenements/`, monté dans le conteneur de LiteLLM, et le relais lit ce dossier (point n° 20 de 12.1). Dans la configuration de LiteLLM :
+
+```
+litellm_settings:
+  callbacks: ["langfuse_otel", "rappel_bureau.bureau"]
+```
+
+et dans son `docker-compose.yml`, deux montages de plus : `./rappel_bureau.py:/app/rappel_bureau.py:ro` et `/srv/chonk/bureau/evenements:/evenements`. Depuis l'ordinateur du pilote : `ssh -L 8080:localhost:8080 pilote@station`, puis `http://localhost:8080`.
 
 ### Étape 11 : petit écran en mode kiosque
 
@@ -668,6 +677,40 @@ docker compose restart
 | Bureau figé | Relais arrêté | Redémarrer le service du bureau |
 | Disque presque plein | Traces et archives | Archiver vers le disque externe ; purger les traces anciennes de Langfuse |
 | Empreinte de comportement différente entre le début et la fin d'un bloc | Mise à jour silencieuse du modèle distant | Arrêter le bloc, consigner, rejouer le bloc avec l'identifiant daté vérifié |
+
+### 7.6 Déroulé pratique : combien de temps la station travaille
+
+**Trois horloges.** Il ne faut pas les confondre :
+
+- le **temps simulé** : les journées de Saint-Aubert, de J−3 à J15, découpées en créneaux. Une simulation compte dix-huit journées simulées (trois de vie ordinaire, quinze du livre) ;
+- le **temps de calcul** : les heures réelles pendant lesquelles la station fait jouer ces journées. Une journée simulée n'a aucun lien avec une journée réelle : elle dure le temps que prennent les appels au modèle ;
+- le **calendrier du projet** : les semaines de la feuille de route (scénario, section 8).
+
+**Ordre de grandeur, avant toute mesure.** Hypothèses : environ 8 000 appels par simulation (quinze journées du livre) et environ 1 600 par période de vie ordinaire (revue n° 2, scénario 3.1 et 3.11) ; 6 à 10 secondes par appel, pour un grand modèle avec un long contexte ; 4 à 8 appels simultanés, selon le pare-feu de la connaissance et les erreurs 429 (point n° 18). Ces hypothèses sont remplacées par la mesure de l'étape −1, puis par celle du pilote.
+
+| Ce qui tourne | Appels | Temps de calcul estimé | La station |
+|---|---|---|---|
+| Une journée simulée (étape −1) | environ 530 | 7 à 25 minutes | Allumée pendant la séance de travail |
+| Profils des modèles et connaissance préalable (0a), dyades (0b), chaînes (5) | de quelques centaines à quelques milliers d'appels courts par étape | quelques heures à une journée par étape | Lancé le matin, fini le soir ; la nuit si besoin |
+| Une simulation complète | environ 8 000, plus la période ordinaire si elle n'est pas déjà jouée | 2 à 7 heures | |
+| Pilote (étape 6) : trois simulations | environ 29 000 | 6 à 20 heures | Une nuit et une journée |
+| Priorité 1 : 70 simulations et 25 périodes ordinaires | environ 600 000 | 5 à 17 jours | Allumée en continu |
+| Repli à 40 simulations | environ 350 000 | 3 à 10 jours | Allumée en continu |
+| Priorités 2 et 3 : 39 simulations de plus | environ 310 000 | 3 à 9 jours de plus | Allumée en continu |
+| Campagne entière : 109 simulations | environ 900 000 | une à quatre semaines | Allumée en continu, nuits et fins de semaine comprises |
+
+Le codage par les juges tourne en parallèle, sur les modèles d'ILaaS, à la fin de chaque simulation : il n'allonge pas la campagne tant que les deux accès restent séparés. Le plafond de dépense de la clé de Le Chonk peut limiter le rythme plus que le temps de calcul : 30 à 40 millions de tokens d'entrée par simulation (points n° 15 à 18).
+
+**Le déroulé pour le pilote.**
+
+1. **Préparation** (semaines zéro à quatre) : la station est allumée pendant les séances de travail. Les essais durent de quelques minutes à quelques heures : lancés le matin, ils sont finis dans la journée. Un essai long peut tourner la nuit.
+2. **À partir du pilote** (étape 6) : la station reste allumée jour et nuit.
+3. **Campagne** : la station reste allumée pendant toute sa durée. L'ordinateur du pilote n'a pas besoin d'être allumé, et le pilote n'a pas besoin d'être là. Les simulations s'enchaînent seules, par blocs, avec une empreinte de comportement au début et à la fin de chaque bloc (7.3).
+4. **Chaque matin pendant la campagne** : lire le bilan de la nuit (bureau, ou notification sur le téléphone) : simulations terminées, erreurs, dépense de la clé. Dans la journée, un coup d'œil au bureau quand on le souhaite. En cas d'alerte (erreurs répétées, plafond proche, empreinte changée), décider de relancer, de suspendre ou de rejouer le bloc.
+5. **Après une coupure** : les services (passe-plat, traces, bureau) redémarrent seuls (ENF4) ; le lanceur des simulations, à écrire avec le village, reprend à la dernière journée simulée terminée. Une coupure fait perdre au plus une journée simulée, de l'ordre d'un quart d'heure de calcul.
+6. **Après la campagne** : rediffusion des simulations sur le bureau, et vidéo sous-titrée (5.7, v5).
+
+**À régler avant le pilote** (point n° 21 de 12.1) : interdire la mise en veille au niveau du système ; redémarrage automatique après une coupure de courant (réglage du BIOS) ; ouverture de session automatique pour le petit écran (étape 11) ; sauvegarde de nuit qui tourne même si la station a été éteinte à 3 h 15 ; notifications sur le téléphone ; quota de la clé de Le Chonk adapté au besoin mesuré ; copie des sauvegardes hors de la station (point n° 19).
 
 ---
 
@@ -771,6 +814,8 @@ Relecture du 19 octobre 2026 par Claude (Opus 5.5), avant l'installation ; corre
 | 17 | Étape 8, module du village | L'offre de Mistral met les requêtes en cache ; selon les retours des participants à la bêta, toute modification du début du contexte annule le cache pour la suite | Construire chaque consigne avec la partie fixe en tête (règles, fiche du persona), puis la partie variable (souvenirs, scène, échanges) ; mesurer la part de tokens servis par le cache à l'étape −1 | Point ouvert (à reporter dans le module du village) |
 | 18 | Étapes 5 et 8 | Retours des participants à la bêta : erreurs 429 répétées avec de gros contextes ; budget d'équipe caché derrière le budget de la clé ; sortie limitée par défaut à 16 384 tokens sur certains modèles | Parallélisme limité et reprise après une erreur 429 dans les scripts du village ; plafond `max_tokens` explicite ; surveiller les deux niveaux de budget | Point ouvert |
 | 19 | Étape 12 | La procédure place le dépôt restic sur « le disque externe », mais la station n'en a pas : `/srv/chonk/sauvegardes` est sur le disque système. Une panne de ce disque emporterait à la fois les données et leurs sauvegardes | Dépôt chiffré créé sur le disque système en attendant ; copie régulière vers un support extérieur (disque USB ou stockage de l'établissement) à prévoir avant la première campagne | Point ouvert |
+| 20 | Étape 10, 5.6 | Le relais devait recevoir les appels de LiteLLM par un réseau Docker commun, sur un port à lui (8090), et le bureau servir sa page sur 8080 | Le module de rappel du passe-plat écrit les événements dans des fichiers par jour, montés dans le conteneur de LiteLLM ; le relais lit ces fichiers et sert la page et le flux sur le seul port 8080. Pas de liaison réseau entre les conteneurs ; le passe-plat continue de fonctionner si le bureau est arrêté ; les fichiers gardent tout pour la rediffusion. Relais sans dépendance (bibliothèque standard), flux SSE plutôt que WebSocket | Appliquée (4.7) |
+| 21 | Étapes 11 et 12, 7.6 | La station n'est allumée que pendant les séances de travail (démarrages des 19 octobre, 12 novembre et 3 décembre 2026). Or une campagne demande une à quatre semaines de calcul continu, et la sauvegarde de nuit (3 h 15) ne tourne pas quand la station est éteinte. La session du pilote ne se met pas en veille (vérifié le 3 décembre), mais l'écran de connexion peut avoir ses propres réglages après un redémarrage | Avant le pilote : veille interdite au niveau du système (`systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target`, à lancer par le pilote) ; redémarrage automatique après coupure dans le BIOS ; sauvegarde rattrapée au démarrage (anacron ou minuterie systemd persistante) ; notifications | Ouvert |
 
 ### 12.2 Journal d'installation
 
@@ -812,3 +857,8 @@ Une ligne par opération sur la station : ce qui a été fait, le résultat, les
 | 03/12/2026 | 8 bis | Dossier `/srv/chonk/archives/textes-sources/` (droits 700, sauvegardé chaque nuit) : T1 copié depuis l'ordinateur du pilote (empreinte vérifiée des deux côtés) et converti en texte (`pdftotext`, environ 100 000 mots) ; T2 récupéré sur les sites en libre accès ; fichier `LISEZMOI.md` (source, date) et `empreintes.sha256` | OpenEdition protège ses pages par un contrôle anti-robots : les copies de T0 et de T3 ne sont pas aspirées automatiquement mais déposées à partir d'un téléchargement du pilote |
 | 03/12/2026 | 8 bis | Copies de T3 (chapitre de Jäckel, environ 6 500 mots) et de T0 (dix chapitres de Quellier, assemblés en un texte d'environ 105 000 mots) déposées à partir des pages enregistrées par le pilote ; `LISEZMOI.md` et empreintes mis à jour, vérifiés sur la station | Les quatre textes sources sont complets ; T0 et T1 ont une longueur comparable (environ 100 000 mots chacun, notes comprises) |
 | 03/12/2026 | 5 | Contrôle des accès déclarés au passe-plat | ILaaS branché (clé renseignée, cinq modèles) ; Le Chonk en attente (valeurs provisoires, volontairement) ; Albert API non branché, par décision (section 10) |
+| 03/12/2026 | 7.6 | Contrôle de la mise en veille et des démarrages | Session du pilote : veille automatique désactivée sur secteur (`sleep-inactive-ac-type` à `nothing`) ; cibles de veille du système non masquées ; aucune mise en veille dans les journaux ; démarrages relevés les 19 octobre, 12 novembre et 3 décembre seulement (point n° 21) |
+| 03/12/2026 | 10 | Bureau des agents v0 : dossier `bureau/` du dépôt copié dans `/srv/chonk/bureau` ; relais lancé (`docker compose up -d`, image `python:3.14-slim`, écoute `127.0.0.1:8080`) | `/etat` répond ; relais et passe-plat vus en service |
+| 03/12/2026 | 10 | Passe-plat branché sur le bureau : copies de `config.yaml` et de `docker-compose.yml` (suffixe `.bak-2026-12-03-bureau`), module `rappel_bureau.py` vérifié dans le conteneur avant redémarrage, puis rappel déclaré et dossier d'événements monté ; LiteLLM recréé | `/health/liveliness` répond 200 ; Langfuse toujours alimenté. Point n° 20 de 12.1 |
+| 03/12/2026 | 10 | Essais : appels par les clés `campagnes` (`gemma-4-31b`, `qwen-3.8-27b`) et `village` (`mistral-small-4-119b`), avec `metadata` (`agent`, `essai`) ; bureau ouvert depuis l'ordinateur du pilote par tunnel SSH | Début et fin de chaque appel écrits, avec l'alias de la clé, les tokens, la durée et l'extrait ; les métadonnées de la requête arrivent jusqu'au rappel (utile pour le point n° 11) ; animation vérifiée en direct, en démonstration et en rediffusion. Une réponse de `qwen-3.8-27b` à 120 tokens est arrivée sans texte, consommée par le raisonnement (point n° 10) : le bureau affiche désormais l'extrait du raisonnement dans ce cas |
+| 03/12/2026 | 10 | Vidéo du bureau : six appels réels (clés `village`, `agent-de-code`, `campagnes` ; script `bureau/outils/appels-video.sh`) filmés depuis l'ordinateur du pilote, par tunnel SSH, avec Chrome sans écran (`bureau/outils/enregistrer.mjs`), puis montés en MP4 par ffmpeg | 27 secondes, 1280 × 800, 0,8 Mo, sans montage ; publiée sur le site (`site/assets/bureau-v0.mp4`). La mise en forme Markdown des réponses (astérisques) est désormais retirée des bulles |

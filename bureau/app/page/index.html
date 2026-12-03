@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le bureau des agents · Dire et taire</title>
+<link rel="stylesheet" href="bureau.css">
+</head>
+<body>
+<header class="entete">
+  <div class="titre"><b>Le bureau des agents</b><span>Dire et taire · station Le Chonk · v0</span></div>
+  <div class="mode" id="mode" data-etat="connexion"><span class="pastille"></span><span id="mode-texte">Connexion au relais…</span></div>
+  <div class="droite">
+    <span id="horloge" class="horloge"></span>
+    <nav class="boutons" aria-label="Mode d'affichage">
+      <button type="button" data-mode="direct" aria-pressed="true">Direct</button>
+      <button type="button" data-mode="demo" aria-pressed="false">Démonstration</button>
+      <button type="button" data-mode="rediffusion" aria-pressed="false">Rediffusion</button>
+      <button type="button" id="plein-ecran" title="Plein écran" aria-label="Plein écran">⛶</button>
+    </nav>
+</div>
+</header>
+<div id="rediff" class="rediff" hidden>
+  <label>Journée <input type="date" id="rediff-date"></label>
+  <label>Vitesse <select id="rediff-vitesse"><option value="1">× 1</option><option value="10" selected>× 10</option><option value="60">× 60</option><option value="300">× 300</option></select></label>
+  <button type="button" id="rediff-lancer">Rejouer</button>
+  <div class="rediff-piste"><div id="rediff-avance"></div></div>
+  <span id="rediff-heure" class="rediff-heure"></span>
+</div>
+<main class="cadre">
+  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img"
+       aria-label="Le bureau des agents : quatre postes de travail, l'agent de code, les campagnes, le village et le pilote ; à droite, l'armoire des modèles ; au sol, le passe-plat par lequel passent les questions et les réponses."></svg>
+</main>
+<footer class="sous-titres" aria-live="polite"><p id="sous-titre">Le bureau s'installe…</p></footer>
+<script src="bureau.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Bureau des agents, v0 : le relais (socle technique, section 5.6 et étape 10).
+# Sur la station, dans /srv/chonk/bureau : docker compose up -d
+# Réseau de l'hôte, mais écoute sur 127.0.0.1 seulement (aucun port ouvert vers l'extérieur).
+services:
+  relais:
+    image: python:3.14-slim
+    restart: unless-stopped
+    network_mode: host
+    user: "1001:1001"
+    working_dir: /app
+    command: ["python", "-u", "relais.py"]
+    environment:
+      BUREAU_EVENEMENTS: /evenements
+      BUREAU_HOTE: 127.0.0.1
+      BUREAU_PORT: "8080"
+      BUREAU_PASSE_PLAT: http://127.0.0.1:4000/health/liveliness
+    volumes:
+      - ./app:/app:ro
+      - ./evenements:/evenements:ro
+      - /etc/localtime:/etc/localtime:ro

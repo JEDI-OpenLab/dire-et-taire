@@ -13,6 +13,7 @@ PAGES = [
     ("cadre.html", "Cadre scientifique", "Cadre scientifique · Dire et taire"),
     ("scenario.html", "Le scénario", "Le scénario · Dire et taire"),
     ("technique.html", "Technique", "Technique · Dire et taire"),
+    ("deroule.html", "Déroulé", "Déroulé · Dire et taire"),
     ("glossaire.html", "Glossaire", "Glossaire · Dire et taire"),
     ("journal.html", "Carnet de labo", "Carnet de labo · Dire et taire"),
     ("feuille-de-route.html", "Feuille de route", "Feuille de route · Dire et taire"),

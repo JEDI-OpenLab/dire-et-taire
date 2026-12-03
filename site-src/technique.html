@@ -2,7 +2,7 @@
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <div class="eyebrow">Socle technique · version 4.6</div>
+      <div class="eyebrow">Socle technique · version 4.7</div>
       <h1>Comment ça marche</h1>
       <p class="lead">Une station Ubuntu dédiée fait tourner le village, trace chaque appel aux modèles et montre l'activité des agents sur un petit écran. Les modèles, eux, tournent à distance : aucune carte graphique n'est nécessaire.</p>
     </div>
@@ -102,7 +102,7 @@
       <li><time>1 · Envoi</time><p>Un habitant du village (ou un script, ou l'agent de code) envoie sa requête au passe-plat, avec la clé virtuelle de son usage et des métadonnées : essai, journée, scène, rôle, graine.</p></li>
       <li><time>2 · Contrôle</time><p>Le passe-plat vérifie la clé de l'usage, choisit le bon fournisseur, ajoute la vraie clé d'API et transmet.</p></li>
       <li><time>3 · Trace</time><p>À la réponse, il enregistre l'appel, envoie la trace complète à Langfuse et prévient le relais. L'identifiant de version renvoyé par le modèle est conservé.</p></li>
-      <li><time>4 · Écran</time><p>Le relais transforme l'appel en événement simple ; le bureau des agents anime le personnage correspondant.</p></li>
+      <li><time>4 · Écran</time><p>Le passe-plat écrit le début et la fin de l'appel dans le journal des événements du jour ; le relais le transmet au bureau des agents, qui anime le personnage correspondant.</p></li>
     </ol>
   </div>
 </section>
@@ -149,29 +149,15 @@
 <section class="band alt" id="bureau">
   <div class="wrap" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center">
     <div class="prose">
-      <div class="eyebrow">Le bureau des agents</div>
+      <div class="eyebrow">Le bureau des agents · v0 en service</div>
       <h2>Voir les agents travailler</h2>
-      <p>Un petit écran montre, en pixel art, un bureau où chaque agent actif est un personnage à son poste : une bulle quand il réfléchit, un clavier qui s'anime quand il écrit, un café quand il attend. Pendant les simulations, l'écran bascule sur une carte de Saint-Aubert-sur-Lys où les habitants vont de la boulangerie au café.</p>
+      <p>Le petit écran de la station montre un bureau où chaque usage a son poste et son personnage : l'agent de code, les campagnes, le village, le pilote. Quand un poste interroge un modèle, son personnage réfléchit, une enveloppe bleue part par le passe-plat jusqu'à l'armoire des modèles, dont le voyant s'allume ; la réponse revient en vert, et le personnage la dit dans une bulle. Un tableau compte les appels et les tokens du jour, des sous-titres disent en clair ce qui se passe.</p>
+      <p>La version v0 est en service depuis le 3 décembre 2026. Elle a trois modes : direct, démonstration (événements fictifs, signalés comme tels), et rediffusion d'une journée en accéléré, car tout est enregistré. Viendront le pixel art, puis la carte de Saint-Aubert-sur-Lys où l'on verra les habitants aller de la boulangerie au café, et la rediffusion sous-titrée d'une simulation entière, filmée (<a href="deroule.html#voir">déroulé</a>).</p>
       <p>C'est un outil de suivi, une vitrine, et aussi un objet d'étude : ce que l'on choisit de montrer de l'activité des agents est déjà une mise en scène.</p>
     </div>
     <figure>
-      <div class="fig">
-        <svg viewBox="0 0 360 220" role="img" aria-label="Croquis du bureau des agents : quatre postes, un agent qui réfléchit, un qui écrit, un qui attend, un mur de compteurs.">
-          <rect x="10" y="10" width="340" height="200" rx="8" class="box"/>
-          <rect x="24" y="22" width="312" height="34" rx="4" class="box-s"/>
-          <text x="36" y="44" class="t-s mono">appels 1 284 · tokens 3,1 M · essai DT-P1-003</text>
-          <g>
-            <rect x="34" y="120" width="60" height="34" rx="3" class="box-v"/><circle cx="64" cy="104" r="11" class="f-a"/>
-            <rect x="114" y="120" width="60" height="34" rx="3" class="box-v"/><circle cx="144" cy="104" r="11" class="f-t"/>
-            <rect x="194" y="120" width="60" height="34" rx="3" class="box-v"/><circle cx="224" cy="104" r="11" class="f-s"/>
-            <rect x="274" y="120" width="60" height="34" rx="3" class="box-v"/><circle cx="304" cy="104" r="11" class="f-line"/>
-          </g>
-          <rect x="44" y="66" width="44" height="20" rx="8" class="box-a"/><text x="66" y="80" text-anchor="middle" class="t-s">…</text>
-          <text x="64" y="176" text-anchor="middle" class="t-s">réfléchit</text><text x="144" y="176" text-anchor="middle" class="t-s">écrit</text><text x="224" y="176" text-anchor="middle" class="t-s">exécute</text><text x="304" y="176" text-anchor="middle" class="t-s">attend</text>
-          <text x="180" y="200" text-anchor="middle" class="t-s muted">Croquis, le bureau reste à développer</text>
-        </svg>
-      </div>
-      <figcaption>Le bureau sera développé avec l'agent de code et Le Chonk : c'est aussi un cas d'usage de l'expérimentation. Les compteurs affichés sont fictifs.</figcaption>
+      <div class="fig" style="padding:8px"><video src="assets/bureau-v0.mp4" poster="assets/bureau-v0.png" autoplay muted loop playsinline controls preload="metadata" aria-label="Vidéo du bureau des agents en direct : l'agent de code, une campagne et le village interrogent tour à tour des modèles ; les questions partent en enveloppes bleues vers l'armoire des modèles, les réponses reviennent en vert et s'affichent dans des bulles, les compteurs montent et les sous-titres décrivent chaque appel." style="width:100%;height:auto;display:block;border-radius:6px"></video></div>
+      <figcaption>Vidéo de 27 secondes, enregistrée le 3 décembre 2026 sur la station, pendant six vrais appels de modèles : rien n'est simulé ni monté. Les extraits affichés sont tronqués à 80 caractères ; aucune clé ni aucun texte complet ne passe par le bureau.</figcaption>
     </figure>
   </div>
 </section>
@@ -188,7 +174,7 @@
       <div class="card"><h3>Sobre</h3><p>Le nombre de simulations est fixé par le calcul de puissance, pas par le budget disponible. Les tokens et une estimation énergétique sont journalisés et rapportés avec les résultats.</p></div>
       <div class="card"><h3>Matériel</h3><p>Un ordinateur dédié de 8 cœurs, 32 Go de mémoire et 1 To de SSD, un petit écran HDMI et un disque de sauvegarde. Logiciels libres : Ubuntu, Docker, LiteLLM, Langfuse, Inspect AI, Concordia, OpenCode.</p></div>
     </div>
-    <div class="next"><a class="btn" href="scenario.html">Retour au scénario</a><a class="btn primary" href="feuille-de-route.html">Continuer : la feuille de route</a></div>
+    <div class="next"><a class="btn" href="scenario.html">Retour au scénario</a><a class="btn primary" href="deroule.html">Continuer : le déroulé</a></div>
   </div>
 </section>
 </main>

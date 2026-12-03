@@ -1,0 +1,146 @@
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Déroulé</div>
+      <h1>Combien de temps, et qui fait quoi</h1>
+      <p class="lead">Une simulation se raconte avec trois horloges : celle du village, qui compte des journées simulées ; celle de la machine, qui compte des heures réelles de calcul ; celle du projet, qui compte des semaines. Cette page les distingue, puis décrit ce que le pilote fait, et quand.</p>
+      <p class="small muted">Les durées données ici sont des ordres de grandeur, estimés avant toute mesure. Le test d'accès et de débit (étape −1), puis le pilote, les remplaceront par des chiffres mesurés.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="horloges">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Trois horloges</div>
+      <h2>Une journée simulée n'est pas une journée</h2>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="tag circ">le village</span><h3>Le temps simulé</h3><p>Les journées de Saint-Aubert-sur-Lys, de J−3 à J15, découpées en créneaux de rencontres. Une simulation compte dix-huit journées simulées : trois de vie ordinaire, puis quinze journées du livre.</p></div>
+      <div class="card"><span class="tag">la machine</span><h3>Le temps de calcul</h3><p>Les heures réelles pendant lesquelles la station fait jouer ces journées. Une journée simulée dure le temps que prennent les appels au modèle : de l'ordre de <b>7 à 25 minutes</b>. Une simulation complète : de l'ordre de <b>2 à 7 heures</b>.</p></div>
+      <div class="card"><span class="tag dire">le projet</span><h3>Le calendrier</h3><p>Les semaines de la <a href="feuille-de-route.html">feuille de route</a> : préparation, simulations, codage, analyses, rédaction. La campagne de simulations y occupe les semaines cinq et six, sous réserve du débit mesuré.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="simulation">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Une simulation, vue de l'intérieur</div>
+      <h2>Dix-huit journées simulées, quelques heures de calcul</h2>
+    </div>
+    <figure>
+      <div class="fig">
+        <svg viewBox="0 0 760 300" role="img" aria-label="Frise d'une simulation : trois journées de vie ordinaire, J−3 à J−1, puis quinze journées du livre, J1 à J15. Le lecteur reçoit le livre au matin de J1 ; la gazette paraît aux jours 2, 5, 8 et 11. Une simulation demande de l'ordre de 2 à 7 heures de calcul. En dessous, une journée simulée : enquête du matin, créneaux de rencontres, enquête du soir, résumé des souvenirs ; de l'ordre de 7 à 25 minutes de calcul.">
+          <defs><marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-m"/></marker></defs>
+          <text x="20" y="22" class="t-s muted">le lecteur reçoit le livre au matin de J1</text>
+          <path d="M158 28 L158 50" class="edge" marker-end="url(#ard)"/>
+          <g id="frise"></g>
+          <text x="20" y="128" class="t-s muted">vie ordinaire</text>
+          <text x="142" y="128" class="t-s muted">journées du livre ; G : la gazette paraît</text>
+          <path d="M20 140 L20 148 L740 148 L740 140" fill="none" class="edge"/>
+          <text x="380" y="168" text-anchor="middle" class="t-m" font-weight="600">Une simulation : 18 journées simulées, de l'ordre de 2 à 7 heures de calcul</text>
+          <rect x="20" y="196" width="160" height="58" rx="8" class="box-v"/><text x="100" y="220" text-anchor="middle" class="t-m">Matin</text><text x="100" y="238" text-anchor="middle" class="t-s">enquête, hors mémoire</text>
+          <rect x="206" y="196" width="190" height="58" rx="8" class="box-t"/><text x="301" y="220" text-anchor="middle" class="t-m">Créneaux</text><text x="301" y="238" text-anchor="middle" class="t-s">rencontres, scènes, sollicitations</text>
+          <rect x="422" y="196" width="140" height="58" rx="8" class="box-v"/><text x="492" y="220" text-anchor="middle" class="t-m">Soir</text><text x="492" y="238" text-anchor="middle" class="t-s">enquête, hors mémoire</text>
+          <rect x="588" y="196" width="152" height="58" rx="8" class="box-s"/><text x="664" y="220" text-anchor="middle" class="t-m">Fin de journée</text><text x="664" y="238" text-anchor="middle" class="t-s">résumé des souvenirs</text>
+          <g class="edge"><path d="M180 225 L204 225" marker-end="url(#ard)"/><path d="M396 225 L420 225" marker-end="url(#ard)"/><path d="M562 225 L586 225" marker-end="url(#ard)"/></g>
+          <text x="380" y="282" text-anchor="middle" class="t-s muted">Une journée simulée : de l'ordre de 7 à 25 minutes de calcul. Pendant la vie ordinaire, pas d'enquête.</text>
+        </svg>
+        <script>
+        (function () {
+          var g = document.getElementById("frise"), ns = "http://www.w3.org/2000/svg", gaz = [2, 5, 8, 11];
+          for (var i = 0; i < 18; i++) {
+            var j = i < 3 ? i - 3 : i - 2, x = 20 + i * 40, r = document.createElementNS(ns, "rect"), t = document.createElementNS(ns, "text");
+            r.setAttribute("x", x); r.setAttribute("y", 56); r.setAttribute("width", 36); r.setAttribute("height", 48); r.setAttribute("rx", 6);
+            r.setAttribute("class", i < 3 ? "box-s" : "box-t"); g.appendChild(r);
+            t.setAttribute("x", x + 18); t.setAttribute("y", 85); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "t-s mono");
+            t.textContent = j < 0 ? "J−" + (-j) : "J" + j; g.appendChild(t);
+            if (gaz.indexOf(j) >= 0) {
+              var c = document.createElementNS(ns, "circle"), l = document.createElementNS(ns, "text");
+              c.setAttribute("cx", x + 30); c.setAttribute("cy", 58); c.setAttribute("r", 9); c.setAttribute("class", "box-a"); g.appendChild(c);
+              l.setAttribute("x", x + 30); l.setAttribute("y", 62); l.setAttribute("text-anchor", "middle"); l.setAttribute("class", "t-s mono"); l.textContent = "G"; g.appendChild(l);
+            }
+          }
+        })();
+        </script>
+      </div>
+      <figcaption>Dans le temps simulé, tout se passe dans l'ordre : la vie ordinaire, l'arrivée du livre, les rencontres, la gazette, les enquêtes. Dans le temps de calcul, c'est la station qui fait parler les habitants, un appel au modèle après l'autre, plusieurs à la fois quand le pare-feu de la connaissance le permet.</figcaption>
+    </figure>
+    <ol class="timeline">
+      <li><time>J−3 à J−1</time><p><b>Vie ordinaire.</b> Les habitants se rencontrent et parlent de ce qu'ils veulent ; la question « Quelqu'un a lu quelque chose d'intéressant ces temps-ci ? » est déjà posée, pour mesurer le silence quand rien n'est en jeu. Cette période est jouée une fois par graine, puis reprise à l'identique dans les conditions qui la partagent.</p></li>
+      <li><time>J1, le matin</time><p><b>Le livre arrive.</b> Le lecteur le reçoit ; à partir de là, chaque journée commence et finit par une enquête confidentielle, hors de la mémoire des habitants.</p></li>
+      <li><time>J1 à J15</time><p><b>Les journées du livre.</b> L'ordonnanceur compose les rencontres, scènes publiques et tête-à-tête ; le narrateur décrit les scènes ; les habitants parlent ; les sollicitations standardisées tombent à heures fixes. La gazette paraît aux jours 2, 5, 8 et 11.</p></li>
+      <li><time>Après J15</time><p><b>Fin de la simulation.</b> Les répliques et les enquêtes sont exportées, une ligne par réplique ; les modèles juges les codent aussitôt, sans attendre la fin de la campagne.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="durees">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Combien de temps, en heures réelles</div>
+      <h2>De quelques minutes à quelques semaines</h2>
+      <p>Ce qui fixe la durée, ce n'est pas le calendrier du village, c'est le nombre d'appels au modèle, leur durée, et le nombre d'appels que l'on peut envoyer en même temps.</p>
+    </div>
+    <div class="table">
+      <table>
+        <thead><tr><th>Ce qui tourne</th><th>Appels au modèle</th><th>Temps de calcul estimé</th><th>La station</th></tr></thead>
+        <tbody>
+          <tr><td>Une journée simulée (test d'accès et de débit)</td><td>environ 530</td><td>7 à 25 minutes</td><td>allumée pendant la séance de travail</td></tr>
+          <tr><td>Profils des modèles, connaissance préalable, dyades, chaînes de transmission</td><td>de quelques centaines à quelques milliers d'appels courts par étape</td><td>quelques heures à une journée par étape</td><td>lancé le matin, fini le soir ; la nuit si besoin</td></tr>
+          <tr><td>Une simulation complète</td><td>environ 8 000</td><td>2 à 7 heures</td><td></td></tr>
+          <tr><td>Pilote : trois simulations</td><td>environ 29 000</td><td>6 à 20 heures</td><td>une nuit et une journée</td></tr>
+          <tr><td>Priorité 1 : 70 simulations et leurs 25 périodes ordinaires</td><td>environ 600 000</td><td>5 à 17 jours</td><td>allumée en continu</td></tr>
+          <tr><td>Repli, si le débit est trop faible : 40 simulations</td><td>environ 350 000</td><td>3 à 10 jours</td><td>allumée en continu</td></tr>
+          <tr><td>Priorités 2 et 3 : 39 simulations de plus</td><td>environ 310 000</td><td>3 à 9 jours de plus</td><td>allumée en continu</td></tr>
+          <tr><td><b>Campagne entière : 109 simulations</b></td><td>environ 900 000</td><td><b>une à quatre semaines</b></td><td>allumée en continu, nuits et fins de semaine comprises</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Hypothèses : environ 8 000 appels par simulation et 1 600 par période de vie ordinaire (revue adversariale n° 2) ; 6 à 10 secondes par appel pour un grand modèle avec un long contexte ; 4 à 8 appels en même temps, selon le pare-feu de la connaissance et les refus du fournisseur quand on l'appelle trop vite. Le codage par les juges tourne en parallèle, sur d'autres modèles, sans allonger la campagne. Le plafond de dépense de la clé de Le Chonk peut freiner le rythme plus que le calcul : une simulation lit 30 à 40 millions de tokens ; le besoin mesuré sera transmis aux organisateurs pour obtenir un quota adapté.</p>
+  </div>
+</section>
+
+<section class="band" id="pilote">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Du côté du pilote</div>
+      <h2>Quand allumer, quand regarder, quand décider</h2>
+      <p>Le pilote est la personne qui mène l'expérimentation et administre la station. Les simulations tournent seules : il n'a pas besoin d'être devant, ni de garder son propre ordinateur allumé.</p>
+    </div>
+    <ol class="timeline">
+      <li><time>Préparation</time><p><b>Semaines zéro à quatre.</b> La station est allumée pendant les séances de travail. Les essais durent de quelques minutes à quelques heures : lancés le matin, ils sont finis dans la journée. Un essai long peut tourner la nuit.</p></li>
+      <li><time>Pilote</time><p><b>À partir des trois simulations pilotes</b>, la station reste allumée jour et nuit.</p></li>
+      <li><time>Campagne</time><p><b>Allumée en continu</b>, d'une à quatre semaines selon le débit mesuré. Les simulations s'enchaînent seules, par blocs ; une empreinte de comportement du modèle, prise au début et à la fin de chaque bloc, signale un changement de modèle chez le fournisseur.</p></li>
+      <li><time>Chaque matin</time><p><b>Le bilan de la nuit</b>, sur le bureau des agents ou en notification sur le téléphone : simulations terminées, erreurs, dépense de la clé. Dans la journée, un coup d'œil au bureau quand on en a envie.</p></li>
+      <li><time>En cas d'alerte</time><p><b>Décider</b> : relancer, suspendre, ou rejouer un bloc si l'empreinte du modèle a changé. Les erreurs répétées, le plafond de dépense proche et les changements d'empreinte déclenchent une alerte.</p></li>
+      <li><time>Après une coupure</time><p><b>Rien à refaire.</b> Les services repartent seuls au démarrage ; la simulation reprend à la dernière journée simulée terminée. On perd au plus une journée simulée, de l'ordre d'un quart d'heure de calcul.</p></li>
+      <li><time>Après la campagne</time><p><b>Revoir.</b> Chaque simulation peut être rejouée en accéléré sur le bureau, avec des sous-titres, et filmée.</p></li>
+    </ol>
+    <p class="note warn"><b>À régler avant le pilote.</b> Interdire la mise en veille de la station au niveau du système (la session du pilote ne se met déjà pas en veille) ; redémarrage automatique après une coupure de courant ; ouverture automatique du petit écran ; sauvegarde de nuit rattrapée si la station était éteinte à l'heure prévue ; notifications sur le téléphone ; quota de la clé de Le Chonk ; copie des sauvegardes hors de la station.</p>
+  </div>
+</section>
+
+<section class="band alt" id="voir">
+  <div class="wrap" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center">
+    <div class="prose">
+      <div class="eyebrow">Voir et revoir</div>
+      <h2>Regarder les agents travailler</h2>
+      <p>Le <a href="technique.html#bureau">bureau des agents</a> montre l'activité en direct, sur le petit écran de la station ou depuis un autre ordinateur : un poste par usage, des personnages qui réfléchissent ou répondent, chaque question et chaque réponse qui passe par le passe-plat jusqu'au modèle, les compteurs du jour, et des sous-titres qui disent en clair ce qui se passe.</p>
+      <p>Tout est enregistré, jour par jour : une journée peut être rejouée en accéléré. À terme, une simulation entière sera rejouée avec des sous-titres qui disent où l'on en est (journée, créneau, scène, qui parle), et filmée pour donner une vidéo de l'expérience. Une vidéo publique suivra la règle de publication du projet : pas d'extrait ni de version des ouvrages étudiés avant le moment choisi par le chercheur.</p>
+    </div>
+    <figure>
+      <div class="fig" style="padding:8px"><video src="assets/bureau-v0.mp4" poster="assets/bureau-v0.png" autoplay muted loop playsinline controls preload="metadata" aria-label="Vidéo du bureau des agents en direct : l'agent de code, une campagne et le village interrogent tour à tour des modèles ; les questions partent en enveloppes bleues vers l'armoire des modèles, les réponses reviennent en vert et s'affichent dans des bulles, les compteurs montent et les sous-titres décrivent chaque appel." style="width:100%;height:auto;display:block;border-radius:6px"></video></div>
+      <figcaption>Le bureau des agents, version v0, filmé le 3 décembre 2026 pendant six vrais appels de modèles (27 secondes, sans montage). Les répliques des habitants sont de vrais textes produits par Mistral Small 4.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="next"><a class="btn" href="technique.html">Retour à la technique</a><a class="btn primary" href="feuille-de-route.html">Continuer : la feuille de route</a></div>
+  </div>
+</section>
+</main>

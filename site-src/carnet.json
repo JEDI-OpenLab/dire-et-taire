@@ -826,5 +826,88 @@
    "socle technique, 10 et 12.2 ; scénario, 3.1 ; glossaire, section 7"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-deroule",
+  "date": "2026-12-03",
+  "ordre": 5,
+  "titre": "Combien de temps dure l'expérience : trois horloges",
+  "volets": [
+   "protocole",
+   "station",
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Une journée simulée n'est pas une journée réelle. Avant mesure : 7 à 25 minutes de calcul par journée simulée, 2 à 7 heures par simulation, une à quatre semaines pour la campagne entière, station allumée en continu.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Le pilote demande ce qu'il verra sur l'écran de la station, combien de temps dure la simulation complète, et s'il faut la lancer le matin pour la journée. La réponse mélangeait deux temps : les journées du village et les heures de la machine. Par ailleurs, la station n'est allumée que pendant les séances de travail (démarrages des 19 octobre, 12 novembre et 3 décembre) ; la sauvegarde de nuit, à 3 h 15, ne tourne donc pas ; la session du pilote ne se met pas en veille, mais rien n'empêche encore le système de le faire."
+   ],
+   [
+    "Ce qu'on estime",
+    "Trois horloges : le temps simulé (dix-huit journées, de J−3 à J15), le temps de calcul (heures réelles), le calendrier du projet (semaines). Hypothèses : environ 8 000 appels par simulation et 1 600 par période ordinaire (revue n° 2), 6 à 10 secondes par appel, 4 à 8 appels en même temps. D'où, avant toute mesure : une journée simulée, 7 à 25 minutes de calcul ; une simulation, 2 à 7 heures ; le pilote, 6 à 20 heures ; la priorité 1, 5 à 17 jours ; la campagne entière (109 simulations), une à quatre semaines de calcul continu ; le repli à 40 simulations, 3 à 10 jours. Le plafond de dépense de la clé de Le Chonk peut freiner plus que le calcul. Ces chiffres seront remplacés par la mesure de l'étape −1, puis du pilote."
+   ],
+   [
+    "Ce qu'on décide",
+    "Les simulations tournent seules, en arrière-plan, par blocs, sans que le pilote soit présent ni que son ordinateur soit allumé. Pendant la préparation, la station est allumée pendant les séances de travail ; à partir du pilote, elle reste allumée jour et nuit, pendant toute la campagne. Après une coupure, la simulation reprend à la dernière journée simulée terminée. Chaque matin, le pilote lit le bilan de la nuit ; en cas d'alerte, il décide de relancer, de suspendre ou de rejouer un bloc. Le pilote voit l'activité sur le bureau des agents, sur le petit écran ou depuis son ordinateur par tunnel SSH ; tout est enregistré pour être rejoué, puis filmé avec des sous-titres."
+   ],
+   [
+    "Ce qu'on change",
+    "Socle 4.7 : section 7.6 (déroulé pratique et tableau des durées), point n° 21 de 12.1 (station allumée en continu : veille, redémarrage après coupure, sauvegarde rattrapée, notifications). Glossaire 3.11 : entrée « Temps simulé, temps de calcul ». Site : nouvelle page Déroulé (trois horloges, une simulation vue de l'intérieur, durées en heures réelles, déroulé du côté du pilote, voir et revoir) ; feuille de route et accueil mis à jour."
+   ],
+   [
+    "Reste ouvert",
+    "Mesurer le débit réel (étape −1) ; interdire la mise en veille au niveau du système, régler le redémarrage après coupure dans le BIOS, rattraper la sauvegarde de nuit, installer les notifications ; écrire le lanceur des simulations, avec la reprise par journée ; obtenir un quota adapté pour la clé de Le Chonk."
+   ]
+  ],
+  "preuves": [
+   "socle technique, 7.6, 12.1 (point n° 21) et 12.2 ; glossaire, section 5 ; page Déroulé du site"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-bureau",
+  "date": "2026-12-03",
+  "ordre": 6,
+  "titre": "Le bureau des agents s'anime : version v0",
+  "volets": [
+   "station",
+   "site",
+   "reflexif"
+  ],
+  "natures": [
+   "installation",
+   "décision"
+  ],
+  "resume": "Chaque appel de modèle devient une scène : un personnage réfléchit, une enveloppe part jusqu'au modèle, la réponse revient et s'affiche dans une bulle, avec des sous-titres. En service sur la station, en direct, en démonstration et en rediffusion.",
+  "sections": [
+   [
+    "Ce qu'on fait",
+    "Un module de rappel du passe-plat écrit le début et la fin de chaque appel (clé, modèle, tokens, durée, extraits de 80 caractères) dans un journal par jour. Un relais, sans dépendance, suit ce journal, le diffuse au navigateur et sert la page, sur la station seulement (127.0.0.1:8080). La page montre quatre postes (agent de code, campagnes, village, pilote) avec leurs personnages, l'armoire des modèles et ses voyants, le passe-plat au sol où circulent les enveloppes (bleu : question, vert : réponse, rouge : erreur), un tableau des compteurs du jour, une horloge et une fenêtre qui suivent l'heure réelle, et des sous-titres en phrases simples. Trois modes : direct, démonstration (événements fictifs, signalés comme tels), rediffusion d'une journée en accéléré. Code dans le dossier bureau/ du dépôt. Une vidéo de 27 secondes, filmée pendant six vrais appels de modèles et sans montage, montre le bureau sur les pages Technique et Déroulé du site ; l'outil d'enregistrement (Chrome sans écran, puis ffmpeg) est gardé dans bureau/outils/, pour la rediffusion filmée de la v5."
+   ],
+   [
+    "Ce qu'on observe",
+    "Les appels d'essai (clés campagnes, village, agent de code ; Gemma 4 31B, Qwen 3.8 27B, Mistral Small 4) s'affichent en moins d'une seconde. Les métadonnées passées dans la requête (agent, essai) arrivent jusqu'au module de rappel : une piste pour le point n° 11, ces métadonnées n'apparaissant pas encore dans les traces de Langfuse. Une réponse de Qwen 3.8 27B à 120 tokens est arrivée sans texte, toute consommée par le raisonnement (point n° 10) : le bureau affiche désormais l'extrait du raisonnement dans ce cas."
+   ],
+   [
+    "Ce qu'on change",
+    "Deux écarts au socle, déclarés. La v0 prévue était une liste d'événements en texte : à la demande du pilote, elle est d'emblée visuelle, explicite et animée. Le relais devait recevoir les appels par le réseau Docker et servir sur deux ports : le passe-plat écrit dans des fichiers, que le relais lit, sur un seul port (point n° 20), ce qui garde tout pour la rediffusion et laisse le passe-plat indépendant du bureau. Socle 4.7 (5.4, 5.6, 5.7, étape 10, 12.2) ; pages Technique et Déroulé (capture réelle du bureau)."
+   ],
+   [
+    "Volet réflexif",
+    "Le socle prévoyait que le bureau soit développé par le pilote avec OpenCode et Le Chonk, comme cas d'usage. La v0 a été écrite par Claude Code, à la demande du pilote, Le Chonk n'étant pas encore branché ; les versions suivantes restent un cas d'usage possible pour OpenCode. Et ce que montre le bureau est déjà une mise en scène : des personnages, des bulles, des sous-titres rédigés pour être compris, là où il n'y a que des requêtes."
+   ],
+   [
+    "Reste ouvert",
+    "Petit écran en mode kiosque (étape 11) ; pixel art (v1) ; OpenCode et Inspect (v2) ; carte de Saint-Aubert (v3) ; vues « déclaré / s'entend » (v4) ; rediffusion sous-titrée d'une simulation entière, filmée (v5). Une vidéo publique suivra la règle de publication du scénario : pas d'extrait ni de version de T1 ou de T3 avant le moment choisi par le chercheur."
+   ]
+  ],
+  "preuves": [
+   "socle technique, 5.4 à 5.7, étape 10, 12.1 (point n° 20) et 12.2 ; dossier bureau/ du dépôt ; vidéo site/assets/bureau-v0.mp4 et capture site/assets/bureau-v0.png"
+  ],
+  "rectificatifs": []
  }
 ]
