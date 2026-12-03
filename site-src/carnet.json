@@ -1044,5 +1044,41 @@
    "pages Accueil et Voir le village ; Technique (#ecrans) et Déroulé (#voir) ; site/assets/village-boucle.mp4 et village-boucle.webp ; site-src/build.py (menu et espaces insécables) ; docs/visualisations/carte-concepts.html"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-semaines",
+  "date": "2026-12-03",
+  "ordre": 10,
+  "titre": "Pourquoi une campagne prend des semaines, et ce que la demande de quota doit couvrir",
+  "volets": [
+   "site",
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le village ne tourne pas en temps réel : il va déjà 60 à 200 fois plus vite. Ce qui prend des semaines, c'est le nombre de paroles à faire écrire. Le seul levier qui ne touche pas au protocole est de jouer plusieurs simulations à la fois : la demande de quota portera donc aussi sur le débit.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Question du chercheur : pourquoi des simulations qui durent quatre semaines, et ne peut-on pas faire passer le temps plus vite dans le village ? Le site donnait les durées sans dire ce qui les fixe ; il laissait croire à un temps réel."
+   ],
+   [
+    "Ce qu'on explique",
+    "Le village n'a pas d'horloge : une journée simulée est finie dès que ses quelque 530 appels sont faits, en 7 à 25 minutes de calcul. Les « une à quatre semaines » valent pour la campagne entière, environ 900 000 appels : un appel à la fois, il faudrait deux à trois mois et demi ; à 4 à 8 appels simultanés, une à quatre semaines. Trois verrous fixent la durée : l'ordre des paroles (une simulation est une chaîne, la journée 5 attend la fin de la journée 4) ; la durée d'un appel, qui se passe chez le fournisseur et non sur la station ; les limites du fournisseur, appels simultanés et plafond de dépense."
+   ],
+   [
+    "Ce qu'on décide",
+    "Le plan ne change pas. Le seul levier qui ne touche pas au protocole est le parallélisme entre simulations, puisque deux graines sont indépendantes : la demande de quota portera sur la dépense et sur le débit (appels simultanés ou par minute), tels que les mesurera le test d'accès et de débit. Les autres leviers sont écartés : moins d'appels par simulation change le protocole et la puissance, un modèle plus petit change l'objet, le traitement par lots ne convient pas à une chaîne. Une section « Pourquoi pas plus vite ? » sur la page Déroulé ; socle technique 4.9 (7.6) ; feuille de route."
+   ],
+   [
+    "Au passage",
+    "L'accueil, le pied de page et la description du site disent désormais que le projet relève des sciences de l'information et de la communication et des sciences de l'éducation et de la formation (SIC et SEF)."
+   ]
+  ],
+  "preuves": [
+   "page Déroulé, #pourquoi-pas-plus-vite ; socle technique, 7.6 ; feuille de route ; page d'accueil et pied de page (site-src/build.py)"
+  ],
+  "rectificatifs": []
  }
 ]

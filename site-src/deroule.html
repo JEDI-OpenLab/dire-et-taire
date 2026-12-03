@@ -103,7 +103,35 @@
   </div>
 </section>
 
-<section class="band" id="pilote">
+<section class="band" id="pourquoi-pas-plus-vite">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Pourquoi pas plus vite ?</div>
+      <h2>Le village va déjà 60 à 200 fois plus vite que le réel</h2>
+      <p>Les simulations ne tournent pas en temps réel. Le village n'a pas d'horloge : une journée de Saint-Aubert-sur-Lys est finie dès que ses quelque 530 appels au modèle sont faits, soit 7 à 25 minutes de calcul au lieu de vingt-quatre heures.</p>
+      <p>Ce qui prend des semaines, ce n'est donc pas le temps qui passe dans le village, c'est <b>le nombre de paroles à faire écrire</b> : environ 900 000 pour la campagne entière. Un appel à la fois, à 6 à 10 secondes chacun, il faudrait deux à trois mois et demi ; avec 4 à 8 appels en même temps, une à quatre semaines. Trois verrous empêchent d'aller plus vite.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="tag circ">la chaîne</span><h3>L'ordre des paroles</h3><p>Dans une scène, chacun répond à ce qui vient d'être dit ; la nuit, chacun résume sa journée, et ce résumé nourrit le lendemain. Une simulation est une chaîne : la journée 5 ne commence pas avant la fin de la journée 4. Seuls les appels indépendants d'une même journée partent ensemble, par exemple les scènes séparées d'un même créneau, les enquêtes du soir ou les résumés de la nuit.</p></div>
+      <div class="card"><span class="tag">le modèle</span><h3>La vitesse du modèle</h3><p>Un grand modèle qui lit une fiche, des souvenirs et une scène met quelques secondes à répondre. Ce temps se passe chez le fournisseur, sur ses serveurs : la station ne fait qu'orchestrer, et une station plus puissante n'y changerait rien.</p></div>
+      <div class="card"><span class="tag dire">le fournisseur</span><h3>Les limites du fournisseur</h3><p>Au-delà d'un certain nombre d'appels simultanés, le fournisseur refuse les suivants, ce que d'autres participants à la bêta ont déjà constaté. Et le plafond de dépense de la clé, 50 dollars pour la bêta quand une simulation lit 30 à 40 millions de tokens, peut freiner davantage que le calcul.</p></div>
+    </div>
+    <div class="prose">
+      <h3>Le seul vrai levier : plusieurs simulations à la fois</h3>
+      <p>Deux simulations de graines différentes ne dépendent pas l'une de l'autre : on peut les jouer en même temps. Dix simulations en parallèle diviseraient à peu près la durée par dix, si le fournisseur accepte autant d'appels simultanés. On ne peut pas jouer une pièce plus vite que ses répliques ne s'enchaînent, mais on peut la monter dans dix théâtres à la fois.</p>
+      <p>C'est ce que mesurera le test d'accès et de débit (étape −1), et c'est pourquoi <b>la demande de quota portera sur la dépense comme sur le nombre d'appels simultanés</b>. L'estimation d'une à quatre semaines suppose 4 à 8 appels en même temps ; avec un débit plus large, la campagne tiendrait en quelques jours.</p>
+      <h3>Les autres leviers, et pourquoi on ne les tire pas</h3>
+      <ul>
+        <li><b>Moins d'appels par simulation</b>, avec moins d'habitants, de journées ou de scènes : cela change le protocole et réduit la puissance statistique.</li>
+        <li><b>Un modèle plus petit, donc plus rapide</b> : il changerait l'objet étudié, la parole d'un grand modèle.</li>
+        <li><b>Le traitement par lots</b>, plus économique : il rend ses réponses en heures, ce qui ne convient pas à une chaîne où chaque réplique attend la précédente.</li>
+      </ul>
+      <p>Deux économies sont déjà acquises : la période de vie ordinaire est jouée une fois par graine, puis reprise dans les conditions qui la partagent (25 périodes au lieu de 70 en priorité 1) ; et chaque consigne commence par sa partie fixe, que le fournisseur peut garder en cache.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="pilote">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Du côté du pilote</div>
@@ -123,7 +151,7 @@
   </div>
 </section>
 
-<section class="band alt" id="voir">
+<section class="band" id="voir">
   <div class="wrap" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center">
     <div class="prose">
       <div class="eyebrow">Voir et revoir</div>
@@ -155,7 +183,7 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band alt">
   <div class="wrap">
     <div class="next"><a class="btn" href="technique.html">Retour à la technique</a><a class="btn primary" href="feuille-de-route.html">Continuer : la feuille de route</a></div>
   </div>
