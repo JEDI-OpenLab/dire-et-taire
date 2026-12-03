@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=62a4743c40">
+<link rel="stylesheet" href="assets/site.css?v=ed0921ff00">
 </head>
 <body>
 <nav class="site-nav" aria-label="Sections du site"><div class="in">
@@ -135,7 +135,7 @@
       <li><time>Chaque matin</time><p><b>Le bilan de la nuit</b>, sur le bureau des agents ou en notification sur le téléphone : simulations terminées, erreurs, dépense de la clé. Dans la journée, un coup d'œil au bureau quand on en a envie.</p></li>
       <li><time>En cas d'alerte</time><p><b>Décider</b> : relancer, suspendre, ou rejouer un bloc si l'empreinte du modèle a changé. Les erreurs répétées, le plafond de dépense proche et les changements d'empreinte déclenchent une alerte.</p></li>
       <li><time>Après une coupure</time><p><b>Rien à refaire.</b> Les services repartent seuls au démarrage ; la simulation reprend à la dernière journée simulée terminée. On perd au plus une journée simulée, de l'ordre d'un quart d'heure de calcul.</p></li>
-      <li><time>Après la campagne</time><p><b>Revoir.</b> Chaque simulation peut être rejouée en accéléré sur le bureau, avec des sous-titres, et filmée.</p></li>
+      <li><time>Après la campagne</time><p><b>Revoir.</b> Chaque simulation peut être rejouée en accéléré sur le bureau et sur la carte du village, avec des sous-titres, et filmée.</p></li>
     </ol>
     <p class="note warn"><b>À régler avant le pilote.</b> Interdire la mise en veille de la station au niveau du système (la session du pilote ne se met déjà pas en veille) ; redémarrage automatique après une coupure de courant ; ouverture automatique du petit écran ; sauvegarde de nuit rattrapée si la station était éteinte à l'heure prévue ; notifications sur le téléphone ; quota de la clé de Le Chonk ; copie des sauvegardes hors de la station.</p>
   </div>
@@ -146,13 +146,30 @@
     <div class="prose">
       <div class="eyebrow">Voir et revoir</div>
       <h2>Regarder les agents travailler</h2>
-      <p>Le <a href="technique.html#bureau">bureau des agents</a> montre l'activité en direct, sur le petit écran de la station ou depuis un autre ordinateur : un poste par usage, des personnages qui réfléchissent ou répondent, chaque question et chaque réponse qui passe par le passe-plat jusqu'au modèle, les compteurs du jour, et des sous-titres qui disent en clair ce qui se passe.</p>
+      <p>Deux écrans montrent l'activité en direct, sur le petit écran de la station ou depuis un autre ordinateur. Le <a href="technique.html#bureau">bureau des agents</a> suit chaque appel de modèle : un poste par usage, des personnages qui réfléchissent ou répondent, chaque question et chaque réponse qui passe par le passe-plat, les compteurs du jour. La <a href="technique.html#village">carte du village</a> montre le même travail du côté des habitants : qui se retrouve au café, au marché ou en tête-à-tête, et ce qu'ils se disent. Un onglet passe de l'un à l'autre.</p>
       <p>Tout est enregistré, jour par jour : une journée peut être rejouée en accéléré. À terme, une simulation entière sera rejouée avec des sous-titres qui disent où l'on en est (journée, créneau, scène, qui parle), et filmée pour donner une vidéo de l'expérience. Une vidéo publique suivra la règle de publication du projet : pas d'extrait ni de version des ouvrages étudiés avant le moment choisi par le chercheur.</p>
     </div>
     <figure>
       <div class="fig" style="padding:8px"><video src="assets/bureau-v0.mp4" poster="assets/bureau-v0.png" autoplay muted loop playsinline controls preload="metadata" aria-label="Vidéo du bureau des agents en direct : l'agent de code, une campagne et le village interrogent tour à tour des modèles ; les questions partent en enveloppes bleues vers l'armoire des modèles, les réponses reviennent en vert et s'affichent dans des bulles, les compteurs montent et les sous-titres décrivent chaque appel." style="width:100%;height:auto;display:block;border-radius:6px"></video></div>
-      <figcaption>Le bureau des agents, version v0, filmé le 3 décembre 2026 pendant six vrais appels de modèles (27 secondes, sans montage). Les répliques des habitants sont de vrais textes produits par Mistral Small 4.</figcaption>
+      <figcaption>Le bureau des agents, version v0, filmé le 3 décembre 2026 pendant six vrais appels de modèles (27 secondes, sans montage). Les répliques des habitants sont de vrais textes produits par Mistral Small 4. La visite guidée du village est filmée sur la page <a href="technique.html#village">technique</a>.</figcaption>
     </figure>
+  </div>
+  <div class="wrap" style="margin-top:34px">
+    <div class="prose">
+      <h3>Quelle adresse ouvrir ?</h3>
+      <p>Les deux écrans sont servis par la station elle-même, sur le port 8080, et seulement pour elle : rien n'est exposé sur le réseau.</p>
+    </div>
+    <div class="table">
+      <table>
+        <thead><tr><th>Où</th><th>Comment</th><th>Adresses</th></tr></thead>
+        <tbody>
+          <tr><td>Sur la station</td><td>Ouvrir le navigateur. Plus tard, le petit écran s'ouvrira tout seul sur le bureau, en mode kiosque.</td><td><code>http://localhost:8080/bureau</code><br><code>http://localhost:8080/village</code></td></tr>
+          <tr><td>Depuis un autre ordinateur</td><td>Ouvrir d'abord un tunnel dans un terminal et le laisser ouvert : <code>ssh -L 8080:localhost:8080 pilote@station</code></td><td>les mêmes adresses, dans le navigateur de cet ordinateur</td></tr>
+          <tr><td>Modes</td><td>À ajouter à l'adresse, ou à choisir avec les boutons en haut de l'écran ; la visite guidée est propre à la carte</td><td><code>?mode=demo</code><br><code>?mode=visite</code><br><code>?mode=rediffusion&amp;date=2026-12-03</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Sur une machine lente, <code>&amp;flou=0</code> retire l'effet de maquette (le léger flou en haut et en bas de la carte).</p>
   </div>
 </section>
 

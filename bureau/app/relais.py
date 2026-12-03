@@ -25,6 +25,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 DOSSIER = os.environ.get("BUREAU_EVENEMENTS", "/evenements")
+ALIAS = {"": "index.html", "/": "index.html", "/bureau": "index.html", "/village": "village.html"}  # adresses courtes des deux écrans
 PAGE = os.path.realpath(os.environ.get("BUREAU_PAGE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "page")))
 HOTE = os.environ.get("BUREAU_HOTE", "127.0.0.1")
 PORT = int(os.environ.get("BUREAU_PORT", "8080"))
@@ -168,7 +169,7 @@ class Relais(BaseHTTPRequestHandler):
             pass
 
     def _fichier(self, chemin):
-        nom = "index.html" if chemin in ("", "/") else chemin.lstrip("/")
+        nom = ALIAS.get(chemin) or chemin.lstrip("/")
         vrai = os.path.realpath(os.path.join(PAGE, nom))
         if not vrai.startswith(PAGE + os.sep) or not os.path.isfile(vrai):
             return self._json({"erreur": "introuvable"}, 404)

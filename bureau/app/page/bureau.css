@@ -8,6 +8,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--fond); color: var(--texte); overflow: hidden; }
 body { display: grid; grid-template-rows: auto auto 1fr auto; }
+.entete { grid-row: 1; } .rediff { grid-row: 2; } .cadre { grid-row: 3; } .sous-titres { grid-row: 4; }
 
 .entete { display: flex; align-items: center; gap: 1.2rem; padding: .55rem 1.1rem; background: #10131a; border-bottom: 1px solid #2a2f3c; }
 .titre { display: flex; flex-direction: column; line-height: 1.15; }
@@ -122,3 +123,9 @@ body { display: grid; grid-template-rows: auto auto 1fr auto; }
 .demo-filigrane { font-size: 120px; font-weight: 800; fill: rgba(255,176,32,.13); letter-spacing: .1em; pointer-events: none; }
 
 @media (max-width: 900px) { .titre span, .horloge { display: none; } .entete { gap: .6rem; } }
+
+/* Onglets entre le bureau et le village */
+.onglets { display: flex; gap: .25rem; background: #1a1e28; border: 1px solid #2f3546; border-radius: .55rem; padding: .2rem; }
+.onglets a { color: var(--doux); text-decoration: none; font-size: .88rem; padding: .22rem .7rem; border-radius: .4rem; }
+.onglets a[aria-current="page"] { background: #f4f1ea; color: #171a22; font-weight: 600; }
+.onglets a:hover { color: #fff; }

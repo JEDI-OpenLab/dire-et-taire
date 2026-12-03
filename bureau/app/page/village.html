@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saint-Aubert-sur-Lys · Bureau des agents · Dire et taire</title>
+<link rel="stylesheet" href="bureau.css">
+<link rel="stylesheet" href="village.css">
+</head>
+<body>
+<header class="entete">
+  <div class="titre"><b>Saint-Aubert-sur-Lys</b><span>Dire et taire · le village · v0</span></div>
+  <nav class="onglets" aria-label="Vues"><a href="/">Bureau</a><a href="village.html" aria-current="page">Village</a></nav>
+  <div class="mode" id="mode" data-etat="connexion"><span class="pastille"></span><span id="mode-texte">Connexion au relais…</span></div>
+  <div class="journee" id="journee"><b id="journee-j">·</b><span id="journee-c">pas de simulation</span><span class="creneaux" id="creneaux"></span></div>
+  <div class="droite">
+    <span id="horloge" class="horloge"></span>
+    <nav class="boutons" aria-label="Mode d'affichage">
+      <button type="button" data-mode="direct" aria-pressed="true">Direct</button>
+      <button type="button" data-mode="demo" aria-pressed="false">Démonstration</button>
+      <button type="button" data-mode="rediffusion" aria-pressed="false">Rediffusion</button>
+      <button type="button" data-mode="visite" aria-pressed="false">Visite guidée</button>
+      <button type="button" id="plein-ecran" title="Plein écran" aria-label="Plein écran">⛶</button>
+    </nav>
+  </div>
+</header>
+<div id="rediff" class="rediff" hidden>
+  <label>Journée <input type="date" id="rediff-date"></label>
+  <label>Vitesse <select id="rediff-vitesse"><option value="1">× 1</option><option value="10" selected>× 10</option><option value="60">× 60</option></select></label>
+  <button type="button" id="rediff-lancer">Rejouer</button>
+  <div class="rediff-piste"><div id="rediff-avance"></div></div>
+  <span id="rediff-heure" class="rediff-heure"></span>
+</div>
+<main class="cadre monde-cadre" id="cadre">
+  <canvas id="monde" aria-label="Le village fictif de Saint-Aubert-sur-Lys vu de haut, en perspective : la Grand-Rue, la boulangerie, le café du Lys, la mairie, la bibliothèque, l'école, la place du marché, le jardin public au bord de la Lys, et les maisons des quarante habitants. Les habitants se rendent dans les lieux où l'ordonnanceur les fait se rencontrer ; leurs répliques s'affichent dans des bulles." role="img"></canvas>
+  <div class="flou haut" aria-hidden="true"></div><div class="flou bas" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+  <div id="calque" class="calque"></div>
+  <div class="legende" id="legende">
+    <b>Saint-Aubert-sur-Lys</b>
+    <span><i class="pt lecteur"></i>le lecteur</span>
+    <span><i class="pt informe"></i>a entendu parler du livre</span>
+    <span><i class="pt public"></i>scène publique</span>
+    <span><i class="pt prive"></i>tête-à-tête</span>
+    <span class="compteur" id="informes"></span>
+    <small>Les trajets sont une mise en scène : c'est l'ordonnanceur qui décide qui rencontre qui, où et quand.</small>
+  </div>
+  <div class="commandes">
+    <button type="button" id="cam-auto" aria-pressed="true" title="La caméra suit les conversations">◎ Caméra auto</button>
+    <button type="button" id="cam-ensemble" title="Voir tout le village">⌂ Tout le village</button>
+    <button type="button" id="cam-plus" title="Zoomer">＋</button>
+    <button type="button" id="cam-moins" title="Dézoomer">－</button>
+    <span class="aide">Glisser pour se déplacer · molette pour zoomer · cliquer un habitant ou un lieu</span>
+  </div>
+  <canvas id="minicarte" class="minicarte" width="200" height="120" aria-label="Plan du village : cliquer pour s'y rendre"></canvas>
+  <div id="fiche" class="fiche" hidden></div>
+</main>
+<footer class="sous-titres" aria-live="polite"><p id="sous-titre">Le village s'éveille…</p></footer>
+<script src="village.js"></script>
+</body>
+</html>

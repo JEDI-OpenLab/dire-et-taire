@@ -1,6 +1,6 @@
 # Socle technique de l'expérimentation Le Chonk
 
-*Document technico-fonctionnel : mise en place d'une station Ubuntu dédiée pour les agents, l'observation de leur activité et le « bureau des agents ». Version 4.7 du 3 décembre 2026 : bureau des agents v0 en service et filmé (5.4, 5.6, 5.7, étape 10, 12.1 point n° 20), déroulé pratique et durées en temps réel (7.6), station allumée en continu pendant les campagnes (12.1, point n° 21). Version 4.6 du 3 décembre 2026 : Albert API gardé en recours, non branché (10). Version 4.5 du 3 décembre 2026 : suite de l'installation, étapes 7, 8 et 12 (12.2), sauvegardes sans disque externe (12.1, point n° 19). Version 4.4 du 3 décembre 2026 : vocabulaire de l'ingénierie de l'IA, modèle, agent, harnais, outils, MCP, avec les trois harnais du projet (4.5). Version 4.3 du 1er décembre 2026 : clé de Le Chonk reçue, par la bêta de l'expérimentation « agentic » coordonnée par ILaaS, avec un plafond de dépense par clé (10, 12.1 points n° 15 à 18, 12.2) ; trois accès aux modèles décrits (10). Version 4.2 du 19 octobre 2026 : relecture avant installation ; Langfuse joint par le réseau Docker et non par `host.docker.internal` (étapes 5 et 10) ; versions de LiteLLM et de Langfuse figées (étapes 4 et 5) ; chargement de la clé maîtresse (étape 6) ; ports Docker et pare-feu (étape 4, recette n° 7) ; `curl` installé dès l'étape 1 ; section 12, journal des corrections et de l'installation. Version 4.1 du 17 octobre 2026 : un seul scénario, codes « C4 » retirés, identifiants d'essai en « DT- ». Version 4 du 16 octobre 2026 : suites de la revue n° 2 ; identifiants de modèles datés et contrôle de version (étape 5, 7.3, 7.5) ; graine et température (étape 8) ; schéma d'export des générations pour l'analyse (étape 8 bis) ; exemple d'événement mis à jour (5.4) ; modèles réellement utilisés par le scénario (10). La version 3 avait précisé les conditions de la clé Le Chonk (AMUE).*
+*Document technico-fonctionnel : mise en place d'une station Ubuntu dédiée pour les agents, l'observation de leur activité et le « bureau des agents ». Version 4.8 du 3 décembre 2026 : carte du village v0 en service, second écran du bureau, et visite guidée filmée (5.4 à 5.7, étape 10, 12.2) ; reliquat d'un ancien tableau retiré en 5.7. Version 4.7 du 3 décembre 2026 : bureau des agents v0 en service et filmé (5.4, 5.6, 5.7, étape 10, 12.1 point n° 20), déroulé pratique et durées en temps réel (7.6), station allumée en continu pendant les campagnes (12.1, point n° 21). Version 4.6 du 3 décembre 2026 : Albert API gardé en recours, non branché (10). Version 4.5 du 3 décembre 2026 : suite de l'installation, étapes 7, 8 et 12 (12.2), sauvegardes sans disque externe (12.1, point n° 19). Version 4.4 du 3 décembre 2026 : vocabulaire de l'ingénierie de l'IA, modèle, agent, harnais, outils, MCP, avec les trois harnais du projet (4.5). Version 4.3 du 1er décembre 2026 : clé de Le Chonk reçue, par la bêta de l'expérimentation « agentic » coordonnée par ILaaS, avec un plafond de dépense par clé (10, 12.1 points n° 15 à 18, 12.2) ; trois accès aux modèles décrits (10). Version 4.2 du 19 octobre 2026 : relecture avant installation ; Langfuse joint par le réseau Docker et non par `host.docker.internal` (étapes 5 et 10) ; versions de LiteLLM et de Langfuse figées (étapes 4 et 5) ; chargement de la clé maîtresse (étape 6) ; ports Docker et pare-feu (étape 4, recette n° 7) ; `curl` installé dès l'étape 1 ; section 12, journal des corrections et de l'installation. Version 4.1 du 17 octobre 2026 : un seul scénario, codes « C4 » retirés, identifiants d'essai en « DT- ». Version 4 du 16 octobre 2026 : suites de la revue n° 2 ; identifiants de modèles datés et contrôle de version (étape 5, 7.3, 7.5) ; graine et température (étape 8) ; schéma d'export des générations pour l'analyse (étape 8 bis) ; exemple d'événement mis à jour (5.4) ; modèles réellement utilisés par le scénario (10). La version 3 avait précisé les conditions de la clé Le Chonk (AMUE).*
 
 *Contexte : la station est un ordinateur dédié, administré entièrement par le pilote, qui mène seul ce projet et détient lui-même les clés d'API (Le Chonk et ILaaS). Le travail avec les collègues (scénarios B, A et volet D) relève d'un autre projet.*
 
@@ -238,19 +238,41 @@ Chaque source écrit ses événements, une ligne JSON par événement, dans `/sr
 
 `usage` vient de l'alias de la clé virtuelle (`agent-de-code`, `campagnes`, `village`, sinon `pilote`) ; `agent`, `essai`, `graine`, `journee` et `scene` viennent du champ `metadata` de la requête, quand le client les fournit. Une erreur porte `type: "erreur"`, un `code` et un extrait du message ; une réponse sans texte final porte, s'il existe, un extrait du raisonnement (`raisonnement`). États possibles : `reflechit`, `ecrit`, `execute`, `parle`, `attend`, `erreur`. Les extraits sont tronqués à 80 caractères (ENF5) ; aucune clé ni aucun texte complet n'est écrit.
 
+**Événements du village.** Le moteur du village écrira les siens dans `village-AAAA-MM-JJ.jsonl`, avec `"source": "village"` ; la carte les lit dès qu'ils paraissent, et le bureau les ignore. Sept types, fixés avec la carte v0 :
+
+| Type | Champs | Effet sur la carte |
+|---|---|---|
+| `journee` | `journee` (J−3 à J15), `creneau` (matin, midi, après-midi, soir), `heure` facultative | Bandeau de la journée, lumière du jour |
+| `scene_debut` | `scene`, `lieu` (un lieu du plan, ou `habitant-NN` pour un tête-à-tête chez lui), `public` (vrai ou faux), `presents` | Les présents se rendent sur place ; cercle jaune (public) ou rose (privé) |
+| `replique` | `scene`, `agent`, `extrait`, `sollicitation` et `livre` facultatifs | Bulle au-dessus de l'habitant |
+| `scene_fin` | `scene` | Les présents rentrent chez eux |
+| `gazette` | `journee` | Bandeau et envol des feuilles depuis la mairie |
+| `livre` | `agent` | Le lecteur est marqué, la caméra le suit |
+| `enquete` | `moment`, `informes` | Les habitants informés sont marqués ; rien n'est montré des réponses |
+
+```json
+{"horodatage": "2027-02-01T09:12:03.120Z", "source": "village", "type": "scene_debut", "scene": "S-J1-matin-03",
+ "lieu": "cafe", "public": true, "presents": ["habitant-03", "habitant-05", "habitant-08", "habitant-20"]}
+```
+
+Les appels de modèle des habitants passent par la clé `village`, avec `"agent": "habitant-NN"` dans `metadata` : leur début affiche une bulle pensive, leur fin la réplique (extrait de 80 caractères, guillemets et mise en forme retirés).
+
 ### 5.5 Écrans
 
 | Écran | Contenu |
 |---|---|
 | **Le bureau** | Un poste par agent actif (sessions OpenCode, campagnes Inspect) ; personnages animés selon l'état ; bulles d'extrait ; mur d'affichage (tokens du jour, coût du jour, essais en cours, modèle le plus sollicité) |
-| **Saint-Aubert** | Carte du village ; habitants qui se déplacent entre les lieux ; bulles de dialogue ; journée et créneau en cours ; pour le scénario, le lecteur mis en évidence |
-| **Rotation** | Hors activité, l'écran alterne bureau vide (agents « en pause »), statistiques de la semaine et carte du village |
+| **Saint-Aubert** | **v0 en service depuis le 3 décembre 2026.** Carte du village en perspective ; habitants qui se rendent dans les lieux de leurs scènes ; bulles de dialogue ; journée et créneau en cours ; lumière selon l'heure simulée ; le lecteur mis en évidence ; habitants informés marqués. Quatre modes : direct, démonstration, rediffusion, visite guidée |
+| **Rotation** | À venir. Hors activité, l'écran alterne bureau vide (agents « en pause »), statistiques de la semaine et carte du village |
+
+Adresses, sur la station ou par tunnel SSH : `http://localhost:8080/bureau` (ou `/`) et `http://localhost:8080/village` ; la visite guidée : `/village?mode=visite`. Paramètres de la carte : `mode` (`direct`, `demo`, `rediffusion`, `visite`), `date` et `vitesse` (rediffusion), `depart=J5-soir`, `avance` et `graine` (démonstration reproductible), `chapitre` (visite), `heure` (heure forcée), `flou=0` (sans effet de maquette, pour une machine lente).
 
 ### 5.6 Technique du bureau
 
 - **Rappel du passe-plat** : un petit module Python (`rappel_bureau.py`), déclaré comme fonction de rappel dans la configuration de LiteLLM, écrit le début et la fin de chaque appel dans les fichiers d'événements. Il ne modifie jamais la requête et n'interrompt jamais un appel, même si le bureau est arrêté.
 - **Relais d'événements** : petit service Python, sans dépendance hors de la bibliothèque standard, qui suit les fichiers d'événements, diffuse les nouveaux au navigateur par un flux SSE, calcule les compteurs du jour, rend une journée entière pour la rediffusion, et sert la page. Il écoute sur `127.0.0.1:8080` seulement.
 - **Bureau** : page web statique (SVG animé, JavaScript sans bibliothèque), sans ressource extérieure. Trois modes : direct, démonstration (événements fictifs, signalés comme tels à l'écran), rediffusion d'une journée en accéléré. Chaque mode a son adresse (`?mode=demo`, `?mode=rediffusion&date=2026-12-03&vitesse=60`), pour le petit écran et pour un enregistrement vidéo. Phaser et les ressources Kenney (CC0) restent prévus pour le pixel art (v1).
+- **Carte du village** : page `village.html` servie par le même relais (adresse courte `/village`), dessinée entièrement par le programme (canvas 2D, JavaScript sans bibliothèque, aucune ressource extérieure, aucun élément repris d'un jeu existant) : vue isométrique, terrain pré-rendu, objets et habitants triés en profondeur, lumière de nuit, chemins calculés (A*), bulles en HTML au-dessus du canvas. Caméra automatique qui suit les conversations selon leur intérêt (scène publique, livre, lecteur), caméra libre, suivi d'un habitant, fiche d'un lieu. La visite guidée est un enchaînement de plans écrits à l'avance, sans aucun appel de modèle.
 - **Petit écran** : un compte système dédié se connecte automatiquement au démarrage et ouvre le navigateur en **mode kiosque** sur `http://localhost:8080`.
 - **Code** : dossier `bureau/` du dépôt du projet, copié sur la station dans `/srv/chonk/bureau` (le module de rappel dans `/srv/chonk/passe-plat`).
 
@@ -261,16 +283,9 @@ Chaque source écrit ses événements, une ligne JSON par événement, dans `/sr
 | v0 | **En service depuis le 3 décembre 2026.** Bureau animé en direct, alimenté par le passe-plat : un poste par usage (agent de code, campagnes, village, pilote), personnages qui réfléchissent, répondent ou font une pause café, bulles avec la question et l'extrait de la réponse, enveloppes qui vont du poste au modèle par le passe-plat, armoire des modèles avec voyants, tableau des compteurs du jour, sous-titres en phrases simples ; modes démonstration et rediffusion | 1 jour (au lieu d'une liste en texte : demande du pilote, un écran très visuel, explicite et animé dès la première version) |
 | v1 | Bureau en pixel art : postes, personnages, états | 1 à 2 semaines |
 | v2 | Intégration OpenCode (actions détaillées) et Inspect (avancement) | 1 semaine |
-| v3 | Carte de Saint-Aubert pour les simulations | 1 à 2 semaines |
+| v3 | Carte de Saint-Aubert pour les simulations. **v0 en service depuis le 3 décembre 2026** : carte en perspective, quatre modes dont une visite guidée filmée (107 secondes, `site/assets/village-visite.mp4`) ; à brancher sur le moteur du village quand il écrira ses événements (5.4), et à refaire avec les personas de l'étape 0 | 1 jour pour la v0 ; le branchement, avec le moteur |
 | v4 | Vues « ce qui est déclaré / ce qui s'entend » du scénario | Avec le scénario |
 | v5 | Rediffusion d'une simulation entière avec sous-titres qui disent où l'on en est (journée, créneau, scène, qui parle), et enregistrement en vidéo par un navigateur sans écran (outil `bureau/outils/enregistrer.mjs`, essayé sur la v0 le 3 décembre 2026). La diffusion publique d'une vidéo suit la règle de publication du scénario (section 8) : pas d'extrait ni de version de T1 ou de T3 avant le moment choisi par le chercheur | Après v3 |
-
----|---|---|
-| v0 | Liste d'événements en direct, en texte, depuis LiteLLM | 1 jour |
-| v1 | Bureau en pixel art : postes, personnages, états | 1 à 2 semaines |
-| v2 | Intégration OpenCode (actions détaillées) et Inspect (avancement) | 1 semaine |
-| v3 | Carte de Saint-Aubert pour les simulations | 1 à 2 semaines |
-| v4 | Vues « ce qui est déclaré / ce qui s'entend » du scénario | Avec le scénario |
 
 ---
 
@@ -602,7 +617,7 @@ litellm_settings:
   callbacks: ["langfuse_otel", "rappel_bureau.bureau"]
 ```
 
-et dans son `docker-compose.yml`, deux montages de plus : `./rappel_bureau.py:/app/rappel_bureau.py:ro` et `/srv/chonk/bureau/evenements:/evenements`. Depuis l'ordinateur du pilote : `ssh -L 8080:localhost:8080 pilote@station`, puis `http://localhost:8080`.
+et dans son `docker-compose.yml`, deux montages de plus : `./rappel_bureau.py:/app/rappel_bureau.py:ro` et `/srv/chonk/bureau/evenements:/evenements`. Depuis l'ordinateur du pilote : `ssh -L 8080:localhost:8080 pilote@station`, puis `http://localhost:8080/bureau` et `http://localhost:8080/village` (adresses courtes servies par le relais ; `http://localhost:8080` ouvre le bureau).
 
 ### Étape 11 : petit écran en mode kiosque
 
@@ -862,3 +877,6 @@ Une ligne par opération sur la station : ce qui a été fait, le résultat, les
 | 03/12/2026 | 10 | Passe-plat branché sur le bureau : copies de `config.yaml` et de `docker-compose.yml` (suffixe `.bak-2026-12-03-bureau`), module `rappel_bureau.py` vérifié dans le conteneur avant redémarrage, puis rappel déclaré et dossier d'événements monté ; LiteLLM recréé | `/health/liveliness` répond 200 ; Langfuse toujours alimenté. Point n° 20 de 12.1 |
 | 03/12/2026 | 10 | Essais : appels par les clés `campagnes` (`gemma-4-31b`, `qwen-3.8-27b`) et `village` (`mistral-small-4-119b`), avec `metadata` (`agent`, `essai`) ; bureau ouvert depuis l'ordinateur du pilote par tunnel SSH | Début et fin de chaque appel écrits, avec l'alias de la clé, les tokens, la durée et l'extrait ; les métadonnées de la requête arrivent jusqu'au rappel (utile pour le point n° 11) ; animation vérifiée en direct, en démonstration et en rediffusion. Une réponse de `qwen-3.8-27b` à 120 tokens est arrivée sans texte, consommée par le raisonnement (point n° 10) : le bureau affiche désormais l'extrait du raisonnement dans ce cas |
 | 03/12/2026 | 10 | Vidéo du bureau : six appels réels (clés `village`, `agent-de-code`, `campagnes` ; script `bureau/outils/appels-video.sh`) filmés depuis l'ordinateur du pilote, par tunnel SSH, avec Chrome sans écran (`bureau/outils/enregistrer.mjs`), puis montés en MP4 par ffmpeg | 27 secondes, 1280 × 800, 0,8 Mo, sans montage ; publiée sur le site (`site/assets/bureau-v0.mp4`). La mise en forme Markdown des réponses (astérisques) est désormais retirée des bulles |
+| 03/12/2026 | 10 | Carte du village v0 : pages `village.html`, `village.js`, `village.css` et adresses courtes `/bureau` et `/village` copiées dans `/srv/chonk/bureau` (`rsync`) ; relais redémarré pour les adresses courtes | `/bureau` et `/village` répondent 200 par le tunnel ; démonstration vérifiée sur la station ; redéployée le même jour avec la visite guidée (`/village?mode=visite` répond 200, mode direct vérifié) |
+| 03/12/2026 | 10 | Essai en direct : deux appels réels par la clé `village` (`mistral-small-4-119b`, `metadata` : `agent` `habitant-07` et `habitant-21`, `essai` `CARTE-TEST`), carte ouverte depuis l'ordinateur du pilote | Bulle pensive puis réplique au-dessus de chacun des deux habitants. Guillemets et mise en forme autour de certaines réponses désormais retirés ; en direct, aucun lecteur n'est marqué avant l'événement `livre` |
+| 03/12/2026 | 10 | Visite guidée filmée sur l'ordinateur du pilote (relais local, sans événement de la station ; Chrome sans écran, `bureau/outils/enregistrer.mjs`, puis ffmpeg) | 107 secondes, 1280 × 800, 25 images par seconde, 8 Mo ; affiche et huit captures en WebP ; publiées sur le site (`site/assets/village-*`) |

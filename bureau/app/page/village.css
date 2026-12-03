@@ -1,0 +1,98 @@
+/* Saint-Aubert-sur-Lys : la carte du village, compléments à bureau.css */
+.journee { display: flex; align-items: baseline; gap: .5rem; padding: .25rem .8rem; border-radius: .5rem; background: #1d2a22; color: #d9f2df; white-space: nowrap; }
+.journee b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.journee span { font-size: .9rem; }
+.creneaux { display: inline-flex; gap: 4px; margin-left: .2rem; }
+.creneaux i { width: 9px; height: 9px; border-radius: 50%; background: #3c5a46; display: inline-block; }
+.creneaux i.fait { background: #8fd3a3; }
+.creneaux i.cours { background: #ffd84a; box-shadow: 0 0 0 3px rgba(255,216,74,.3); }
+
+.monde-cadre { overflow: hidden; background: #0f1a14; }
+#monde { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#monde.glisse { cursor: grabbing; }
+.calque { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+/* Effet de maquette : léger flou en haut et en bas de l'image, vignette sur les bords */
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(4,9,7,.5) 100%); }
+.flou { position: absolute; left: 0; right: 0; pointer-events: none; -webkit-backdrop-filter: blur(2.2px); backdrop-filter: blur(2.2px); }
+.flou.haut { top: 0; height: 17%; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.flou.bas { bottom: 0; height: 13%; -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
+.sans-flou .flou { display: none; }
+
+/* Bulles qui suivent les habitants */
+.bv { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; will-change: transform; max-width: 270px; min-width: 120px;
+      background: #fff; color: #1d1f27; border: 2.5px solid #1d1f27; border-radius: 14px; padding: 6px 11px 8px; font-size: 15.5px; line-height: 1.25;
+      box-shadow: 0 6px 18px rgba(0,0,0,.28); transition: opacity .35s; }
+.bv::after { content: ""; position: absolute; left: calc(50% + var(--q, 0px)); bottom: -14px; margin-left: -9px; border: 9px solid transparent; border-top: 12px solid #1d1f27; border-bottom: 0; }
+.bv .qui { display: block; font-size: 12px; font-weight: 700; color: #5a5f6e; margin-bottom: 2px; }
+.bv.lecteur { border-color: #d49a00; background: #fff8e1; }
+.bv.lecteur::after { border-top-color: #d49a00; }
+.bv.pensee { border-style: dashed; background: #f6f3ff; }
+.bv.efface { opacity: 0; }
+.bv .points span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: #6d5bd0; animation: point 1.2s infinite; }
+.bv .points span:nth-child(2) { animation-delay: .2s; } .bv .points span:nth-child(3) { animation-delay: .4s; }
+
+.legende { position: absolute; left: 14px; top: 14px; display: flex; flex-direction: column; gap: 5px; max-width: 250px; padding: 10px 13px; border-radius: 12px;
+           background: rgba(16,19,26,.78); backdrop-filter: blur(6px); color: #f4f1ea; font-size: 13px; border: 1px solid rgba(255,255,255,.08); }
+.legende b { font-size: 15px; letter-spacing: .02em; }
+.legende span { display: flex; align-items: center; gap: 8px; }
+.legende small { color: #a9adbb; font-size: 11.5px; line-height: 1.3; margin-top: 3px; }
+.legende .compteur { font-weight: 600; color: #8fe0d2; }
+.pt { width: 13px; height: 13px; border-radius: 50%; display: inline-block; flex: none; }
+.pt.lecteur { border: 3px solid #f2b400; }
+.pt.informe { background: #5fe0cf; box-shadow: 0 0 8px #5fe0cf; width: 9px; height: 9px; margin: 0 2px; }
+.pt.public { border: 3px dashed #f4b400; }
+.pt.prive { border: 3px dashed #e05a8c; }
+
+.commandes { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.commandes button { font: inherit; font-size: 13px; color: #f4f1ea; background: rgba(16,19,26,.8); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.14);
+                    border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.commandes button[aria-pressed="true"] { background: #f4f1ea; color: #171a22; font-weight: 600; }
+.commandes .aide { font-size: 12px; color: rgba(255,255,255,.75); text-shadow: 0 1px 3px #000; margin-left: 4px; }
+.minicarte { position: absolute; right: 14px; bottom: 14px; width: 200px; height: 120px; border-radius: 12px; background: rgba(16,19,26,.78);
+             border: 1px solid rgba(255,255,255,.12); cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.fiche { position: absolute; right: 14px; top: 14px; width: 250px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.95); color: #1d1f27;
+         font-size: 13.5px; line-height: 1.35; box-shadow: 0 10px 28px rgba(0,0,0,.35); }
+.fiche[hidden] { display: none; }
+.fiche b { font-size: 16px; display: block; }
+.fiche .pastille-q { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.fiche .petit { color: #5a5f6e; font-size: 12px; margin-top: 6px; display: block; }
+.bandeau-village { position: absolute; left: 50%; top: 18%; transform: translate(-50%, -50%); padding: 14px 26px; border-radius: 14px; background: rgba(16,19,26,.86);
+                   color: #fff; font-size: clamp(18px, 2.4vw, 30px); font-weight: 700; text-align: center; pointer-events: none; transition: opacity .6s, transform .6s;
+                   box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+.bandeau-village small { display: block; font-size: .55em; font-weight: 500; color: #cfd3dd; margin-top: 4px; }
+.bandeau-village.cache { opacity: 0; transform: translate(-50%, -70%); }
+.filigrane-demo { position: absolute; right: 230px; bottom: 18px; color: rgba(255,200,90,.9); font-weight: 800; letter-spacing: .12em; font-size: 13px;
+                  background: rgba(60,40,10,.7); padding: 5px 10px; border-radius: 6px; pointer-events: none; }
+@media (max-width: 900px) { .legende { display: none; } .commandes .aide { display: none; } .minicarte { width: 150px; height: 90px; } }
+
+/* Visite guidée : titres, chapitres, enquêteur, fiche à venir, étiquettes de codage */
+.mode[data-etat="visite"] { background: #2b1f4a; color: #dccbff; }
+.mode[data-etat="visite"] .pastille { background: #b993ff; animation: pouls 1.6s infinite; }
+body.en-visite .legende, body.en-visite .commandes, body.en-visite .minicarte, body.en-visite .filigrane-demo, body.en-visite .fiche { display: none; }
+.titre-visite { position: absolute; left: 50%; top: 12%; transform: translate(-50%, 0); width: 90%; text-align: center; color: #fff; pointer-events: none; transition: opacity .9s, transform .9s;
+                text-shadow: 0 4px 26px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.7); }
+.titre-visite b { display: block; font: 700 clamp(34px, 5.2vw, 70px)/1.05 Georgia, "Times New Roman", serif; letter-spacing: .01em; }
+.titre-visite span { display: block; margin-top: .45em; font-size: clamp(15px, 1.7vw, 22px); font-weight: 500; color: #f4ecd8; }
+.titre-visite.cache { opacity: 0; transform: translate(-50%, -12px); }
+.titre-visite::before { content: ""; position: absolute; left: 50%; top: 50%; width: 80%; height: 240%; transform: translate(-50%, -50%); z-index: -1;
+                        background: radial-gradient(closest-side, rgba(8,12,10,.5), rgba(8,12,10,0)); }
+body.en-visite .horloge { display: none; }   /* l'heure réelle n'a pas de sens pendant la visite : la journée simulée est à gauche */
+.chapitre-visite { position: absolute; left: 18px; top: 16px; display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 10px; border-radius: 14px; background: rgba(16,19,26,.74);
+                   backdrop-filter: blur(6px); color: #fff; pointer-events: none; transition: opacity .6s, transform .6s; box-shadow: 0 8px 26px rgba(0,0,0,.3); }
+.chapitre-visite i { font-style: normal; font-size: 12px; font-weight: 800; color: #171a22; background: #ffd84a; border-radius: 8px; padding: 3px 7px; font-variant-numeric: tabular-nums; }
+.chapitre-visite b { font: 700 21px/1.1 Georgia, "Times New Roman", serif; }
+.chapitre-visite.cache { opacity: 0; transform: translateY(-8px); }
+.enqueteur { position: absolute; left: 50%; top: 38px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; padding: 9px 18px; border-radius: 14px;
+             background: rgba(43,31,74,.92); border: 2px solid #c4a8ff; color: #fff; pointer-events: none; transition: opacity .6s; box-shadow: 0 0 30px rgba(196,168,255,.45); }
+.enqueteur b { font-size: 16px; } .enqueteur span { font-size: 12.5px; color: #dccbff; }
+.enqueteur.cache { opacity: 0; }
+.visite-piste { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.12); pointer-events: none; display: none; }
+.visite-piste i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd84a, #5fe0cf); }
+body.en-visite .visite-piste { display: block; }
+.bv.persona { max-width: 350px; min-width: 310px; border-style: dashed; border-color: #6d5bd0; background: #fbfaff; }
+.bv.persona::after { border-top-color: #6d5bd0; }
+.bv.persona ul { margin: 4px 0 5px 17px; padding: 0; font-size: 13.5px; line-height: 1.35; }
+.bv.persona li { margin: 2px 0; }
+.bv.persona small { display: block; color: #6d5bd0; font-weight: 700; font-size: 12px; }
+.bv .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff; vertical-align: 1px; }
+.bv .tag.dire { background: #1f8a5a; } .bv .tag.neu { background: #5b6b8c; } .bv .tag.evi { background: #c9711b; }

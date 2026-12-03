@@ -909,5 +909,80 @@
    "socle technique, 5.4 à 5.7, étape 10, 12.1 (point n° 20) et 12.2 ; dossier bureau/ du dépôt ; vidéo site/assets/bureau-v0.mp4 et capture site/assets/bureau-v0.png"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-carte",
+  "date": "2026-12-03",
+  "ordre": 7,
+  "titre": "La carte du village : le second écran, et pourquoi ces écrans",
+  "volets": [
+   "station",
+   "site",
+   "reflexif"
+  ],
+  "natures": [
+   "installation",
+   "décision"
+  ],
+  "resume": "Saint-Aubert-sur-Lys en perspective : les habitants vont là où l'ordonnanceur les réunit, leurs répliques s'affichent dans des bulles. En service sur la station, à côté du bureau, avec quatre modes ; le site dit à quoi servent ces écrans.",
+  "sections": [
+   [
+    "Ce qu'on fait",
+    "Une page village.html, servie par le même relais que le bureau, dessine le village en vue isométrique, entièrement par le programme (canvas, JavaScript sans bibliothèque, aucune ressource extérieure) : la Grand-Rue, la boulangerie, le café du Lys, la mairie, la bibliothèque, l'école, la place du marché, le jardin public au bord de la Lys, vingt maisons pour quarante habitants. Quand une scène commence, ses habitants s'y rendent ; quand l'un d'eux interroge le modèle, une bulle pensive puis sa réplique s'affichent au-dessus de sa tête. Hors des scènes, ils restent chez eux, à peine animés. La lumière suit l'heure simulée, du matin à la nuit. La caméra suit seule les conversations ; on peut aussi se promener, zoomer, suivre un habitant, ouvrir la fiche d'un lieu. Quatre modes : direct, démonstration, rediffusion d'une journée, visite guidée. Adresses courtes : /bureau et /village, un onglet passant de l'un à l'autre. Le format des événements que le moteur du village devra écrire est fixé (journée, début et fin de scène, réplique, gazette, livre, enquête)."
+   ],
+   [
+    "Ce qu'on observe",
+    "Essai en direct sur la station, par tunnel SSH : deux vrais appels par la clé village (Mistral Small 4), avec les métadonnées agent habitant-07 et habitant-21 et l'essai CARTE-TEST. Chaque habitant affiche sa bulle pensive, puis sa réponse. Le modèle encadre parfois sa réponse de guillemets ou de mise en forme : elles sont retirées des bulles. En direct, aucun lecteur n'est marqué avant l'événement livre ; le bureau, lui, ignore les événements du village."
+   ],
+   [
+    "Ce qu'on décide",
+    "Les écrans servent à cinq choses, désormais écrites sur le site : suivre d'un coup d'œil une campagne qui tourne seule pendant des semaines ; repérer tôt une anomalie (réponses vides, poste muet, erreurs en série) avant de perdre une nuit de calcul ; montrer que le dispositif est concret ; garder la mémoire, par la rediffusion et la vidéo ; et en faire un objet d'étude. La carte dit ce qu'elle ne montre pas : les trajets sont une mise en scène décidée par l'ordonnanceur, le plan et les lieux sont provisoires, la carte n'est pas une mesure."
+   ],
+   [
+    "Volet réflexif",
+    "Montrer, c'est choisir qui parle, où et à qui. La caméra automatique privilégie les scènes publiques et les répliques qui parlent du livre : ce choix de mise en scène est déclaré, et il ne touche que l'écran, jamais les données."
+   ],
+   [
+    "Reste ouvert",
+    "Brancher la carte sur le moteur du village quand il écrira ses événements ; remplacer les habitants provisoires par les personas de l'étape 0 ; ouvrir le petit écran en mode kiosque (étape 11)."
+   ]
+  ],
+  "preuves": [
+   "socle technique, 5.4 à 5.7, étape 10 et 12.2 ; bureau/app/page/village.html, village.js et village.css ; pages Technique (#pourquoi-ecrans, #village) et Déroulé (#voir)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-visite",
+  "date": "2026-12-03",
+  "ordre": 8,
+  "titre": "Une visite guidée du village, filmée pour le site",
+  "volets": [
+   "site",
+   "protocole",
+   "reflexif"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Une caméra de drone survole Saint-Aubert-sur-Lys et présente, en 1 min 47 s, les habitants, ce que contiendront leurs fiches, et les circuits de communication prévus par le scénario. Vidéo et huit captures sur la page Technique.",
+  "sections": [
+   [
+    "Ce qu'on fait",
+    "Le mode visite guidée de la carte enchaîne treize plans, de J−2 à J3 : le village et ses quarante habitants ; une fiche à venir (attributs tirés par script et décorrélés, sensibilité politique sans étiquette partisane, disposition à s'autocensurer, rapport à l'histoire et à la lecture, personnalité) ; les scènes publiques et les tête-à-tête ; l'ordonnanceur ; le lecteur qui reçoit le livre au matin de J1 ; le bouche-à-oreille, avec le rang de chacun dans la chaîne ; la même question ouverte et trois réponses codées (dire, neutraliser, éviter) ; la gazette ; l'enquête du soir, hors de la mémoire des habitants ; le résumé des souvenirs la nuit. Filmée par Chrome sans écran avec l'outil du bureau, puis montée par ffmpeg : 107 secondes, 1280 × 800, 8 Mo ; une affiche et huit captures l'accompagnent."
+   ],
+   [
+    "Ce qu'on décide",
+    "La vidéo dit à l'écran ce qui est provisoire : plan, lieux et habitants provisoires, répliques fictives écrites pour la démonstration, fiches des personas à construire et auditer à l'étape 0. Aucune réplique ne dit la thèse d'un ouvrage : le livre n'est désigné que par son sujet, déjà public sur le site. La règle de publication est donc respectée. Sur le site, la vidéo ne se lance pas seule, pour ne pas imposer 8 Mo au visiteur."
+   ],
+   [
+    "Reste ouvert",
+    "Refilmer la visite quand les personas, le plan définitif et les premières vraies scènes existeront."
+   ]
+  ],
+  "preuves": [
+   "site/assets/village-visite.mp4, village-visite.webp et village-1 à 8 ; village.js, section « Visite guidée » ; page Technique, #village"
+  ],
+  "rectificatifs": []
  }
 ]

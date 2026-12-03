@@ -331,6 +331,8 @@
   /* ---------- Moteur : un événement → une animation ---------- */
   function recevoir(ev) {
     if (!ev || !ev.type) return;
+    if (ev.source && ev.source !== "litellm") return;               // les événements du village vont à la carte du village
+    if (["debut", "fin", "erreur"].indexOf(ev.type) < 0) return;
     dernierEv = Date.now();
     var p = poste(ev.usage), m = modele(ev.modele);
     if (ev.type === "debut") {
