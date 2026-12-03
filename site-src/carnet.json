@@ -1294,5 +1294,41 @@
    "docs/scientifique/personas-etape-0.md (1.1, sections 5, 7.2, 9.2, 9.3, 10 et 13) ; village/personas/verifier_prenoms_insee.py ; village/personas/verification-prenoms-insee.md ; docs/scientifique/personas-fiche-de-documentation.md (1.1) ; docs/scientifique/scenario-dire-et-taire.md (11.14) ; docs/technique/socle-technique-le-chonk.md (4.12) ; docs/glossaire.md (3.16)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-relecture-modeles",
+  "date": "2026-12-03",
+  "ordre": 16,
+  "titre": "Pas de relecteur extérieur : une relecture des fiches par trois modèles est proposée",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "imprévu",
+   "décision"
+  ],
+  "resume": "Le chercheur travaille seul et ne trouvera pas la personne extérieure que le protocole exige pour l'audit humain des fiches. Une relecture par trois modèles de familles différentes, avec la même grille et à l'aveugle, est proposée à la place ; le préenregistrement intègre les décisions du jour.",
+  "sections": [
+   [
+    "L'imprévu",
+    "L'audit humain des fiches venait d'être rendu obligatoire avec une personne extérieure au projet. Le chercheur indique qu'il est seul et qu'il ne trouvera personne. Sans autre lecture, les fiches ne seraient relues que par celui qui en a écrit les phrases, et les questions 11 et 12, qui ne sont plus à l'aveugle pour lui, resteraient sans réponse valable."
+   ],
+   [
+    "Ce qui est proposé",
+    "Trois modèles servis par ILaaS, de trois familles autres que celle qui a écrit les fiches (qwen-3.8-27b, gemma-4-31b, mistral-small-4-119b), relisent exactement les textes du dossier de l'audit humain avec la même grille : les quarante fiches, les trente variantes de l'échantillon, l'ensemble, et le classement à l'aveugle de la disposition. Ils ne voient ni le protocole, ni les attributs, ni les rôles : pour eux, les questions 11 et 12 sont vraiment à l'aveugle, et leurs réponses sont comparées au hasard et à l'ordre du protocole. Trois répétitions par modèle, 648 appels courts ; un signalement compte quand il est majoritaire, et une citation seulement si elle figure mot pour mot dans la fiche. Le Chonk n'est pas relecteur, puisqu'il jouera les fiches. Le chercheur remplit sa feuille avant d'ouvrir la synthèse des modèles."
+   ],
+   [
+    "Ce que cela ne remplace pas",
+    "Des modèles ne valent pas une personne : ils partagent une partie des données d'entraînement de la famille qui a écrit les fiches, peuvent laisser passer un stéréotype banal dans ces données et signaler à tort. La seule lecture humaine reste celle du concepteur ; c'est une limite déclarée. Le script, ses consignes et ses tests sont écrits et vérifiés à blanc ; les appels se feront sur la station, après validation par le chercheur."
+   ],
+   [
+    "Le préenregistrement",
+    "L'ébauche du premier temps passe en version 0.10 : formulation, moment et calendrier de la question, relance, tours de parole, covariables, contrôle de la manipulation d'O-HOM et graine du modèle, d'après le protocole de l'ordonnanceur ; vérification des prénoms, compères, permutations, questionnaire de l'IPIP et plan à 115 simulations, d'après les décisions sur l'étape 0 ; et ce qui sera fixé au second temps (marqueurs de lecture, nombre de tours, narrateur)."
+   ]
+  ],
+  "preuves": [
+   "village/personas/relecture-modeles/ (README, relire.py, test_relire.py) ; docs/scientifique/personas-etape-0.md (1.1, section 13) ; docs/scientifique/preenregistrement-premier-temps.md (0.10)"
+  ],
+  "rectificatifs": []
  }
 ]

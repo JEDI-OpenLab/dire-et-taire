@@ -11,6 +11,7 @@ Générateur des quarante personas du scénario « Dire et taire ». Protocole :
 | `audit-humain/` | Dossier de lecture de l'audit humain : échantillon des variantes, classement à l'aveugle de la disposition, feuille de réponses (`preparer.py`) |
 | `tirage/` | Le tirage de l'étape 0 (graine `saint-aubert-etape-0`) |
 | `provisoire/` | Les fiches provisoires de l'étape −1 (graine `saint-aubert-etape-moins-1`), pour la mesure du débit seulement |
+| `relecture-modeles/` | Relecture des fiches par trois modèles, à la place d'une personne extérieure (proposition) : consignes, appels par le passe-plat, synthèse (`relire.py`) |
 | `verifier_prenoms_insee.py` | Vérification des réservoirs de prénoms contre le fichier des prénoms de l'INSEE, non versionné (`--fichier`) ; écrit `verification-prenoms-insee.md`, avec l'empreinte du fichier lu |
 | `verification-prenoms-insee.md` | Le rapport du 3 décembre 2026 : 80 prénoms conformes sur 80 |
 

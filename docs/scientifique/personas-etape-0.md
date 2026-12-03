@@ -260,7 +260,7 @@ Décisions du chercheur du 3 décembre 2026 :
 3. **Permutations** : en dyades à l'étape 0b (test principal) et en priorité 3 (bloc exploratoire de six simulations) (section 10).
 4. **Compères** : variante sans autocensure dans leur bloc (7.2). Reste à rédiger la consigne de position (étape 4).
 5. **Habitudes et rencontres** : fait, avec l'ordonnanceur (« ordonnanceur.md », version 1.0).
-6. **Audit humain** : à faire, par le chercheur et obligatoirement par une personne extérieure, avant l'étape 1 ; résultats publiés dans la fiche de documentation (9.2).
+6. **Audit humain** : à faire, par le chercheur et obligatoirement par une personne extérieure, avant l'étape 1 ; résultats publiés dans la fiche de documentation (9.2). Le même jour, le chercheur indique qu'il travaille seul et ne trouvera pas de personne extérieure : une relecture par trois modèles de familles différentes, avec la même grille, sur les mêmes textes et à l'aveugle, est proposée à la place (« ../../village/personas/relecture-modeles/ »), à valider.
 
 ---
 
