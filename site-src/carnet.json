@@ -652,5 +652,38 @@
    "structure reprise du carnet de labo de « Veiller et contredire »"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-harnais",
+  "date": "2026-12-03",
+  "ordre": 0,
+  "titre": "Nommer juste : harnais et MCP",
+  "volets": [
+   "station",
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "correctif"
+  ],
+  "resume": "Le projet emploie désormais le vocabulaire de l'ingénierie de l'IA : modèle, agent, harnais, banc d'essai, outil, MCP, passerelle.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Les documents décrivaient le harnais sans jamais le nommer, et ne disaient rien des outils ni du MCP. Or une bonne part de ce que mesure le scénario est la part du harnais (orchestrateur, ordonnanceur, cadres distribués par le code) face à celle du modèle. Le même oubli venait d'être relevé dans « Veiller et contredire »."
+   ],
+   [
+    "Ce qu'on change",
+    "Socle technique 4.4 (section 4.5 : les trois harnais du projet, village, banc d'essai, agent de code ; outils et MCP), cadre 6.8 (1.1 : la co-agentivité rapportée au couple modèle et harnais), glossaire 3.8 (harnais, banc d'essai, outil, MCP ; agent précisé) ; page Technique : une section « Le vocabulaire », un schéma du harnais du village et un tableau des termes ; page Cadre : un renvoi."
+   ],
+   [
+    "Reste ouvert",
+    "Les habitants n'ont aucun outil, par choix de méthode : un outil contournerait le pare-feu de la connaissance. Tout serveur MCP ajouté plus tard, pour l'agent de code par exemple, sera consigné ici."
+   ]
+  ],
+  "preuves": [
+   "socle technique, 4.5 ; cadre, 1.1 ; glossaire, section 7 ; page Technique, section « Le vocabulaire »"
+  ],
+  "rectificatifs": []
  }
 ]

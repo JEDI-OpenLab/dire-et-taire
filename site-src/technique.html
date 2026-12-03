@@ -2,7 +2,7 @@
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <div class="eyebrow">Socle technique · version 4.2</div>
+      <div class="eyebrow">Socle technique · version 4.4</div>
       <h1>Comment ça marche</h1>
       <p class="lead">Une station Ubuntu dédiée fait tourner le village, trace chaque appel aux modèles et montre l'activité des agents sur un petit écran. Les modèles, eux, tournent à distance : aucune carte graphique n'est nécessaire.</p>
     </div>
@@ -35,7 +35,64 @@
   </div>
 </section>
 
-<section class="band alt" id="flux">
+<section class="band alt" id="vocabulaire">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Le vocabulaire</div>
+      <h2>Modèle, agent, harnais, MCP</h2>
+      <p>Un <b>modèle de langage</b> ne fait que produire du texte. Pour en faire un <b>agent</b>, qui reçoit une tâche, agit par étapes et rend un travail, il faut l'entourer : une consigne, une mémoire, l'organisation des tâches, des contrôles, des journaux, et de quoi l'arrêter s'il déraille. Cet ensemble s'appelle le <b>harnais</b> (<i>harness</i>, en anglais). Le modèle est le moteur ; le harnais, le reste du véhicule.</p>
+      <p>Le harnais du village a deux couches. <b>Concordia</b> fournit la couche de base : la structure des agents, leur mémoire, la boucle de simulation. <b>Notre code</b> ajoute ce qui fait le scénario : l'orchestrateur, l'ordonnanceur, le pare-feu de la connaissance, les sollicitations, l'enquêteur, les graines et l'export des données. C'est un point central du projet : la <a href="cadre.html#co-agentivite">co-agentivité</a> dit en sciences de l'information et de la communication ce que l'ingénierie de l'IA dit en distinguant le modèle de son harnais. Une bonne part de ce que le scénario mesure est la part du harnais face à celle du modèle.</p>
+    </div>
+    <figure>
+      <div class="fig">
+        <svg class="wide" viewBox="0 0 760 300" role="img" aria-label="Le harnais du village : le modèle au centre, entouré de Concordia, puis du code du projet ; tous les appels passent par le passe-plat, qui les trace ; les habitants n'ont aucun outil.">
+          <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-m"/></marker></defs>
+          <rect x="10" y="10" width="480" height="280" rx="12" class="box-a"/>
+          <text x="30" y="36" class="t-m" font-weight="600">Notre code : le harnais du scénario</text>
+          <text x="30" y="56" class="t-s">orchestrateur · ordonnanceur · pare-feu de la connaissance</text>
+          <text x="30" y="72" class="t-s">sollicitations · enquêteur · graines · export des données</text>
+          <rect x="40" y="92" width="420" height="180" rx="10" class="box-s"/>
+          <text x="60" y="118" class="t-m" font-weight="600">Concordia : le harnais de base</text>
+          <text x="60" y="136" class="t-s">structure des agents · mémoire · boucle de simulation</text>
+          <rect x="80" y="160" width="340" height="92" rx="8" class="box-v"/>
+          <text x="250" y="196" text-anchor="middle" class="t-m" font-weight="600">Le modèle de langage</text>
+          <text x="250" y="216" text-anchor="middle" class="t-s">Le Chonk, ou un autre selon la condition :</text>
+          <text x="250" y="232" text-anchor="middle" class="t-s">il produit le texte, rien de plus</text>
+          <rect x="530" y="40" width="220" height="74" rx="8" class="box-t"/>
+          <text x="640" y="66" text-anchor="middle" class="t-m" font-weight="600">Passerelle et traces</text>
+          <text x="640" y="84" text-anchor="middle" class="t-s">passe-plat LiteLLM, Langfuse :</text>
+          <text x="640" y="100" text-anchor="middle" class="t-s">chaque appel passe et se trace</text>
+          <rect x="530" y="170" width="220" height="82" rx="8" class="box" stroke-dasharray="5 4"/>
+          <text x="640" y="196" text-anchor="middle" class="t-m" font-weight="600">Outils : aucun</text>
+          <text x="640" y="214" text-anchor="middle" class="t-s">ni recherche, ni fichiers, ni MCP :</text>
+          <text x="640" y="230" text-anchor="middle" class="t-s">les habitants ne font que parler</text>
+          <path d="M420 190 C 480 180, 490 100, 528 84" class="edge" marker-end="url(#ar6)"/>
+        </svg>
+      </div>
+      <figcaption>Le harnais du village, du centre vers l'extérieur. Les campagnes ont leur propre harnais, Inspect AI, et le développement le sien, l'agent de code OpenCode ; les trois passent par le même passe-plat.</figcaption>
+    </figure>
+    <div class="prose">
+      <p><b>Le MCP, une prise standard pour les outils.</b> Un <b>outil</b> est une action qu'un agent peut déclencher : chercher sur le web, lire un fichier, exécuter du code. Le <b>MCP</b> (<i>Model Context Protocol</i>), protocole ouvert publié par Anthropic en novembre 2024, est une prise standard pour brancher un outil sur un harnais compatible : écrit une fois, l'outil se branche partout. Dans le village, <b>il n'y en a aucun, et c'est voulu</b>. Un habitant qui pourrait chercher sur le web irait lire ce que dit l'auteur ou sa réception : le pare-feu de la connaissance ne tiendrait plus, et une instance nouvelle entrerait dans l'agencement sans être mesurée. L'agent de code et les passerelles accepteraient des serveurs MCP ; aucun n'est branché, et tout ajout serait consigné au <a href="journal.html">carnet de labo</a>.</p>
+    </div>
+    <div class="table">
+      <table>
+        <thead><tr><th>Terme</th><th>Ce qu'il désigne</th><th>Chez nous</th></tr></thead>
+        <tbody>
+          <tr><td><b>Modèle</b></td><td>Le programme qui produit le texte</td><td>Le Chonk pour le village de référence ; d'autres modèles pour le contraste, les juges et les narrateurs de comparaison</td></tr>
+          <tr><td><b>Agent</b></td><td>Un modèle entouré d'un harnais, qui agit par étapes</td><td>Chaque habitant, le lecteur, le narrateur ; les juges sont des agents instruments</td></tr>
+          <tr><td><b>Harnais</b> (<i>harness</i>)</td><td>Tout ce qui entoure le modèle pour en faire un agent utile et sûr</td><td>Concordia, plus notre code : orchestrateur, ordonnanceur, pare-feu de la connaissance, enquêteur, export</td></tr>
+          <tr><td><b>Banc d'essai</b> (harnais d'évaluation)</td><td>Rejouer une même tâche avec plusieurs modèles ou consignes, et mesurer</td><td>Inspect AI : tests préalables, chaînes linéaires, empreinte de comportement</td></tr>
+          <tr><td><b>Outil</b></td><td>Une action qu'un agent peut déclencher</td><td>Aucun dans le village ; lecture, écriture et exécution de code pour l'agent de code, dans des conteneurs</td></tr>
+          <tr><td><b>MCP</b></td><td>Une prise standard pour brancher un outil sur un agent</td><td>Aucun serveur branché à ce jour</td></tr>
+          <tr><td><b>Passerelle</b> (<i>LLM gateway</i>)</td><td>Le point de passage unique des appels aux modèles</td><td>Le passe-plat LiteLLM, qui trace chaque appel dans Langfuse</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><a href="glossaire.html#termes-techniques">Ces termes dans le glossaire</a></p>
+  </div>
+</section>
+
+<section class="band" id="flux">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Le flux d'une requête</div>
@@ -50,7 +107,7 @@
   </div>
 </section>
 
-<section class="band" id="modeles">
+<section class="band alt" id="modeles">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Modèles et rôles</div>
@@ -73,7 +130,7 @@
   </div>
 </section>
 
-<section class="band alt" id="donnees">
+<section class="band" id="donnees">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Les données</div>
@@ -89,7 +146,7 @@
   </div>
 </section>
 
-<section class="band" id="bureau">
+<section class="band alt" id="bureau">
   <div class="wrap" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center">
     <div class="prose">
       <div class="eyebrow">Le bureau des agents</div>
@@ -119,7 +176,7 @@
   </div>
 </section>
 
-<section class="band alt" id="garanties">
+<section class="band" id="garanties">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Garanties</div>

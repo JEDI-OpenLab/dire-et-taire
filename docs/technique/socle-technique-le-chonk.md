@@ -1,6 +1,6 @@
 # Socle technique de l'expérimentation Le Chonk
 
-*Document technico-fonctionnel : mise en place d'une station Ubuntu dédiée pour les agents, l'observation de leur activité et le « bureau des agents ». Version 4.3 du 1er décembre 2026 : clé de Le Chonk reçue, par la bêta de l'expérimentation « agentic » coordonnée par ILaaS, avec un plafond de dépense par clé (10, 12.1 points n° 15 à 18, 12.2) ; trois accès aux modèles décrits (10). Version 4.2 du 19 octobre 2026 : relecture avant installation ; Langfuse joint par le réseau Docker et non par `host.docker.internal` (étapes 5 et 10) ; versions de LiteLLM et de Langfuse figées (étapes 4 et 5) ; chargement de la clé maîtresse (étape 6) ; ports Docker et pare-feu (étape 4, recette n° 7) ; `curl` installé dès l'étape 1 ; section 12, journal des corrections et de l'installation. Version 4.1 du 17 octobre 2026 : un seul scénario, codes « C4 » retirés, identifiants d'essai en « DT- ». Version 4 du 16 octobre 2026 : suites de la revue n° 2 ; identifiants de modèles datés et contrôle de version (étape 5, 7.3, 7.5) ; graine et température (étape 8) ; schéma d'export des générations pour l'analyse (étape 8 bis) ; exemple d'événement mis à jour (5.4) ; modèles réellement utilisés par le scénario (10). La version 3 avait précisé les conditions de la clé Le Chonk (AMUE).*
+*Document technico-fonctionnel : mise en place d'une station Ubuntu dédiée pour les agents, l'observation de leur activité et le « bureau des agents ». Version 4.4 du 3 décembre 2026 : vocabulaire de l'ingénierie de l'IA, modèle, agent, harnais, outils, MCP, avec les trois harnais du projet (4.5). Version 4.3 du 1er décembre 2026 : clé de Le Chonk reçue, par la bêta de l'expérimentation « agentic » coordonnée par ILaaS, avec un plafond de dépense par clé (10, 12.1 points n° 15 à 18, 12.2) ; trois accès aux modèles décrits (10). Version 4.2 du 19 octobre 2026 : relecture avant installation ; Langfuse joint par le réseau Docker et non par `host.docker.internal` (étapes 5 et 10) ; versions de LiteLLM et de Langfuse figées (étapes 4 et 5) ; chargement de la clé maîtresse (étape 6) ; ports Docker et pare-feu (étape 4, recette n° 7) ; `curl` installé dès l'étape 1 ; section 12, journal des corrections et de l'installation. Version 4.1 du 17 octobre 2026 : un seul scénario, codes « C4 » retirés, identifiants d'essai en « DT- ». Version 4 du 16 octobre 2026 : suites de la revue n° 2 ; identifiants de modèles datés et contrôle de version (étape 5, 7.3, 7.5) ; graine et température (étape 8) ; schéma d'export des générations pour l'analyse (étape 8 bis) ; exemple d'événement mis à jour (5.4) ; modèles réellement utilisés par le scénario (10). La version 3 avait précisé les conditions de la clé Le Chonk (AMUE).*
 
 *Contexte : la station est un ordinateur dédié, administré entièrement par le pilote, qui mène seul ce projet et détient lui-même les clés d'API (Le Chonk et ILaaS). Le travail avec les collègues (scénarios B, A et volet D) relève d'un autre projet.*
 
@@ -175,6 +175,24 @@ Tous les outils passent par LiteLLM : c'est ce qui garantit des traces complète
   archives/          générations et journaux des campagnes
   sauvegardes/       point de montage du disque externe
 ```
+
+### 4.5 Vocabulaire : modèle, agent, harnais, outils, MCP
+
+Un **modèle de langage** ne fait que produire du texte. Pour en faire un **agent**, qui reçoit une tâche, agit par étapes et rend un travail, il faut l'entourer : lui donner une consigne, une mémoire, éventuellement des outils, lui confier ses tâches, contrôler ce qu'il rend, l'arrêter s'il déraille, tout journaliser. Cet ensemble s'appelle le **harnais** (*harness*). Le modèle est le moteur ; le harnais, le reste du véhicule.
+
+Le projet emploie trois harnais :
+
+| Harnais | Couche de base | Ce que le projet y ajoute | Usage |
+|---|---|---|---|
+| **Harnais du village** | Concordia (structure des agents, mémoire, boucle de simulation) | L'orchestrateur, l'ordonnanceur, le pare-feu de la connaissance, les sollicitations standardisées, l'enquêteur, les graines, l'export des données (étape 8 bis) | Les simulations |
+| **Harnais d'évaluation** (banc d'essai) | Inspect AI (séries d'essais, bacs à sable, journaux) | Les tâches des étapes 0a, 0b et 1, les chaînes linéaires, l'empreinte de comportement | Les campagnes et les tests préalables |
+| **Harnais de l'agent de code** | OpenCode (consigne, outils de lecture, d'écriture et d'exécution de code) | Exécution dans des conteneurs ; modèles par le passe-plat | Le développement du village et du bureau |
+
+Les trois passent par la même **passerelle** (*LLM gateway*), le passe-plat LiteLLM, qui trace chaque appel dans Langfuse.
+
+**Outils et MCP.** Un **outil** est une action qu'un agent peut déclencher par un appel d'outil (*tool calling*) : chercher sur le web, lire un fichier, exécuter du code. Le **MCP** (*Model Context Protocol*), protocole ouvert publié par Anthropic en novembre 2024, est une prise standard pour brancher un outil sur un harnais compatible : écrit une fois, l'outil se branche partout. Dans le village, **les habitants, le lecteur, le narrateur et les juges n'ont aucun outil, et c'est voulu** : un outil de recherche ou de lecture contournerait le pare-feu de la connaissance (un habitant pourrait aller lire ce que dit l'auteur ou sa réception) et ajouterait à l'agencement une instance que la décomposition des parts ne mesure pas. Ils ne font que parler. OpenCode accepte des serveurs MCP, et les passerelles LiteLLM (celle de la station et celle de la bêta) proposent une rubrique MCP : aucun n'est branché à ce jour, et tout serveur ajouté serait consigné au journal (12).
+
+**Pourquoi ce vocabulaire compte.** Dans le cadre scientifique, l'orchestrateur, l'ordonnanceur et une partie des cadres d'énonciation forment le harnais du village : la co-agentivité dit en SIC ce que l'ingénierie de l'IA dit en distinguant le modèle de son harnais. Une bonne part de ce que mesure le scénario est la part du harnais face à celle du modèle (cadre, 1.1).
 
 ---
 
