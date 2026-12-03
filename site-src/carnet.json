@@ -750,7 +750,12 @@
   "preuves": [
    "scénario, 3.2 ; préenregistrement, 0.8 ; page Scénario, section « Ce qui circule »"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-03",
+    "texte": "Le même jour, les copies de T0 (les dix chapitres de Quellier, assemblés) et de T3 (le chapitre de Jäckel) ont été déposées sur la station et dans le dossier local de ressources documentaires, à partir des pages enregistrées par le chercheur. Les quatre textes sources sont complets."
+   }
+  ]
  },
  {
   "id": "j-2026-12-03-accueil",
@@ -782,6 +787,11 @@
   "preuves": [
    "page d'accueil ; cadre, 2.1 et 8 ; feuille de route"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-03",
+    "texte": "Le même jour, les copies de T0 (les dix chapitres de Quellier, assemblés) et de T3 (le chapitre de Jäckel) ont été déposées sur la station et dans le dossier local de ressources documentaires, à partir des pages enregistrées par le chercheur. Les quatre textes sources sont complets."
+   }
+  ]
  }
 ]
