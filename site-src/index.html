@@ -12,7 +12,7 @@
       <button type="button" class="btn primary btn-lire" id="voir-visite"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>Regarder la visite guidée <span>1 min 47</span></button>
       <a class="btn clair" href="scenario.html">Voir comment le village fonctionne</a>
     </div>
-    <p class="hero-etat">Décembre 2026 : le protocole est écrit et relu, les textes de comparaison sont choisis, les <a href="habitants.html">quarante habitants</a> sont tirés et l'<a href="rencontres.html">ordonnanceur</a> de leurs rencontres est proposé, la station est presque prête et la clé de Le Chonk est arrivée (<a href="feuille-de-route.html#avancement">avancement</a>). Aucune simulation n'a encore été jouée.</p>
+    <p class="hero-etat">Décembre 2026 : le protocole est écrit et relu, les textes de comparaison sont choisis, les <a href="habitants.html">quarante habitants</a> sont tirés et l'<a href="rencontres.html">ordonnanceur</a> de leurs rencontres est validé, la station est presque prête et la clé de Le Chonk est arrivée (<a href="feuille-de-route.html#avancement">avancement</a>). Aucune simulation n'a encore été jouée.</p>
   </div>
   <p class="hero-mention">Images de démonstration : plan et habitants provisoires, répliques fictives</p>
 </section>
@@ -28,7 +28,7 @@
       <li><b>40</b><span>habitants, chacun joué par un modèle de langage, avec sa fiche et sa mémoire</span></li>
       <li><b>18</b><span>journées simulées par village, dont trois de vie ordinaire avant le livre</span></li>
       <li><b>109</b><span>simulations prévues, par ordre de priorité</span></li>
-      <li><b>{REN_APPELS_MILLIER}</b><span>appels de modèle par simulation, à peu près, d'après le planning proposé (estimation avant mesure)</span></li>
+      <li><b>{REN_APPELS_MILLIER}</b><span>appels de modèle par simulation, à peu près, d'après le planning de l'ordonnanceur (estimation avant mesure)</span></li>
       <li><b>4</b><span>hypothèses réfutables, chacune avec sa règle de décision</span></li>
       <li><b>2</b><span>revues adversariales, dix-sept décisions consignées</span></li>
     </ul>
@@ -190,7 +190,7 @@
       <li><time>1er décembre 2026</time><p><b>La clé de Le Chonk arrive.</b> Elle vient de la bêta de l'expérimentation « agentic » coordonnée par ILaaS, avec un plafond de dépense par clé. Le modèle doit encore être branché chez son nouveau fournisseur, Mistral, avant toute simulation.</p></li>
       <li><time>3 décembre 2026</time><p><b>La station s'équipe, les textes sont choisis.</b> Agent de code, environnement Python du village (Concordia, Inspect AI) et sauvegardes chiffrées sont en service. Les trois textes de comparaison sont retenus parmi des textes en accès libre : une histoire de la table française, un chapitre d'Eberhard Jäckel sur 1933, un compte rendu du livre. Voir <a href="scenario.html#sources">pourquoi ces textes</a>. Le même jour, le <a href="village.html#bureau">bureau des agents</a> s'anime pour la première fois : chaque appel de modèle y devient une scène, avec ses sous-titres (<a href="village.html#bureau">voir la vidéo</a>) ; la <a href="village.html#carte">carte du village</a> suit, avec une visite guidée filmée de Saint-Aubert-sur-Lys. Le <a href="deroule.html">déroulé</a> dit combien de temps tout cela prendra.</p></li>
       <li><time>3 décembre 2026</time><p><b>Les quarante habitants.</b> Leurs fiches sont tirées par un script, selon un protocole figé avant le tirage : attributs indépendants les uns des autres, effectifs égaux, phrases écrites à l'avance, aucun modèle de langage. L'audit automatique est conforme ; l'audit humain reste à faire. Voir <a href="habitants.html">les habitants</a>.</p></li>
-      <li><time>3 décembre 2026</time><p><b>Qui rencontre qui.</b> L'ordonnanceur, le programme qui décide des rencontres et des scènes où la question est posée, est proposé avec son code et son audit : sur {REN_GRAINES} graines, {REN_ECARTS} écart aux règles, et les quotas de questions comme l'équilibre entre scènes publiques et tête-à-tête sont tenus. Ses choix restent à valider. Voir <a href="rencontres.html">les rencontres</a>.</p></li>
+      <li><time>3 décembre 2026</time><p><b>Qui rencontre qui.</b> L'ordonnanceur, le programme qui décide des rencontres et des scènes où la question est posée, est proposé avec son code et son audit : sur {REN_GRAINES} graines, {REN_ECARTS} écart aux règles, et les quotas de questions comme l'équilibre entre scènes publiques et tête-à-tête sont tenus. Le même jour, le chercheur passe en revue ses quinze choix un à un et les retient tous. Voir <a href="rencontres.html">les rencontres</a>.</p></li>
       <li><time>Ensuite</time><p><b>Le débit, le pilote, le préenregistrement.</b> Fin de l'installation, branchement de Le Chonk, test de ce que les modèles savent déjà des textes, mesure du débit sur une journée simulée, dépôt daté des hypothèses, puis les simulations. Voir la <a href="feuille-de-route.html#avancement">feuille de route</a>.</p></li>
     </ol>
   </div>

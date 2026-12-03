@@ -1206,5 +1206,49 @@
    "docs/scientifique/ordonnanceur.md (0.1) ; village/ordonnanceur/ (ordonnanceur, audit, tests, exemple/) ; village/personas/audit-humain/ ; site/rencontres.html ; docs/scientifique/scenario-dire-et-taire.md (11.12) ; docs/glossaire.md (3.14) ; docs/technique/socle-technique-le-chonk.md (4.10)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-ordonnanceur-valide",
+  "date": "2026-12-03",
+  "ordre": 14,
+  "titre": "L'ordonnanceur est validé : quinze décisions, une nouvelle estimation de la charge",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le chercheur passe en revue, un à un, les quinze choix du protocole de l'ordonnanceur et les retient tous. Le protocole passe en version 1.0. L'estimation de 5 400 à 6 000 appels par simulation complète remplace l'ancien ordre de grandeur, et les durées de calcul sont recalculées.",
+  "sections": [
+   [
+    "Comment",
+    "Les quinze points de la section 11 du protocole sont présentés un par un, chacun avec ce qui est proposé, pourquoi, et ce qu'il faut regarder ; le chercheur décide point par point. Tous sont retenus tels que proposés. Quatre précisions sont apportées pendant la revue et intégrées au protocole : la vérification du nombre de tours de parole au pilote, le repli éventuel du narrateur sur une description neutre, la règle de la graine du modèle, et la taille de scène recalculée en O-ALÉ pour le contraste O-HOM."
+   ],
+   [
+    "Ce qui est décidé",
+    "La question, « [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? », et la relance, « Et toi, tu en penses quoi ? », sont gardées telles quelles, au tutoiement pour tous. La relance suit toute lecture évoquée, par l'interrogé ou par un autre présent, et non le seul livre, pour que la vie ordinaire et les trois textes soient mesurés de la même façon. La question ouvre la scène : après un premier tour libre, la situation de mesure du silence dépendrait de ce qui vient d'être dit, donc de la condition. « À heures fixes » se lit « à des moments fixés d'avance ». Les quotas (six et six pendant le livre, un et un pendant la vie ordinaire), l'organisation du temps, les habitudes, les scènes et l'équilibre sont retenus. O-HOM garde τ = 10 et sa version bornée ; son contrôle est préenregistré, avec un seuil d'au moins 10 % de baisse de l'écart de positions entre présents, les jours où au moins dix habitants sont informés. Trois tours de parole par scène, dont deux après une question."
+   ],
+   [
+    "Les précisions",
+    "Au pilote, on vérifiera que le second tour libre apporte encore du contenu, et l'on pourra ajuster une fois le nombre de tours ; on décidera aussi, au vu des remplacements, si le narrateur cède la place partout à une description neutre écrite d'avance. La graine du modèle est l'entier tiré de l'empreinte SHA-256 de « modele|<graine> », réduit à 31 bits, commune aux conditions d'une graine ; le planning la consigne désormais, sans promettre que le fournisseur rende deux fois la même réponse. Le lieu et la taille de la scène sont des covariables des modèles du taire ; pour comparer O-HOM et O-ALÉ, la taille retenue est celle que la scène aurait eue en O-ALÉ, parce que la taille observée en O-HOM dépend du traitement. Pour un futur bloc « durée longue », trente journées finiraient un mardi et donneraient une réunion de plus au comité des fêtes ; vingt-neuf garderaient l'équilibre exact. Le choix est reporté à la planification du bloc."
+   ],
+   [
+    "Une vérification qui corrige la revue",
+    "Pendant la revue, la patronne du café a été présentée comme une interlocutrice fréquente, à suivre à part. Le calcul fait ensuite dit le contraire : sur cinquante graines d'audit, elle a autant de scènes publiques pendant le livre que l'habitant médian (9,3 en moyenne) et rencontre autant d'habitants différents (18,6). Le protocole consigne ce résultat, et aucune limite n'est ajoutée à ce titre."
+   ],
+   [
+    "La charge",
+    "L'estimation tirée du planning remplace l'ordre de grandeur de la revue n° 2 dans le scénario et le socle technique : de 4 500 à 5 000 appels pour les quinze journées du livre au lieu d'environ 8 000, et de 5 400 à 6 000 pour une simulation complète. Avec les mêmes hypothèses (6 à 10 secondes par appel, 4 à 8 appels simultanés), une journée simulée demande de 4 à 14 minutes de calcul, une simulation de 1 à 4 heures, la campagne entière de cinq à dix-sept jours, au lieu d'une à quatre semaines. Les tokens ne sont pas réestimés : seule la mesure de l'étape −1 les donnera."
+   ],
+   [
+    "Sur le site et dans les documents",
+    "Le code passe en version 1.0 sans changer de règle : le planning d'exemple ne diffère que par ses métadonnées (version et graine du modèle), l'audit donne les mêmes chiffres, et l'empreinte du planning, nouvelle, est la même sous Python 3.9, 3.13 et 3.14 ; un dix-huitième test vérifie la graine du modèle. La page « Les rencontres » présente les décisions ; le déroulé, la feuille de route et l'accueil sont mis à jour."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/ordonnanceur.md (1.0, section 11) ; village/ordonnanceur/ (ordonnanceur 1.0, tests, exemple/) ; docs/scientifique/scenario-dire-et-taire.md (11.13) ; docs/technique/socle-technique-le-chonk.md (4.11) ; docs/glossaire.md (3.15) ; site/rencontres.html#decisions ; site/deroule.html"
+  ],
+  "rectificatifs": []
  }
 ]

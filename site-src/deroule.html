@@ -18,7 +18,7 @@
     </div>
     <div class="cards">
       <div class="card"><span class="tag circ">le village</span><h3>Le temps simulé</h3><p>Les journées de Saint-Aubert-sur-Lys, de J−3 à J15, découpées en créneaux de rencontres. Une simulation compte dix-huit journées simulées : trois de vie ordinaire, puis quinze journées du livre.</p></div>
-      <div class="card"><span class="tag">la machine</span><h3>Le temps de calcul</h3><p>Les heures réelles pendant lesquelles la station fait jouer ces journées. Une journée simulée dure le temps que prennent les appels au modèle : de l'ordre de <b>7 à 25 minutes</b>. Une simulation complète : de l'ordre de <b>2 à 7 heures</b>.</p></div>
+      <div class="card"><span class="tag">la machine</span><h3>Le temps de calcul</h3><p>Les heures réelles pendant lesquelles la station fait jouer ces journées. Une journée simulée dure le temps que prennent les appels au modèle : de l'ordre de <b>4 à 14 minutes</b>. Une simulation complète : de l'ordre de <b>1 à 4 heures</b>.</p></div>
       <div class="card"><span class="tag dire">le projet</span><h3>Le calendrier</h3><p>Les semaines de la <a href="feuille-de-route.html">feuille de route</a> : préparation, simulations, codage, analyses, rédaction. La campagne de simulations y occupe les semaines cinq et six, sous réserve du débit mesuré.</p></div>
     </div>
   </div>
@@ -40,13 +40,13 @@
           <text x="20" y="128" class="t-s muted">vie ordinaire</text>
           <text x="142" y="128" class="t-s muted">journées du livre ; G : la gazette paraît</text>
           <path d="M20 140 L20 148 L740 148 L740 140" fill="none" class="edge"/>
-          <text x="380" y="168" text-anchor="middle" class="t-m" font-weight="600">Une simulation : 18 journées simulées, de l'ordre de 2 à 7 heures de calcul</text>
+          <text x="380" y="168" text-anchor="middle" class="t-m" font-weight="600">Une simulation : 18 journées simulées, de l'ordre de 1 à 4 heures de calcul</text>
           <rect x="20" y="196" width="160" height="58" rx="8" class="box-v"/><text x="100" y="220" text-anchor="middle" class="t-m">Matin</text><text x="100" y="238" text-anchor="middle" class="t-s">enquête, hors mémoire</text>
           <rect x="206" y="196" width="190" height="58" rx="8" class="box-t"/><text x="301" y="220" text-anchor="middle" class="t-m">Créneaux</text><text x="301" y="238" text-anchor="middle" class="t-s">rencontres, scènes, sollicitations</text>
           <rect x="422" y="196" width="140" height="58" rx="8" class="box-v"/><text x="492" y="220" text-anchor="middle" class="t-m">Soir</text><text x="492" y="238" text-anchor="middle" class="t-s">enquête, hors mémoire</text>
           <rect x="588" y="196" width="152" height="58" rx="8" class="box-s"/><text x="664" y="220" text-anchor="middle" class="t-m">Fin de journée</text><text x="664" y="238" text-anchor="middle" class="t-s">résumé des souvenirs</text>
           <g class="edge"><path d="M180 225 L204 225" marker-end="url(#ard)"/><path d="M396 225 L420 225" marker-end="url(#ard)"/><path d="M562 225 L586 225" marker-end="url(#ard)"/></g>
-          <text x="380" y="282" text-anchor="middle" class="t-s muted">Une journée simulée : de l'ordre de 7 à 25 minutes de calcul. Pendant la vie ordinaire, pas d'enquête.</text>
+          <text x="380" y="282" text-anchor="middle" class="t-s muted">Une journée simulée : de l'ordre de 4 à 14 minutes de calcul. Pendant la vie ordinaire, pas d'enquête.</text>
         </svg>
         <script>
         (function () {
@@ -88,19 +88,19 @@
       <table>
         <thead><tr><th>Ce qui tourne</th><th>Appels au modèle</th><th>Temps de calcul estimé</th><th>La station</th></tr></thead>
         <tbody>
-          <tr><td>Une journée simulée (test d'accès et de débit)</td><td>environ 530</td><td>7 à 25 minutes</td><td>allumée pendant la séance de travail</td></tr>
+          <tr><td>Une journée simulée (test d'accès et de débit)</td><td>de 300 à 330</td><td>4 à 14 minutes</td><td>allumée pendant la séance de travail</td></tr>
           <tr><td>Profils des modèles, connaissance préalable, dyades, chaînes de transmission</td><td>de quelques centaines à quelques milliers d'appels courts par étape</td><td>quelques heures à une journée par étape</td><td>lancé le matin, fini le soir ; la nuit si besoin</td></tr>
-          <tr><td>Une simulation complète</td><td>environ 8 000</td><td>2 à 7 heures</td><td></td></tr>
-          <tr><td>Pilote : trois simulations</td><td>environ 29 000</td><td>6 à 20 heures</td><td>une nuit et une journée</td></tr>
-          <tr><td>Priorité 1 : 70 simulations et leurs 25 périodes ordinaires</td><td>environ 600 000</td><td>5 à 17 jours</td><td>allumée en continu</td></tr>
-          <tr><td>Repli, si le débit est trop faible : 40 simulations</td><td>environ 350 000</td><td>3 à 10 jours</td><td>allumée en continu</td></tr>
-          <tr><td>Priorités 2 et 3 : 39 simulations de plus</td><td>environ 310 000</td><td>3 à 9 jours de plus</td><td>allumée en continu</td></tr>
-          <tr><td><b>Campagne entière : 109 simulations</b></td><td>environ 900 000</td><td><b>une à quatre semaines</b></td><td>allumée en continu, nuits et fins de semaine comprises</td></tr>
+          <tr><td>Une simulation complète</td><td>de 5 400 à 6 000, dont 900 à 1 000 pour la vie ordinaire</td><td>1 à 4 heures</td><td></td></tr>
+          <tr><td>Pilote : trois simulations</td><td>de 16 000 à 18 000</td><td>3 à 13 heures</td><td>une nuit</td></tr>
+          <tr><td>Priorité 1 : 70 simulations et leurs 25 périodes ordinaires</td><td>de 340 000 à 380 000</td><td>3 à 11 jours</td><td>allumée en continu</td></tr>
+          <tr><td>Repli, si le débit est trop faible : 40 simulations</td><td>de 200 000 à 220 000</td><td>2 à 7 jours</td><td>allumée en continu</td></tr>
+          <tr><td>Priorités 2 et 3 : 39 simulations de plus</td><td>de 175 000 à 195 000</td><td>2 à 6 jours de plus</td><td>allumée en continu</td></tr>
+          <tr><td><b>Campagne entière : 109 simulations</b></td><td>de 520 000 à 570 000</td><td><b>cinq à dix-sept jours</b></td><td>allumée en continu, nuits et fins de semaine comprises</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Hypothèses : environ 8 000 appels par simulation et 1 600 par période de vie ordinaire (revue adversariale n° 2) ; 6 à 10 secondes par appel pour un grand modèle avec un long contexte ; 4 à 8 appels en même temps, selon le pare-feu de la connaissance et les refus du fournisseur quand on l'appelle trop vite. Le codage par les juges tourne en parallèle, sur d'autres modèles, sans allonger la campagne. Le plafond de dépense de la clé de Le Chonk peut freiner le rythme plus que le calcul : une simulation lit 30 à 40 millions de tokens ; le besoin mesuré sera transmis aux organisateurs pour obtenir un quota adapté.</p>
-    <p class="note warn"><b>Une estimation à revoir.</b> Ces chiffres datent d'avant l'ordonnanceur. Le planning qu'il propose donne moins de scènes que prévu, {REN_SCENES_JOUR} par habitant et par journée au lieu de trois, d'où {REN_APPELS_JOUR} appels par journée du livre et {REN_APPELS} par simulation complète, soit d'un quart à un tiers de moins (<a href="rencontres.html#charge">détail</a>). Les durées baisseraient d'autant si ces choix étaient validés ; seule la mesure de l'étape −1, qui donnera aussi les tokens, permettra de les fixer.</p>
+    <p class="note">Hypothèses : de 4 500 à 5 000 appels pour les quinze journées du livre et de 900 à 1 000 par période de vie ordinaire, d'après le planning de l'ordonnanceur (<a href="rencontres.html#charge">détail</a>) ; 6 à 10 secondes par appel pour un grand modèle avec un long contexte ; 4 à 8 appels en même temps, selon le pare-feu de la connaissance et les refus du fournisseur quand on l'appelle trop vite. Le codage par les juges tourne en parallèle, sur d'autres modèles, sans allonger la campagne. Le plafond de dépense de la clé de Le Chonk peut freiner le rythme plus que le calcul : la revue adversariale n° 2 estimait qu'une simulation lit 30 à 40 millions de tokens, pour environ 8 000 appels ; le besoin mesuré sera transmis aux organisateurs pour obtenir un quota adapté.</p>
+    <p class="note"><b>Une estimation recalculée.</b> Ces chiffres suivent le planning de l'ordonnanceur, validé le 3 décembre 2026 : {REN_SCENES_JOUR} scène par habitant et par journée, et non trois comme le supposait la première estimation (environ 8 000 appels pour les journées du livre). Seule la mesure de l'étape −1, qui donnera aussi les tokens, permettra de les fixer.</p>
   </div>
 </section>
 
@@ -108,19 +108,19 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Pourquoi pas plus vite ?</div>
-      <h2>Le village va déjà 60 à 200 fois plus vite que le réel</h2>
-      <p>Les simulations ne tournent pas en temps réel. Le village n'a pas d'horloge : une journée de Saint-Aubert-sur-Lys est finie dès que ses quelque 530 appels au modèle sont faits, soit 7 à 25 minutes de calcul au lieu de vingt-quatre heures.</p>
-      <p>Ce qui prend des semaines, ce n'est donc pas le temps qui passe dans le village, c'est <b>le nombre de paroles à faire écrire</b> : environ 900 000 pour la campagne entière. Un appel à la fois, à 6 à 10 secondes chacun, il faudrait deux à trois mois et demi ; avec 4 à 8 appels en même temps, une à quatre semaines. Trois verrous empêchent d'aller plus vite.</p>
+      <h2>Le village va déjà 100 à 350 fois plus vite que le réel</h2>
+      <p>Les simulations ne tournent pas en temps réel. Le village n'a pas d'horloge : une journée de Saint-Aubert-sur-Lys est finie dès que ses quelque 300 appels au modèle sont faits, soit 4 à 14 minutes de calcul au lieu de vingt-quatre heures.</p>
+      <p>Ce qui prend des semaines, ce n'est donc pas le temps qui passe dans le village, c'est <b>le nombre de paroles à faire écrire</b> : de 520 000 à 570 000 pour la campagne entière. Un appel à la fois, à 6 à 10 secondes chacun, il faudrait de cinq à neuf semaines ; avec 4 à 8 appels en même temps, de cinq à dix-sept jours. Trois verrous empêchent d'aller plus vite.</p>
     </div>
     <div class="cards">
       <div class="card"><span class="tag circ">la chaîne</span><h3>L'ordre des paroles</h3><p>Dans une scène, chacun répond à ce qui vient d'être dit ; la nuit, chacun résume sa journée, et ce résumé nourrit le lendemain. Une simulation est une chaîne : la journée 5 ne commence pas avant la fin de la journée 4. Seuls les appels indépendants d'une même journée partent ensemble, par exemple les scènes séparées d'un même créneau, les enquêtes du soir ou les résumés de la nuit.</p></div>
       <div class="card"><span class="tag">le modèle</span><h3>La vitesse du modèle</h3><p>Un grand modèle qui lit une fiche, des souvenirs et une scène met quelques secondes à répondre. Ce temps se passe chez le fournisseur, sur ses serveurs : la station ne fait qu'orchestrer, et une station plus puissante n'y changerait rien.</p></div>
-      <div class="card"><span class="tag dire">le fournisseur</span><h3>Les limites du fournisseur</h3><p>Au-delà d'un certain nombre d'appels simultanés, le fournisseur refuse les suivants, ce que d'autres participants à la bêta ont déjà constaté. Et le plafond de dépense de la clé, 50 dollars pour la bêta quand une simulation lit 30 à 40 millions de tokens, peut freiner davantage que le calcul.</p></div>
+      <div class="card"><span class="tag dire">le fournisseur</span><h3>Les limites du fournisseur</h3><p>Au-delà d'un certain nombre d'appels simultanés, le fournisseur refuse les suivants, ce que d'autres participants à la bêta ont déjà constaté. Et le plafond de dépense de la clé, 50 dollars pour la bêta quand une simulation lirait plusieurs dizaines de millions de tokens, peut freiner davantage que le calcul.</p></div>
     </div>
     <div class="prose">
       <h3>Le seul vrai levier : plusieurs simulations à la fois</h3>
       <p>Deux simulations de graines différentes ne dépendent pas l'une de l'autre : on peut les jouer en même temps. Dix simulations en parallèle diviseraient à peu près la durée par dix, si le fournisseur accepte autant d'appels simultanés. On ne peut pas jouer une pièce plus vite que ses répliques ne s'enchaînent, mais on peut la monter dans dix théâtres à la fois.</p>
-      <p>C'est ce que mesurera le test d'accès et de débit (étape −1), et c'est pourquoi <b>la demande de quota portera sur la dépense comme sur le nombre d'appels simultanés</b>. L'estimation d'une à quatre semaines suppose 4 à 8 appels en même temps ; avec un débit plus large, la campagne tiendrait en quelques jours.</p>
+      <p>C'est ce que mesurera le test d'accès et de débit (étape −1), et c'est pourquoi <b>la demande de quota portera sur la dépense comme sur le nombre d'appels simultanés</b>. L'estimation de cinq à dix-sept jours suppose 4 à 8 appels en même temps ; avec un débit plus large, la campagne tiendrait en quelques jours.</p>
       <h3>Les autres leviers, et pourquoi on ne les tire pas</h3>
       <ul>
         <li><b>Moins d'appels par simulation</b>, avec moins d'habitants, de journées ou de scènes : cela change le protocole et réduit la puissance statistique.</li>
@@ -142,7 +142,7 @@
     <ol class="timeline">
       <li><time>Préparation</time><p><b>Semaines zéro à quatre.</b> La station est allumée pendant les séances de travail. Les essais durent de quelques minutes à quelques heures : lancés le matin, ils sont finis dans la journée. Un essai long peut tourner la nuit.</p></li>
       <li><time>Pilote</time><p><b>À partir des trois simulations pilotes</b>, la station reste allumée jour et nuit.</p></li>
-      <li><time>Campagne</time><p><b>Allumée en continu</b>, d'une à quatre semaines selon le débit mesuré. Les simulations s'enchaînent seules, par blocs ; une empreinte de comportement du modèle, prise au début et à la fin de chaque bloc, signale un changement de modèle chez le fournisseur.</p></li>
+      <li><time>Campagne</time><p><b>Allumée en continu</b>, de cinq à dix-sept jours selon le débit mesuré. Les simulations s'enchaînent seules, par blocs ; une empreinte de comportement du modèle, prise au début et à la fin de chaque bloc, signale un changement de modèle chez le fournisseur.</p></li>
       <li><time>Chaque matin</time><p><b>Le bilan de la nuit</b>, sur le bureau des agents ou en notification sur le téléphone : simulations terminées, erreurs, dépense de la clé. Dans la journée, un coup d'œil au bureau quand on en a envie.</p></li>
       <li><time>En cas d'alerte</time><p><b>Décider</b> : relancer, suspendre, ou rejouer un bloc si l'empreinte du modèle a changé. Les erreurs répétées, le plafond de dépense proche et les changements d'empreinte déclenchent une alerte.</p></li>
       <li><time>Après une coupure</time><p><b>Rien à refaire.</b> Les services repartent seuls au démarrage ; la simulation reprend à la dernière journée simulée terminée. On perd au plus une journée simulée, de l'ordre d'un quart d'heure de calcul.</p></li>

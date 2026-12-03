@@ -2,12 +2,12 @@
 <section class="band">
   <div class="wrap">
     <div class="prose">
-      <div class="eyebrow">Ordonnanceur · proposition du 3 décembre 2026 · version {REN_VERSION}</div>
+      <div class="eyebrow">Ordonnanceur · validé le 3 décembre 2026 · version {REN_VERSION}</div>
       <h1>Qui rencontre qui</h1>
       <p class="lead">À Saint-Aubert-sur-Lys, aucun habitant ne choisit où aller ni à qui parler. Un programme, l'ordonnanceur, décide chaque jour qui se retrouve au café, au marché, en réunion ou en tête-à-tête, et dans quelles scènes la question standardisée est posée. Cette page présente ses règles et un planning complet de dix-huit journées.</p>
       <p>L'ordonnanceur n'est pas un modèle de langage : c'est du code, écrit pour le projet, qui suit les habitudes inscrites dans les fiches et le réseau des proches. Ses règles décident de ce qui pourra se dire : qui est présent, combien, si un non-proche écoute, si la question arrive avant ou après les autres voix. Il est l'une des six instances de la <a href="cadre.html#co-agentivite">co-agentivité</a> ; ses règles doivent donc être explicites, identiques d'une condition à l'autre et publiées.</p>
     </div>
-    <p class="note warn"><b>Où l'on en est.</b> C'est une proposition, à valider par le chercheur avant le pilote : les choix que le scénario ne fixe pas sont <a href="#a-decider">rassemblés plus bas</a>. Le planning montré ici est un exemple, tiré avec la graine <code>{REN_GRAINE}</code> à partir des fiches de l'étape 0 ; ceux de la campagne seront calculés avec leurs propres graines, après le préenregistrement. Aucune simulation n'a encore eu lieu : le planning dit qui parle, où et dans quel ordre, pas ce qui sera dit.</p>
+    <p class="note warn"><b>Où l'on en est.</b> Le protocole a été validé par le chercheur le 3 décembre 2026 : les quinze choix que le scénario ne fixe pas ont été passés en revue un à un et tous retenus (<a href="#decisions">les décisions</a>). Quelques réglages seront vérifiés au pilote, une seule fois, avant le préenregistrement. Le planning montré ici est un exemple, tiré avec la graine <code>{REN_GRAINE}</code> à partir des fiches de l'étape 0 ; ceux de la campagne seront calculés avec leurs propres graines, après le préenregistrement. Aucune simulation n'a encore eu lieu : le planning dit qui parle, où et dans quel ordre, pas ce qui sera dit.</p>
     <div class="cards">
       <a class="card" href="#journee" style="text-decoration:none;color:inherit"><span class="code">Le temps</span><h3>Une journée au village</h3><p>Dix-huit journées de cinq créneaux.</p></a>
       <a class="card" href="#regles" style="text-decoration:none;color:inherit"><span class="code">Règles</span><h3>Comment les scènes se forment</h3><p>Habitudes, tablées, tête-à-tête, équilibre.</p></a>
@@ -150,30 +150,34 @@
     <div class="prose">
       <p>L'effet est borné par construction : O-HOM ne change pas qui est présent, si bien que les petites tablées du café ne se recomposent pas. Une variante plus forte, qui déplacerait aussi les jours de café, est décrite dans le protocole. Pendant la campagne, la manipulation sera contrôlée sur les positions réellement déclarées : le code étant déterministe, on recalcule ce qu'O-ALÉ aurait donné le même jour, avec les mêmes positions, et l'on compare.</p>
       <h3 id="charge">Combien d'appels au modèle</h3>
-      <p>Le planning fixe le nombre de scènes et de répliques, donc l'essentiel des appels au modèle : de {REN_APPELS_JOUR} par journée du livre et de {REN_APPELS} par simulation complète, selon la fréquence des relances. L'estimation antérieure, d'environ 8 000 appels, supposait trois scènes par habitant et par jour ; le planning en donne {REN_SCENES_JOUR}. La nouvelle estimation reste conditionnelle : elle dépend des choix à valider (nombre de tours, relance) et ne dit rien des tokens, qui font l'essentiel du coût et que seule la mesure de l'étape −1 donnera.</p>
+      <p>Le planning fixe le nombre de scènes et de répliques, donc l'essentiel des appels au modèle : de {REN_APPELS_JOUR} par journée du livre et de {REN_APPELS} par simulation complète, selon la fréquence des relances. L'estimation antérieure, d'environ 8 000 appels, supposait trois scènes par habitant et par jour ; le planning en donne {REN_SCENES_JOUR}. Les choix dont elle dépend (nombre de tours, relance, narrateur) sont validés : elle remplace l'ancienne dans le scénario et le socle technique. Elle reste une estimation : le nombre de tours peut encore être ajusté au pilote, et elle ne dit rien des tokens, qui font l'essentiel du coût et que seule la mesure de l'étape −1 donnera.</p>
     </div>
   </div>
 </section>
 
-<section class="band" id="a-decider">
+<section class="band" id="decisions">
   <div class="wrap">
     <div class="prose">
-      <div class="eyebrow">À décider</div>
-      <h2>Ce que le chercheur doit trancher</h2>
-      <p>Le protocole rassemble en quinze points les choix que le scénario ne fixe pas. Une fois validé, il sera figé avant le pilote ; toute modification ultérieure fera l'objet d'une version datée, consignée dans le <a href="journal.html">carnet de labo</a>. Les principaux :</p>
+      <div class="eyebrow">Décisions</div>
+      <h2>Ce que le chercheur a tranché</h2>
+      <p>Le protocole rassemblait en quinze points les choix que le scénario ne fixe pas. Le chercheur les a passés en revue un à un le 3 décembre 2026 et les a tous retenus. Le protocole est désormais figé jusqu'au pilote ; toute modification ultérieure fera l'objet d'une version datée, consignée dans le <a href="journal.html">carnet de labo</a>. Les principales décisions :</p>
       <ul>
-        <li><b>La question et la relance</b> : leur formulation, nominative et au tutoiement ; la relance déclenchée par toute lecture évoquée, plutôt que par le seul livre.</li>
-        <li><b>Le moment de la question</b> : à l'ouverture de la scène, qui standardise la situation de mesure, ou après un premier tour libre, qui laisserait d'abord entendre d'autres voix.</li>
+        <li><b>La question et la relance</b> : « [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? », puis « Et toi, tu en penses quoi ? », au tutoiement pour tous ; la relance est déclenchée par toute lecture évoquée, plutôt que par le seul livre, pour que la vie ordinaire et les trois textes soient mesurés de la même façon.</li>
+        <li><b>Le moment de la question</b> : à l'ouverture de la scène. Après un premier tour libre, la situation de mesure dépendrait de ce qui vient d'être dit, donc de la condition.</li>
+        <li><b>« À heures fixes »</b> se lit « à des moments fixés d'avance » : le calendrier des questions est tiré avant la simulation, car une même heure pour tous n'est pas possible quand tous ne sont pas présents au même moment.</li>
         <li><b>Les quotas</b> : six et six pendant le livre, un et un pendant la vie ordinaire.</li>
-        <li><b>Le temps et les habitudes</b> : cinq créneaux, J1 un lundi, la gazette lue par tous ; les fourchettes de visites au café ; des tablées de trois à cinq ; l'équilibre entre un tiers et deux tiers.</li>
-        <li><b>O-HOM</b> : sa force, une manipulation bornée ou la variante plus forte, et un seuil de contrôle à préenregistrer.</li>
-        <li><b>Les tours de parole, le pare-feu de la connaissance, les graines</b>, et le remplacement de l'estimation de 8 000 appels une fois ces choix validés.</li>
+        <li><b>Le temps, les habitudes et les scènes</b> : cinq créneaux, J1 un lundi, la gazette lue par tous après l'enquête du matin ; les fourchettes de visites au café ; des tablées de trois à cinq ; l'équilibre entre un tiers et deux tiers.</li>
+        <li><b>O-HOM</b> : τ = 10, une manipulation bornée plutôt que la variante plus forte, et un contrôle préenregistré : l'écart de positions entre présents doit baisser d'au moins 10 %, les jours où au moins dix habitants sont informés.</li>
+        <li><b>Les tours de parole et le narrateur</b> : trois tours par scène, deux après une question ; au pilote, on vérifiera que le second tour libre apporte encore quelque chose, et l'on décidera si le narrateur doit céder la place à une description neutre écrite d'avance.</li>
+        <li><b>Les graines</b> : leurs noms sont déclarés, et la graine du modèle se déduit de celle de l'ordonnanceur, la même pour toutes les conditions d'une graine ; elle est consignée, sans promettre que le fournisseur rende deux fois la même réponse.</li>
+        <li><b>L'analyse</b> : le lieu et la taille de la scène entrent comme covariables dans les modèles du taire ; pour comparer O-HOM et O-ALÉ, on prend la taille que la scène aurait eue en O-ALÉ, recalculée exactement.</li>
+        <li><b>La charge</b> : l'estimation de {REN_APPELS} appels par simulation complète remplace l'ancien ordre de grandeur d'environ 8 000, dans l'attente de la mesure.</li>
       </ul>
       <h3>Limites</h3>
-      <p>Le village est réglé : des habitudes hebdomadaires et des tours de parole fixes rendent sa vie plus régulière qu'une vie réelle ; c'est le prix de la comparabilité entre conditions. La question revient souvent (un habitant est interrogé dans un tiers à trois quarts de ses scènes) et peut devenir attendue : l'évolution des réponses au fil des journées sera rapportée. Le détecteur de la relance se trompera parfois, et son erreur sera mesurée. La vie ordinaire tombe un week-end, où trois associations sur cinq seulement se réunissent.</p>
+      <p>Le village est réglé : des habitudes hebdomadaires et des tours de parole fixes rendent sa vie plus régulière qu'une vie réelle ; c'est le prix de la comparabilité entre conditions. La question revient souvent (un habitant est interrogé dans un tiers à trois quarts de ses scènes) et peut devenir attendue : l'évolution des réponses au fil des journées sera rapportée. Le détecteur de la relance se trompera parfois, et son erreur sera mesurée. La vie ordinaire tombe un week-end, où trois associations sur cinq seulement se réunissent. La gazette est lue par tous, ce qui est moins réaliste qu'un village où tout le monde ne lit pas le journal, mais évite de confondre l'exposition aux médias avec les habitudes.</p>
       <h3>Les documents</h3>
       <ul>
-        <li><a href="{GH}docs/scientifique/ordonnanceur.md">Le protocole de l'ordonnanceur</a>, version {REN_VERSION} : règles, résultats, points à valider, limites et références.</li>
+        <li><a href="{GH}docs/scientifique/ordonnanceur.md">Le protocole de l'ordonnanceur</a>, version {REN_VERSION} : règles, résultats, décisions du chercheur, limites et références.</li>
         <li><a href="{GH}village/ordonnanceur/exemple/audit.md">Le rapport de l'audit</a>, recalculé à chaque version.</li>
         <li><a href="{GH}village/ordonnanceur/README.md">Le code</a> : l'ordonnanceur, son audit et ses tests, en Python, sans autre dépendance que la bibliothèque standard.</li>
       </ul>

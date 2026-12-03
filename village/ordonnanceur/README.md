@@ -1,6 +1,6 @@
 # L'ordonnanceur de Saint-Aubert-sur-Lys
 
-Le code qui décide qui rencontre qui, où et quand, pendant les dix-huit journées d'une simulation (J−3 à J15). Il désigne aussi les sollicitations standardisées, leur porteur et l'ordre des prises de parole. C'est du code, pas un modèle de langage (scénario, 3.5). Protocole : « ../../docs/scientifique/ordonnanceur.md » (version 0.1, proposition à valider par le chercheur).
+Le code qui décide qui rencontre qui, où et quand, pendant les dix-huit journées d'une simulation (J−3 à J15). Il désigne aussi les sollicitations standardisées, leur porteur et l'ordre des prises de parole. C'est du code, pas un modèle de langage (scénario, 3.5). Protocole : « ../../docs/scientifique/ordonnanceur.md » (version 1.0, validée par le chercheur le 3 décembre 2026).
 
 | Fichier | Rôle |
 |---|---|
@@ -13,7 +13,7 @@ Le planning d'O-ALÉ ne dépend que de la graine, des fiches (`../personas/tirag
 
 Contenu du dossier `exemple/` :
 
-- `planning.json` : métadonnées et paramètres, habitudes, calendrier des sollicitations, journées et scènes ;
+- `planning.json` : métadonnées (dont la graine du modèle, `graine_modele`) et paramètres, habitudes, calendrier des sollicitations, journées et scènes ;
 - `scenes.csv` : une ligne par scène ;
 - `habitants.csv` : les compteurs de chaque habitant ;
 - `empreinte.txt` : l'empreinte SHA-256 du planning, identique sous Python 3.9, 3.13 et 3.14 ;

@@ -1,6 +1,6 @@
 # Audit automatique de l'ordonnanceur (graine d'exemple « saint-aubert-exemple »)
 
-Généré par `village/ordonnanceur/auditer.py` (version 0.1 de l'ordonnanceur). Protocole : `docs/scientifique/ordonnanceur.md`, section 9. Le planning d'exemple est celui de la graine ci-dessus en O-ALÉ ; les distributions portent en outre sur 200 graines d'audit (« audit-000 » et suivantes), qui ne servent qu'ici. Habitants : `village/personas/tirage/habitants.json` (empreinte `ea1db972fabc2c80…`).
+Généré par `village/ordonnanceur/auditer.py` (version 1.0 de l'ordonnanceur). Protocole : `docs/scientifique/ordonnanceur.md`, section 9. Le planning d'exemple est celui de la graine ci-dessus en O-ALÉ ; les distributions portent en outre sur 200 graines d'audit (« audit-000 » et suivantes), qui ne servent qu'ici. Habitants : `village/personas/tirage/habitants.json` (empreinte `ea1db972fabc2c80…`).
 
 ## 1. Le planning d'exemple
 
@@ -118,7 +118,7 @@ Le lecteur (Alain) rencontre 16 habitants différents pendant les journées du l
 
 ## 9. Déterminisme
 
-Planning d'exemple recalculé à l'identique du fichier publié : conforme (empreinte SHA-256 `64f69a4f567aa37bd0aa6af780a507d5f677982d6c1089cd20eb08d5b341902d`, Python 3.14.5). Les suites de hasard n'appellent que random() de Mersenne Twister, stable d'une version de Python à l'autre.
+Planning d'exemple recalculé à l'identique du fichier publié : conforme (empreinte SHA-256 `c65bccc091621322ba1db1003b4975b760140d5b6474d43aac59a62e8ea7a1f0`, Python 3.14.5). Les suites de hasard n'appellent que random() de Mersenne Twister, stable d'une version de Python à l'autre.
 
 ## 10. Planning d'exemple, par habitant
 

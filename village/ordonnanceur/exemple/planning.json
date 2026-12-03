@@ -2,9 +2,10 @@
  "meta": {
   "village": "Saint-Aubert-sur-Lys",
   "programme": "village/ordonnanceur/ordonnanceur.py",
-  "version": "0.1",
+  "version": "1.0",
   "protocole": "docs/scientifique/ordonnanceur.md",
   "graine": "saint-aubert-exemple",
+  "graine_modele": 144845428,
   "reglage": "O-ALÉ",
   "habitants": {
    "fichier": "village/personas/tirage/habitants.json",

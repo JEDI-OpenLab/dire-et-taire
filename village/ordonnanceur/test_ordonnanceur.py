@@ -174,6 +174,13 @@ class Conditions(unittest.TestCase):
         self.assertEqual(h.w("a", "z"), h.neutre)
         self.assertIs(O.reglage({"a": 10}), O.NEUTRE)
 
+    def test_graine_modele(self):
+        g = GRAINES[0]
+        self.assertEqual(PLANS[g]["meta"]["graine_modele"], O.graine_modele(g))
+        self.assertTrue(0 <= O.graine_modele(g) < 2 ** 31)
+        self.assertNotEqual(O.graine_modele("saint-aubert-g01"), O.graine_modele("saint-aubert-g02"))
+        self.assertEqual(O.graine_modele("x"), O.graine_modele("x"))
+
 
 if __name__ == "__main__":
     unittest.main()

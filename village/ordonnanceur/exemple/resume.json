@@ -1,5 +1,5 @@
 {
- "version": "0.1",
+ "version": "1.0",
  "graine_exemple": "saint-aubert-exemple",
  "habitants_sha256": "ea1db972fabc2c8052d75b70f567e5ecd981e1f8b359ddbc91ea647a20925d90",
  "graines": 200,
@@ -248,7 +248,7 @@
  "comperes_exposition": 0.9049,
  "lecteur_contacts": 17.6915,
  "lecteur_contacts_exemple": 16,
- "empreinte_planning": "64f69a4f567aa37bd0aa6af780a507d5f677982d6c1089cd20eb08d5b341902d",
+ "empreinte_planning": "c65bccc091621322ba1db1003b4975b760140d5b6474d43aac59a62e8ea7a1f0",
  "identique": true,
  "conforme": true
 }

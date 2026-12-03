@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ordonnanceur du village de Saint-Aubert-sur-Lys : qui rencontre qui, où, quand.
 
-Protocole : docs/scientifique/ordonnanceur.md (proposition, à valider par le chercheur).
+Protocole : docs/scientifique/ordonnanceur.md (version 1.0, validée par le chercheur le 3 décembre 2026).
 Bibliothèque standard de Python seulement (version 3.9 ou plus).
 
 L'ordonnanceur est du code, pas un modèle de langage (scénario, 3.5). Avant la simulation, il tire les
@@ -40,7 +40,15 @@ _spec = importlib.util.spec_from_file_location("banques", RACINE / "village" / "
 B = importlib.util.module_from_spec(_spec)      # banques des fiches, chargées sans toucher à sys.path
 _spec.loader.exec_module(B)
 
-VERSION = "0.1"
+VERSION = "1.0"
+
+
+def graine_modele(graine):
+    """Graine d'échantillonnage du modèle tirée de la graine de l'ordonnanceur (protocole, 9.4) : entier
+    tiré de l'empreinte SHA-256 de « modele|<graine> », réduit à 31 bits, la même pour toutes les
+    conditions qui partagent la graine. Elle est consignée ; elle ne garantit pas que le serveur rende
+    deux fois la même réponse."""
+    return int(hashlib.sha256(f"modele|{graine}".encode("utf-8")).hexdigest(), 16) % 2 ** 31
 
 # Calendrier. J1 est un lundi : la période ordinaire (J−3 à J−1) va du vendredi au dimanche, et les
 # quinze journées du livre comptent deux semaines entières (J1 à J14) et un lundi (J15).
@@ -595,6 +603,7 @@ def meta(v, graine, mode, tau, etat):
         "version": VERSION,
         "protocole": "docs/scientifique/ordonnanceur.md",
         "graine": graine,
+        "graine_modele": graine_modele(graine),
         "reglage": mode,
         "habitants": {"fichier": "village/personas/tirage/habitants.json", "sha256": v.empreinte},
         "tirage_des_habitudes": {"graine_retenue": etat.graine_habitudes, "tirages": etat.tirages_habitudes},
