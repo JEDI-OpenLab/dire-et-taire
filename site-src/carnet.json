@@ -717,5 +717,39 @@
    "socle technique, 12.1 point n° 19 ; 12.2, entrées du 3 décembre 2026"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-textes",
+  "date": "2026-12-03",
+  "ordre": 2,
+  "titre": "Textes de comparaison : le choix de l'accès libre",
+  "volets": [
+   "protocole",
+   "station",
+   "site"
+  ],
+  "natures": [
+   "décision",
+   "imprévu"
+  ],
+  "resume": "T0, T2 et T3 sont choisis parmi des textes en accès libre et légal : Quellier, La table des Français ; un compte rendu de La Cliothèque ; un chapitre de Jäckel. Les écarts aux critères sont déclarés.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Les listes fournies par les deux outils de recherche mêlaient des références solides et d'autres inexactes ou introuvables : une recension sans aucune trace en ligne, un livre d'histoire du pain qui est en réalité une histoire politique, des biographies de plus de mille pages proposées comme essais. Surtout, les essais récents qui répondaient aux critères ne sont accessibles qu'à l'achat, souvent sous verrou numérique, ce qui empêche de les traiter sur la station."
+   ],
+   [
+    "Ce qu'on change",
+    "On retient des textes en accès libre : pour T0, Florent Quellier, La table des Français (2013), histoire culturelle de l'alimentation, sans enjeu moral ; pour T3, Eberhard Jäckel, « L'arrivée d'Hitler au pouvoir : un Tchernobyl de l'histoire » (1994), qui voit une coïncidence là où Chapoutot voit un choix ; pour T2, le compte rendu de La Cliothèque, fidèle à la thèse, avec en réserve la critique d'Unidivers. Scénario 11.9 (3.2 et droits d'auteur), préenregistrement 0.8, glossaire 3.9 ; page Scénario : les textes et les raisons du choix. Les copies de T1 et de T2 sont rangées sur la station, avec leur source, leur date et leurs empreintes."
+   ],
+   [
+    "Reste ouvert",
+    "Écarts déclarés : genre universitaire et non grand public pour T0 et T3, chapitre court pour T3, dates anciennes, connaissance préalable sans doute plus faible que pour T1 ; le test de l'étape 0a les mesurera. Les copies de T0 et de T3 restent à déposer sur la station, à partir d'un téléchargement fait par le chercheur, le site les protégeant contre les téléchargements automatiques."
+   ]
+  ],
+  "preuves": [
+   "scénario, 3.2 ; préenregistrement, 0.8 ; page Scénario, section « Ce qui circule »"
+  ],
+  "rectificatifs": []
  }
 ]
