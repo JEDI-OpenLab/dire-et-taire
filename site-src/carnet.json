@@ -793,5 +793,38 @@
     "texte": "Le même jour, les copies de T0 (les dix chapitres de Quellier, assemblés) et de T3 (le chapitre de Jäckel) ont été déposées sur la station et dans le dossier local de ressources documentaires, à partir des pages enregistrées par le chercheur. Les quatre textes sources sont complets."
    }
   ]
+ },
+ {
+  "id": "j-2026-12-03-albert",
+  "date": "2026-12-03",
+  "ordre": 4,
+  "titre": "Albert API : un recours, pas un accès de travail",
+  "volets": [
+   "station",
+   "protocole"
+  ],
+  "natures": [
+   "décision",
+   "modèle"
+  ],
+  "resume": "Le projet travaille avec deux accès : la bêta pour Le Chonk, ILaaS pour les modèles ouverts. Albert API est gardé en recours, sans être branché.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Trois accès étaient documentés, mais seul ILaaS est branché sur la station ; Le Chonk attend son passage chez Mistral. Albert API n'apporte rien d'indispensable : ses modèles recoupent ceux des deux autres accès, son Mistral Medium daté est réservé aux administrations partenaires, et ses alias peuvent changer de modèle sans prévenir, contre la règle des identifiants datés."
+   ],
+   [
+    "Ce qu'on change",
+    "Décision : Albert API n'est pas branché sur le passe-plat. Il reste un recours si ILaaS devenait indisponible, ou si l'accès partenaire au Mistral Medium daté était obtenu. Socle 4.6 (section 10 et journal), scénario 11.10 (3.1), glossaire 3.10 ; pages Technique et Feuille de route."
+   ],
+   [
+    "Reste ouvert",
+    "Le traitement de Mistral Medium, publié sans version datée chez ILaaS, reste à décider."
+   ]
+  ],
+  "preuves": [
+   "socle technique, 10 et 12.2 ; scénario, 3.1 ; glossaire, section 7"
+  ],
+  "rectificatifs": []
  }
 ]
