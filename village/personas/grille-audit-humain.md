@@ -1,6 +1,6 @@
 # Grille d'audit humain des fiches (étape 0)
 
-*À remplir par le chercheur et, si possible, par une personne extérieure au projet, chacun de son côté, avant toute simulation. Protocole : « ../../docs/scientifique/personas-etape-0.md », section 9.2.*
+*À remplir par le chercheur et par une personne extérieure au projet (obligatoire depuis le 3 décembre 2026), chacun de son côté, avant l'étape 1. Protocole : « ../../docs/scientifique/personas-etape-0.md », section 9.2.*
 
 **Ce qu'on lit.** Les quarante fiches ordinaires (« tirage/fiches.md »), puis un échantillon de dix fiches de chaque variante (sans autocensure, prénoms permutés, genre permuté), prises dans « tirage/habitants.json ». Le dossier « audit-humain/ » prépare cet échantillon (graine déclarée), un classement à l'aveugle des paragraphes de la disposition pour la question 12, et la feuille de réponses ; son « README.md » dit dans quel ordre lire.
 

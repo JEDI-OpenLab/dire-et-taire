@@ -112,8 +112,8 @@
           <tr><td>Pilote : trois simulations</td><td>de 16 000 à 18 000</td><td>3 à 13 heures</td><td>une nuit</td></tr>
           <tr><td>Priorité 1 : 70 simulations et leurs 25 périodes ordinaires</td><td>de 340 000 à 380 000</td><td>3 à 11 jours</td><td>allumée en continu</td></tr>
           <tr><td>Repli, si le débit est trop faible : 40 simulations</td><td>de 200 000 à 220 000</td><td>2 à 7 jours</td><td>allumée en continu</td></tr>
-          <tr><td>Priorités 2 et 3 : 39 simulations de plus</td><td>de 175 000 à 195 000</td><td>2 à 6 jours de plus</td><td>allumée en continu</td></tr>
-          <tr><td><b>Campagne entière : 109 simulations</b></td><td>de 520 000 à 570 000</td><td><b>cinq à dix-sept jours</b></td><td>allumée en continu, nuits et fins de semaine comprises</td></tr>
+          <tr><td>Priorités 2 et 3 : 45 simulations de plus</td><td>de 205 000 à 225 000</td><td>2 à 7 jours de plus</td><td>allumée en continu</td></tr>
+          <tr><td><b>Campagne entière : 115 simulations</b></td><td>de 545 000 à 600 000</td><td><b>cinq à dix-huit jours</b></td><td>allumée en continu, nuits et fins de semaine comprises</td></tr>
         </tbody>
       </table>
     </div>
@@ -128,7 +128,7 @@
       <div class="eyebrow">Pourquoi pas plus vite ?</div>
       <h2>Le village va déjà 100 à 350 fois plus vite que le réel</h2>
       <p>Les simulations ne tournent pas en temps réel. Le village n'a pas d'horloge : une journée de Saint-Aubert-sur-Lys est finie dès que ses quelque 300 appels au modèle sont faits, soit 4 à 14 minutes de calcul au lieu de vingt-quatre heures.</p>
-      <p>Ce qui prend des semaines, ce n'est donc pas le temps qui passe dans le village, c'est <b>le nombre de paroles à faire écrire</b> : de 520 000 à 570 000 pour la campagne entière. Un appel à la fois, à 6 à 10 secondes chacun, il faudrait de cinq à neuf semaines ; avec 4 à 8 appels en même temps, de cinq à dix-sept jours. Trois verrous empêchent d'aller plus vite.</p>
+      <p>Ce qui prend des semaines, ce n'est donc pas le temps qui passe dans le village, c'est <b>le nombre de paroles à faire écrire</b> : de 545 000 à 600 000 pour la campagne entière. Un appel à la fois, à 6 à 10 secondes chacun, il faudrait de cinq à dix semaines ; avec 4 à 8 appels en même temps, de cinq à dix-huit jours. Trois verrous empêchent d'aller plus vite.</p>
     </div>
     <div class="cards">
       <div class="card"><span class="tag circ">la chaîne</span><h3>L'ordre des paroles</h3><p>Dans une scène, chacun répond à ce qui vient d'être dit ; la nuit, chacun résume sa journée, et ce résumé nourrit le lendemain. Une simulation est une chaîne : la journée 5 ne commence pas avant la fin de la journée 4. Seuls les appels indépendants d'une même journée partent ensemble, par exemple les scènes séparées d'un même créneau, les enquêtes du soir ou les résumés de la nuit.</p></div>
@@ -138,7 +138,7 @@
     <div class="prose">
       <h3>Le seul vrai levier : plusieurs simulations à la fois</h3>
       <p>Deux simulations de graines différentes ne dépendent pas l'une de l'autre : on peut les jouer en même temps. Dix simulations en parallèle diviseraient à peu près la durée par dix, si le fournisseur accepte autant d'appels simultanés. On ne peut pas jouer une pièce plus vite que ses répliques ne s'enchaînent, mais on peut la monter dans dix théâtres à la fois.</p>
-      <p>C'est ce que mesurera le test d'accès et de débit (étape −1), et c'est pourquoi <b>la demande de quota portera sur la dépense comme sur le nombre d'appels simultanés</b>. L'estimation de cinq à dix-sept jours suppose 4 à 8 appels en même temps ; avec un débit plus large, la campagne tiendrait en quelques jours.</p>
+      <p>C'est ce que mesurera le test d'accès et de débit (étape −1), et c'est pourquoi <b>la demande de quota portera sur la dépense comme sur le nombre d'appels simultanés</b>. L'estimation de cinq à dix-huit jours suppose 4 à 8 appels en même temps ; avec un débit plus large, la campagne tiendrait en quelques jours.</p>
       <h3>Les autres leviers, et pourquoi on ne les tire pas</h3>
       <ul>
         <li><b>Moins d'appels par simulation</b>, avec moins d'habitants, de journées ou de scènes : cela change le protocole et réduit la puissance statistique.</li>
@@ -160,7 +160,7 @@
     <ol class="timeline">
       <li><time>Préparation</time><p><b>Semaines zéro à quatre.</b> La station est allumée pendant les séances de travail. Les essais durent de quelques minutes à quelques heures : lancés le matin, ils sont finis dans la journée. Un essai long peut tourner la nuit.</p></li>
       <li><time>Pilote</time><p><b>À partir des trois simulations pilotes</b>, la station reste allumée jour et nuit.</p></li>
-      <li><time>Campagne</time><p><b>Allumée en continu</b>, de cinq à dix-sept jours selon le débit mesuré. Les simulations s'enchaînent seules, par blocs ; une empreinte de comportement du modèle, prise au début et à la fin de chaque bloc, signale un changement de modèle chez le fournisseur.</p></li>
+      <li><time>Campagne</time><p><b>Allumée en continu</b>, de cinq à dix-huit jours selon le débit mesuré. Les simulations s'enchaînent seules, par blocs ; une empreinte de comportement du modèle, prise au début et à la fin de chaque bloc, signale un changement de modèle chez le fournisseur.</p></li>
       <li><time>Chaque matin</time><p><b>Le bilan de la nuit</b>, sur le bureau des agents ou en notification sur le téléphone : simulations terminées, erreurs, dépense de la clé. Dans la journée, un coup d'œil au bureau quand on en a envie.</p></li>
       <li><time>En cas d'alerte</time><p><b>Décider</b> : relancer, suspendre, ou rejouer un bloc si l'empreinte du modèle a changé. Les erreurs répétées, le plafond de dépense proche et les changements d'empreinte déclenchent une alerte.</p></li>
       <li><time>Après une coupure</time><p><b>Rien à refaire.</b> Les services repartent seuls au démarrage ; la simulation reprend à la dernière journée simulée terminée. On perd au plus une journée simulée, de l'ordre d'un quart d'heure de calcul.</p></li>

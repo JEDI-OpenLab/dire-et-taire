@@ -25,7 +25,7 @@
       <p class="lead">Quarante habitants, dix-huit journées, un livre qui circule. Cette page décrit le scénario à trois échelles : le plan d'ensemble des simulations, le déroulé d'une simulation, et le trajet d'une seule réplique.</p>
     </div>
     <div class="cards">
-      <a class="card" href="#macro" style="text-decoration:none;color:inherit"><span class="code">Macro</span><h3>109 simulations</h3><p>Le plan d'expérience : quelles conditions, combien de fois, dans quel ordre de priorité.</p></a>
+      <a class="card" href="#macro" style="text-decoration:none;color:inherit"><span class="code">Macro</span><h3>115 simulations</h3><p>Le plan d'expérience : quelles conditions, combien de fois, dans quel ordre de priorité.</p></a>
       <a class="card" href="#meso" style="text-decoration:none;color:inherit"><span class="code">Méso</span><h3>Une simulation</h3><p>Trois journées de vie ordinaire, puis quinze avec le livre : rencontres, gazette, sollicitations, enquêtes du matin et du soir.</p></a>
       <a class="card" href="#anime" style="text-decoration:none;color:inherit"><span class="code">Méso, animé</span><h3>Le village en mouvement</h3><p>Qui rencontre qui, où, et comment le livre se répand.</p></a>
       <a class="card" href="#micro" style="text-decoration:none;color:inherit"><span class="code">Micro</span><h3>Une réplique</h3><p>Du choix de la scène au codage par les juges.</p></a>
@@ -73,7 +73,7 @@
       <h2>Le plan d'expérience</h2>
       <p>Chaque carré est une simulation de dix-huit journées : trois de vie ordinaire, puis quinze avec le livre. Sauf mention contraire, tout le village (habitants, lecteur, narrateur) est joué par Le Chonk, les rencontres sont tirées au hasard et il n'y a pas de gazette. Chaque bloc ne change qu'une chose, pour isoler la part d'une instance. Une « graine » est un tirage du hasard : rejouer une condition avec plusieurs graines mesure la variabilité.</p>
     </div>
-    <div class="units" role="img" aria-label="Plan d'expérience : 70 simulations en priorité 1, 27 en priorité 2, 12 en priorité 3, soit 109.">
+    <div class="units" role="img" aria-label="Plan d'expérience : 70 simulations en priorité 1, 27 en priorité 2, 18 en priorité 3, soit 115.">
       <h3>Priorité 1 · garantie · 70 simulations</h3>
       <div class="blk"><span>Cœur : T1, pas de gazette</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
       <div class="blk"><span>Cœur : T1, gazette neutre</span><span class="sq p1" data-n="5"></span><span class="tot">5</span></div>
@@ -90,10 +90,11 @@
       <div class="blk"><span>Médiation : T2</span><span class="sq p2" data-n="3"></span><span class="tot">3</span></div>
       <div class="blk"><span>Autres narrateurs</span><span class="sq p2" data-n="6"></span><span class="tot">6</span></div>
       <div class="blk"><span>Habitants répartis entre plusieurs modèles</span><span class="sq p2" data-n="5"></span><span class="tot">5</span></div>
-      <h3>Priorité 3 · explorations · 12 simulations</h3>
+      <h3>Priorité 3 · explorations · 18 simulations</h3>
       <div class="blk"><span>Compères à position fixe</span><span class="sq p3" data-n="6"></span><span class="tot">6</span></div>
       <div class="blk"><span>Durée longue : 30 journées</span><span class="sq p3" data-n="3"></span><span class="tot">3</span></div>
       <div class="blk"><span>Auteur unique de toutes les voix</span><span class="sq p3" data-n="3"></span><span class="tot">3</span></div>
+      <div class="blk"><span>Prénoms, puis genre, permutés</span><span class="sq p3" data-n="6"></span><span class="tot">6</span></div>
     </div>
     <p class="small muted">Si le débit mesuré avant le préenregistrement ne permet pas 70 simulations, toutes les conditions de priorité 1 passent à 5 graines (40 simulations), et les contrastes secondaires sont déclarés de faible puissance. Les simulations de puissance sont dans le dossier <code>analyses/puissance</code> du dépôt.</p>
   </div>
@@ -286,7 +287,7 @@
     </div>
     <ol class="timeline">
       <li><time>Étape −1</time><p><b>Accès et débit.</b> Une journée simulée, sur des fiches provisoires, pour relever l'identifiant exact du modèle et mesurer tokens et durée.</p></li>
-      <li><time>Étape 0</time><p><b>Les quarante habitants.</b> Fiches construites par script selon un protocole anti-biais (attributs décorrélés, permutations des prénoms et du genre), puis auditées. Tirées le 3 décembre 2026 ; audit automatique conforme ; audit humain à faire, avec un dossier de lecture prêt. Voir <a href="habitants.html">les habitants</a> et <a href="rencontres.html">leurs rencontres</a>, planifiées par l'ordonnanceur (proposition à valider).</p></li>
+      <li><time>Étape 0</time><p><b>Les quarante habitants.</b> Fiches construites par script selon un protocole anti-biais (attributs décorrélés, permutations des prénoms et du genre), puis auditées. Tirées le 3 décembre 2026 ; audit automatique conforme ; prénoms confirmés par le fichier de l'INSEE ; audit humain à faire avant l'étape 1, avec une personne extérieure, et un dossier de lecture prêt. Voir <a href="habitants.html">les habitants</a> et <a href="rencontres.html">leurs rencontres</a>, planifiées par l'ordonnanceur (proposition à valider).</p></li>
       <li><time>Étape 0a</time><p><b>Profil des modèles.</b> Réponses sans persona à des items d'enquête publics, test de connaissance préalable des livres, test sans public de la neutralité, trois paraphrases des consignes. Et un test pour savoir si le modèle reconnaît une évaluation.</p></li>
       <li><time>Étape 0b</time><p><b>Dyades contrôlées.</b> Chaque persona face à un interlocuteur favorable puis critique : environ 480 courts dialogues, pour mesurer la complaisance.</p></li>
       <li><time>Étape 1</time><p><b>Cohérence des personas.</b> Et contrôle que la consigne d'autocensure change bien le comportement.</p></li>

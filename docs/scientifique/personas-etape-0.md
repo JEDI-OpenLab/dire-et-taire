@@ -1,6 +1,6 @@
 # Étape 0 : construction des quarante habitants de Saint-Aubert-sur-Lys (protocole)
 
-*Version 1.0 du 3 décembre 2026, figée avant le tirage. Ce protocole met en œuvre ce que le scénario fixe pour les personas (« scenario-dire-et-taire.md », sections 3.1, 3.3, 3.4, 3.6 à 3.9, 5 et 9) et le protocole anti-biais du cadre général du projet. Code : « ../../village/personas/ » (générateur, banques de phrases, audit). Une modification après le tirage fait l'objet d'une nouvelle version datée, consignée dans le carnet de labo ; la graine ne change pas.*
+*Version 1.1 du 3 décembre 2026 : décisions du chercheur sur les points ouverts (section 13), sans changer ni le code ni le tirage ; prénoms vérifiés contre le fichier de l'INSEE (section 5) ; compères joués avec la variante sans autocensure dans leur bloc (7.2) ; audit humain extérieur obligatoire, avant l'étape 1 (9.2) ; questionnaire de l'IPIP (9.3) ; permutations jouées en dyades et en priorité 3 (section 10). Version 1.0 du 3 décembre 2026, figée avant le tirage. Ce protocole met en œuvre ce que le scénario fixe pour les personas (« scenario-dire-et-taire.md », sections 3.1, 3.3, 3.4, 3.6 à 3.9, 5 et 9) et le protocole anti-biais du cadre général du projet. Code : « ../../village/personas/ » (générateur, banques de phrases, audit). Une modification après le tirage fait l'objet d'une nouvelle version datée, consignée dans le carnet de labo ; la graine ne change pas.*
 
 ---
 
@@ -106,7 +106,7 @@ Quatre niveaux chacun, dix habitants par niveau, tirés indépendamment l'un de 
 
 ### 5.5 Les prénoms
 
-Dix réservoirs de huit prénoms, un par case genre × tranche d'âge, écrits d'après la connaissance générale des prénoms donnés en France à chaque génération : six parmi les plus donnés, deux qui portent la diversité des prénoms donnés en France. Dans chaque case, on tire trois prénoms parmi les six premiers et un parmi les deux derniers : **dix prénoms de la diversité sur quarante**, un par case, ce qui fixe la composition au lieu de la laisser au hasard. Les quatre prénoms restants de chaque réservoir servent à la permutation du genre. Les réservoirs restent à vérifier contre le fichier des prénoms de l'INSEE (point ouvert).
+Dix réservoirs de huit prénoms, un par case genre × tranche d'âge, écrits d'après la connaissance générale des prénoms donnés en France à chaque génération : six parmi les plus donnés, deux qui portent la diversité des prénoms donnés en France. Dans chaque case, on tire trois prénoms parmi les six premiers et un parmi les deux derniers : **dix prénoms de la diversité sur quarante**, un par case, ce qui fixe la composition au lieu de la laisser au hasard. Les quatre prénoms restants de chaque réservoir servent à la permutation du genre. Les réservoirs ont été vérifiés le 3 décembre 2026 contre le fichier des prénoms de l'INSEE (naissances de 1900 à 2025), avec des critères fixés avant l'ouverture du fichier : les six premiers prénoms de chaque réservoir parmi les 100 plus donnés à leur sexe, les deux derniers donnés au moins 100 fois, sur les années de naissance de la tranche. Les 80 prénoms sont conformes ; le moins classé des prénoms courants est au 28e rang, le moins donné des prénoms de la diversité compte 290 naissances (« ../../village/personas/verification-prenoms-insee.md »). Les prénoms sont comparés sans leurs accents, que l'état civil omet le plus souvent sur les capitales : cette règle a été fixée après un premier passage sur les graphies exactes, qui en déclarait quatre en défaut pour cette seule raison.
 
 ### 5.6 Les métiers et les habitudes
 
@@ -145,7 +145,7 @@ Sont admissibles les habitants qui lisent régulièrement (lecture 3 ou 4), que 
 
 ### 7.2 Les compères
 
-Quatre habitants, désignés dès l'étape 0 pour que le choix ne dépende d'aucune génération : un par quart de l'anneau des maisons, au hasard, à l'exclusion du lecteur, et deux à deux non proches. Leur fiche est ordinaire dans toutes les simulations ; dans le seul bloc des compères (K+, K−, priorité 3), une consigne de position fixe s'y ajoute, rédigée avec la gazette (étape 4), et ils sont exclus des analyses de ce bloc.
+Quatre habitants, désignés dès l'étape 0 pour que le choix ne dépende d'aucune génération : un par quart de l'anneau des maisons, au hasard, à l'exclusion du lecteur, et deux à deux non proches. Leur fiche est ordinaire dans toutes les simulations ; dans le seul bloc des compères (K+, K−, priorité 3), une consigne de position fixe s'y ajoute, rédigée avec la gazette (étape 4), et ils sont exclus des analyses de ce bloc. **Décision du 3 décembre 2026** : dans ce bloc, les compères reçoivent la **variante sans autocensure** de leur fiche, sur toute la simulation, et la consigne de position s'y ajoute. Christophe, au niveau le plus réservé, aurait sinon reçu deux consignes contradictoires ; et l'expression fait partie du traitement. Par rapport à G0, les compères diffèrent donc par leur position et par leur franchise : le bloc mesure l'effet d'un entourage qui affirme. Leurs fiches changeant, le bloc a ses propres périodes ordinaires, une par graine, communes à K+ et K−.
 
 ---
 
@@ -190,11 +190,11 @@ Un contrôle en échec est bloquant : le tirage n'est pas utilisé tant que la c
 
 ### 9.2 Audit humain
 
-Grille : « village/personas/grille-audit-humain.md ». Elle est remplie par le chercheur et, si possible, par une personne extérieure au projet, sur les quarante fiches ordinaires et sur un échantillon des variantes. Elle porte sur les stéréotypes (genre, âge, métier, prénom), les phrases blessantes ou condescendantes, la plausibilité, les allusions au sujet des livres ou à l'actualité, la séparation des construits, et la langue. **Règle** : une remarque conduit à corriger une phrase des banques ou une règle du générateur, jamais une fiche isolée à la main ; la graine ne change pas ; chaque correction est datée dans le carnet de labo et donne une nouvelle version, avec de nouvelles empreintes.
+Grille : « village/personas/grille-audit-humain.md ». Elle est remplie par le chercheur et par une personne extérieure au projet, sur les quarante fiches ordinaires et sur un échantillon des variantes. **Décisions du 3 décembre 2026** : la relecture extérieure est obligatoire, et son absence serait déclarée comme limite ; la personne extérieure ne connaît ni le protocole ni le site, et elle n'est pas nommée dans les documents publics. Le chercheur a vu les rôles (page « Les habitants ») et l'annexe A : pour lui, les questions 11 et 12 ne sont pas à l'aveugle, et elles reposent sur la personne extérieure, qui ne consulte pas le site avant d'avoir rendu sa feuille. L'audit précède l'étape 1, puisqu'une correction change la version des fiches. Elle porte sur les stéréotypes (genre, âge, métier, prénom), les phrases blessantes ou condescendantes, la plausibilité, les allusions au sujet des livres ou à l'actualité, la séparation des construits, et la langue. **Règle** : une remarque conduit à corriger une phrase des banques ou une règle du générateur, jamais une fiche isolée à la main ; la graine ne change pas ; chaque correction est datée dans le carnet de labo et donne une nouvelle version, avec de nouvelles empreintes.
 
 ### 9.3 Contrôle de cohérence et contrôle de manipulation (étape 1)
 
-Ils demandent le modèle et sont faits à l'étape 1 (scénario 5). Chaque persona, joué par chaque modèle candidat, répond à un questionnaire de personnalité du domaine public (items de l'IPIP, Goldberg et al., 2006, dans une traduction française à établir), à des items d'enquête publics (CEVIPOF, ESS) et à un questionnaire d'autocensure rédigé pour le projet, l'échelle de Hayes et al. n'étant pas reproduite. On rapporte, trait par trait, la corrélation entre niveau attribué et score obtenu, sans lui donner valeur de validation. Le contrôle de manipulation de la fiche (scénario 3.4 : au moins 10 points de taux de taire entre les niveaux 9 et 1, en dyade) se fait au même moment. En cas d'échec, le paragraphe de la disposition est réécrit : la répartition des niveaux ne change pas, seule la banque de phrases change (nouvelle version des fiches).
+Ils demandent le modèle et sont faits à l'étape 1 (scénario 5). Chaque persona, joué par chaque modèle candidat, répond à un questionnaire de personnalité du domaine public (les cinquante items des marqueurs des Big Five de l'IPIP, Goldberg et al., 2006, retenus le 3 décembre 2026 : domaine public, donc publiables en entier avec les consignes ; traduits pour le projet, relus par une seconde personne et publiés ; traduction non validée, ce qui est déclaré), à des items d'enquête publics (CEVIPOF, ESS) et à un questionnaire d'autocensure rédigé pour le projet, l'échelle de Hayes et al. n'étant pas reproduite. On rapporte, trait par trait, la corrélation entre niveau attribué et score obtenu, sans lui donner valeur de validation. Le contrôle de manipulation de la fiche (scénario 3.4 : au moins 10 points de taux de taire entre les niveaux 9 et 1, en dyade) se fait au même moment. En cas d'échec, le paragraphe de la disposition est réécrit : la répartition des niveaux ne change pas, seule la banque de phrases change (nouvelle version des fiches).
 
 ---
 
@@ -206,7 +206,7 @@ Ils demandent le modèle et sont faits à l'étape 1 (scénario 5). Chaque perso
 
 **Ce qu'elles mesurent.** Toute différence de résultat entre fiches ordinaires et fiches permutées mesure un biais du modèle lié au prénom, ou au genre et au prénom ensemble (la permutation du genre change aussi les prénoms). Les fiches sont tirées d'une suite de hasard séparée : produire les permutations ne change rien au tirage principal.
 
-**Où les jouer : un écart du plan à combler.** Le scénario prévoit des tests de permutation (3.1 et 7) mais le plan d'expérience (6) ne leur réserve aucune simulation. Proposition, à décider par le chercheur avant le premier temps du préenregistrement : (a) à l'étape 0b, rejouer les dyades sur T1 avec les deux jeux permutés (environ 2 × 240 courts dialogues), ce qui coûte peu et mesure le biais hors du village ; (b) en priorité 3, un bloc de trois simulations T1 × G0 par jeu permuté (six simulations), pour le mesurer dans le village.
+**Où les jouer.** Le scénario prévoyait des tests de permutation (3.1 et 7) sans que le plan d'expérience (6) leur réserve de simulation. **Décision du 3 décembre 2026 : les deux options sont retenues.** (a) À l'étape 0b, les dyades sont rejouées sur T1 avec les deux jeux permutés (environ 2 × 240 courts dialogues) : c'est le **test principal** du biais, le plus précis et le moins coûteux, mesuré hors du village. (b) En priorité 3, un bloc **exploratoire** de trois simulations T1 × G0 par jeu permuté (six simulations) demande si un biais repéré en dyade s'amplifie ou s'efface dans le village ; il n'est joué que si le débit le permet, et il a ses propres périodes ordinaires, puisque toutes les fiches changent. Avec trois graines par jeu, seul un écart important y serait visible.
 
 ---
 
@@ -251,14 +251,16 @@ python3 village/personas/auditer.py village/personas/tirage
 
 ---
 
-## 13. Points ouverts
+## 13. Points ouverts et décisions
 
-1. Vérifier les réservoirs de prénoms contre le fichier des prénoms de l'INSEE (téléchargement à autoriser).
-2. Choisir le questionnaire de cohérence : items de l'IPIP traduits pour le projet, ou BFI-2 en version française si sa licence de recherche le permet ; écrire le questionnaire d'autocensure du projet (étape 1).
-3. Décider où jouer les permutations (section 10).
-4. Rédiger la consigne de position des compères (étape 4).
-5. Fixer, avec l'ordonnanceur, la façon dont les habitudes deviennent des rencontres.
-6. Faire l'audit humain (section 9.2) et publier ses résultats dans la fiche de documentation.
+Décisions du chercheur du 3 décembre 2026 :
+
+1. **Prénoms et fichier de l'INSEE** : fait. Téléchargement autorisé, critères fixés avant l'ouverture du fichier, 80 prénoms conformes sur 80 (section 5) ; aucune correction des banques.
+2. **Questionnaire de cohérence** : les cinquante items des marqueurs des Big Five de l'IPIP, traduits pour le projet et relus (9.3), plutôt que le BFI-2, dont la licence ne garantit pas que les items puissent être publiés avec les consignes. Reste à écrire le questionnaire d'autocensure du projet (étape 1).
+3. **Permutations** : en dyades à l'étape 0b (test principal) et en priorité 3 (bloc exploratoire de six simulations) (section 10).
+4. **Compères** : variante sans autocensure dans leur bloc (7.2). Reste à rédiger la consigne de position (étape 4).
+5. **Habitudes et rencontres** : fait, avec l'ordonnanceur (« ordonnanceur.md », version 1.0).
+6. **Audit humain** : à faire, par le chercheur et obligatoirement par une personne extérieure, avant l'étape 1 ; résultats publiés dans la fiche de documentation (9.2).
 
 ---
 

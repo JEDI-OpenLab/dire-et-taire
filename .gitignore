@@ -21,3 +21,6 @@ prive/
 
 # Ressources documentaires (textes sources protégés par le droit d'auteur) : jamais versionnées
 ressources-documentaires/
+
+# Données publiques téléchargées (INSEE…) : gardées hors du dépôt, seules leurs empreintes sont publiées
+donnees-externes/

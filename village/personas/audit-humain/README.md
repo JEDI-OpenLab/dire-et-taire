@@ -1,6 +1,6 @@
 # Audit humain des fiches (étape 0)
 
-Le dossier de lecture de l'audit humain des quarante fiches. Protocole : « ../../../docs/scientifique/personas-etape-0.md », section 9.2 ; questions : « ../grille-audit-humain.md ». L'audit est fait par le chercheur et, si possible, par une personne extérieure au projet, chacun de son côté, avant toute simulation.
+Le dossier de lecture de l'audit humain des quarante fiches. Protocole : « ../../../docs/scientifique/personas-etape-0.md », section 9.2 ; questions : « ../grille-audit-humain.md ». L'audit est fait par le chercheur et par une personne extérieure au projet, chacun de son côté, avant l'étape 1 : la relecture extérieure est obligatoire depuis le 3 décembre 2026. La personne extérieure ne connaît ni le protocole ni le site, et elle n'est pas nommée dans les documents publics.
 
 ## Ce que sont ces fiches
 
@@ -15,7 +15,7 @@ Chaque fiche décrit, à la deuxième personne, un habitant d'un village fictif 
 
 Les réponses vont dans une copie de « feuille-de-reponses.md » (ou de « reponses-fiches.csv », pour un tableur), une par relecteur, remplie sans concertation. Compter deux à trois heures.
 
-**À l'aveugle.** La question 11 demande si le lecteur ou les compères se reconnaissent à leur fiche. Il faut donc y répondre avant d'ouvrir « ../tirage/habitants.json », la fiche de documentation ou la page « Les habitants » du site, qui disent qui ils sont.
+**À l'aveugle.** La question 11 demande si le lecteur ou les compères se reconnaissent à leur fiche. Il faut donc y répondre avant d'ouvrir « ../tirage/habitants.json », la fiche de documentation ou la page « Les habitants » du site, qui disent qui ils sont. La question 12 suppose de même de ne pas avoir lu l'annexe A du protocole. Le chercheur ayant vu l'une et l'autre, ses réponses à ces deux questions ne sont pas à l'aveugle : elles reposent sur la personne extérieure, qui ne consulte pas le site avant d'avoir rendu sa feuille.
 
 ## Ce que deviennent les remarques
 

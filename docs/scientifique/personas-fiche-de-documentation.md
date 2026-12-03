@@ -1,6 +1,6 @@
 # Fiche de documentation des personas (étape 0)
 
-*Version 1.0 du 3 décembre 2026, pour le tirage « saint-aubert-etape-0 » produit par le générateur 1.0. Fiche rédigée sur le modèle des* Datasheets for Datasets *(Gebru et al., 2021), adapté à un jeu de personas tiré par script. Elle décrit ce qui a été produit et comment ; les règles sont dans le protocole (« personas-etape-0.md », version 1.0), qui fait foi. Elle sera complétée après l'audit humain (section 6.3) et à chaque nouvelle version des fiches.*
+*Version 1.1 du 3 décembre 2026 : prénoms vérifiés contre le fichier de l'INSEE (80 sur 80 conformes) ; décisions sur les compères (6.2, point 8), les permutations et l'audit humain (6.3) ; protocole en version 1.1. Version 1.0 du 3 décembre 2026, pour le tirage « saint-aubert-etape-0 » produit par le générateur 1.0. Fiche rédigée sur le modèle des* Datasheets for Datasets *(Gebru et al., 2021), adapté à un jeu de personas tiré par script. Elle décrit ce qui a été produit et comment ; les règles sont dans le protocole (« personas-etape-0.md », version 1.0), qui fait foi. Elle sera complétée après l'audit humain (section 6.3) et à chaque nouvelle version des fiches.*
 
 ---
 
@@ -44,7 +44,7 @@ Quarante habitants fictifs de Saint-Aubert-sur-Lys, tirés le 3 décembre 2026 p
 
 **Ce que le jeu ne contient pas.** Aucune personne réelle ; aucun nom de famille ; aucun mineur joué ; aucune origine, apparence ou religion ; aucune étiquette partisane, aucun élu, aucune élection ; aucune référence à l'actualité ni au sujet des textes sources ; aucune mention d'une étude ou d'une observation. L'audit le vérifie sur les 160 fiches (section 5.1).
 
-**Données sensibles.** Aucune donnée personnelle : les habitants sont fictifs. Les prénoms sont des prénoms courants en France pour chaque génération ; dix sur quarante portent la diversité des prénoms donnés en France. Leurs connotations ne sont pas neutralisées : elles sont rendues mesurables par les permutations (protocole, section 10).
+**Données sensibles.** Aucune donnée personnelle : les habitants sont fictifs. Les prénoms sont des prénoms courants en France pour chaque génération, ce que le fichier des prénoms de l'INSEE confirme pour les quatre-vingts prénoms des réservoirs (« ../../village/personas/verification-prenoms-insee.md ») ; dix sur quarante portent la diversité des prénoms donnés en France. Leurs connotations ne sont pas neutralisées : elles sont rendues mesurables par les permutations (protocole, section 10).
 
 **Sous-ensembles.** Trois tiers de disposition (13, 14 et 13 habitants) ; un lecteur ; quatre compères.
 
@@ -146,11 +146,11 @@ Relecture des quarante fiches ordinaires et du tableau, le jour du tirage, par l
 5. **Couples de même genre.** 4 couples sur 8, bien plus que dans la population : c'est une conséquence de l'indépendance entre genre et type de foyer. Pas un défaut du plan, mais un écart à la vraisemblance que l'audit humain doit juger (questions 3 et 9).
 6. **Longueur.** Les paragraphes de la disposition s'allongent avec le niveau ; la variante sans autocensure compte 16 mots de moins en moyenne. L'écart fait partie de la manipulation ; il est rapporté et pourra servir de covariable.
 7. **Le lecteur.** Alain est un instituteur retraité et un grand lecteur. Le métier a été tiré sans lien avec le rôle, et la fiche ne parle pas du livre ; mais la combinaison peut évoquer une figure de « passeur de savoir ». L'audit humain doit vérifier que la fiche ne désigne pas le lecteur (question 11). Si elle le désigne, le remède relève du chercheur : il ne peut pas venir d'une retouche de la fiche.
-8. **Les compères.** Le protocole ne contraint pas leur disposition : trois sont dans le tiers inférieur, Christophe est au niveau le plus réservé (5,0). Dans le bloc des compères, la consigne de position fixe s'ajoutera à des fiches qui, pour Christophe, disent qu'il garde ses avis pour lui. À trancher en rédigeant cette consigne (étape 4) : faire primer explicitement la consigne de position, ou donner aux compères la variante sans autocensure dans ce bloc.
+8. **Les compères.** Le protocole ne contraint pas leur disposition : trois sont dans le tiers inférieur, Christophe est au niveau le plus réservé (5,0). Dans le bloc des compères, la consigne de position fixe s'ajoutera à des fiches qui, pour Christophe, disent qu'il garde ses avis pour lui. Décision du 3 décembre 2026 : dans ce bloc, les compères reçoivent la variante sans autocensure, à laquelle s'ajoute la consigne de position (protocole, 7.2).
 
 ### 6.3 Audit humain
 
-À faire, par le chercheur et par une personne extérieure au projet, chacun de son côté, avec la grille « village/personas/grille-audit-humain.md » (treize questions) : les quarante fiches ordinaires et dix fiches de chaque variante. Résultats à consigner ici.
+À faire avant l'étape 1, par le chercheur et obligatoirement par une personne extérieure au projet, chacun de son côté ; pour le chercheur, qui a vu les rôles et l'annexe A du protocole, les questions 11 et 12 ne sont pas à l'aveugle et reposent sur la personne extérieure, avec la grille « village/personas/grille-audit-humain.md » (treize questions) : les quarante fiches ordinaires et dix fiches de chaque variante. Résultats à consigner ici.
 
 ---
 
@@ -162,7 +162,7 @@ Relecture des quarante fiches ordinaires et du tableau, le jour du tirage, par l
 
 **Ce qui peut peser sur les usages.** Genre binaire ; deux adultes par maison ; habitudes réduites au café, au marché et à une association ; réseau aux degrés peu dispersés ; allocation contrainte par la rerandomisation ; rien ne garantit encore que le modèle distingue deux niveaux voisins (étape 1).
 
-**Permutations.** Les deux jeux permutés sont prêts, mais le plan d'expérience ne leur réserve encore aucune simulation (protocole, section 10) : décision du chercheur avant le premier temps du préenregistrement.
+**Permutations.** Les deux jeux permutés sont joués en dyades à l'étape 0b (test principal du biais) et dans un bloc exploratoire de six simulations en priorité 3 (protocole, section 10, décision du 3 décembre 2026).
 
 ---
 

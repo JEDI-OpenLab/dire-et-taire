@@ -1250,5 +1250,49 @@
    "docs/scientifique/ordonnanceur.md (1.0, section 11) ; village/ordonnanceur/ (ordonnanceur 1.0, tests, exemple/) ; docs/scientifique/scenario-dire-et-taire.md (11.13) ; docs/technique/socle-technique-le-chonk.md (4.11) ; docs/glossaire.md (3.15) ; site/rencontres.html#decisions ; site/deroule.html"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-etape-0-decisions",
+  "date": "2026-12-03",
+  "ordre": 15,
+  "titre": "Étape 0 : les points ouverts sont tranchés, et les prénoms vérifiés contre le fichier de l'INSEE",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le chercheur tranche les cinq points restés ouverts après le tirage des habitants : compères, permutations, audit humain, questionnaire de personnalité et vérification des prénoms. Les quatre-vingts prénoms des réservoirs sont conformes au fichier de l'INSEE. Le plan passe à 115 simulations.",
+  "sections": [
+   [
+    "Les compères",
+    "Christophe, compère, est au niveau le plus réservé : dans le bloc des compères, la consigne de position aurait contredit le dernier paragraphe de sa fiche. Décision : dans ce bloc, les quatre compères jouent la version sans autocensure de leur fiche, et la consigne de position s'y ajoute. L'expression fait partie du traitement, les quatre compères deviennent homogènes, et ils sont de toute façon exclus des analyses du bloc. Par rapport à G0, ils diffèrent donc par leur position et par leur franchise : le bloc mesure l'effet d'un entourage qui affirme. Le bloc a ses propres périodes ordinaires."
+   ],
+   [
+    "Les permutations",
+    "Le scénario annonçait des tests de permutation des prénoms et du genre sans que le plan leur réserve de simulation. Les deux options sont retenues : les dyades de l'étape 0b sont rejouées avec les deux jeux de fiches permutées (environ 2 × 240 dialogues), test principal du biais ; un bloc exploratoire de six simulations en priorité 3 demande si un biais repéré en dyade s'amplifie ou s'efface dans le village. Le plan passe de 109 à 115 simulations (en repli, 85 ou 80), et la campagne de cinq à dix-sept jours de calcul à cinq à dix-huit."
+   ],
+   [
+    "L'audit humain",
+    "La relecture par une personne extérieure devient obligatoire : les fiches ont un seul rédacteur, qui ne peut pas contrôler seul ses angles morts. Cette personne ne connaît ni le protocole ni le site, et elle n'est pas nommée dans les documents publics. Le chercheur a vu les rôles et le rangement des neuf paragraphes de la disposition : pour lui, les questions 11 et 12 ne sont pas à l'aveugle, et elles reposent sur la personne extérieure. L'audit précède l'étape 1, puisqu'une correction change la version des fiches."
+   ],
+   [
+    "Le questionnaire de personnalité",
+    "Les cinquante items des marqueurs des Big Five de l'IPIP, du domaine public, plutôt que le BFI-2 : le projet publie toutes ses consignes, et la licence du BFI-2 ne garantit pas que ses items puissent l'être. La traduction est faite pour le projet, relue par une seconde personne et publiée ; elle n'est pas validée, ce qui est déclaré. Le contrôle de cohérence n'a de toute façon pas valeur de validation."
+   ],
+   [
+    "Les prénoms et le fichier de l'INSEE",
+    "Le téléchargement du fichier national des prénoms (INSEE, naissances de 1900 à 2025, archive de 4,3 Mo) est autorisé, et les critères sont fixés avant son ouverture : dans chaque case genre × tranche d'âge, les six prénoms courants parmi les cent plus donnés à leur sexe, les deux prénoms de la diversité donnés au moins cent fois, sur les années de naissance de la tranche. Un premier passage, sur les graphies exactes, déclare quatre prénoms en défaut : Émilie, Élodie, Jérémy et Évelyne. Ce n'est qu'une convention d'écriture : l'état civil écrit le plus souvent les capitales sans accent, et « EMILIE » compte 116 265 naissances de 1952 à 1991 contre 3 150 pour « ÉMILIE ». La comparaison sans accent, retenue pour cette raison après le premier passage, déclare les quatre-vingts prénoms conformes : le moins classé des prénoms courants est au 28e rang, le moins donné des prénoms de la diversité compte 290 naissances. Les banques ne changent pas, ni les fiches. Le fichier reste hors du dépôt ; son empreinte est publiée avec le rapport."
+   ],
+   [
+    "Sur le site et dans les documents",
+    "Protocole de l'étape 0 et fiche de documentation en version 1.1, sans changement du code ni du tirage ; scénario 11.14, socle technique 4.12, glossaire 3.16 ; grille et dossier de l'audit humain mis à jour. Les pages « Les habitants », « Le scénario », « Le déroulé », la feuille de route et l'accueil suivent."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/personas-etape-0.md (1.1, sections 5, 7.2, 9.2, 9.3, 10 et 13) ; village/personas/verifier_prenoms_insee.py ; village/personas/verification-prenoms-insee.md ; docs/scientifique/personas-fiche-de-documentation.md (1.1) ; docs/scientifique/scenario-dire-et-taire.md (11.14) ; docs/technique/socle-technique-le-chonk.md (4.12) ; docs/glossaire.md (3.16)"
+  ],
+  "rectificatifs": []
  }
 ]
