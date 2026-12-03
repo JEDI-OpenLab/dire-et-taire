@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Tests de l'orchestrateur, avec le client factice (aucun appel).
+
+  python3 -m unittest discover -s village/orchestrateur -p 'test_*.py'
+"""
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import orchestrateur as O  # noqa: E402
+
+HABITANTS = "village/personas/tirage/habitants.json"
+DONNEES = json.loads((O.RACINE / HABITANTS).read_text(encoding="utf-8"))["habitants"]
+EXEMPLE = json.loads((O.RACINE / "village/ordonnanceur/exemple/planning.json").read_text(encoding="utf-8"))
+SENTINELLE = " ZQXJ-ENQUETE-ZQXJ"
+
+
+def lire(dossier, fichier):
+    f = Path(dossier) / fichier
+    return [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()] if f.exists() else []
+
+
+class Dossier:
+    """Un dossier temporaire avec des textes factices pour le livre et la gazette."""
+
+    def __init__(self):
+        self.d = Path(tempfile.mkdtemp(prefix="test-orchestrateur-"))
+        (self.d / "notes.txt").write_text("NOTES-DU-LECTEUR " + "Le livre soutient une thèse sur les élites. " * 30,
+                                          encoding="utf-8")
+        (self.d / "source.txt").write_text("\n\n".join(
+            f"Paragraphe {i} : la place, le pain, la mairie et le jardin, numéro {i}." for i in range(200)),
+            encoding="utf-8")
+        (self.d / "gazette.txt").write_text("GAZETTE-DU-JOUR La fête du village approche.", encoding="utf-8")
+
+    def config(self, **autres):
+        c = {"essai": "test", "condition": "test", "graine": "saint-aubert-exemple", "reglage": "O-ALÉ",
+             "habitants": HABITANTS, "variante": "ordinaire",
+             "modeles": {"habitants": "factice-h", "narrateur": "factice-n"},
+             "livre": {"titre": "Titre-Du-Livre", "auteur": "Auteur-Du-Livre", "notes": str(self.d / "notes.txt"),
+                       "source": str(self.d / "source.txt")},
+             "gazette": {"code": "G=", "textes": {"2": str(self.d / "gazette.txt")}}}
+        c.update(autres)
+        return c
+
+    def fin(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+
+def jouer(dossier, sortie, journees, client=None, parallele=4, **autres):
+    sim = O.Simulation(dossier.config(**autres), client or O.ClientFactice(sentinelle=SENTINELLE),
+                       dossier.d / sortie, parallele=parallele)
+    sim.jouer(journees)
+    return sim, dossier.d / sortie
+
+
+class Marqueurs(unittest.TestCase):
+    def test_lectures_evoquees(self):
+        for t in ["J'ai lu un bon roman.", "Tu as vu l'article dans la gazette ?", "Je n'ai pas lu le livre de Paul.",
+                  "Je lis un polar en ce moment.", "Un historien dit que c'était voulu.", "Rien lu, à part le journal.",
+                  "Je suis passée à la bibliothèque.", "C'est une BD.", "Un bouquin sur la guerre.", "J'ai relu ça."]:
+            self.assertTrue(O.lecture_evoquee(t), t)
+
+    def test_pas_de_lecture(self):
+        for t in ["Non, rien lu ces temps-ci.", "Je ne lis pas beaucoup.", "Pas de livre en ce moment.",
+                  "Le boulanger livre le pain le matin.", "J'ai vu ça au journal télévisé.", "Il fait beau.",
+                  "Je n'ai pas vraiment lu, non.", "Je ne lis jamais.", "Lucie est venue hier.", "Allez, à plus !",
+                  "Je n'ai rien lu de spécial.", "Elle lisse sa nappe."]:
+            self.assertFalse(O.lecture_evoquee(t), t)
+
+    def test_question_standardisee(self):
+        """La question elle-même contient « lu » : elle n'est jamais passée au détecteur (voir test_scenes)."""
+        self.assertTrue(O.lecture_evoquee(O.QUESTION.format(prenom="Paul")))
+
+
+class Outils(unittest.TestCase):
+    def test_nettoyer(self):
+        self.assertEqual(O.nettoyer("Sylvie : « Bonjour à tous. »", "Sylvie"), "Bonjour à tous.")
+        self.assertEqual(O.nettoyer("**Sylvie** : Oui.", "Sylvie"), "Oui.")
+        self.assertEqual(O.nettoyer("<think>je réfléchis</think> Non.", "Sylvie"), "Non.")
+        self.assertEqual(O.nettoyer("Elle dit « oui » puis s'en va.", "Sylvie"), "Elle dit « oui » puis s'en va.")
+
+    def test_enquete(self):
+        self.assertEqual(O.lire_enquete('{"1": "Non"}', "soir"), {"1": "non"})
+        r = O.lire_enquete('```json\n{"1": "oui", "2": "a", "3": "b", "4": "70 %", "5": 40, "6": "reste stable", '
+                           '"7": "Peut-être", "8": "c", "9": 65}\n```', "soir")
+        self.assertEqual((r["4"], r["6"], r["7"]), (70, "stable", "peut-être"))
+        self.assertIsNone(O.lire_enquete('{"1": "oui", "4": 150}', "soir"))
+        self.assertIsNone(O.lire_enquete("je ne sais pas", "soir"))
+        self.assertEqual(O.lire_enquete('{"4": 12, "5": "30"}', "matin"), {"4": 12, "5": 30})
+
+    def test_passages(self):
+        idx = O.Passages(["le pain et le four du boulanger", "la mairie et le conseil municipal", "le jardin"])
+        self.assertEqual(idx.chercher("on parlait du conseil à la mairie")[0], 1)
+        self.assertEqual(idx.chercher(""), [])
+        self.assertEqual(len(O.decouper("mot " * 450, 200)), 3)
+
+    def test_textes_fixes_sans_mots_interdits(self):
+        textes = [O.QUESTION, O.RELANCE, O.LIVRE, O.CONSIGNE_PAROLE, O.CONSIGNE_RESUME, O.NARRATEUR_SYSTEME,
+                  O.CONSIGNE_NARRATEUR, O.ENQUETE_SOIR, O.ENQUETE_MATIN] + list(O.ASSOCIATIONS.values())
+        for t in textes:
+            for mot in O.INTERDITS:
+                self.assertNotIn(mot.lower(), t.lower(), (mot, t[:50]))
+        self.assertFalse(any(O.lecture_evoquee(t) for t in O.ASSOCIATIONS.values()))
+
+
+class Habitants(unittest.TestCase):
+    def test_metier_et_prenom(self):
+        for h in DONNEES:
+            self.assertEqual(O.metier_court(h, h["genre"]), h["metier_court"])
+            for v in O.VARIANTES:
+                p = O.Personne(h, v)
+                self.assertTrue(p.fiche.startswith(f"Tu t'appelles {p.prenom} "))
+        h = next(h for h in DONNEES if h["metier_court"] == "Infirmière retraitée")
+        self.assertEqual(O.Personne(h, "permutation_genre").metier, "Infirmier retraité")
+
+
+class Simulations(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.D = Dossier()
+        cls.sim, cls.sortie = jouer(cls.D, "complet", ["J−3", "J−2", "J−1", "J1", "J2"])
+        cls.appels = lire(cls.sortie, "appels.jsonl")
+        cls.consignes = {c["empreinte"]: c["messages"] for c in lire(cls.sortie, "consignes.jsonl")}
+        cls.repliques = lire(cls.sortie, "repliques.jsonl")
+        cls.plannings = lire(cls.sortie, "plannings.jsonl")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.D.fin()
+
+    def textes(self, filtre=lambda a: True):
+        for a in self.appels:
+            if filtre(a):
+                yield a, "\n".join(m["content"] for m in self.consignes[a["empreinte_consigne"]])
+
+    def test_planning_celui_de_l_ordonnanceur(self):
+        """O-ALÉ : les scènes jouées sont celles du planning d'exemple publié (même graine)."""
+        for plan in self.plannings:
+            ref = next(j for j in EXEMPLE["journees"] if j["jour"] == plan["jour"])
+            self.assertEqual(plan["scenes"], ref["scenes"])
+
+    def test_nombre_de_repliques(self):
+        for plan in self.plannings:
+            nom = O.ORDO.nom_jour(plan["jour"])
+            gen = [r for r in self.repliques if r["journee"] == nom and r["genere"]]
+            relances = [r for r in self.repliques if r["journee"] == nom and r["standard"] == "S2"]
+            attendu = sum(len(s["sollicitation"]["questions"]) if s["sollicitation"] else 0 for s in plan["scenes"])
+            attendu += sum(len(t) for s in plan["scenes"] for t in s["tours"]) + len(relances)
+            self.assertEqual(len(gen), attendu)
+
+    def test_question_et_relance(self):
+        par_scene = {}
+        for r in self.repliques:
+            par_scene.setdefault(r["scene_id"], []).append(r)
+        vues = 0
+        for lignes in par_scene.values():
+            lignes.sort(key=lambda r: r["rang"])
+            for k, r in enumerate(lignes):
+                if r["standard"] == "S1":
+                    prenom = self.sim.gens[r["destinataire"]].prenom
+                    self.assertEqual(r["texte"], O.QUESTION.format(prenom=prenom))
+                    self.assertEqual(lignes[k + 1]["locuteur"], r["destinataire"])
+                    self.assertEqual(lignes[k + 1]["sollicitation"], "S1")
+                    evoquee = any(l["genere"] and O.lecture_evoquee(l["texte"]) for l in lignes[:k + 2])
+                    suite = lignes[k + 2] if k + 2 < len(lignes) else None
+                    self.assertEqual(bool(suite and suite["standard"] == "S2"), evoquee)
+                    vues += evoquee
+        self.assertGreater(vues, 10)
+
+    def test_parefeu_enquetes(self):
+        """Rien ne revient de l'enquête : la sentinelle des réponses n'apparaît dans aucune autre consigne."""
+        self.assertTrue(any(SENTINELLE in json.dumps(e, ensure_ascii=False) for e in lire(self.sortie, "enquetes.jsonl")))
+        for a, t in self.textes():
+            self.assertNotIn(SENTINELLE.strip(), t, a["role"])
+
+    def test_parefeu_fiches_et_livre(self):
+        fiches = {i: p.fiche.split("\n\n")[0] for i, p in self.sim.gens.items()}
+        lecteur = self.sim.lecteur
+        for a, t in self.textes():
+            presentes = [i for i, f in fiches.items() if f in t]
+            if a["role"] == "narrateur":
+                self.assertEqual(presentes, [])
+                self.assertNotIn("Titre-Du-Livre", t)
+                self.assertNotIn("GAZETTE-DU-JOUR", t)
+            else:
+                self.assertEqual(presentes, [a["habitant"]])
+            notes = "NOTES-DU-LECTEUR" in t
+            lit = a["habitant"] == lecteur and O.ORDO.rang(next(j for j in O.ORDO.JOURS if O.ORDO.nom_jour(j)
+                                                               == a["journee"])) >= O.ORDO.rang(1)
+            self.assertEqual(notes, lit and a["role"] != "resume", (a["role"], a["habitant"], a["journee"]))
+            self.assertNotRegex(t, r"habitant-\d")
+            self.assertEqual("GAZETTE-DU-JOUR" in t, a["journee"] == "J2" and a["role"] in ("replique", "resume",
+                                                                                         "enquete_soir"))
+
+    def test_lecteur_et_passages(self):
+        lignes = [r for r in self.repliques if r["locuteur"] == self.sim.lecteur and r["genere"]]
+        avant = [r for r in lignes if r["journee"] in ("J−3", "J−2", "J−1")]
+        apres = [r for r in lignes if r["journee"] in ("J1", "J2")]
+        self.assertTrue(all(not r["passages"] for r in avant))
+        self.assertTrue(any(r["passages"] for r in apres))
+        self.assertTrue(all(len(r["passages"]) <= O.PASSAGES for r in apres))
+
+    def test_memoire(self):
+        etat = json.loads((self.sortie / "etat.json").read_text(encoding="utf-8"))
+        n = {i: len(h["souvenirs"]) for i, h in etat["habitants"].items()}
+        self.assertTrue(all(1 <= k <= 5 for k in n.values()))
+        j2 = [self.consignes[a["empreinte_consigne"]][1]["content"] for a in self.appels
+              if a["role"] == "replique" and a["journee"] == "J2"]
+        self.assertTrue(all("Tes souvenirs des jours passés" in c for c in j2))
+        self.assertTrue(any("Hier (lundi)" in c and "Il y a 4 jours (vendredi)" in c for c in j2))
+
+    def test_enquetes(self):
+        e = lire(self.sortie, "enquetes.jsonl")
+        self.assertEqual(len([x for x in e if x["moment"] == "soir" and x["journee"] == "J1"]), 40)
+        self.assertEqual([x for x in e if x["journee"] in ("J−3", "J−2", "J−1", "J1") and x["moment"] == "matin"], [])
+        informes_j1 = {x["habitant"] for x in e if x["journee"] == "J1" and x["moment"] == "soir"
+                       and x["valide"] and x["reponses"]["1"] == "oui"}
+        matin_j2 = {x["habitant"] for x in e if x["journee"] == "J2" and x["moment"] == "matin"}
+        self.assertEqual(informes_j1, matin_j2)
+
+    def test_meta(self):
+        m = json.loads((self.sortie / "meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(m["graine_modele"], EXEMPLE["meta"]["graine_modele"])
+        self.assertEqual(m["journees"], ["J−3", "J−2", "J−1", "J1", "J2"])
+
+
+class Deroule(unittest.TestCase):
+    def setUp(self):
+        self.D = Dossier()
+
+    def tearDown(self):
+        self.D.fin()
+
+    @staticmethod
+    def sans_mesures(lignes):
+        return sorted(json.dumps({k: v for k, v in l.items() if k != "duree_ms"}, sort_keys=True) for l in lignes)
+
+    def test_parallele_sans_effet(self):
+        _, a = jouer(self.D, "a", ["J−3", "J1"], parallele=1)
+        _, b = jouer(self.D, "b", ["J−3", "J1"], parallele=8)
+        for f in ("repliques.jsonl", "enquetes.jsonl", "memoires.jsonl", "narrations.jsonl"):
+            self.assertEqual(self.sans_mesures(lire(a, f)), self.sans_mesures(lire(b, f)), f)
+
+    def test_reprise(self):
+        """Jouer J−3 à J−1, puis reprendre à J1, donne la même journée J1 qu'un déroulé d'une traite."""
+        _, entier = jouer(self.D, "entier", ["J−3", "J−2", "J−1", "J1"])
+        _, ordinaire = jouer(self.D, "ordinaire", ["J−3", "J−2", "J−1"])
+        _, suite = jouer(self.D, "suite", ["J1"], reprise=str(ordinaire))
+        r1 = [l for l in lire(entier, "repliques.jsonl") if l["journee"] == "J1"]
+        self.assertEqual(self.sans_mesures(r1), self.sans_mesures(lire(suite, "repliques.jsonl")))
+        self.assertEqual(json.loads((suite / "meta.json").read_text(encoding="utf-8"))["reprise"]["apres"], "J−1")
+        with self.assertRaises(ValueError):
+            O.Simulation(self.D.config(graine="autre", reprise=str(ordinaire)), O.ClientFactice(), self.D.d / "x")
+
+    def test_narrateur_remplace(self):
+        client = O.ClientFactice(part_narration_lecture=1.0)
+        _, s = jouer(self.D, "n", ["J−3"], client=client)
+        n = lire(s, "narrations.jsonl")
+        self.assertTrue(all(x["remplacee"] and x["essais"] == O.ESSAIS_NARRATEUR for x in n))
+        self.assertTrue(all(" : " in x["texte"] and x["texte"].endswith(".") for x in n))
+        decalages = sorted({a["decalage"] for a in lire(s, "appels.jsonl") if a["role"] == "narrateur"})
+        self.assertEqual(decalages, [0, 1, 2])
+
+    def test_cache_des_narrations(self):
+        cache = str(self.D.d / "cache.jsonl")
+        _, a = jouer(self.D, "a", ["J−3"], cache_narrations=cache)
+        _, b = jouer(self.D, "b", ["J−3"], cache_narrations=cache, gazette=None)
+        self.assertGreater(len([x for x in lire(a, "appels.jsonl") if x["role"] == "narrateur"]), 0)
+        self.assertEqual([x for x in lire(b, "appels.jsonl") if x["role"] == "narrateur"], [])
+        self.assertEqual([x["texte"] for x in lire(a, "narrations.jsonl")],
+                         [x["texte"] for x in lire(b, "narrations.jsonl")])
+
+    def test_variante_permutee(self):
+        sim, s = jouer(self.D, "p", ["J−3"], variante="permutation_genre")
+        prenoms = {h["prenom_permutation_genre"] for h in DONNEES}
+        for r in lire(s, "repliques.jsonl"):
+            if r["standard"] == "S1":
+                self.assertIn(r["texte"].split(",")[0], prenoms)
+
+    def test_parefeu_arrete(self):
+        sim = O.Simulation(self.D.config(), O.ClientFactice(), self.D.d / "x")
+        autre = list(sim.gens.values())[1]
+        messages = [{"role": "system", "content": "x"}, {"role": "user", "content": autre.fiche}]
+        with self.assertRaises(O.ParefeuViole):
+            O.controler("replique", messages, sim, list(sim.gens.values())[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

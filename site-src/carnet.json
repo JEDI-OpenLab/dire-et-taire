@@ -1330,5 +1330,40 @@
    "village/personas/relecture-modeles/ (README, relire.py, test_relire.py) ; docs/scientifique/personas-etape-0.md (1.1, section 13) ; docs/scientifique/preenregistrement-premier-temps.md (0.10)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-orchestrateur-propose",
+  "date": "2026-12-03",
+  "ordre": 17,
+  "titre": "L'orchestrateur est proposé, et l'essai à blanc divise par trois l'estimation des tokens",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le programme qui exécute le planning de l'ordonnanceur est écrit et proposé en version 0.1, sans Concordia, avec toutes ses consignes mot pour mot et seize choix à valider. Joué à blanc, il donne environ 5 300 appels et de l'ordre de 12 millions de tokens d'entrée par simulation, au lieu des 30 à 40 millions estimés par la revue n° 2.",
+  "sections": [
+   [
+    "Ce qui est proposé",
+    "L'orchestrateur fait vivre le planning : enquête du matin, description de chaque scène par le narrateur, répliques dans l'ordre fixé, question et relance insérées au nom du porteur, enquête du soir, résumé de la journée. La consigne système de chaque habitant est sa fiche, sans rien d'ajouté ; la situation et la forme attendue sont dans le message de chaque appel. La mémoire garde la journée mot pour mot jusqu'au soir, puis un résumé de cinq phrases au plus, repris sans sélection les jours suivants. Les passages du livre que reçoit le lecteur sont retrouvés à chaque réplique par une recherche lexicale, sans modèle de plongement. Les descriptions du narrateur sont gardées par graine et reprises dans toutes les conditions où la scène est la même."
+   ],
+   [
+    "Pourquoi sans Concordia",
+    "Le socle prévoyait Concordia comme base du harnais du village. Mais son maître du jeu est un modèle de langage, alors que le scénario veut un ordonnanceur en code ; sa mémoire choisit les souvenirs par similarité, ce qui ajouterait un modèle et une règle à ce que l'agent sait ; et ses consignes, rédigées en anglais par ses auteurs, entreraient dans l'agencement sans être écrites ni publiées par le projet. Le choix est soumis au chercheur ; s'il est retenu, le socle et le glossaire seront alignés."
+   ],
+   [
+    "Ce que montre l'essai à blanc",
+    "Avec un client factice, qui rend des réponses de longueur réaliste sans appel, une simulation complète compte 5 342 appels, conformes à l'estimation de l'ordonnanceur, et environ 11,8 millions de tokens d'entrée (12,3 avec une gazette), à quatre caractères par token. La consigne moyenne passe d'environ 1 500 tokens à J1 à 2 700 à J15, à mesure que la mémoire s'allonge. L'ordre de grandeur de la revue n° 2 supposait trois scènes par habitant et par jour ; c'est une estimation, que seule la mesure de l'étape −1 remplacera."
+   ],
+   [
+    "Ce qui est vérifié",
+    "Vingt-trois tests, sous Python 3.9 et 3.14 : le planning joué est celui de l'ordonnanceur ; la relance suit exactement la règle du détecteur ; une phrase témoin glissée dans les réponses d'enquête ne revient dans aucune consigne ; aucune fiche d'un autre habitant, aucun identifiant ; les notes du lecteur seulement chez lui, à partir de J1 ; le parallélisme ne change rien aux traces ; reprendre à J1 après une période ordinaire jouée à part donne la même journée qu'un déroulé d'une traite."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/orchestrateur.md (0.1) ; village/orchestrateur/ (orchestrateur.py, test_orchestrateur.py, README, exemple/config-etape-moins-1.json)"
+  ],
+  "rectificatifs": []
  }
 ]

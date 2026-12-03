@@ -1,0 +1,18 @@
+{
+ "essai": "DT-M1-001",
+ "condition": "Étape −1 : T1, G0, M-LC, O-ALÉ, fiches provisoires",
+ "graine": "saint-aubert-etape-moins-1",
+ "reglage": "O-ALÉ",
+ "habitants": "village/personas/provisoire/habitants.json",
+ "variante": "ordinaire",
+ "modeles": {"habitants": "À RENSEIGNER : nom de Le Chonk sur le passe-plat", "narrateur": "À RENSEIGNER : nom de Le Chonk sur le passe-plat"},
+ "temperature": 0.7,
+ "livre": {
+  "titre": "Les irresponsables",
+  "auteur": "Johann Chapoutot",
+  "notes": "À RENSEIGNER : notes provisoires du lecteur (protocole de l'orchestrateur, section 12)",
+  "source": "À RENSEIGNER : texte de T1 dans /srv/chonk/archives/textes-sources/"
+ },
+ "journees": ["J1"],
+ "parallele": 8
+}
