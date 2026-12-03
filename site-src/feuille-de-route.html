@@ -31,27 +31,30 @@
 <section class="band alt" id="avancement">
   <div class="wrap">
     <div class="prose">
-      <div class="eyebrow">Avancement · 1er décembre 2026</div>
+      <div class="eyebrow">Avancement · 3 décembre 2026</div>
       <h2>Ce qui est fait, ce qui reste à faire</h2>
-      <p>La conception est consolidée ; l'installation de la station a commencé, et la clé de Le Chonk est arrivée le 1er décembre. Le calendrier ci-dessus démarre avec le test d'accès et de débit, qui attend encore le branchement de Le Chonk chez son nouveau fournisseur.</p>
+      <p>La conception est consolidée ; l'installation de la station est bien avancée (système, traces, passe-plat, agent de code, environnement du village, sauvegardes), et la clé de Le Chonk est arrivée le 1er décembre. Le calendrier ci-dessus démarre avec le test d'accès et de débit, qui attend encore le branchement de Le Chonk chez son nouveau fournisseur.</p>
     </div>
     <div class="table">
       <table>
         <thead><tr><th>État</th><th>Chantier</th><th>Détail</th></tr></thead>
         <tbody>
           <tr><td><span class="tag circ">fait</span></td><td>Conception</td><td>Cadre scientifique 6.8, scénario 11.8, glossaire 3.8, dont un volet réflexif sur la complexité, l'incertitude, l'émergence et l'observation (Morin) ajouté le 21 octobre ; deux revues adversariales et dix-sept décisions consignées ; simulations de puissance ; carte des concepts</td></tr>
-          <tr><td><span class="tag circ">fait</span></td><td>Socle technique relu</td><td>Version 4.4 : relecture avant installation, suivi de l'installation et vocabulaire de l'ingénierie de l'IA (harnais, MCP), dix-huit points consignés au journal, dont une erreur bloquante corrigée (liaison entre le passe-plat et les traces)</td></tr>
-          <tr><td><span class="tag circ">fait</span></td><td>Station : système et accès</td><td>Ubuntu 26.04.1 LTS, mises à jour automatiques, accès à distance par clé SSH seulement, pare-feu</td></tr>
+          <tr><td><span class="tag circ">fait</span></td><td>Socle technique relu</td><td>Version 4.5 : relecture avant installation, suivi de l'installation et vocabulaire de l'ingénierie de l'IA (harnais, MCP), dix-neuf points consignés au journal, dont une erreur bloquante corrigée (liaison entre le passe-plat et les traces)</td></tr>
+          <tr><td><span class="tag circ">fait</span></td><td>Station : système et accès</td><td>Ubuntu 26.04.1 LTS, à jour (noyau et pilotes mis à jour le 3 décembre), mises à jour automatiques, accès à distance par clé SSH seulement, pare-feu</td></tr>
           <tr><td><span class="tag circ">fait</span></td><td>Station : conteneurs</td><td>Docker 29.9.1 et l'arborescence de travail</td></tr>
           <tr><td><span class="tag circ">fait</span></td><td>Traces</td><td>Langfuse 4.63.0 en service, joignable depuis la station seule</td></tr>
           <tr><td><span class="tag circ">fait</span></td><td>Passe-plat</td><td>LiteLLM 1.106.0 en service, relié à ILaaS : un premier appel de modèle aboutit et apparaît dans les traces</td></tr>
           <tr><td><span class="tag circ">fait</span></td><td>Clés virtuelles par usage</td><td>Une clé pour l'agent de code, une pour les campagnes, une pour le village ; la consommation est suivie en tokens, par clé. Créées sans budget, les modèles étant supposés gratuits : à revoir avec le plafond de la clé de Le Chonk</td></tr>
+          <tr><td><span class="tag circ">fait</span></td><td>Agent de code</td><td>OpenCode 1.19.6 installé, relié au passe-plat avec sa clé virtuelle ; premier échange réussi, compté sur cette clé</td></tr>
+          <tr><td><span class="tag circ">fait</span></td><td>Environnement du village</td><td>Python 3.14 avec uv, Concordia 2.4.0 et Inspect AI 0.3.294 ; un premier appel part de cet environnement et passe par le passe-plat</td></tr>
+          <tr><td><span class="tag circ">fait</span></td><td>Sauvegardes</td><td>Dépôt chiffré, sauvegarde chaque nuit des projets, des archives, des configurations et des bases ; essai de restauration réussi. Pas encore de copie hors de la station : la machine n'a pas de disque externe</td></tr>
           <tr><td><span class="tag circ">reçu</span></td><td>Clé de Le Chonk</td><td>Arrivée le 1er décembre, par la bêta de l'expérimentation « agentic » coordonnée par ILaaS ; pas encore branchée sur la station</td></tr>
           <tr><td><span class="tag dire">en attente</span></td><td>Branchement de Le Chonk</td><td>Le modèle doit passer de Scaleway à Mistral, qui met les requêtes en cache. Il n'est publié que sous un alias « latest » : aucune simulation avant ce branchement, et la version servie sera relevée juste après</td></tr>
           <tr><td><span class="tag dire">à surveiller</span></td><td>Plafond de dépense</td><td>50 dollars par clé pour la bêta, relevés périodiquement. Une simulation complète en demanderait bien plus : le besoin mesuré au test de débit sera transmis aux organisateurs pour obtenir un quota adapté</td></tr>
-                    <tr><td><span class="tag dire">à décider</span></td><td>Choix des modèles</td><td>Qwen 3.6, second juge du scénario, n'est plus servi par ILaaS : remplaçant à choisir ; Mistral Medium publié seulement en « latest » chez ILaaS, en version datée chez Albert API mais réservé aux partenaires ; Gemma 4 servi par trois accès, un seul à retenir ; niveau de raisonnement de Qwen 3.8 à fixer</td></tr>
+                    <tr><td><span class="tag dire">à décider</span></td><td>Choix des modèles</td><td>Qwen 3.6, second juge du scénario, n'est plus servi par ILaaS (retiré du passe-plat le 3 décembre) : remplaçant à choisir ; Mistral Medium publié seulement en « latest » chez ILaaS, en version datée chez Albert API mais réservé aux partenaires ; Gemma 4 servi par trois accès, un seul à retenir ; niveau de raisonnement de Qwen 3.8 à fixer</td></tr>
           <tr><td><span class="tag dire">à régler</span></td><td>Étiquetage des appels</td><td>Les métadonnées d'un appel (essai, agent) n'arrivent pas encore dans les traces</td></tr>
-          <tr><td><span class="tag taire">à faire</span></td><td>Fin de l'installation</td><td>Agent de code OpenCode ; environnements Python, Concordia et Inspect AI ; protection des dépôts ; sauvegardes chiffrées ; bureau des agents v0 et petit écran ; recette</td></tr>
+          <tr><td><span class="tag taire">à faire</span></td><td>Fin de l'installation</td><td>Protection des dépôts ; copie des sauvegardes hors de la station ; bureau des agents v0 et petit écran ; recette</td></tr>
           <tr><td><span class="tag taire">à faire</span></td><td>Avant les simulations</td><td>Test d'accès et de débit ; relecture par un modèle d'un autre fournisseur ; choix des textes de comparaison ; construction des quarante personas ; dépôt du préenregistrement</td></tr>
         </tbody>
       </table>
@@ -117,7 +120,7 @@
           <tr><td><a href="{GH}docs/scientifique/scenario-dire-et-taire.md">Scénario « Dire et taire »</a></td><td>Hypothèses, dispositif, mesures, plan, analyses et règles de décision</td><td class="n">11.8</td></tr>
           <tr><td><a href="{GH}docs/scientifique/preenregistrement-premier-temps.md">Préenregistrement, premier temps</a></td><td>Ce qui sera déposé avant toute génération</td><td class="n">ébauche</td></tr>
           <tr><td><a href="{GH}docs/glossaire.md">Glossaire</a></td><td>Définitions, paternité des notions, références d'origine, termes techniques, complexité et incertitude</td><td class="n">3.8</td></tr>
-          <tr><td><a href="{GH}docs/technique/socle-technique-le-chonk.md">Socle technique</a></td><td>Station, passe-plat, traces, vocabulaire (harnais, MCP), bureau des agents, pas à pas</td><td class="n">4.4</td></tr>
+          <tr><td><a href="{GH}docs/technique/socle-technique-le-chonk.md">Socle technique</a></td><td>Station, passe-plat, traces, vocabulaire (harnais, MCP), bureau des agents, pas à pas</td><td class="n">4.5</td></tr>
           <tr><td><a href="{GH}docs/scientifique/projet-spirale-du-silence-formalisation.md">Formaliser la spirale du silence</a></td><td>Projet associé : les formalisations qui servent d'étalon</td><td class="n">1.2</td></tr>
           <tr><td><a href="{GH}docs/revues/revue-adversariale-2-cadre-et-scenario.md">Revues adversariales</a></td><td>Objections, avis et décisions des revues n° 1 et n° 2</td><td class="n">2</td></tr>
           <tr><td><a href="{GH}analyses/puissance/">Simulations de puissance</a></td><td>Chances de trancher chaque hypothèse selon le nombre de graines</td><td class="n"></td></tr>

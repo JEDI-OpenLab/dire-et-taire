@@ -685,5 +685,37 @@
    "socle technique, 4.5 ; cadre, 1.1 ; glossaire, section 7 ; page Technique, section « Le vocabulaire »"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-03-station-suite",
+  "date": "2026-12-03",
+  "ordre": 1,
+  "titre": "Station : agent de code, environnement du village, sauvegardes",
+  "volets": [
+   "station"
+  ],
+  "natures": [
+   "installation",
+   "correctif"
+  ],
+  "resume": "Contrôle de la station après redémarrage, mise à jour du système, puis les étapes 7, 8 et 12 du socle : OpenCode, l'environnement Python du village avec Concordia et Inspect AI, et le script de sauvegarde.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Après redémarrage, tous les services sont repartis seuls et un appel de modèle aboutit. Le passe-plat déclarait encore Qwen 3.6, que le fournisseur ne sert plus : l'appel échouait. La mise à jour du système, annoncée pour deux paquets, en comptait près de 270 une fois la liste rafraîchie. La station n'a pas de disque externe, alors que la procédure y plaçait les sauvegardes."
+   ],
+   [
+    "Ce qu'on change",
+    "Qwen 3.6 retiré du passe-plat. Système mis à jour et redémarré : tous les services repartent seuls. OpenCode 1.19.6 installé et relié au passe-plat : un premier échange est compté sur la clé de l'agent de code. Son modèle par défaut, servi hors de la station, et ses mises à jour automatiques sont écartés. Projet du village créé avec uv (Python 3.14, Concordia 2.4.0, Inspect AI 0.3.294) : un premier appel part de cet environnement et passe par le passe-plat. Sauvegarde chiffrée chaque nuit (bases des traces et du passe-plat, projets, archives, configurations) ; un essai de restauration retrouve les fichiers à l'identique et des exports de bases lisibles."
+   ],
+   [
+    "Reste ouvert",
+    "Copie des sauvegardes hors de la station (socle, point n° 19) et restauration complète dans une base vide ; remplaçant du second juge ; branchement de Le Chonk ; protection des dépôts, bureau des agents, petit écran et recette."
+   ]
+  ],
+  "preuves": [
+   "socle technique, 12.1 point n° 19 ; 12.2, entrées du 3 décembre 2026"
+  ],
+  "rectificatifs": []
  }
 ]
