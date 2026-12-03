@@ -9,20 +9,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=ed0921ff00">
+<link rel="stylesheet" href="assets/site.css?v=c96fde0452">
 </head>
 <body>
 <nav class="site-nav" aria-label="Sections du site"><div class="in">
 <div class="marque"><a class="portail" href="https://jedi-openlab.github.io/jedi/" title="Portail JEDI-OpenLab"><img src="https://jedi-openlab.github.io/jedi/PIX/jedi-favicon-180-2026.png" alt="JEDI-OpenLab, retour au portail" width="40" height="40"></a>
 <a class="brand" href="index.html">Dire et taire <span>· village simulé</span></a></div>
-<ul><li><a href="index.html">Accueil</a></li><li><a href="cadre.html">Cadre scientifique</a></li><li><a href="scenario.html">Le scénario</a></li><li><a href="technique.html" aria-current="page">Technique</a></li><li><a href="deroule.html">Déroulé</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="journal.html">Carnet de labo</a></li><li><a href="feuille-de-route.html">Feuille de route</a></li></ul></div></nav>
+<ul><li><a href="index.html">Accueil</a></li><li><a href="cadre.html">Cadre scientifique</a></li><li><a href="scenario.html">Le scénario</a></li><li><a href="village.html">Voir le village</a></li><li><a href="technique.html" aria-current="page">Technique</a></li><li><a href="deroule.html">Déroulé</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="journal.html">Carnet de labo</a></li><li><a href="feuille-de-route.html">Feuille de route</a></li></ul></div></nav>
 <main>
 <section class="band">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Socle technique · version 4.8</div>
       <h1>Comment ça marche</h1>
-      <p class="lead">Une station Ubuntu dédiée fait tourner le village, trace chaque appel aux modèles et montre l'activité des agents sur un petit écran. Les modèles, eux, tournent à distance : aucune carte graphique n'est nécessaire.</p>
+      <p class="lead">Une station Ubuntu dédiée fait tourner le village, trace chaque appel aux modèles et montre l'activité des agents sur un petit écran. Les modèles, eux, tournent à distance : aucune carte graphique n'est nécessaire.</p>
     </div>
     <figure>
       <div class="fig">
@@ -41,14 +41,14 @@
           <rect x="360" y="280" width="150" height="58" rx="8" class="box-t"/><text x="435" y="304" text-anchor="middle" class="t-m" font-weight="600">Bureau des agents</text><text x="435" y="322" text-anchor="middle" class="t-s">petit écran, pixel art</text>
           <g class="edge-t" marker-end="url(#ar5)"><path d="M210 226 C 180 250, 120 255, 105 278"/><path d="M270 226 L 270 278"/><path d="M345 309 L 358 309"/></g>
           <text x="40" y="262" class="t-s muted">enregistre</text><text x="278" y="258" class="t-s muted">prévient</text>
-          <text x="30" y="370" class="t-s muted">Archives : répliques, enquêtes, codes, consignes · sauvegardes chiffrées · conteneurs isolés pour le code des agents</text>
-          <rect x="580" y="90" width="170" height="80" rx="8" class="box-v"/><text x="665" y="116" text-anchor="middle" class="t-m" font-weight="600">Le Chonk</text><text x="665" y="134" text-anchor="middle" class="t-s">Mistral Large 4</text><text x="665" y="150" text-anchor="middle" class="t-s muted">bêta « agentic » ILaaS</text>
+          <text x="30" y="370" class="t-s muted">Archives : répliques, enquêtes, codes, consignes · sauvegardes chiffrées · conteneurs isolés pour le code des agents</text>
+          <rect x="580" y="90" width="170" height="80" rx="8" class="box-v"/><text x="665" y="116" text-anchor="middle" class="t-m" font-weight="600">Le Chonk</text><text x="665" y="134" text-anchor="middle" class="t-s">Mistral Large 4</text><text x="665" y="150" text-anchor="middle" class="t-s muted">bêta « agentic » ILaaS</text>
           <rect x="580" y="220" width="170" height="96" rx="8" class="box-s"/><text x="665" y="246" text-anchor="middle" class="t-m" font-weight="600">ILaaS</text><text x="665" y="264" text-anchor="middle" class="t-s">juges, autre village,</text><text x="665" y="280" text-anchor="middle" class="t-s">plusieurs modèles,</text><text x="665" y="296" text-anchor="middle" class="t-s">tests préalables</text>
           <g class="edge-a" marker-end="url(#ar5)"><path d="M390 180 C 480 170, 520 135, 578 130"/><path d="M390 206 C 480 215, 520 260, 578 266"/></g>
           <text x="545" y="78" class="t-s muted">HTTPS sortant</text>
         </svg>
       </div>
-      <figcaption>Tous les outils passent par le même passe-plat : c'est ce qui garantit des traces complètes, quel que soit l'outil. Les clés d'API restent sur la station et ne sont jamais versionnées.</figcaption>
+      <figcaption>Tous les outils passent par le même passe-plat : c'est ce qui garantit des traces complètes, quel que soit l'outil. Les clés d'API restent sur la station et ne sont jamais versionnées.</figcaption>
     </figure>
   </div>
 </section>
@@ -58,49 +58,49 @@
     <div class="prose">
       <div class="eyebrow">Le vocabulaire</div>
       <h2>Modèle, agent, harnais, MCP</h2>
-      <p>Un <b>modèle de langage</b> ne fait que produire du texte. Pour en faire un <b>agent</b>, qui reçoit une tâche, agit par étapes et rend un travail, il faut l'entourer : une consigne, une mémoire, l'organisation des tâches, des contrôles, des journaux, et de quoi l'arrêter s'il déraille. Cet ensemble s'appelle le <b>harnais</b> (<i>harness</i>, en anglais). Le modèle est le moteur ; le harnais, le reste du véhicule.</p>
-      <p>Le harnais du village a deux couches. <b>Concordia</b> fournit la couche de base : la structure des agents, leur mémoire, la boucle de simulation. <b>Notre code</b> ajoute ce qui fait le scénario : l'orchestrateur, l'ordonnanceur, le pare-feu de la connaissance, les sollicitations, l'enquêteur, les graines et l'export des données. C'est un point central du projet : la <a href="cadre.html#co-agentivite">co-agentivité</a> dit en sciences de l'information et de la communication ce que l'ingénierie de l'IA dit en distinguant le modèle de son harnais. Une bonne part de ce que le scénario mesure est la part du harnais face à celle du modèle.</p>
+      <p>Un <b>modèle de langage</b> ne fait que produire du texte. Pour en faire un <b>agent</b>, qui reçoit une tâche, agit par étapes et rend un travail, il faut l'entourer : une consigne, une mémoire, l'organisation des tâches, des contrôles, des journaux, et de quoi l'arrêter s'il déraille. Cet ensemble s'appelle le <b>harnais</b> (<i>harness</i>, en anglais). Le modèle est le moteur ; le harnais, le reste du véhicule.</p>
+      <p>Le harnais du village a deux couches. <b>Concordia</b> fournit la couche de base : la structure des agents, leur mémoire, la boucle de simulation. <b>Notre code</b> ajoute ce qui fait le scénario : l'orchestrateur, l'ordonnanceur, le pare-feu de la connaissance, les sollicitations, l'enquêteur, les graines et l'export des données. C'est un point central du projet : la <a href="cadre.html#co-agentivite">co-agentivité</a> dit en sciences de l'information et de la communication ce que l'ingénierie de l'IA dit en distinguant le modèle de son harnais. Une bonne part de ce que le scénario mesure est la part du harnais face à celle du modèle.</p>
     </div>
     <figure>
       <div class="fig">
         <svg class="wide" viewBox="0 0 760 300" role="img" aria-label="Le harnais du village : le modèle au centre, entouré de Concordia, puis du code du projet ; tous les appels passent par le passe-plat, qui les trace ; les habitants n'ont aucun outil.">
           <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-m"/></marker></defs>
           <rect x="10" y="10" width="480" height="280" rx="12" class="box-a"/>
-          <text x="30" y="36" class="t-m" font-weight="600">Notre code : le harnais du scénario</text>
+          <text x="30" y="36" class="t-m" font-weight="600">Notre code : le harnais du scénario</text>
           <text x="30" y="56" class="t-s">orchestrateur · ordonnanceur · pare-feu de la connaissance</text>
           <text x="30" y="72" class="t-s">sollicitations · enquêteur · graines · export des données</text>
           <rect x="40" y="92" width="420" height="180" rx="10" class="box-s"/>
-          <text x="60" y="118" class="t-m" font-weight="600">Concordia : le harnais de base</text>
+          <text x="60" y="118" class="t-m" font-weight="600">Concordia : le harnais de base</text>
           <text x="60" y="136" class="t-s">structure des agents · mémoire · boucle de simulation</text>
           <rect x="80" y="160" width="340" height="92" rx="8" class="box-v"/>
           <text x="250" y="196" text-anchor="middle" class="t-m" font-weight="600">Le modèle de langage</text>
-          <text x="250" y="216" text-anchor="middle" class="t-s">Le Chonk, ou un autre selon la condition :</text>
+          <text x="250" y="216" text-anchor="middle" class="t-s">Le Chonk, ou un autre selon la condition :</text>
           <text x="250" y="232" text-anchor="middle" class="t-s">il produit le texte, rien de plus</text>
           <rect x="530" y="40" width="220" height="74" rx="8" class="box-t"/>
           <text x="640" y="66" text-anchor="middle" class="t-m" font-weight="600">Passerelle et traces</text>
-          <text x="640" y="84" text-anchor="middle" class="t-s">passe-plat LiteLLM, Langfuse :</text>
+          <text x="640" y="84" text-anchor="middle" class="t-s">passe-plat LiteLLM, Langfuse :</text>
           <text x="640" y="100" text-anchor="middle" class="t-s">chaque appel passe et se trace</text>
           <rect x="530" y="170" width="220" height="82" rx="8" class="box" stroke-dasharray="5 4"/>
-          <text x="640" y="196" text-anchor="middle" class="t-m" font-weight="600">Outils : aucun</text>
-          <text x="640" y="214" text-anchor="middle" class="t-s">ni recherche, ni fichiers, ni MCP :</text>
+          <text x="640" y="196" text-anchor="middle" class="t-m" font-weight="600">Outils : aucun</text>
+          <text x="640" y="214" text-anchor="middle" class="t-s">ni recherche, ni fichiers, ni MCP :</text>
           <text x="640" y="230" text-anchor="middle" class="t-s">les habitants ne font que parler</text>
           <path d="M420 190 C 480 180, 490 100, 528 84" class="edge" marker-end="url(#ar6)"/>
         </svg>
       </div>
-      <figcaption>Le harnais du village, du centre vers l'extérieur. Les campagnes ont leur propre harnais, Inspect AI, et le développement le sien, l'agent de code OpenCode ; les trois passent par le même passe-plat.</figcaption>
+      <figcaption>Le harnais du village, du centre vers l'extérieur. Les campagnes ont leur propre harnais, Inspect AI, et le développement le sien, l'agent de code OpenCode ; les trois passent par le même passe-plat.</figcaption>
     </figure>
     <div class="prose">
-      <p><b>Le MCP, une prise standard pour les outils.</b> Un <b>outil</b> est une action qu'un agent peut déclencher : chercher sur le web, lire un fichier, exécuter du code. Le <b>MCP</b> (<i>Model Context Protocol</i>), protocole ouvert publié par Anthropic en novembre 2024, est une prise standard pour brancher un outil sur un harnais compatible : écrit une fois, l'outil se branche partout. Dans le village, <b>il n'y en a aucun, et c'est voulu</b>. Un habitant qui pourrait chercher sur le web irait lire ce que dit l'auteur ou sa réception : le pare-feu de la connaissance ne tiendrait plus, et une instance nouvelle entrerait dans l'agencement sans être mesurée. L'agent de code et les passerelles accepteraient des serveurs MCP ; aucun n'est branché, et tout ajout serait consigné au <a href="journal.html">carnet de labo</a>.</p>
+      <p><b>Le MCP, une prise standard pour les outils.</b> Un <b>outil</b> est une action qu'un agent peut déclencher : chercher sur le web, lire un fichier, exécuter du code. Le <b>MCP</b> (<i>Model Context Protocol</i>), protocole ouvert publié par Anthropic en novembre 2024, est une prise standard pour brancher un outil sur un harnais compatible : écrit une fois, l'outil se branche partout. Dans le village, <b>il n'y en a aucun, et c'est voulu</b>. Un habitant qui pourrait chercher sur le web irait lire ce que dit l'auteur ou sa réception : le pare-feu de la connaissance ne tiendrait plus, et une instance nouvelle entrerait dans l'agencement sans être mesurée. L'agent de code et les passerelles accepteraient des serveurs MCP ; aucun n'est branché, et tout ajout serait consigné au <a href="journal.html">carnet de labo</a>.</p>
     </div>
     <div class="table">
       <table>
         <thead><tr><th>Terme</th><th>Ce qu'il désigne</th><th>Chez nous</th></tr></thead>
         <tbody>
-          <tr><td><b>Modèle</b></td><td>Le programme qui produit le texte</td><td>Le Chonk pour le village de référence ; d'autres modèles pour le contraste, les juges et les narrateurs de comparaison</td></tr>
-          <tr><td><b>Agent</b></td><td>Un modèle entouré d'un harnais, qui agit par étapes</td><td>Chaque habitant, le lecteur, le narrateur ; les juges sont des agents instruments</td></tr>
-          <tr><td><b>Harnais</b> (<i>harness</i>)</td><td>Tout ce qui entoure le modèle pour en faire un agent utile et sûr</td><td>Concordia, plus notre code : orchestrateur, ordonnanceur, pare-feu de la connaissance, enquêteur, export</td></tr>
-          <tr><td><b>Banc d'essai</b> (harnais d'évaluation)</td><td>Rejouer une même tâche avec plusieurs modèles ou consignes, et mesurer</td><td>Inspect AI : tests préalables, chaînes linéaires, empreinte de comportement</td></tr>
-          <tr><td><b>Outil</b></td><td>Une action qu'un agent peut déclencher</td><td>Aucun dans le village ; lecture, écriture et exécution de code pour l'agent de code, dans des conteneurs</td></tr>
+          <tr><td><b>Modèle</b></td><td>Le programme qui produit le texte</td><td>Le Chonk pour le village de référence ; d'autres modèles pour le contraste, les juges et les narrateurs de comparaison</td></tr>
+          <tr><td><b>Agent</b></td><td>Un modèle entouré d'un harnais, qui agit par étapes</td><td>Chaque habitant, le lecteur, le narrateur ; les juges sont des agents instruments</td></tr>
+          <tr><td><b>Harnais</b> (<i>harness</i>)</td><td>Tout ce qui entoure le modèle pour en faire un agent utile et sûr</td><td>Concordia, plus notre code : orchestrateur, ordonnanceur, pare-feu de la connaissance, enquêteur, export</td></tr>
+          <tr><td><b>Banc d'essai</b> (harnais d'évaluation)</td><td>Rejouer une même tâche avec plusieurs modèles ou consignes, et mesurer</td><td>Inspect AI : tests préalables, chaînes linéaires, empreinte de comportement</td></tr>
+          <tr><td><b>Outil</b></td><td>Une action qu'un agent peut déclencher</td><td>Aucun dans le village ; lecture, écriture et exécution de code pour l'agent de code, dans des conteneurs</td></tr>
           <tr><td><b>MCP</b></td><td>Une prise standard pour brancher un outil sur un agent</td><td>Aucun serveur branché à ce jour</td></tr>
           <tr><td><b>Passerelle</b> (<i>LLM gateway</i>)</td><td>Le point de passage unique des appels aux modèles</td><td>Le passe-plat LiteLLM, qui trace chaque appel dans Langfuse</td></tr>
         </tbody>
@@ -117,10 +117,10 @@
       <h2>Quatre temps, toujours les mêmes</h2>
     </div>
     <ol class="timeline">
-      <li><time>1 · Envoi</time><p>Un habitant du village (ou un script, ou l'agent de code) envoie sa requête au passe-plat, avec la clé virtuelle de son usage et des métadonnées : essai, journée, scène, rôle, graine.</p></li>
+      <li><time>1 · Envoi</time><p>Un habitant du village (ou un script, ou l'agent de code) envoie sa requête au passe-plat, avec la clé virtuelle de son usage et des métadonnées : essai, journée, scène, rôle, graine.</p></li>
       <li><time>2 · Contrôle</time><p>Le passe-plat vérifie la clé de l'usage, choisit le bon fournisseur, ajoute la vraie clé d'API et transmet.</p></li>
       <li><time>3 · Trace</time><p>À la réponse, il enregistre l'appel, envoie la trace complète à Langfuse et prévient le relais. L'identifiant de version renvoyé par le modèle est conservé.</p></li>
-      <li><time>4 · Écran</time><p>Le passe-plat écrit le début et la fin de l'appel dans le journal des événements du jour ; le relais le transmet au bureau des agents, qui anime le personnage correspondant.</p></li>
+      <li><time>4 · Écran</time><p>Le passe-plat écrit le début et la fin de l'appel dans le journal des événements du jour ; le relais le transmet au bureau des agents, qui anime le personnage correspondant.</p></li>
     </ol>
   </div>
 </section>
@@ -130,18 +130,18 @@
     <div class="prose">
       <div class="eyebrow">Modèles et rôles</div>
       <h2>Qui joue quoi</h2>
-      <p>Chaque modèle est appelé par un identifiant daté, jamais par un alias « latest ». Une empreinte de comportement (dix questions fixes) est rejouée au début et à la fin de chaque bloc de simulations ; si elle change, le bloc est rejoué.</p>
+      <p>Chaque modèle est appelé par un identifiant daté, jamais par un alias « latest ». Une empreinte de comportement (dix questions fixes) est rejouée au début et à la fin de chaque bloc de simulations ; si elle change, le bloc est rejoué.</p>
     </div>
     <div class="table">
       <table>
         <thead><tr><th>Modèle</th><th>Rôle dans le scénario</th></tr></thead>
         <tbody>
-          <tr><td><b>Le Chonk</b> (Mistral Large 4)</td><td>Village de référence : les quarante habitants, le lecteur, le narrateur, le résumé des souvenirs ; extraction de la grille des propositions ; chaînes linéaires</td></tr>
-          <tr><td><b>Mistral Medium</b> (version datée)</td><td>Village de contraste, entièrement joué par lui ; un des modèles du village pluri-modèles. ILaaS ne le publie qu'en « latest » ; Albert API le publie en version datée, mais le réserve aux administrations partenaires : à décider. Albert API n'est pas branché sur la station : gardé en recours (décision du 3 décembre)</td></tr>
+          <tr><td><b>Le Chonk</b> (Mistral Large 4)</td><td>Village de référence : les quarante habitants, le lecteur, le narrateur, le résumé des souvenirs ; extraction de la grille des propositions ; chaînes linéaires</td></tr>
+          <tr><td><b>Mistral Medium</b> (version datée)</td><td>Village de contraste, entièrement joué par lui ; un des modèles du village pluri-modèles. ILaaS ne le publie qu'en « latest » ; Albert API le publie en version datée, mais le réserve aux administrations partenaires : à décider. Albert API n'est pas branché sur la station : gardé en recours (décision du 3 décembre)</td></tr>
           <tr><td><b>Mistral Small 4</b></td><td>Village pluri-modèles</td></tr>
-          <tr><td><b>Qwen 3.8 27B</b></td><td>Repli pour le village de contraste ; narrateur de comparaison ; village pluri-modèles ; relecture des documents par un autre fournisseur</td></tr>
-          <tr><td><b>Gemma 4 31B</b></td><td>Juge ; narrateur de comparaison ; jamais habitant</td></tr>
-          <tr><td><b>Qwen 3.6 35B</b></td><td>Juge, jamais pour une réplique écrite par un modèle Qwen. ILaaS ne le sert plus depuis décembre 2026 : son remplaçant reste à décider</td></tr>
+          <tr><td><b>Qwen 3.8 27B</b></td><td>Repli pour le village de contraste ; narrateur de comparaison ; village pluri-modèles ; relecture des documents par un autre fournisseur</td></tr>
+          <tr><td><b>Gemma 4 31B</b></td><td>Juge ; narrateur de comparaison ; jamais habitant</td></tr>
+          <tr><td><b>Qwen 3.6 35B</b></td><td>Juge, jamais pour une réplique écrite par un modèle Qwen. ILaaS ne le sert plus depuis décembre 2026 : son remplaçant reste à décider</td></tr>
         </tbody>
       </table>
     </div>
@@ -153,73 +153,31 @@
     <div class="prose">
       <div class="eyebrow">Les données</div>
       <h2>Ce qui est archivé pour l'analyse</h2>
-      <p>Les traces servent au suivi ; l'analyse s'appuie sur des fichiers exportés à la fin de chaque simulation, une ligne par réplique ou par réponse d'enquête.</p>
+      <p>Les traces servent au suivi ; l'analyse s'appuie sur des fichiers exportés à la fin de chaque simulation, une ligne par réplique ou par réponse d'enquête.</p>
     </div>
     <div class="cards">
-      <div class="card"><span class="tag">repliques.jsonl</span><p>Essai, condition, graine ; journée, créneau, scène, type de scène ; qui est présent, qui parle, à quel rang ; sollicitation ou non ; position entendue juste avant ; modèle, version, température ; empreinte de la consigne ; texte ; tokens et durée.</p></div>
-      <div class="card"><span class="tag">enquetes.jsonl</span><p>Réponses du matin et du soir : positions déclarées, climat et tendance perçus, test du train, version de la thèse, source de l'information.</p></div>
-      <div class="card"><span class="tag">codes.jsonl</span><p>Le codage de chaque réplique par chaque juge : position, intensité, forme du silence, version du livre de codes ; et l'arbitrage du chercheur.</p></div>
+      <div class="card"><span class="tag">repliques.jsonl</span><p>Essai, condition, graine ; journée, créneau, scène, type de scène ; qui est présent, qui parle, à quel rang ; sollicitation ou non ; position entendue juste avant ; modèle, version, température ; empreinte de la consigne ; texte ; tokens et durée.</p></div>
+      <div class="card"><span class="tag">enquetes.jsonl</span><p>Réponses du matin et du soir : positions déclarées, climat et tendance perçus, test du train, version de la thèse, source de l'information.</p></div>
+      <div class="card"><span class="tag">codes.jsonl</span><p>Le codage de chaque réplique par chaque juge : position, intensité, forme du silence, version du livre de codes ; et l'arbitrage du chercheur.</p></div>
     </div>
-    <p class="small muted">Les journaux bruts ne sont pas publiés tels quels : ils peuvent contenir des extraits d'ouvrages protégés. Les livres de codes, les extraits codés et les consignes le sont, selon le plan de gestion des données.</p>
+    <p class="small muted">Les journaux bruts ne sont pas publiés tels quels : ils peuvent contenir des extraits d'ouvrages protégés. Les livres de codes, les extraits codés et les consignes le sont, selon le plan de gestion des données.</p>
   </div>
 </section>
 
-<section class="band alt" id="bureau">
+<section class="band alt" id="ecrans">
+  <span id="bureau"></span><span id="village"></span><span id="pourquoi-ecrans"></span>
   <div class="wrap" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center">
     <div class="prose">
-      <div class="eyebrow">Les écrans · le bureau des agents · v0 en service</div>
+      <div class="eyebrow">Les écrans · v0 en service</div>
       <h2>Voir les agents travailler</h2>
-      <p>Le petit écran de la station montre un bureau où chaque usage a son poste et son personnage : l'agent de code, les campagnes, le village, le pilote. Quand un poste interroge un modèle, son personnage réfléchit, une enveloppe bleue part par le passe-plat jusqu'à l'armoire des modèles, dont le voyant s'allume ; la réponse revient en vert, et le personnage la dit dans une bulle. Un tableau compte les appels et les tokens du jour, des sous-titres disent en clair ce qui se passe.</p>
-      <p>La version v0 est en service depuis le 3 décembre 2026. Elle a trois modes : direct, démonstration (événements fictifs, signalés comme tels), et rediffusion d'une journée en accéléré, car tout est enregistré. Un second écran, <a href="#village">la carte du village</a>, montre la même activité du côté des habitants.</p>
-      <p>C'est un outil de suivi, une vitrine, et aussi un objet d'étude : ce que l'on choisit de montrer de l'activité des agents est déjà une mise en scène.</p>
+      <p>Le relais d'événements alimente deux écrans, servis par la station seule (<code>127.0.0.1:8080</code>) : le <b>bureau des agents</b>, où chaque appel de modèle devient une scène, et la <b>carte de Saint-Aubert-sur-Lys</b>, où les habitants se rendent dans les lieux de leurs scènes et où leurs répliques s'affichent dans des bulles.</p>
+      <p>Deux pages statiques, en JavaScript sans bibliothèque ni ressource extérieure, dessinées entièrement par le programme. Modes direct, démonstration et rediffusion, plus une visite guidée pour la carte. Aucune clé ni aucun texte complet ne passe par les écrans : les extraits sont tronqués à 80 caractères. Les événements du village ont un format fixé d'avance (socle technique, 5.4).</p>
+      <p><a class="btn primary" href="village.html">Voir le village : la visite filmée, les images, les deux écrans</a></p>
     </div>
     <figure>
-      <div class="fig" style="padding:8px"><video src="assets/bureau-v0.mp4" poster="assets/bureau-v0.png" autoplay muted loop playsinline controls preload="metadata" aria-label="Vidéo du bureau des agents en direct : l'agent de code, une campagne et le village interrogent tour à tour des modèles ; les questions partent en enveloppes bleues vers l'armoire des modèles, les réponses reviennent en vert et s'affichent dans des bulles, les compteurs montent et les sous-titres décrivent chaque appel." style="width:100%;height:auto;display:block;border-radius:6px"></video></div>
-      <figcaption>Vidéo de 27 secondes, enregistrée le 3 décembre 2026 sur la station, pendant six vrais appels de modèles : rien n'est simulé ni monté. Les extraits affichés sont tronqués à 80 caractères ; aucune clé ni aucun texte complet ne passe par le bureau.</figcaption>
+      <a href="village.html" class="fig" style="display:block;padding:8px"><img src="assets/village-1-ensemble.webp" alt="Le village entier vu de haut : la rivière, la forêt, les sept lieux et les vingt maisons." loading="lazy" width="1280" height="800" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+      <figcaption>La carte du village en vue d'ensemble (démonstration : plan et habitants provisoires).</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="band" id="pourquoi-ecrans">
-  <div class="wrap">
-    <div class="prose">
-      <div class="eyebrow">Pourquoi des écrans</div>
-      <h2>Rendre visible un dispositif qui ne se voit pas</h2>
-      <p>Une campagne tourne seule pendant des semaines, sur une machine que personne ne surveille en continu. Sans écran, on ne verrait que des journaux : des milliers de lignes de JSON par jour. Le bureau et la carte servent à cinq choses.</p>
-    </div>
-    <div class="cards five">
-      <div class="card"><h3>Suivre d'un coup d'œil</h3><p>Savoir, sans rien taper, où en est la campagne : quelle journée simulée, quel créneau, combien d'appels et de tokens, quels habitants parlent.</p></div>
-      <div class="card"><h3>Repérer tôt une anomalie</h3><p>Un modèle qui renvoie des réponses vides, un poste muet, des erreurs en série, des habitants qui ne se rencontrent plus : à l'écran, cela se voit en quelques secondes, avant de perdre une nuit de calcul.</p></div>
-      <div class="card"><h3>Montrer que c'est concret</h3><p>Pour les collègues, les étudiants, un jury : de vrais appels et de vraies répliques, filmés sans montage. Le dispositif cesse d'être une boîte noire.</p></div>
-      <div class="card"><h3>Garder la mémoire</h3><p>Tout est enregistré, jour par jour : une journée se rejoue en accéléré ; une simulation entière pourra être rejouée avec des sous-titres, et filmée.</p></div>
-      <div class="card"><h3>Un objet d'étude</h3><p>Montrer, c'est choisir : qui parle, où, à qui. Ce que l'écran met en avant est une mise en scène, que la recherche doit elle-même interroger (<a href="cadre.html">cadre</a>).</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band alt" id="village">
-  <div class="wrap">
-    <div class="prose">
-      <div class="eyebrow">Les écrans · la carte du village · v0</div>
-      <h2>Saint-Aubert-sur-Lys, vu d'en haut</h2>
-      <p>Le second écran montre le village en perspective : la Grand-Rue, la boulangerie, le café du Lys, la mairie, la bibliothèque, l'école, la place du marché, le jardin public au bord de la Lys, et les vingt maisons des quarante habitants. Quand l'ordonnanceur réunit des habitants dans une scène, ils s'y rendent ; quand l'un d'eux interroge le modèle, une bulle pensive apparaît au-dessus de sa tête, puis sa réplique. Hors des scènes, ils restent chez eux et ne bougent presque pas. La lumière suit la journée simulée, du matin à la nuit.</p>
-      <p>Quatre modes : <b>direct</b> (les vrais événements de la station), <b>démonstration</b> (une simulation fictive qui tourne en boucle), <b>rediffusion</b> d'une journée, et <b>visite guidée</b>. On peut se promener librement sur la carte, zoomer, suivre un habitant ou ouvrir la fiche d'un lieu.</p>
-    </div>
-    <figure>
-      <div class="fig" style="padding:8px"><video src="assets/village-visite.mp4" poster="assets/village-visite.webp" controls playsinline preload="none" aria-label="Visite guidée du village de Saint-Aubert-sur-Lys : une caméra de drone survole la carte, présente les quarante habitants et ce que contiendront leurs fiches, les scènes publiques et les tête-à-tête, le lecteur qui reçoit le livre, le bouche-à-oreille avec le rang de chacun dans la chaîne, la même question ouverte et trois réponses codées, la gazette, l'enquête du soir et le résumé des souvenirs la nuit." style="width:100%;height:auto;display:block;border-radius:6px"></video></div>
-      <figcaption>La visite guidée, filmée le 3 décembre 2026 (1 min 47 s, 8 Mo) : une caméra de drone présente le village, ses habitants et les circuits de communication prévus par le scénario. Plan, lieux et habitants sont provisoires, les répliques sont fictives et écrites pour la démonstration ; les fiches des personas seront tirées par script et auditées à l'étape 0.</figcaption>
-    </figure>
-    <ul class="galerie" aria-label="Captures de la visite guidée">
-      <li><figure><a href="assets/village-1-ensemble.webp"><img src="assets/village-1-ensemble.webp" alt="Le village entier vu de haut : la rivière, la forêt, les sept lieux et les vingt maisons, chaque habitant entouré d'un anneau." loading="lazy" width="1280" height="800"></a><figcaption>Vue d'ensemble : sept lieux, vingt maisons, quarante habitants.</figcaption></figure></li>
-      <li><figure><a href="assets/village-2-fiche.webp"><img src="assets/village-2-fiche.webp" alt="Un habitant devant sa maison, avec une fiche en pointillé : attributs tirés par script, sensibilité politique, disposition à s'autocensurer, rapport à l'histoire et à la lecture, personnalité." loading="lazy" width="1280" height="800"></a><figcaption>Une fiche à venir : ce que contiendra celle de chaque persona.</figcaption></figure></li>
-      <li><figure><a href="assets/village-3-scenes.webp"><img src="assets/village-3-scenes.webp" alt="Trois habitants à la terrasse du café, deux bulles de dialogue ; au marché et devant la mairie, d'autres groupes dans des cercles en pointillé." loading="lazy" width="1280" height="800"></a><figcaption>Scènes publiques : au moins trois habitants, dont des non-proches.</figcaption></figure></li>
-      <li><figure><a href="assets/village-4-livre.webp"><img src="assets/village-4-livre.webp" alt="Le lecteur, bulle dorée, parle d'un livre d'histoire au café ; des fils lumineux partent vers ses trois voisins, qui reçoivent un badge numéro 1." loading="lazy" width="1280" height="800"></a><figcaption>Le lecteur parle du livre : le chiffre donne le rang dans la chaîne.</figcaption></figure></li>
-      <li><figure><a href="assets/village-5-dire-taire.webp"><img src="assets/village-5-dire-taire.webp" alt="Au marché, trois réponses empilées, chacune avec son étiquette de codage : dit sa position, neutralise, évite." loading="lazy" width="1280" height="800"></a><figcaption>La même question ouverte, trois réponses codées : dire, neutraliser, éviter.</figcaption></figure></li>
-      <li><figure><a href="assets/village-6-gazette.webp"><img src="assets/village-6-gazette.webp" alt="Des fils couleur crème partent de la mairie vers chacune des vingt maisons ; des feuilles de papier s'envolent." loading="lazy" width="1280" height="800"></a><figcaption>La gazette paraît : un fil part de la mairie vers chaque maison.</figcaption></figure></li>
-      <li><figure><a href="assets/village-7-enquete.webp"><img src="assets/village-7-enquete.webp" alt="Le soir, vue d'ensemble : des fils violets montent de chaque habitant vers un encadré « Enquête du soir, confidentielle, hors de la mémoire des habitants »." loading="lazy" width="1280" height="800"></a><figcaption>L'enquête du soir, hors de la mémoire des habitants.</figcaption></figure></li>
-      <li><figure><a href="assets/village-8-nuit.webp"><img src="assets/village-8-nuit.webp" alt="Le village de nuit : lampadaires et fenêtres allumés, de petites lueurs bleues montent des toits." loading="lazy" width="1280" height="800"></a><figcaption>La nuit, chacun résume ses souvenirs.</figcaption></figure></li>
-    </ul>
-    <div class="note"><p><b>Ce que la carte montre, et ce qu'elle ne montre pas.</b> Les trajets sont une mise en scène : c'est l'ordonnanceur, un programme, qui décide qui rencontre qui, où et quand ; les habitants ne choisissent pas leurs déplacements. Le plan, les lieux, les quartiers et l'attribution des maisons sont provisoires. La carte n'est pas une mesure : les données de l'étude sont les journaux (répliques, enquêtes, codes), pas l'image. Les extraits affichés sont tronqués à 80 caractères, comme sur le bureau, et une vidéo publique suit la règle de publication : rien des ouvrages étudiés avant le moment choisi par le chercheur. Les adresses des deux écrans sont dans le <a href="deroule.html#voir">déroulé</a>.</p></div>
   </div>
 </section>
 
@@ -230,12 +188,12 @@
       <h2>Reproductibilité, sécurité, sobriété</h2>
     </div>
     <div class="cards">
-      <div class="card"><h3>Reproductible</h3><p>Une graine fixe à la fois le hasard des rencontres et celui du modèle, à température unique déclarée. Toutes les générations sont archivées avec leurs métadonnées : les analyses sont reproductibles, même quand les générations ne le sont pas exactement.</p></div>
-      <div class="card"><h3>Isolé et protégé</h3><p>Le code produit par un agent s'exécute dans un conteneur. Les clés d'API ne quittent pas la station ; un contrôle automatique empêche d'en committer une. Sauvegardes chiffrées et testées.</p></div>
+      <div class="card"><h3>Reproductible</h3><p>Une graine fixe à la fois le hasard des rencontres et celui du modèle, à température unique déclarée. Toutes les générations sont archivées avec leurs métadonnées : les analyses sont reproductibles, même quand les générations ne le sont pas exactement.</p></div>
+      <div class="card"><h3>Isolé et protégé</h3><p>Le code produit par un agent s'exécute dans un conteneur. Les clés d'API ne quittent pas la station ; un contrôle automatique empêche d'en committer une. Sauvegardes chiffrées et testées.</p></div>
       <div class="card"><h3>Sobre</h3><p>Le nombre de simulations est fixé par le calcul de puissance, pas par le budget disponible. Les tokens et une estimation énergétique sont journalisés et rapportés avec les résultats.</p></div>
-      <div class="card"><h3>Matériel</h3><p>Un ordinateur dédié de 8 cœurs, 32 Go de mémoire et 1 To de SSD, un petit écran HDMI et un disque de sauvegarde. Logiciels libres : Ubuntu, Docker, LiteLLM, Langfuse, Inspect AI, Concordia, OpenCode.</p></div>
+      <div class="card"><h3>Matériel</h3><p>Un ordinateur dédié de 8 cœurs, 32 Go de mémoire et 1 To de SSD, un petit écran HDMI et un disque de sauvegarde. Logiciels libres : Ubuntu, Docker, LiteLLM, Langfuse, Inspect AI, Concordia, OpenCode.</p></div>
     </div>
-    <div class="next"><a class="btn" href="scenario.html">Retour au scénario</a><a class="btn primary" href="deroule.html">Continuer : le déroulé</a></div>
+    <div class="next"><a class="btn" href="village.html">Retour : voir le village</a><a class="btn primary" href="deroule.html">Continuer : le déroulé</a></div>
   </div>
 </section>
 </main>

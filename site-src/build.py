@@ -12,6 +12,7 @@ PAGES = [
     ("index.html", "Accueil", "Dire et taire"),
     ("cadre.html", "Cadre scientifique", "Cadre scientifique · Dire et taire"),
     ("scenario.html", "Le scénario", "Le scénario · Dire et taire"),
+    ("village.html", "Voir le village", "Voir le village · Dire et taire"),
     ("technique.html", "Technique", "Technique · Dire et taire"),
     ("deroule.html", "Déroulé", "Déroulé · Dire et taire"),
     ("glossaire.html", "Glossaire", "Glossaire · Dire et taire"),
@@ -147,6 +148,21 @@ def carnet():
 }})();
 </script>"""
 
+# Typographie française : espace insécable avant « : ; ? ! » et à l'intérieur des guillemets, pour qu'un signe ne commence jamais une ligne.
+# Seulement dans le texte : les balises (et leurs attributs), les scripts, les styles et le code restent tels quels.
+PROTEGE = re.compile(r"<(script|style|pre|code|textarea)\b.*?</\1\s*>|<!--.*?-->|<[^>]*>", re.S | re.I)
+
+def insecables(t):
+    t = re.sub(r"[ \t\n]+([:;?!»])", " \\1", t)
+    return re.sub(r"«[ \t\n]+", "« ", t)
+
+def typo(h):
+    sortie, i = [], 0
+    for m in PROTEGE.finditer(h):
+        sortie += [insecables(h[i:m.start()]), m.group(0)]
+        i = m.end()
+    return "".join(sortie) + insecables(h[i:])
+
 def nav(current):
     cur = ' aria-current="page"'
     items = "".join(
@@ -177,7 +193,7 @@ def build():
         if "{GLOSSAIRE}" in body:
             toc, gl = glossaire()
             body = body.replace("{TOC}", toc).replace("{GLOSSAIRE}", gl)
-        inner = HEAD.format(title=title, css_v=css_v) + nav(f) + body + FOOT
+        inner = HEAD.format(title=title, css_v=css_v) + nav(f) + typo(body) + FOOT
         full = '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + inner.replace(nav(f), "</head>\n<body>\n" + nav(f), 1) + "</body>\n</html>\n"
         (OUT / f).write_text(full, encoding="utf-8")
         if art and f == "index.html":
@@ -186,7 +202,7 @@ def build():
     carte = CARTE.read_text(encoding="utf-8")
     if CARTE_TITRE not in carte:
         sys.exit("carte-concepts.html : en-tête attendu introuvable, lien de retour au site non posé")
-    (OUT / "carte.html").write_text(carte.replace(CARTE_TITRE, CARTE_TITRE_SITE, 1), encoding="utf-8")
+    (OUT / "carte.html").write_text(typo(carte.replace(CARTE_TITRE, CARTE_TITRE_SITE, 1)), encoding="utf-8")
     print("pages :", ", ".join(p[0] for p in PAGES), "+ carte.html")
 
 if __name__ == "__main__":

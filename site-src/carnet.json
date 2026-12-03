@@ -908,7 +908,12 @@
   "preuves": [
    "socle technique, 5.4 à 5.7, étape 10, 12.1 (point n° 20) et 12.2 ; dossier bureau/ du dépôt ; vidéo site/assets/bureau-v0.mp4 et capture site/assets/bureau-v0.png"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-03",
+    "texte": "la vidéo du bureau est désormais sur la page « Voir le village » (#bureau). Technique y renvoie, et Déroulé montre à la place une image de la carte (entrée « Le site devient une vitrine »)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-03-carte",
@@ -950,7 +955,12 @@
   "preuves": [
    "socle technique, 5.4 à 5.7, étape 10 et 12.2 ; bureau/app/page/village.html, village.js et village.css ; pages Technique (#pourquoi-ecrans, #village) et Déroulé (#voir)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-03",
+    "texte": "la présentation de la carte et les cinq raisons d'être des écrans sont désormais sur la page « Voir le village » (#carte, #pourquoi) ; les anciennes ancres de Technique mènent à une section courte qui y renvoie (entrée « Le site devient une vitrine »)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-03-visite",
@@ -982,6 +992,56 @@
   ],
   "preuves": [
    "site/assets/village-visite.mp4, village-visite.webp et village-1 à 8 ; village.js, section « Visite guidée » ; page Technique, #village"
+  ],
+  "rectificatifs": [
+   {
+    "date": "2026-12-03",
+    "texte": "la vidéo et les huit captures sont désormais sur la page « Voir le village » (#visite, #galerie), et la visite s'ouvre aussi depuis l'accueil. Elle ne se lance toujours pas seule ; l'accueil joue en revanche une boucle muette de 29 secondes (2,9 Mo), sauf si le visiteur a demandé de réduire les animations ou d'économiser ses données (entrée « Le site devient une vitrine »)."
+   }
+  ]
+ },
+ {
+  "id": "j-2026-12-03-vitrine",
+  "date": "2026-12-03",
+  "ordre": 9,
+  "titre": "Le site devient une vitrine : le village en page d'accueil",
+  "volets": [
+   "site",
+   "reflexif"
+  ],
+  "natures": [
+   "décision",
+   "correctif"
+  ],
+  "resume": "L'accueil s'ouvre sur le village filmé ; une nouvelle page, « Voir le village », rassemble la visite guidée, ses images et les deux écrans ; Technique et Déroulé s'allègent. Tout ce qui est provisoire reste signalé comme tel.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Le site s'est construit par couches : chaque avancée ajoutait une section là où elle prenait sens. Depuis le bureau des agents et la visite guidée, le projet a des images, mais elles étaient rangées au bas de la page Technique. Or le besoin de calcul d'une campagne complète sera bientôt présenté aux organisateurs de la bêta pour obtenir un quota adapté (feuille de route) : le site doit montrer le dispositif à qui le découvre, en une minute, sans rien perdre de sa rigueur."
+   ],
+   [
+    "Ce qu'on change",
+    "Accueil : sous le titre, une boucle muette de 29 secondes tirée de la visite (2,9 Mo), et un bouton qui ouvre la visite complète (1 min 47 s) dans une fenêtre. La boucle ne se lance pas si le visiteur a demandé de réduire les animations ou d'économiser ses données ; la visite complète ne se charge qu'à la demande. Suivent une bande de chiffres clés (40 habitants, 18 journées par village, 109 simulations prévues, environ 8 000 appels de modèle par simulation, estimation donnée comme telle, 4 hypothèses réfutables, 2 revues adversariales), la scène du café à côté de la présentation du projet, et quatre images du village. Nouvelle page « Voir le village », entre le scénario et la technique, dans le menu comme dans l'ordre de lecture : la visite filmée, ses huit images (agrandies au clic, les flèches du clavier passent de l'une à l'autre), la carte, le bureau et sa vidéo, les cinq raisons d'être des écrans. Technique garde une section courte sur les écrans, où mènent les anciennes ancres ; Déroulé montre une image de la carte."
+   ],
+   [
+    "Ce qu'on corrige au passage",
+    "Le site n'avait aucune espace insécable : un deux-points pouvait commencer une ligne. L'assemblage du site en pose désormais une avant « : ; ? ! » et à l'intérieur des guillemets, dans le texte seulement : les balises, les scripts et le code ont été vérifiés identiques, et plus aucun signe ne suit une espace ordinaire dans le texte affiché. La carte des concepts débordait de l'écran (1 500 pixels de large, même sur un téléphone) : sa grille s'élargissait à la taille du graphe. Le graphe défile maintenant dans son cadre, et le texte que la carte écrit elle-même reçoit les mêmes espaces."
+   ],
+   [
+    "Ce qu'on garde",
+    "Rien n'a été retiré : ce qui a quitté Technique se trouve sur « Voir le village ». Chaque image porte sa mention (démonstration, plan et habitants provisoires, répliques fictives), l'accueil dit en clair qu'aucune simulation n'a encore été jouée, et l'estimation du nombre d'appels est donnée avant mesure."
+   ],
+   [
+    "Volet réflexif",
+    "Une vitrine est une énonciation : elle choisit ce qui se voit d'abord, et pour qui. Ouvrir le site sur des images animées donne au dispositif une présence avant ses résultats, au risque de faire passer une démonstration pour une expérience. Les mentions portées sur chaque image et l'état de décembre écrit sous le titre sont là pour tenir cet écart."
+   ],
+   [
+    "Reste ouvert",
+    "Remplacer la boucle et les images quand la visite sera refilmée avec les personas et le plan définitif ; donner à l'accueil une place pour les premiers résultats, quand il y en aura."
+   ]
+  ],
+  "preuves": [
+   "pages Accueil et Voir le village ; Technique (#ecrans) et Déroulé (#voir) ; site/assets/village-boucle.mp4 et village-boucle.webp ; site-src/build.py (menu et espaces insécables) ; docs/visualisations/carte-concepts.html"
   ],
   "rectificatifs": []
  }

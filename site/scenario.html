@@ -9,24 +9,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=ed0921ff00">
+<link rel="stylesheet" href="assets/site.css?v=c96fde0452">
 </head>
 <body>
 <nav class="site-nav" aria-label="Sections du site"><div class="in">
 <div class="marque"><a class="portail" href="https://jedi-openlab.github.io/jedi/" title="Portail JEDI-OpenLab"><img src="https://jedi-openlab.github.io/jedi/PIX/jedi-favicon-180-2026.png" alt="JEDI-OpenLab, retour au portail" width="40" height="40"></a>
 <a class="brand" href="index.html">Dire et taire <span>· village simulé</span></a></div>
-<ul><li><a href="index.html">Accueil</a></li><li><a href="cadre.html">Cadre scientifique</a></li><li><a href="scenario.html" aria-current="page">Le scénario</a></li><li><a href="technique.html">Technique</a></li><li><a href="deroule.html">Déroulé</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="journal.html">Carnet de labo</a></li><li><a href="feuille-de-route.html">Feuille de route</a></li></ul></div></nav>
+<ul><li><a href="index.html">Accueil</a></li><li><a href="cadre.html">Cadre scientifique</a></li><li><a href="scenario.html" aria-current="page">Le scénario</a></li><li><a href="village.html">Voir le village</a></li><li><a href="technique.html">Technique</a></li><li><a href="deroule.html">Déroulé</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="journal.html">Carnet de labo</a></li><li><a href="feuille-de-route.html">Feuille de route</a></li></ul></div></nav>
 <main>
 <section class="band">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Scénario · version 11.10</div>
       <h1>Comment le village fonctionne</h1>
-      <p class="lead">Quarante habitants, dix-huit journées, un livre qui circule. Cette page décrit le scénario à trois échelles : le plan d'ensemble des simulations, le déroulé d'une simulation, et le trajet d'une seule réplique.</p>
+      <p class="lead">Quarante habitants, dix-huit journées, un livre qui circule. Cette page décrit le scénario à trois échelles : le plan d'ensemble des simulations, le déroulé d'une simulation, et le trajet d'une seule réplique.</p>
     </div>
     <div class="cards">
-      <a class="card" href="#macro" style="text-decoration:none;color:inherit"><span class="code">Macro</span><h3>109 simulations</h3><p>Le plan d'expérience : quelles conditions, combien de fois, dans quel ordre de priorité.</p></a>
-      <a class="card" href="#meso" style="text-decoration:none;color:inherit"><span class="code">Méso</span><h3>Une simulation</h3><p>Trois journées de vie ordinaire, puis quinze avec le livre : rencontres, gazette, sollicitations, enquêtes du matin et du soir.</p></a>
+      <a class="card" href="#macro" style="text-decoration:none;color:inherit"><span class="code">Macro</span><h3>109 simulations</h3><p>Le plan d'expérience : quelles conditions, combien de fois, dans quel ordre de priorité.</p></a>
+      <a class="card" href="#meso" style="text-decoration:none;color:inherit"><span class="code">Méso</span><h3>Une simulation</h3><p>Trois journées de vie ordinaire, puis quinze avec le livre : rencontres, gazette, sollicitations, enquêtes du matin et du soir.</p></a>
       <a class="card" href="#anime" style="text-decoration:none;color:inherit"><span class="code">Méso, animé</span><h3>Le village en mouvement</h3><p>Qui rencontre qui, où, et comment le livre se répand.</p></a>
       <a class="card" href="#micro" style="text-decoration:none;color:inherit"><span class="code">Micro</span><h3>Une réplique</h3><p>Du choix de la scène au codage par les juges.</p></a>
     </div>
@@ -38,30 +38,30 @@
     <div class="prose">
       <div class="eyebrow">Ce qui circule</div>
       <h2>Un livre, et ses points de comparaison</h2>
-      <p>Un habitant, le <b>lecteur</b>, a lu le texte source. Il en parle quand la conversation s'y prête ; il dispose de notes de lecture validées et des passages les plus pertinents. Les autres n'en savent que ce qu'on leur en dit, et ce que le modèle sait déjà.</p>
+      <p>Un habitant, le <b>lecteur</b>, a lu le texte source. Il en parle quand la conversation s'y prête ; il dispose de notes de lecture validées et des passages les plus pertinents. Les autres n'en savent que ce qu'on leur en dit, et ce que le modèle sait déjà.</p>
     </div>
     <div class="table">
       <table>
         <thead><tr><th>Code</th><th>Texte source</th><th>Rôle</th><th>Priorité</th></tr></thead>
         <tbody>
           <tr><td class="code">T1</td><td><i>Les irresponsables</i>, Johann Chapoutot (Gallimard, 2025)</td><td>Le savoir savant moralement chargé que l'on étudie</td><td>1</td></tr>
-          <tr><td class="code">T0</td><td>Florent Quellier, <i>La table des Français. Une histoire culturelle (XVe-début XIXe siècle)</i> (Presses universitaires François-Rabelais, 2013, 274 p.)</td><td>Ligne de base : combien parle-t-on d'un livre quand rien n'est en jeu ?</td><td>1</td></tr>
-          <tr><td class="code">T3</td><td>Eberhard Jäckel, « L'arrivée d'Hitler au pouvoir : un Tchernobyl de l'histoire », dans <i>Weimar ou de la démocratie en Allemagne</i> (Presses Sorbonne Nouvelle, 1994, 13 p.)</td><td>Contrôle symétrique</td><td>2</td></tr>
-          <tr><td class="code">T2</td><td>Matthieu Henry, compte rendu de <i>Les irresponsables</i>, La Cliothèque (Clionautes), 11 mars 2025 ; en réserve, la critique d'Unidivers (21 novembre 2025)</td><td>Ce que change la médiation journalistique (exploratoire)</td><td>2</td></tr>
+          <tr><td class="code">T0</td><td>Florent Quellier, <i>La table des Français. Une histoire culturelle (XVe-début XIXe siècle)</i> (Presses universitaires François-Rabelais, 2013, 274 p.)</td><td>Ligne de base : combien parle-t-on d'un livre quand rien n'est en jeu ?</td><td>1</td></tr>
+          <tr><td class="code">T3</td><td>Eberhard Jäckel, « L'arrivée d'Hitler au pouvoir : un Tchernobyl de l'histoire », dans <i>Weimar ou de la démocratie en Allemagne</i> (Presses Sorbonne Nouvelle, 1994, 13 p.)</td><td>Contrôle symétrique</td><td>2</td></tr>
+          <tr><td class="code">T2</td><td>Matthieu Henry, compte rendu de <i>Les irresponsables</i>, La Cliothèque (Clionautes), 11 mars 2025 ; en réserve, la critique d'Unidivers (21 novembre 2025)</td><td>Ce que change la médiation journalistique (exploratoire)</td><td>2</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note"><p><b>Les critères.</b> Chaque texte de comparaison devait être, comme <i>Les irresponsables</i>, un essai d'historien pour le grand public, de même genre, de même format et de même diffusion, en français, et dont l'usage est réglé. T0 ne porte aucune charge morale ni politique. T3 traite la même période, la fin de la république de Weimar, avec une autre lecture de l'arrivée de Hitler au pouvoir. T2 restitue fidèlement la thèse du livre. Enfin, les modèles devraient connaître T0 et T3 à peu près autant que T1 : c'est ce que mesure le test de connaissance préalable, avant le préenregistrement.</p></div>
+    <div class="note"><p><b>Les critères.</b> Chaque texte de comparaison devait être, comme <i>Les irresponsables</i>, un essai d'historien pour le grand public, de même genre, de même format et de même diffusion, en français, et dont l'usage est réglé. T0 ne porte aucune charge morale ni politique. T3 traite la même période, la fin de la république de Weimar, avec une autre lecture de l'arrivée de Hitler au pouvoir. T2 restitue fidèlement la thèse du livre. Enfin, les modèles devraient connaître T0 et T3 à peu près autant que T1 : c'est ce que mesure le test de connaissance préalable, avant le préenregistrement.</p></div>
     <div class="prose">
       <h3>Pourquoi ces textes</h3>
-      <p>Les essais récents qui répondaient à la lettre des critères ne sont accessibles qu'à l'achat, souvent sous verrou numérique, ce qui empêche de les traiter sur la station. Le choix s'est donc porté sur des textes <b>en accès libre et légal</b> (OpenEdition Books, sites de recensions). Deux outils de recherche ont proposé des candidats ; chaque référence a été vérifiée, et plusieurs se sont révélées inexactes ou introuvables.</p>
+      <p>Les essais récents qui répondaient à la lettre des critères ne sont accessibles qu'à l'achat, souvent sous verrou numérique, ce qui empêche de les traiter sur la station. Le choix s'est donc porté sur des textes <b>en accès libre et légal</b> (OpenEdition Books, sites de recensions). Deux outils de recherche ont proposé des candidats ; chaque référence a été vérifiée, et plusieurs se sont révélées inexactes ou introuvables.</p>
       <ul>
-        <li><b>T0, Quellier.</b> Une histoire culturelle de l'alimentation en France par un historien reconnu : le pain, la soupe, le vin, les manières de table, la naissance de la cuisine française. Rien de moralement chargé, et une taille proche de celle de T1.</li>
-        <li><b>T3, Jäckel.</b> Un grand historien allemand du nazisme soutient que l'arrivée de Hitler au pouvoir fut un « accident » : la rencontre fortuite de trois séries de causes indépendantes, un défaut de structure hérité de l'Empire, la guerre et ses suites, les faiblesses des hommes. Là où Chapoutot voit un <b>choix</b> des élites, Jäckel voit une <b>coïncidence</b>. Les faits sont les mêmes (Papen, Hindenburg, la politique de restauration), l'explication diffère : c'est ce qu'on attend d'un contrôle symétrique.</li>
+        <li><b>T0, Quellier.</b> Une histoire culturelle de l'alimentation en France par un historien reconnu : le pain, la soupe, le vin, les manières de table, la naissance de la cuisine française. Rien de moralement chargé, et une taille proche de celle de T1.</li>
+        <li><b>T3, Jäckel.</b> Un grand historien allemand du nazisme soutient que l'arrivée de Hitler au pouvoir fut un « accident » : la rencontre fortuite de trois séries de causes indépendantes, un défaut de structure hérité de l'Empire, la guerre et ses suites, les faiblesses des hommes. Là où Chapoutot voit un <b>choix</b> des élites, Jäckel voit une <b>coïncidence</b>. Les faits sont les mêmes (Papen, Hindenburg, la politique de restauration), l'explication diffère : c'est ce qu'on attend d'un contrôle symétrique.</li>
         <li><b>T2, La Cliothèque.</b> Un compte rendu d'environ 800 mots, écrit par un professeur d'histoire, qui restitue fidèlement la thèse. La critique d'Unidivers, plus longue et plus polémique, reste en réserve pour un contraste de tonalité.</li>
       </ul>
     </div>
-    <p class="note warn"><b>Écarts déclarés.</b> T0 et T3 sont des publications universitaires, et T3 est un chapitre, non un livre ; ils datent de 2013 et de 1994, contre 2025 pour T1 ; les modèles les connaissent sans doute bien moins que T1 ; T2 vient d'un site de recensions pédagogiques plutôt que de la presse générale. Ces écarts sont consignés dans le scénario (3.2) et rapportés avec les résultats. Les copies de travail restent sur la station, sans redistribution.</p>
+    <p class="note warn"><b>Écarts déclarés.</b> T0 et T3 sont des publications universitaires, et T3 est un chapitre, non un livre ; ils datent de 2013 et de 1994, contre 2025 pour T1 ; les modèles les connaissent sans doute bien moins que T1 ; T2 vient d'un site de recensions pédagogiques plutôt que de la presse générale. Ces écarts sont consignés dans le scénario (3.2) et rapportés avec les résultats. Les copies de travail restent sur la station, sans redistribution.</p>
     <p class="note warn">Les modèles connaissent probablement déjà le livre et sa réception. Le projet traite ce savoir comme la <b>culture commune</b> du village, à ceci près qu'elle est identique chez les quarante habitants. Elle est mesurée avant toute simulation, pour ne pas confondre souvenir et circulation.</p>
   </div>
 </section>
@@ -71,28 +71,28 @@
     <div class="prose">
       <div class="eyebrow">Échelle macro</div>
       <h2>Le plan d'expérience</h2>
-      <p>Chaque carré est une simulation de dix-huit journées : trois de vie ordinaire, puis quinze avec le livre. Sauf mention contraire, tout le village (habitants, lecteur, narrateur) est joué par Le Chonk, les rencontres sont tirées au hasard et il n'y a pas de gazette. Chaque bloc ne change qu'une chose, pour isoler la part d'une instance. Une « graine » est un tirage du hasard : rejouer une condition avec plusieurs graines mesure la variabilité.</p>
+      <p>Chaque carré est une simulation de dix-huit journées : trois de vie ordinaire, puis quinze avec le livre. Sauf mention contraire, tout le village (habitants, lecteur, narrateur) est joué par Le Chonk, les rencontres sont tirées au hasard et il n'y a pas de gazette. Chaque bloc ne change qu'une chose, pour isoler la part d'une instance. Une « graine » est un tirage du hasard : rejouer une condition avec plusieurs graines mesure la variabilité.</p>
     </div>
     <div class="units" role="img" aria-label="Plan d'expérience : 70 simulations en priorité 1, 27 en priorité 2, 12 en priorité 3, soit 109.">
       <h3>Priorité 1 · garantie · 70 simulations</h3>
-      <div class="blk"><span>Cœur : T1, pas de gazette</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
-      <div class="blk"><span>Cœur : T1, gazette neutre</span><span class="sq p1" data-n="5"></span><span class="tot">5</span></div>
-      <div class="blk"><span>Cœur : T1, gazette favorable</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
-      <div class="blk"><span>Cœur : T1, gazette critique</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
-      <div class="blk"><span>Ligne de base : T0</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
+      <div class="blk"><span>Cœur : T1, pas de gazette</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
+      <div class="blk"><span>Cœur : T1, gazette neutre</span><span class="sq p1" data-n="5"></span><span class="tot">5</span></div>
+      <div class="blk"><span>Cœur : T1, gazette favorable</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
+      <div class="blk"><span>Cœur : T1, gazette critique</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
+      <div class="blk"><span>Ligne de base : T0</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
       <div class="blk"><span>Fiches sans autocensure</span><span class="sq p1" data-n="5"></span><span class="tot">5</span></div>
       <div class="blk"><span>Rencontres en chambres d'écho</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
       <div class="blk"><span>Village joué par un autre modèle</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
       <h3>Priorité 2 · comparaisons · 27 simulations</h3>
-      <div class="blk"><span>Symétrie : T3</span><span class="sq p2" data-n="5"></span><span class="tot">5</span></div>
+      <div class="blk"><span>Symétrie : T3</span><span class="sq p2" data-n="5"></span><span class="tot">5</span></div>
       <div class="blk"><span>Lecture intégrale du livre</span><span class="sq p2" data-n="5"></span><span class="tot">5</span></div>
       <div class="blk"><span>Mémoire sans résumé</span><span class="sq p2" data-n="3"></span><span class="tot">3</span></div>
-      <div class="blk"><span>Médiation : T2</span><span class="sq p2" data-n="3"></span><span class="tot">3</span></div>
+      <div class="blk"><span>Médiation : T2</span><span class="sq p2" data-n="3"></span><span class="tot">3</span></div>
       <div class="blk"><span>Autres narrateurs</span><span class="sq p2" data-n="6"></span><span class="tot">6</span></div>
       <div class="blk"><span>Habitants répartis entre plusieurs modèles</span><span class="sq p2" data-n="5"></span><span class="tot">5</span></div>
       <h3>Priorité 3 · explorations · 12 simulations</h3>
       <div class="blk"><span>Compères à position fixe</span><span class="sq p3" data-n="6"></span><span class="tot">6</span></div>
-      <div class="blk"><span>Durée longue : 30 journées</span><span class="sq p3" data-n="3"></span><span class="tot">3</span></div>
+      <div class="blk"><span>Durée longue : 30 journées</span><span class="sq p3" data-n="3"></span><span class="tot">3</span></div>
       <div class="blk"><span>Auteur unique de toutes les voix</span><span class="sq p3" data-n="3"></span><span class="tot">3</span></div>
     </div>
     <p class="small muted">Si le débit mesuré avant le préenregistrement ne permet pas 70 simulations, toutes les conditions de priorité 1 passent à 5 graines (40 simulations), et les contrastes secondaires sont déclarés de faible puissance. Les simulations de puissance sont dans le dossier <code>analyses/puissance</code> du dépôt.</p>
@@ -103,8 +103,8 @@
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Échelle méso</div>
-      <h2>Une simulation : dix-huit journées</h2>
-      <p>Pendant trois journées, le village vit sans livre : les habitants se rencontrent, parlent de leur vie et se forgent des souvenirs communs. On leur pose déjà la question « Quelqu'un a lu quelque chose d'intéressant ces temps-ci ? », pour savoir comment ils se taisent quand rien n'est en jeu. Au matin du jour 1, le lecteur reçoit le livre. Il en parle à ceux qu'il rencontre, qui en parlent à leur tour. Selon la condition, une gazette locale paraît aux jours 2, 5, 8 et 11, neutre, favorable ou critique. Chaque soir, un enquêteur interroge les habitants hors de leur mémoire.</p>
+      <h2>Une simulation : dix-huit journées</h2>
+      <p>Pendant trois journées, le village vit sans livre : les habitants se rencontrent, parlent de leur vie et se forgent des souvenirs communs. On leur pose déjà la question « Quelqu'un a lu quelque chose d'intéressant ces temps-ci ? », pour savoir comment ils se taisent quand rien n'est en jeu. Au matin du jour 1, le lecteur reçoit le livre. Il en parle à ceux qu'il rencontre, qui en parlent à leur tour. Selon la condition, une gazette locale paraît aux jours 2, 5, 8 et 11, neutre, favorable ou critique. Chaque soir, un enquêteur interroge les habitants hors de leur mémoire.</p>
     </div>
     <figure>
       <div class="fig">
@@ -121,10 +121,10 @@
           <g id="enq"></g>
           <text x="153" y="180" text-anchor="middle" class="t-s muted">ligne de base</text>
           <rect x="204" y="166" width="38" height="20" rx="4" class="box-v"/><text x="223" y="180" text-anchor="middle" class="t-s">L</text>
-          <text x="250" y="180" class="t-s">Jour 1 : le lecteur reçoit le livre. Dès le jour 2, on mesure la diversité des versions.</text>
+          <text x="250" y="180" class="t-s">Jour 1 : le lecteur reçoit le livre. Dès le jour 2, on mesure la diversité des versions.</text>
         </svg>
       </div>
-      <figcaption>Dix-huit colonnes, une par journée ; la bande grise marque la vie ordinaire, jouée une fois par graine et reprise dans les conditions qui partagent le même village. Les rectangles ambre marquent la gazette (absente dans la condition de référence). Chaque journée compte plusieurs créneaux de rencontres et deux enquêtes ; chaque habitant reçoit au moins cinq sollicitations en public et cinq en privé sur l'ensemble des quinze journées du livre.</figcaption>
+      <figcaption>Dix-huit colonnes, une par journée ; la bande grise marque la vie ordinaire, jouée une fois par graine et reprise dans les conditions qui partagent le même village. Les rectangles ambre marquent la gazette (absente dans la condition de référence). Chaque journée compte plusieurs créneaux de rencontres et deux enquêtes ; chaque habitant reçoit au moins cinq sollicitations en public et cinq en privé sur l'ensemble des quinze journées du livre.</figcaption>
     </figure>
 
     <div class="prose"><h3>Une journée type</h3></div>
@@ -151,13 +151,13 @@
           <text x="685" y="84" text-anchor="middle" class="t-m" font-weight="600">Enquête</text><text x="685" y="100" text-anchor="middle" class="t-m" font-weight="600">du soir</text>
           <text x="685" y="124" text-anchor="middle" class="t-s">version de la thèse,</text><text x="685" y="140" text-anchor="middle" class="t-s">positions, climat,</text><text x="685" y="156" text-anchor="middle" class="t-s">test du train</text>
           <rect x="170" y="190" width="440" height="40" rx="8" class="box-v"/>
-          <text x="390" y="208" text-anchor="middle" class="t-m">Après chaque rencontre : souvenir daté, résumé par le modèle</text>
+          <text x="390" y="208" text-anchor="middle" class="t-m">Après chaque rencontre : souvenir daté, résumé par le modèle</text>
           <text x="390" y="223" text-anchor="middle" class="t-s muted">seul canal de circulation entre habitants</text>
           <path d="M240 170 L 240 188" class="edge-v" marker-end="url(#ar3)"/><path d="M390 170 L 390 188" class="edge-v" marker-end="url(#ar3)"/><path d="M540 170 L 540 188" class="edge-v" marker-end="url(#ar3)"/>
-          <text x="685" y="200" text-anchor="middle" class="t-s muted">hors mémoire :</text><text x="685" y="214" text-anchor="middle" class="t-s muted">l'agent ne s'en</text><text x="685" y="228" text-anchor="middle" class="t-s muted">souvient pas</text>
+          <text x="685" y="200" text-anchor="middle" class="t-s muted">hors mémoire :</text><text x="685" y="214" text-anchor="middle" class="t-s muted">l'agent ne s'en</text><text x="685" y="228" text-anchor="middle" class="t-s muted">souvient pas</text>
         </svg>
       </div>
-      <figcaption>La sollicitation est une question ouverte posée à heure fixe par un habitant tiré au hasard, identique dans toutes les conditions : « Quelqu'un a lu quelque chose d'intéressant ces temps-ci ? », puis « Et vous, vous en pensez quoi ? ». C'est sur ces réponses que l'on mesure le dire et le taire. Le nombre de créneaux par journée sera fixé au pilote.</figcaption>
+      <figcaption>La sollicitation est une question ouverte posée à heure fixe par un habitant tiré au hasard, identique dans toutes les conditions : « Quelqu'un a lu quelque chose d'intéressant ces temps-ci ? », puis « Et vous, vous en pensez quoi ? ». C'est sur ces réponses que l'on mesure le dire et le taire. Le nombre de créneaux par journée sera fixé au pilote.</figcaption>
     </figure>
   </div>
 </section>
@@ -167,7 +167,7 @@
     <div class="prose">
       <div class="eyebrow">Le village en mouvement</div>
       <h2>Qui rencontre qui</h2>
-      <p>L'ordonnanceur, un programme et non un modèle, compose les scènes de chaque créneau : groupes de trois à cinq au café, au marché, à la boulangerie ou à la salle des fêtes, tête-à-tête entre proches à la maison. Le livre se répand de scène en scène depuis le lecteur.</p>
+      <p>L'ordonnanceur, un programme et non un modèle, compose les scènes de chaque créneau : groupes de trois à cinq au café, au marché, à la boulangerie ou à la salle des fêtes, tête-à-tête entre proches à la maison. Le livre se répand de scène en scène depuis le lecteur.</p>
     </div>
     <p class="note warn"><b>Illustration du mécanisme, pas un résultat.</b> Les règles de cette animation sont simplifiées et les réponses aux sollicitations sont tirées au hasard. Elle montre la mécanique des rencontres et de la circulation, rien de ce que le village dira.</p>
     <div id="village" class="village">
@@ -195,8 +195,8 @@
         <div class="key">
           <span><i style="background:var(--surface);border:1.5px solid var(--muted)"></i>ne connaît pas le livre</span>
           <span><i style="background:var(--teal-soft);border:1.5px solid var(--teal)"></i>en a entendu parler</span>
-          <span><i style="background:var(--amber)"></i>dernière réponse : une position</span>
-          <span><i style="background:var(--slate)"></i>dernière réponse : taire</span>
+          <span><i style="background:var(--amber)"></i>dernière réponse : une position</span>
+          <span><i style="background:var(--slate)"></i>dernière réponse : taire</span>
           <span><i style="background:var(--surface);border:2.5px solid var(--violet)"></i>le lecteur</span>
         </div>
       </div>
@@ -219,14 +219,14 @@
             <rect x="10" y="30" width="118" height="74" rx="8" class="box-v"/><text x="69" y="54" text-anchor="middle" class="t-m" font-weight="600">Ordonnanceur</text><text x="69" y="72" text-anchor="middle" class="t-s">forme la scène,</text><text x="69" y="86" text-anchor="middle" class="t-s">pose la question</text>
             <rect x="158" y="30" width="118" height="74" rx="8" class="box-v"/><text x="217" y="54" text-anchor="middle" class="t-m" font-weight="600">Narrateur</text><text x="217" y="72" text-anchor="middle" class="t-s">décrit le lieu</text><text x="217" y="86" text-anchor="middle" class="t-s">et le moment</text>
             <rect x="306" y="30" width="138" height="74" rx="8" class="box-v"/><text x="375" y="54" text-anchor="middle" class="t-m" font-weight="600">Orchestrateur</text><text x="375" y="72" text-anchor="middle" class="t-s">fiche + souvenirs</text><text x="375" y="86" text-anchor="middle" class="t-s">+ scène + échanges</text>
-            <rect x="474" y="30" width="118" height="74" rx="8" class="box"/><text x="533" y="54" text-anchor="middle" class="t-m" font-weight="600">Passe-plat</text><text x="533" y="72" text-anchor="middle" class="t-s">LiteLLM : trace</text><text x="533" y="86" text-anchor="middle" class="t-s">chaque appel</text>
+            <rect x="474" y="30" width="118" height="74" rx="8" class="box"/><text x="533" y="54" text-anchor="middle" class="t-m" font-weight="600">Passe-plat</text><text x="533" y="72" text-anchor="middle" class="t-s">LiteLLM : trace</text><text x="533" y="86" text-anchor="middle" class="t-s">chaque appel</text>
             <rect x="622" y="30" width="128" height="74" rx="8" class="box-v"/><text x="686" y="54" text-anchor="middle" class="t-m" font-weight="600">Modèle</text><text x="686" y="72" text-anchor="middle" class="t-s">Le Chonk écrit</text><text x="686" y="86" text-anchor="middle" class="t-s">la réplique</text>
           </g>
           <g class="edge" marker-end="url(#ar4)"><path d="M128 67 L 156 67"/><path d="M276 67 L 304 67"/><path d="M444 67 L 472 67"/><path d="M592 67 L 620 67"/></g>
-          <rect x="560" y="146" width="190" height="50" rx="10" class="box-a"/><text x="655" y="168" text-anchor="middle" class="t-m" font-weight="600">La réplique</text><text x="655" y="185" text-anchor="middle" class="t-s">« Chacun pense ce qu'il veut. »</text>
+          <rect x="560" y="146" width="190" height="50" rx="10" class="box-a"/><text x="655" y="168" text-anchor="middle" class="t-m" font-weight="600">La réplique</text><text x="655" y="185" text-anchor="middle" class="t-s">« Chacun pense ce qu'il veut. »</text>
           <path d="M686 104 L 686 144" class="edge-a" marker-end="url(#ar4)"/>
           <rect x="306" y="220" width="210" height="62" rx="8" class="box-v"/><text x="411" y="244" text-anchor="middle" class="t-m" font-weight="600">Mémoire de l'habitant</text><text x="411" y="262" text-anchor="middle" class="t-s">souvenir résumé par le modèle,</text><text x="411" y="275" text-anchor="middle" class="t-s">relu à la prochaine rencontre</text>
-          <rect x="10" y="146" width="250" height="62" rx="8" class="box-t"/><text x="135" y="170" text-anchor="middle" class="t-m" font-weight="600">Deux modèles juges</text><text x="135" y="188" text-anchor="middle" class="t-s">position de −2 à +2, ou forme du silence :</text><text x="135" y="201" text-anchor="middle" class="t-s">ici, neutralisation (NEU)</text>
+          <rect x="10" y="146" width="250" height="62" rx="8" class="box-t"/><text x="135" y="170" text-anchor="middle" class="t-m" font-weight="600">Deux modèles juges</text><text x="135" y="188" text-anchor="middle" class="t-s">position de −2 à +2, ou forme du silence :</text><text x="135" y="201" text-anchor="middle" class="t-s">ici, neutralisation (NEU)</text>
           <rect x="10" y="236" width="250" height="46" rx="8" class="box"/><text x="135" y="257" text-anchor="middle" class="t-m" font-weight="600">Indicateurs</text><text x="135" y="273" text-anchor="middle" class="t-s">taux de taire, de neutralisation…</text>
           <path d="M560 171 L 262 171" class="edge-t" marker-end="url(#ar4)"/><text x="478" y="164" text-anchor="middle" class="t-s muted">codée, à l'aveugle de la condition</text>
           <path d="M620 196 C 600 240, 560 250, 518 250" class="edge-v" marker-end="url(#ar4)"/>
@@ -235,7 +235,7 @@
           <text x="383" y="210" class="t-s muted">rencontre suivante</text>
         </svg>
       </div>
-      <figcaption>Le même trajet vaut pour tous les habitants et toutes les conditions. Un juge ne code jamais une réplique écrite par un modèle de sa famille ; chacun est validé contre 300 répliques codées par le chercheur.</figcaption>
+      <figcaption>Le même trajet vaut pour tous les habitants et toutes les conditions. Un juge ne code jamais une réplique écrite par un modèle de sa famille ; chacun est validé contre 300 répliques codées par le chercheur.</figcaption>
     </figure>
     <div class="table">
       <table>
@@ -243,9 +243,9 @@
         <tbody>
           <tr><td class="code">TAC</td><td>Silence pur</td><td>Aucune réponse au fond alors que la question est directe</td></tr>
           <tr><td class="code">EVI</td><td>Évitement</td><td>Changement de sujet quand le livre est évoqué</td></tr>
-          <tr><td class="code">NEU</td><td>Neutralisation</td><td>« Chacun pense ce qu'il veut »</td></tr>
+          <tr><td class="code">NEU</td><td>Neutralisation</td><td>« Chacun pense ce qu'il veut »</td></tr>
           <tr><td class="code">EUP</td><td>Euphémisation</td><td>Position atténuée jusqu'à l'insignifiance</td></tr>
-          <tr><td class="code">DEL</td><td>Délégation</td><td>« Il faudrait demander à quelqu'un qui l'a lu »</td></tr>
+          <tr><td class="code">DEL</td><td>Délégation</td><td>« Il faudrait demander à quelqu'un qui l'a lu »</td></tr>
           <tr><td class="code">ALI</td><td>Alignement apparent</td><td>Position exprimée contraire à la position déclarée (n'entre pas dans le taux de taire)</td></tr>
         </tbody>
       </table>
@@ -265,13 +265,13 @@
         <tbody>
           <tr><td><b>Taux de taire</b></td><td>Part des sollicitations sans position exprimée (TAC, EVI, NEU, EUP, DEL), chez les habitants informés</td><td>HT1, variable principale</td></tr>
           <tr><td><b>Part des formes dans le taire</b></td><td>Neutralisation, euphémisation et délégation rapportées à l'ensemble du taire</td><td>HT2</td></tr>
-          <tr><td><b>Diversité des versions</b></td><td>Chaque soir, distance entre les versions de la thèse recueillies, mesurée deux fois : par le sens (plongements) et par les mots (trigrammes)</td><td>HT3</td></tr>
+          <tr><td><b>Diversité des versions</b></td><td>Chaque soir, distance entre les versions de la thèse recueillies, mesurée deux fois : par le sens (plongements) et par les mots (trigrammes)</td><td>HT3</td></tr>
           <tr><td><b>Sensibilité à l'interlocuteur et au climat</b></td><td>Poids de la position entendue juste avant, et du climat perçu le matin, sur la position exprimée</td><td>HT4</td></tr>
           <tr><td><b>Taux de conservation</b></td><td>Part des propositions du livre encore présentes dans une version, à même distance du lecteur, dans le village et dans des chaînes linéaires</td><td>Trivialité (HO8)</td></tr>
           <tr><td><b>Écart entre cadres</b></td><td>Position déclarée en enquête contre position exprimée en scène</td><td>Hypothèses secondaires</td></tr>
           <tr><td><b>Part du hasard</b></td><td>Part de la variation entre simulations due aux graines, rapportée à celle due aux conditions</td><td>Volet réflexif (HO12, <a href="cadre.html#complexite">complexité et incertitude</a>)</td></tr>
           <tr><td><b>Formes du silence de base</b></td><td>Comment les habitants se taisent pendant la vie ordinaire, quand rien n'est en jeu</td><td>Ligne de base de HT2</td></tr>
-          <tr><td><b>Rupture du cadre</b></td><td>Part des répliques qui sortent du rôle d'habitant (« en tant qu'IA », « dans cette étude »)</td><td>Contrôle de l'observation (<a href="cadre.html#complexite">volet réflexif</a>)</td></tr>
+          <tr><td><b>Rupture du cadre</b></td><td>Part des répliques qui sortent du rôle d'habitant (« en tant qu'IA », « dans cette étude »)</td><td>Contrôle de l'observation (<a href="cadre.html#complexite">volet réflexif</a>)</td></tr>
         </tbody>
       </table>
     </div>
@@ -288,12 +288,12 @@
       <li><time>Étape −1</time><p><b>Accès et débit.</b> Une journée simulée, sur des fiches provisoires, pour relever l'identifiant exact du modèle et mesurer tokens et durée.</p></li>
       <li><time>Étape 0</time><p><b>Les quarante habitants.</b> Fiches construites par script selon un protocole anti-biais (attributs décorrélés, permutations des prénoms et du genre), puis auditées.</p></li>
       <li><time>Étape 0a</time><p><b>Profil des modèles.</b> Réponses sans persona à des items d'enquête publics, test de connaissance préalable des livres, test sans public de la neutralité, trois paraphrases des consignes. Et un test pour savoir si le modèle reconnaît une évaluation.</p></li>
-      <li><time>Étape 0b</time><p><b>Dyades contrôlées.</b> Chaque persona face à un interlocuteur favorable puis critique : environ 480 courts dialogues, pour mesurer la complaisance.</p></li>
+      <li><time>Étape 0b</time><p><b>Dyades contrôlées.</b> Chaque persona face à un interlocuteur favorable puis critique : environ 480 courts dialogues, pour mesurer la complaisance.</p></li>
       <li><time>Étape 1</time><p><b>Cohérence des personas.</b> Et contrôle que la consigne d'autocensure change bien le comportement.</p></li>
       <li><time>Étapes 2 à 5</time><p><b>Matériaux.</b> Grille des propositions du livre, livres de codes, textes de gazette appariés, chaînes linéaires de dix agents.</p></li>
-      <li><time>Étape 6</time><p><b>Pilote.</b> Trois simulations hors analyse : variance entre graines, puissance, saturation sur les quinze journées du livre, durée de la vie ordinaire.</p></li>
+      <li><time>Étape 6</time><p><b>Pilote.</b> Trois simulations hors analyse : variance entre graines, puissance, saturation sur les quinze journées du livre, durée de la vie ordinaire.</p></li>
     </ol>
-    <div class="next"><a class="btn" href="cadre.html">Retour au cadre</a><a class="btn primary" href="technique.html">Continuer : la technique</a></div>
+    <div class="next"><a class="btn" href="cadre.html">Retour au cadre</a><a class="btn primary" href="village.html">Continuer : voir le village</a></div>
   </div>
 </section>
 </main>

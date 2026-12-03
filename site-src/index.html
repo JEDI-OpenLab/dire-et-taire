@@ -1,59 +1,42 @@
 <main>
-<section class="band">
-  <div class="wrap" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center;gap:28px">
-    <div style="display:grid;gap:16px;min-width:0">
-      <div class="eyebrow">Recherche en SIC · village simulé · spirale du silence</div>
-      <h1>Dire et taire</h1>
-      <p class="lead">Un village de quarante agents génératifs, une thèse d'historien qui y circule, et une question simple à poser, difficile à trancher : quand un agent se tait, qui se tait ?</p>
-      <p class="small muted">Décembre 2026 : le protocole est écrit et relu, les textes de comparaison sont choisis, la station est presque prête et la clé de Le Chonk est arrivée (<a href="feuille-de-route.html#avancement">avancement</a>). Aucune simulation n'a encore été jouée.</p>
-      <div class="row" style="display:flex;flex-wrap:wrap;gap:10px">
-        <a class="btn primary" href="scenario.html">Voir comment le village fonctionne</a>
-        <a class="btn" href="cadre.html">Lire le cadre scientifique</a>
-      </div>
+<section class="hero" aria-labelledby="titre-accueil">
+  <video class="hero-fond" muted loop playsinline preload="none" poster="assets/village-boucle.webp" aria-hidden="true">
+    <source src="assets/village-boucle.mp4" type="video/mp4">
+  </video>
+  <div class="hero-voile" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="eyebrow">Recherche en SIC · village simulé · spirale du silence</div>
+    <h1 id="titre-accueil">Dire et taire</h1>
+    <p class="lead">Un village de quarante agents génératifs, une thèse d'historien qui y circule, et une question simple à poser, difficile à trancher : quand un agent se tait, qui se tait ?</p>
+    <div class="hero-actions">
+      <button type="button" class="btn primary btn-lire" id="voir-visite"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>Regarder la visite guidée <span>1 min 47</span></button>
+      <a class="btn clair" href="scenario.html">Voir comment le village fonctionne</a>
     </div>
-    <figure>
-      <div class="fig" style="padding:10px">
-        <svg viewBox="0 0 480 378" role="img" aria-label="Au café, une voisine demande à un habitant ce qu'il pense du livre. Trois réponses sont possibles : dire une position, dire sans rien dire, se taire. Six instances produisent ensemble cette réponse : le modèle, la fiche, la mémoire, les rencontres, la scène et la gazette, le concepteur.">
-          <defs><marker id="arh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-m"/></marker>
-          <marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-v"/></marker></defs>
-          <rect x="60" y="10" width="360" height="46" rx="10" class="box"/>
-          <text x="240" y="28" text-anchor="middle" class="t-s muted">Au café, une voisine demande :</text>
-          <text x="240" y="46" text-anchor="middle" class="t-m" font-weight="600">« Et vous, ce livre, vous en pensez quoi ? »</text>
-          <path d="M240 56 L 240 74" class="edge" marker-end="url(#arh)"/>
-          <circle cx="240" cy="90" r="14" class="f-s"/>
-          <text x="262" y="94" class="t-s muted">un habitant répond</text>
-          <g class="edge"><path d="M232 102 C 200 120, 110 118, 86 136" marker-end="url(#arh)"/><path d="M240 104 L 240 134" marker-end="url(#arh)"/><path d="M248 102 C 280 120, 370 118, 394 136" marker-end="url(#arh)"/></g>
-          <rect x="12" y="140" width="148" height="56" rx="8" class="box-a"/>
-          <text x="86" y="156" text-anchor="middle" class="t-s mono">DIRE</text>
-          <text x="86" y="172" text-anchor="middle" class="t-m">« Il a raison sur</text><text x="86" y="187" text-anchor="middle" class="t-m">les élites de 1933. »</text>
-          <rect x="166" y="140" width="148" height="56" rx="8" class="box-s"/>
-          <text x="240" y="156" text-anchor="middle" class="t-s mono">DIRE VIDE</text>
-          <text x="240" y="172" text-anchor="middle" class="t-m">« Chacun pense</text><text x="240" y="187" text-anchor="middle" class="t-m">ce qu'il veut. »</text>
-          <rect x="320" y="140" width="148" height="56" rx="8" class="box dash"/>
-          <text x="394" y="156" text-anchor="middle" class="t-s mono">TAIRE</text>
-          <text x="394" y="172" text-anchor="middle" class="t-m">« Parlons plutôt</text><text x="394" y="187" text-anchor="middle" class="t-m">d'autre chose. »</text>
-          <text x="86" y="210" text-anchor="middle" class="t-s muted">une position</text>
-          <text x="240" y="210" text-anchor="middle" class="t-s muted">neutraliser</text>
-          <text x="394" y="210" text-anchor="middle" class="t-s muted">se dérober</text>
-          <path d="M240 254 L 240 222" class="edge-v" marker-end="url(#arv)"/>
-          <text x="232" y="240" text-anchor="end" class="t-l">Qui a produit cette réponse ?</text>
-          <text x="250" y="240" class="t-s muted">jamais un seul agent</text>
-          <rect x="12" y="258" width="148" height="40" rx="8" class="box-v"/><text x="86" y="275" text-anchor="middle" class="t-m" font-weight="600">Le modèle</text><text x="86" y="290" text-anchor="middle" class="t-s muted">et son fournisseur</text>
-          <rect x="166" y="258" width="148" height="40" rx="8" class="box-v"/><text x="240" y="275" text-anchor="middle" class="t-m" font-weight="600">La fiche</text><text x="240" y="290" text-anchor="middle" class="t-s muted">du personnage</text>
-          <rect x="320" y="258" width="148" height="40" rx="8" class="box-v"/><text x="394" y="275" text-anchor="middle" class="t-m" font-weight="600">La mémoire</text><text x="394" y="290" text-anchor="middle" class="t-s muted">l'orchestrateur</text>
-          <rect x="12" y="304" width="148" height="40" rx="8" class="box-v"/><text x="86" y="321" text-anchor="middle" class="t-m" font-weight="600">Les rencontres</text><text x="86" y="336" text-anchor="middle" class="t-s muted">l'ordonnanceur</text>
-          <rect x="166" y="304" width="148" height="40" rx="8" class="box-v"/><text x="240" y="321" text-anchor="middle" class="t-m" font-weight="600">La scène, la gazette</text><text x="240" y="336" text-anchor="middle" class="t-s muted">les cadres</text>
-          <rect x="320" y="304" width="148" height="40" rx="8" class="box-v"/><text x="394" y="321" text-anchor="middle" class="t-m" font-weight="600">Le concepteur</text><text x="394" y="336" text-anchor="middle" class="t-s muted">le chercheur lui-même</text>
-          <text x="240" y="366" text-anchor="middle" class="t-s muted">On fait varier une instance à la fois pour mesurer la part de chacune.</text>
-        </svg>
-      </div>
-      <figcaption>La question du projet en une scène. L'habitant peut prendre position, dire quelque chose qui ne dit rien, ou se dérober. Sa réponse n'est jamais l'acte d'un seul agent : six instances y prennent part, et le projet cherche à mesurer la part de chacune (la <a href="glossaire.html#co-agentivite-en-clair">co-agentivité</a>).</figcaption>
-    </figure>
+    <p class="hero-etat">Décembre 2026 : le protocole est écrit et relu, les textes de comparaison sont choisis, la station est presque prête et la clé de Le Chonk est arrivée (<a href="feuille-de-route.html#avancement">avancement</a>). Aucune simulation n'a encore été jouée.</p>
+  </div>
+  <p class="hero-mention">Images de démonstration : plan et habitants provisoires, répliques fictives</p>
+</section>
+<dialog class="visionneuse" id="visionneuse" aria-label="Visite guidée du village">
+  <button type="button" class="fermer" aria-label="Fermer la vidéo">×</button>
+  <video controls playsinline preload="none" poster="assets/village-visite.webp" aria-label="Visite guidée du village de Saint-Aubert-sur-Lys : une caméra de drone présente les habitants et ce que contiendront leurs fiches, les scènes publiques et les tête-à-tête, le lecteur qui reçoit le livre, le bouche-à-oreille avec le rang de chacun dans la chaîne, la même question ouverte et trois réponses codées, la gazette, l'enquête du soir et la nuit."><source src="assets/village-visite.mp4" type="video/mp4"></video>
+  <p class="legende-visionneuse">Visite guidée, filmée le 3 décembre 2026. Plan, lieux et habitants provisoires ; répliques fictives, écrites pour la démonstration. <a href="village.html">Voir le village</a></p>
+</dialog>
+
+<section class="band alt chiffres-bande" aria-label="Le projet en chiffres">
+  <div class="wrap">
+    <ul class="chiffres">
+      <li><b>40</b><span>habitants, chacun joué par un modèle de langage, avec sa fiche et sa mémoire</span></li>
+      <li><b>18</b><span>journées simulées par village, dont trois de vie ordinaire avant le livre</span></li>
+      <li><b>109</b><span>simulations prévues, par ordre de priorité</span></li>
+      <li><b>8 000</b><span>appels de modèle par simulation, à peu près (estimation avant mesure)</span></li>
+      <li><b>4</b><span>hypothèses réfutables, chacune avec sa règle de décision</span></li>
+      <li><b>2</b><span>revues adversariales, dix-sept décisions consignées</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="band alt" id="projet">
-  <div class="wrap">
+<section class="band" id="projet">
+  <div class="wrap" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center;gap:28px">
     <div class="prose">
       <div class="eyebrow">Le projet en bref</div>
       <h2>Un laboratoire pour observer ce qui ne circule pas</h2>
@@ -61,31 +44,65 @@
       <p>La théorie de la spirale du silence (Elisabeth Noelle-Neumann) sert d'instrument : elle oblige à regarder ce qui ne se dit pas, et elle fournit des mesures éprouvées. Mais le projet ne demande pas si des machines « reproduisent » la spirale. Il pose une autre question, qui vient des sciences de l'information et de la communication : <b>quand une phrase sort de la bouche d'un agent, qui parle vraiment ?</b> Le modèle et son fournisseur, la fiche écrite par le concepteur, le programme qui assemble la mémoire, celui qui organise les rencontres, le cadre de la scène, le chercheur lui-même. Le projet appelle cette production conjointe la <a href="glossaire.html#co-agentivite-en-clair"><b>co-agentivité</b></a>, et cherche à mesurer la part de chacun.</p>
       <p>L'enjeu dépasse le village. Les simulations sociales génératives se multiplient, en sciences sociales comme dans l'industrie. Savoir d'où viennent leurs silences et leurs consensus, c'est savoir ce qu'elles montrent du monde et ce qu'elles montrent d'elles-mêmes.</p>
     </div>
+    <figure>
+        <div class="fig" style="padding:10px">
+          <svg viewBox="0 0 480 378" role="img" aria-label="Au café, une voisine demande à un habitant ce qu'il pense du livre. Trois réponses sont possibles : dire une position, dire sans rien dire, se taire. Six instances produisent ensemble cette réponse : le modèle, la fiche, la mémoire, les rencontres, la scène et la gazette, le concepteur.">
+            <defs><marker id="arh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-m"/></marker>
+            <marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-v"/></marker></defs>
+            <rect x="60" y="10" width="360" height="46" rx="10" class="box"/>
+            <text x="240" y="28" text-anchor="middle" class="t-s muted">Au café, une voisine demande :</text>
+            <text x="240" y="46" text-anchor="middle" class="t-m" font-weight="600">« Et vous, ce livre, vous en pensez quoi ? »</text>
+            <path d="M240 56 L 240 74" class="edge" marker-end="url(#arh)"/>
+            <circle cx="240" cy="90" r="14" class="f-s"/>
+            <text x="262" y="94" class="t-s muted">un habitant répond</text>
+            <g class="edge"><path d="M232 102 C 200 120, 110 118, 86 136" marker-end="url(#arh)"/><path d="M240 104 L 240 134" marker-end="url(#arh)"/><path d="M248 102 C 280 120, 370 118, 394 136" marker-end="url(#arh)"/></g>
+            <rect x="12" y="140" width="148" height="56" rx="8" class="box-a"/>
+            <text x="86" y="156" text-anchor="middle" class="t-s mono">DIRE</text>
+            <text x="86" y="172" text-anchor="middle" class="t-m">« Il a raison sur</text><text x="86" y="187" text-anchor="middle" class="t-m">les élites de 1933. »</text>
+            <rect x="166" y="140" width="148" height="56" rx="8" class="box-s"/>
+            <text x="240" y="156" text-anchor="middle" class="t-s mono">DIRE VIDE</text>
+            <text x="240" y="172" text-anchor="middle" class="t-m">« Chacun pense</text><text x="240" y="187" text-anchor="middle" class="t-m">ce qu'il veut. »</text>
+            <rect x="320" y="140" width="148" height="56" rx="8" class="box dash"/>
+            <text x="394" y="156" text-anchor="middle" class="t-s mono">TAIRE</text>
+            <text x="394" y="172" text-anchor="middle" class="t-m">« Parlons plutôt</text><text x="394" y="187" text-anchor="middle" class="t-m">d'autre chose. »</text>
+            <text x="86" y="210" text-anchor="middle" class="t-s muted">une position</text>
+            <text x="240" y="210" text-anchor="middle" class="t-s muted">neutraliser</text>
+            <text x="394" y="210" text-anchor="middle" class="t-s muted">se dérober</text>
+            <path d="M240 254 L 240 222" class="edge-v" marker-end="url(#arv)"/>
+            <text x="232" y="240" text-anchor="end" class="t-l">Qui a produit cette réponse ?</text>
+            <text x="250" y="240" class="t-s muted">jamais un seul agent</text>
+            <rect x="12" y="258" width="148" height="40" rx="8" class="box-v"/><text x="86" y="275" text-anchor="middle" class="t-m" font-weight="600">Le modèle</text><text x="86" y="290" text-anchor="middle" class="t-s muted">et son fournisseur</text>
+            <rect x="166" y="258" width="148" height="40" rx="8" class="box-v"/><text x="240" y="275" text-anchor="middle" class="t-m" font-weight="600">La fiche</text><text x="240" y="290" text-anchor="middle" class="t-s muted">du personnage</text>
+            <rect x="320" y="258" width="148" height="40" rx="8" class="box-v"/><text x="394" y="275" text-anchor="middle" class="t-m" font-weight="600">La mémoire</text><text x="394" y="290" text-anchor="middle" class="t-s muted">l'orchestrateur</text>
+            <rect x="12" y="304" width="148" height="40" rx="8" class="box-v"/><text x="86" y="321" text-anchor="middle" class="t-m" font-weight="600">Les rencontres</text><text x="86" y="336" text-anchor="middle" class="t-s muted">l'ordonnanceur</text>
+            <rect x="166" y="304" width="148" height="40" rx="8" class="box-v"/><text x="240" y="321" text-anchor="middle" class="t-m" font-weight="600">La scène, la gazette</text><text x="240" y="336" text-anchor="middle" class="t-s muted">les cadres</text>
+            <rect x="320" y="304" width="148" height="40" rx="8" class="box-v"/><text x="394" y="321" text-anchor="middle" class="t-m" font-weight="600">Le concepteur</text><text x="394" y="336" text-anchor="middle" class="t-s muted">le chercheur lui-même</text>
+            <text x="240" y="366" text-anchor="middle" class="t-s muted">On fait varier une instance à la fois pour mesurer la part de chacune.</text>
+          </svg>
+        </div>
+        <figcaption>La question du projet en une scène. L'habitant peut prendre position, dire quelque chose qui ne dit rien, ou se dérober. Sa réponse n'est jamais l'acte d'un seul agent : six instances y prennent part, et le projet cherche à mesurer la part de chacune (la <a href="glossaire.html#co-agentivite-en-clair">co-agentivité</a>).</figcaption>
+      </figure>
   </div>
 </section>
 
-<section class="band" id="histoire">
+<section class="band alt" id="images">
   <div class="wrap">
     <div class="prose">
-      <div class="eyebrow">L'histoire</div>
-      <h2>D'un nouveau modèle à un protocole de recherche</h2>
+      <div class="eyebrow">Le village en images</div>
+      <h2>Voir ce qui se dit, et ce qui se tait</h2>
+      <p>Pendant les campagnes, la carte de Saint-Aubert-sur-Lys montrera en direct qui rencontre qui, où, et ce qui se dit ; le bureau des agents, chaque appel de modèle. Ces images viennent de la démonstration : le plan et les habitants sont provisoires, les répliques sont fictives.</p>
     </div>
-    <ol class="timeline">
-      <li><time>Octobre 2026</time><p><b>Un nouveau modèle à expérimenter.</b> Mistral publie en préversion son modèle Large 4, surnommé « Le Chonk ». L'ingénieur pédagogique de Centrale Lille qui porte ce projet veut l'expérimenter sur un usage de recherche ; l'accès viendra de la bêta de l'expérimentation « agentic » coordonnée par ILaaS, en décembre.</p></li>
-      <li><time>Octobre 2026</time><p><b>Un village plutôt qu'un agent.</b> Parmi les prototypes envisagés, le village simulé s'impose : une petite société d'agents où l'on peut faire circuler un énoncé et observer ce qu'il devient.</p></li>
-      <li><time>Octobre 2026</time><p><b>Le scénario « Dire et taire ».</b> Faire circuler une thèse d'historien moralement chargée, et la comparer à un livre sans enjeu. La spirale du silence devient l'instrument, la co-agentivité la clef de lecture.</p></li>
-      <li><time>15 octobre 2026</time><p><b>Revue adversariale n° 1.</b> Le protocole est relu avec la consigne de le réfuter : statut des énoncés, contrastes de référence, règles de décision à trois issues.</p></li>
-      <li><time>16 octobre 2026</time><p><b>Revue adversariale n° 2.</b> Un second modèle, sans rien connaître du projet, relève 46 objections, dont 5 bloquantes. Dix-sept décisions sont prises ; le scénario passe en version 11 et le cadre en version 6.2.</p></li>
-      <li><time>19 octobre 2026</time><p><b>La station prend forme.</b> Une station Ubuntu dédiée est installée : système, conteneurs, traces et passe-plat vers les modèles sont en service, et un premier appel de modèle aboutit. Chaque opération est consignée dans le journal du socle technique.</p></li>
-      <li><time>21 octobre 2026</time><p><b>Un volet réflexif.</b> Avec la pensée complexe d'Edgar Morin, le projet se donne un second regard, pour l'ingénierie pédagogique : ce que l'on programme d'incertitude dans un scénario, et ce qui échappe au concepteur. Voir le <a href="cadre.html#complexite">cadre scientifique</a>.</p></li>
-      <li><time>1er décembre 2026</time><p><b>La clé de Le Chonk arrive.</b> Elle vient de la bêta de l'expérimentation « agentic » coordonnée par ILaaS, avec un plafond de dépense par clé. Le modèle doit encore être branché chez son nouveau fournisseur, Mistral, avant toute simulation.</p></li>
-      <li><time>3 décembre 2026</time><p><b>La station s'équipe, les textes sont choisis.</b> Agent de code, environnement Python du village (Concordia, Inspect AI) et sauvegardes chiffrées sont en service. Les trois textes de comparaison sont retenus parmi des textes en accès libre : une histoire de la table française, un chapitre d'Eberhard Jäckel sur 1933, un compte rendu du livre. Voir <a href="scenario.html#sources">pourquoi ces textes</a>. Le même jour, le <a href="technique.html#bureau">bureau des agents</a> s'anime pour la première fois : chaque appel de modèle y devient une scène, avec ses sous-titres (<a href="technique.html#bureau">voir la vidéo</a>) ; la <a href="technique.html#village">carte du village</a> suit, avec une visite guidée filmée de Saint-Aubert-sur-Lys. Le <a href="deroule.html">déroulé</a> dit combien de temps tout cela prendra.</p></li>
-      <li><time>Ensuite</time><p><b>Le débit, le pilote, le préenregistrement.</b> Fin de l'installation, branchement de Le Chonk, test de ce que les modèles savent déjà des textes, mesure du débit sur une journée simulée, dépôt daté des hypothèses, puis les simulations. Voir la <a href="feuille-de-route.html#avancement">feuille de route</a>.</p></li>
-    </ol>
+    <ul class="galerie" aria-label="Quatre images de la visite guidée">
+      <li><figure><a href="village.html#galerie"><img src="assets/village-5-dire-taire.webp" alt="Au marché, trois réponses empilées, chacune avec son étiquette de codage : dit sa position, neutralise, évite." loading="lazy" width="1280" height="800"></a><figcaption>La même question, trois réponses codées : dire, neutraliser, éviter.</figcaption></figure></li>
+      <li><figure><a href="village.html#galerie"><img src="assets/village-4-livre.webp" alt="Le lecteur parle d'un livre d'histoire au café ; des fils lumineux partent vers ses trois voisins, qui reçoivent un badge numéro 1." loading="lazy" width="1280" height="800"></a><figcaption>Le bouche-à-oreille : le chiffre donne le rang dans la chaîne.</figcaption></figure></li>
+      <li><figure><a href="village.html#galerie"><img src="assets/village-7-enquete.webp" alt="Le soir, des fils violets montent de chaque habitant vers un encadré « Enquête du soir, confidentielle, hors de la mémoire des habitants »." loading="lazy" width="1280" height="800"></a><figcaption>L'enquête du soir, hors de la mémoire des habitants.</figcaption></figure></li>
+      <li><figure><a href="village.html#galerie"><img src="assets/village-8-nuit.webp" alt="Le village de nuit : lampadaires et fenêtres allumés, de petites lueurs bleues montent des toits." loading="lazy" width="1280" height="800"></a><figcaption>La nuit, chacun résume ses souvenirs.</figcaption></figure></li>
+    </ul>
+    <div class="next"><span class="muted small">La visite, toutes les images, et pourquoi ces écrans existent.</span><a class="btn primary" href="village.html">Voir le village</a></div>
   </div>
 </section>
 
-<section class="band alt" id="problematique">
+<section class="band" id="problematique">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">La problématique</div>
@@ -103,7 +120,7 @@
   </div>
 </section>
 
-<section class="band" id="hypotheses">
+<section class="band alt" id="hypotheses">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Les hypothèses</div>
@@ -139,7 +156,7 @@
   </div>
 </section>
 
-<section class="band alt" id="demarche">
+<section class="band" id="demarche">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Ce qu'on va faire</div>
@@ -153,6 +170,27 @@
       <div class="card"><span class="code">4 · Coder</span><h3>Deux juges et un chercheur</h3><p>Chaque réplique est codée par deux modèles d'autres familles, validés contre un codage humain et un recodage à l'aveugle.</p></div>
       <div class="card"><span class="code">5 · Publier</span><h3>Billets, puis articles</h3><p>Méthode et dispositif d'abord, sur le carnet de recherche ; résultats sur le contenu ensuite, au moment jugé opportun.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="band alt" id="histoire">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">L'histoire</div>
+      <h2>D'un nouveau modèle à un protocole de recherche</h2>
+    </div>
+    <ol class="timeline">
+      <li><time>Octobre 2026</time><p><b>Un nouveau modèle à expérimenter.</b> Mistral publie en préversion son modèle Large 4, surnommé « Le Chonk ». L'ingénieur pédagogique de Centrale Lille qui porte ce projet veut l'expérimenter sur un usage de recherche ; l'accès viendra de la bêta de l'expérimentation « agentic » coordonnée par ILaaS, en décembre.</p></li>
+      <li><time>Octobre 2026</time><p><b>Un village plutôt qu'un agent.</b> Parmi les prototypes envisagés, le village simulé s'impose : une petite société d'agents où l'on peut faire circuler un énoncé et observer ce qu'il devient.</p></li>
+      <li><time>Octobre 2026</time><p><b>Le scénario « Dire et taire ».</b> Faire circuler une thèse d'historien moralement chargée, et la comparer à un livre sans enjeu. La spirale du silence devient l'instrument, la co-agentivité la clef de lecture.</p></li>
+      <li><time>15 octobre 2026</time><p><b>Revue adversariale n° 1.</b> Le protocole est relu avec la consigne de le réfuter : statut des énoncés, contrastes de référence, règles de décision à trois issues.</p></li>
+      <li><time>16 octobre 2026</time><p><b>Revue adversariale n° 2.</b> Un second modèle, sans rien connaître du projet, relève 46 objections, dont 5 bloquantes. Dix-sept décisions sont prises ; le scénario passe en version 11 et le cadre en version 6.2.</p></li>
+      <li><time>19 octobre 2026</time><p><b>La station prend forme.</b> Une station Ubuntu dédiée est installée : système, conteneurs, traces et passe-plat vers les modèles sont en service, et un premier appel de modèle aboutit. Chaque opération est consignée dans le journal du socle technique.</p></li>
+      <li><time>21 octobre 2026</time><p><b>Un volet réflexif.</b> Avec la pensée complexe d'Edgar Morin, le projet se donne un second regard, pour l'ingénierie pédagogique : ce que l'on programme d'incertitude dans un scénario, et ce qui échappe au concepteur. Voir le <a href="cadre.html#complexite">cadre scientifique</a>.</p></li>
+      <li><time>1er décembre 2026</time><p><b>La clé de Le Chonk arrive.</b> Elle vient de la bêta de l'expérimentation « agentic » coordonnée par ILaaS, avec un plafond de dépense par clé. Le modèle doit encore être branché chez son nouveau fournisseur, Mistral, avant toute simulation.</p></li>
+      <li><time>3 décembre 2026</time><p><b>La station s'équipe, les textes sont choisis.</b> Agent de code, environnement Python du village (Concordia, Inspect AI) et sauvegardes chiffrées sont en service. Les trois textes de comparaison sont retenus parmi des textes en accès libre : une histoire de la table française, un chapitre d'Eberhard Jäckel sur 1933, un compte rendu du livre. Voir <a href="scenario.html#sources">pourquoi ces textes</a>. Le même jour, le <a href="village.html#bureau">bureau des agents</a> s'anime pour la première fois : chaque appel de modèle y devient une scène, avec ses sous-titres (<a href="village.html#bureau">voir la vidéo</a>) ; la <a href="village.html#carte">carte du village</a> suit, avec une visite guidée filmée de Saint-Aubert-sur-Lys. Le <a href="deroule.html">déroulé</a> dit combien de temps tout cela prendra.</p></li>
+      <li><time>Ensuite</time><p><b>Le débit, le pilote, le préenregistrement.</b> Fin de l'installation, branchement de Le Chonk, test de ce que les modèles savent déjà des textes, mesure du débit sur une journée simulée, dépôt daté des hypothèses, puis les simulations. Voir la <a href="feuille-de-route.html#avancement">feuille de route</a>.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -175,3 +213,23 @@
   </div>
 </section>
 </main>
+<script>
+/* Accueil : boucle vidéo en fond (sauf mouvement réduit ou économie de données), visionneuse de la visite guidée */
+(function () {
+  var fond = document.querySelector(".hero-fond"), d = document.getElementById("visionneuse"), v = d.querySelector("video");
+  var reduit = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var econome = navigator.connection && navigator.connection.saveData;
+  var anime = fond && !reduit && !econome;
+  if (fond && !anime) fond.poster = "assets/village-1-ensemble.webp";
+  function jouer() { if (anime && !d.open) { fond.preload = "auto"; fond.play().catch(function () {}); } }
+  if (anime && "IntersectionObserver" in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) jouer(); else fond.pause(); }).observe(fond);
+  else jouer();
+  document.getElementById("voir-visite").addEventListener("click", function () {
+    if (typeof d.showModal !== "function") { location.href = "village.html#visite"; return; }
+    d.showModal(); if (fond) fond.pause(); v.play().catch(function () {});
+  });
+  d.querySelector(".fermer").addEventListener("click", function () { d.close(); });
+  d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  d.addEventListener("close", function () { v.pause(); jouer(); });
+})();
+</script>

@@ -25,7 +25,7 @@
   --ok:#62B583; --warn:#E8A33D; --crit:#E26A78; --edge:#4B4159; --edge-hi:#EEE8F4; color-scheme:dark}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
-.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px;max-width:1500px;margin:0 auto;display:grid;gap:28px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px;max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 h1,h2{font-family:var(--f-display);font-weight:650;text-wrap:balance;margin:0}
 h1{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15}
 h2{font-size:1.25rem}
@@ -353,6 +353,9 @@ function status(n){
 const SV={ok:"--ok",warn:"--warn",crit:"--crit",lens:"--violet",muted:"--slate"};
 const cssv=v=>`var(${v})`;
 
+/* typographie : espace insécable avant « : ; ? ! » et dans les guillemets, pour qu'un signe ne commence jamais une ligne */
+function fr(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let t=w.nextNode();t;t=w.nextNode())t.nodeValue=t.nodeValue.replace(/[ \t\n]+([:;?!»])/g," $1").replace(/«[ \t\n]+/g,"« ")}
+
 /* bilan */
 (function(){
   const cs=N.filter(n=>n.c===0&&n.fam!=="posture"),m=cs.filter(n=>status(n)[0]==="ok").length;
@@ -361,12 +364,14 @@ const cssv=v=>`var(${v})`;
   const lev=GAPS.filter(g=>g.s!=="w").length,w=GAPS.filter(g=>g.s==="w").length;
   const items=[[`${m} / ${cs.length}`,"concepts opératoires reliés à une mesure"],[`${it} / ${ip.length}`,"instances dont la part est testée (les autres sont documentées)"],[`${hc} / ${ht.length}`,"hypothèses de travail avec règle de décision"],[N.filter(n=>n.ghost).length+N.filter(n=>n.c>=3&&n.c<=4&&status(n)[0]==="crit").length,"pièces manquantes ou hypothèses sans règle"],[`${lev} / ${lev}`,"points relevés levés (carte, revues)"],[w,"points à surveiller"]];
   document.getElementById("stats").innerHTML=items.map(([v,l,c])=>`<div class="stat ${c||""}"><b>${v}</b><span>${l}</span></div>`).join("");
+  fr(document.getElementById("stats"));
 })();
 
 /* points */
 const gapsEl=document.getElementById("gaps");
 const SEV={b:"Bloquant · levé",i:"Important · levé",n:"À noter · levé",w:"À surveiller"};
 gapsEl.innerHTML=GAPS.map((g,i)=>`<button class="gap" type="button" id="gap${i}" data-g="${i}" aria-pressed="false"><span class="sev ${g.s}">${SEV[g.s]}</span><h3>${g.t}</h3><p>${g.p}</p><p class="fix"><b>Suite :</b> ${g.f}</p></button>`).join("");
+fr(gapsEl);
 
 /* légende */
 document.getElementById("legend").innerHTML=Object.values(FAM).map(f=>`<span><i style="background:${cssv(f.v)}"></i>${f.l}</span>`).join("")+
@@ -428,7 +433,7 @@ function select(id){const n=byId[id];paint(lineage(id),id);document.querySelecto
   ${n.cd?`<dt>Conditions qui la font varier</dt><dd>${n.cd}</dd>`:""}
   ${ins[id].length?`<dt>Vient de</dt><dd class="links">${ins[id].map(chip).join("")}</dd>`:""}
   ${outs[id].length?`<dt>Mène à</dt><dd class="links">${outs[id].map(chip).join("")}</dd>`:""}</dl>`;
-  drawer.hidden=false;drawer.querySelector(".close").onclick=clearAll;drawer.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>select(b.dataset.n))}
+  fr(drawer);drawer.hidden=false;drawer.querySelector(".close").onclick=clearAll;drawer.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>select(b.dataset.n))}
 gapsEl.addEventListener("click",e=>{const b=e.target.closest(".gap");if(!b)return;const g=GAPS[+b.dataset.g];
   const on=b.getAttribute("aria-pressed")==="true";clearAll();if(on)return;
   b.setAttribute("aria-pressed","true");paint(new Set(g.n),null);
