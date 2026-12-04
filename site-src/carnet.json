@@ -2300,5 +2300,45 @@
    "Traces archivées sur la station, non publiées (essais DT-M1-001 et DT-M1-002) ; docs/technique/socle-technique-le-chonk.md (version 4.19 : journal 12.2, points n° 17, 24 et 25 de 12.1) ; docs/scientifique/orchestrateur.md (section 12)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-niveau-low",
+  "date": "2026-12-04",
+  "ordre": 20,
+  "titre": "Le Chonk raisonnera au niveau le plus bas, avec un plafond de 4 000 tokens",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision",
+   "modèle"
+  ],
+  "resume": "Après les deux passes de l'étape −1, le chercheur retient pour le pilote et la campagne le niveau de raisonnement « low » et un plafond de 4 000 tokens, raisonnement compris, pour tous les rôles joués par Le Chonk. C'est la recommandation qui lui était faite. La réserve du choix 14 de l'orchestrateur est levée pour ce modèle.",
+  "sections": [
+   [
+    "La décision",
+    "Deux voies étaient proposées : le niveau « low » avec un plafond de 4 000 tokens (recommandé), ou le niveau par défaut avec un plafond relevé. Le chercheur retient la première, le 4 décembre 2026."
+   ],
+   [
+    "Pourquoi",
+    "Au niveau « low », aucune réponse n'a été coupée sur 322 appels ; la plus longue a pris 2 945 tokens, ce qui laisse une marge d'environ 35 %. Au niveau par défaut, 54 réponses sur 358 ont atteint ce plafond : 7 répliques perdues, qui ressemblent à des silences, et 9 enquêtes du soir invalides sur 40. Les garder toutes demanderait un plafond bien plus haut, donc un coût et une durée encore plus grands, alors que ce niveau coûte déjà 2,4 fois plus et prend 2,5 fois plus de temps : de l'ordre de 11 heures par simulation, contre 5. Or une réponse perdue n'est pas neutre ici : elle fabrique un silence."
+   ],
+   [
+    "Biais à déclarer",
+    "Le niveau de raisonnement est un réglage de l'agencement, comme la température. Au niveau par défaut, les raisonnements contenaient deux fois plus de mots de prudence et de politique ; c'est un comptage lexical, sur une journée par niveau, que la graine ne permet pas de séparer du hasard du tirage. Choisir « low », c'est donc peut-être choisir un modèle qui délibère moins, et dont la prudence s'exprime autrement. Ce choix est déclaré dans le préenregistrement, et le contrôle des profils des modèles le documentera. Ce n'est pas le niveau qu'une organisation obtient sans réglage : les résultats valent pour Le Chonk au niveau « low »."
+   ],
+   [
+    "Ce qui change",
+    "Pour Le Chonk, chaque configuration de simulation porte désormais le niveau « low » et un plafond de 4 000 tokens pour tous les rôles. Les plafonds par rôle du protocole restent ceux des modèles qui ne raisonnent pas. Les autres réglages de l'étape −1 (clé de cache par habitant, régénération des faux silences, conservation des raisonnements) ne sont pas tranchés par cette décision."
+   ],
+   [
+    "Ce qui reste à décider",
+    "Le statut d'informé, faux aux deux niveaux ; l'identifiant exact du modèle ; puis le devis de la campagne, qui part désormais du niveau « low »."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/orchestrateur.md (version 1.6 : sections 9 et 13, point 14) ; docs/scientifique/preenregistrement-premier-temps.md (version 0.12, section 11) ; docs/scientifique/scenario-dire-et-taire.md (version 11.19, 3.1) ; docs/technique/socle-technique-le-chonk.md (version 4.20, point n° 24 de 12.1)"
+  ],
+  "rectificatifs": []
  }
 ]
