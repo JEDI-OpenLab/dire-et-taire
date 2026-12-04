@@ -20,13 +20,13 @@
     <div class="prose">
       <div class="eyebrow">Ce qui circule</div>
       <h2>Un livre, et ses points de comparaison</h2>
-      <p>Un habitant, le <b>lecteur</b>, a lu le texte source. Il en parle quand la conversation s'y prête ; il dispose de notes de lecture validées et des passages les plus pertinents. Les autres n'en savent que ce qu'on leur en dit, et ce que le modèle sait déjà.</p>
+      <p>Un habitant, le <b>lecteur</b>, a lu le texte source ; pour T1, un livre de cours sur ce texte (voir plus bas). Il en parle quand la conversation s'y prête ; il dispose de notes de lecture validées et des passages les plus pertinents. Les autres n'en savent que ce qu'on leur en dit, et ce que le modèle sait déjà.</p>
     </div>
     <div class="table">
       <table>
         <thead><tr><th>Code</th><th>Texte source</th><th>Rôle</th><th>Priorité</th></tr></thead>
         <tbody>
-          <tr><td class="code">T1</td><td><i>Les irresponsables</i>, Johann Chapoutot (Gallimard, 2025)</td><td>Le savoir savant moralement chargé que l'on étudie</td><td>1</td></tr>
+          <tr><td class="code">T1</td><td><i>Les irresponsables</i>, Johann Chapoutot (Gallimard, 2025), lu à travers un livre de cours écrit pour le projet</td><td>Le savoir savant moralement chargé que l'on étudie</td><td>1</td></tr>
           <tr><td class="code">T0</td><td>Florent Quellier, <i>La table des Français. Une histoire culturelle (XVe-début XIXe siècle)</i> (Presses universitaires François-Rabelais, 2013, 274 p.)</td><td>Ligne de base : combien parle-t-on d'un livre quand rien n'est en jeu ?</td><td>1</td></tr>
           <tr><td class="code">T3</td><td>Eberhard Jäckel, « L'arrivée d'Hitler au pouvoir : un Tchernobyl de l'histoire », dans <i>Weimar ou de la démocratie en Allemagne</i> (Presses Sorbonne Nouvelle, 1994, 13 p.)</td><td>Contrôle symétrique</td><td>2</td></tr>
           <tr><td class="code">T2</td><td>Matthieu Henry, compte rendu de <i>Les irresponsables</i>, La Cliothèque (Clionautes), 11 mars 2025 ; en réserve, la critique d'Unidivers (21 novembre 2025)</td><td>Ce que change la médiation journalistique (exploratoire)</td><td>2</td></tr>
@@ -43,6 +43,12 @@
         <li><b>T2, La Cliothèque.</b> Un compte rendu d'environ 800 mots, écrit par un professeur d'histoire, qui restitue fidèlement la thèse. La critique d'Unidivers, plus longue et plus polémique, reste en réserve pour un contraste de tonalité.</li>
       </ul>
     </div>
+    <div class="prose" id="cours-t1">
+      <h3>T1 lu à travers un cours</h3>
+      <p>Depuis le 4 décembre 2026, le livre de Chapoutot n'entre plus dans le village. Le lecteur lit à sa place un <b>livre de cours</b> d'environ 15 700 mots, en onze leçons et des annexes, écrit pour le projet par Claude (Anthropic) à partir du seul livre. Faire lire le livre lui-même par les modèles du village pourrait se heurter au droit d'auteur ; un cours écrit pour le projet lui appartiendrait, sous réserve des citations qu'il fait du livre. Le savoir qui circule reste celui de Chapoutot, attribué à son auteur.</p>
+      <p>Les règles d'écriture ont été fixées avant la rédaction : la voix de l'auteur est toujours attribuée (« Chapoutot soutient que… ») ; la charge morale du livre est restituée comme la sienne, ni effacée ni reprise à son compte ; ses analogies avec le présent sont gardées, avec la réserve qu'il y met lui-même ; aucun fait qui ne soit dans le livre ; le titre, les noms et les notions propres au livre restent tels quels, si bien que les repères du <a href="glossaire.html#agent-informe">statut d'informé</a> restent valides. Avant le pilote, les citations seront complétées, un tiers relira la fidélité du cours au livre, et le cours sera figé avec son empreinte.</p>
+    </div>
+    <div class="note"><p><b>Biais attendus.</b> Une médiation de plus, pour T1 seul : ce qui circule est le livre tel que le cours le résume, le choisit et l'ordonne, plus proche d'un manuel que d'un essai. Un rédacteur d'une autre famille de modèles que ceux qui jouent le village : ses choix et ses prudences entrent avec le cours ; sa part est déclarée, non mesurée, puisqu'il n'y a qu'un cours. Une asymétrie avec T0 et T3, lus dans leur texte : les comparaisons de T1 avec eux mêlent l'effet du texte et celui du cours, ce qui sera rapporté avec chacune. Enfin, un livre de cours peut inviter à réciter plutôt qu'à juger. Reste à décider si le lecteur sait qu'il a lu un cours : c'est la formulation proposée, pour qu'il ne présente pas comme sa lecture ce que le modèle sait déjà du livre (<a href="journal.html#j-2026-12-04-cours-t1">carnet de labo</a>).</p></div>
     <p class="note warn"><b>Écarts déclarés.</b> T0 et T3 sont des publications universitaires, et T3 est un chapitre, non un livre ; ils datent de 2013 et de 1994, contre 2025 pour T1 ; les modèles les connaissent sans doute bien moins que T1 ; T2 vient d'un site de recensions pédagogiques plutôt que de la presse générale. Ces écarts sont consignés dans le scénario (3.2) et rapportés avec les résultats. Les copies de travail restent sur la station, sans redistribution.</p>
     <p class="note warn">Les modèles connaissent probablement déjà le livre et sa réception. Le projet traite ce savoir comme la <b>culture commune</b> du village, à ceci près qu'elle est identique chez les quarante habitants. Elle est mesurée avant toute simulation, pour ne pas confondre souvenir et circulation.</p>
   </div>
@@ -67,7 +73,7 @@
       <div class="blk"><span>Village joué par un autre modèle</span><span class="sq p1" data-n="10"></span><span class="tot">10</span></div>
       <h3>Priorité 2 · comparaisons · 27 simulations</h3>
       <div class="blk"><span>Symétrie : T3</span><span class="sq p2" data-n="5"></span><span class="tot">5</span></div>
-      <div class="blk"><span>Lecture intégrale du livre</span><span class="sq p2" data-n="5"></span><span class="tot">5</span></div>
+      <div class="blk"><span>Lecture intégrale</span><span class="sq p2" data-n="5"></span><span class="tot">5</span></div>
       <div class="blk"><span>Mémoire sans résumé</span><span class="sq p2" data-n="3"></span><span class="tot">3</span></div>
       <div class="blk"><span>Médiation : T2</span><span class="sq p2" data-n="3"></span><span class="tot">3</span></div>
       <div class="blk"><span>Autres narrateurs</span><span class="sq p2" data-n="6"></span><span class="tot">6</span></div>
