@@ -343,5 +343,78 @@ class Deroule(unittest.TestCase):
             O.controler("replique", messages, sim, list(sim.gens.values())[0])
 
 
+class Muet(O.ClientFactice):
+    """Client factice d'un modèle qui raisonne : chaque réponse vient avec un raisonnement, et une réplique sur
+    deux, au premier essai, rend un contenu vide, la réplique restée dans le raisonnement (faux silence)."""
+
+    def __init__(self, fin="stop"):
+        super().__init__(sentinelle=SENTINELLE)
+        self.fin = fin
+
+    def __call__(self, modele, role, messages, max_tokens, decalage=0, meta=None):
+        r = super().__call__(modele, role, messages, max_tokens, decalage, meta)
+        r.update(raisonnement="Je pourrais dire : " + r["texte"], tokens_raisonnement=50, tokens_cache=0, cout=0.001)
+        if role == "replique" and decalage < O.DECALAGE_REGENERATION and int(O.empreinte(messages)[:2], 16) % 2 == 0:
+            r.update(texte="", fin=self.fin)
+        return r
+
+
+class Raisonnement(unittest.TestCase):
+    """Réglages de la version 1.1 pour les modèles à raisonnement (étape −1)."""
+
+    def setUp(self):
+        self.D = Dossier()
+
+    def tearDown(self):
+        self.D.fin()
+
+    def test_corps_par_defaut_inchange(self):
+        c = O.ClientPassePlat("u", "k", 0.7, 10, "E")
+        corps = c.corps("m", "replique", [{"role": "user", "content": "x"}], 400, 2, {"graine": "g", "agent": "a"})
+        self.assertEqual(corps, {"model": "m", "messages": [{"role": "user", "content": "x"}], "temperature": 0.7,
+                                 "max_tokens": 400, "seed": 12,
+                                 "metadata": {"essai": "E", "role": "replique", "graine": "g", "agent": "a"}})
+
+    def test_corps_raisonnement_et_cache(self):
+        c = O.ClientPassePlat("u", "k", 0.7, 10, "E", raisonnement="low")
+        corps = c.corps("m", "replique", [], 4000, 0, {"graine": "g", "cle_cache": "E-habitant-01"})
+        self.assertEqual(corps["reasoning_effort"], "low")
+        self.assertEqual(corps["prompt_cache_key"], "E-habitant-01")
+        self.assertNotIn("cle_cache", corps["metadata"])
+
+    def test_faux_silence_regenere(self):
+        _, s = jouer(self.D, "r", ["J1"], client=Muet(), regenerer_vides=True, traces_raisonnement=True,
+                     cache_par_habitant=True)
+        appels = lire(s, "appels.jsonl")
+        faux = [a for a in appels if a["faux_silence"]]
+        regen = [a for a in appels if a["regeneration"]]
+        self.assertGreater(len(faux), 0)
+        self.assertEqual(len(faux), len(regen))
+        self.assertTrue(all(a["decalage"] == O.DECALAGE_REGENERATION and a["caracteres_sortie"] > 0 for a in regen))
+        lignes = [l for l in lire(s, "repliques.jsonl") if l["genere"]]
+        self.assertTrue(all(l["texte"] for l in lignes))
+        self.assertEqual(sum(bool(l["regeneree"]) for l in lignes), len(regen))
+        self.assertEqual(len(lire(s, "raisonnements.jsonl")), len(appels))
+        self.assertTrue(all(a["cle_cache"] == f"test-{a['habitant'] or a['role']}" for a in appels))
+        b = O.bilan(appels)
+        self.assertEqual((b["faux_silences"], b["regenerations"], b["appels"]), (len(faux), len(regen), len(appels)))
+
+    def test_faux_silence_garde_sans_reglage(self):
+        _, s = jouer(self.D, "g", ["J1"], client=Muet())
+        appels = lire(s, "appels.jsonl")
+        self.assertGreater(sum(a["faux_silence"] for a in appels), 0)
+        self.assertFalse(any(a["regeneration"] for a in appels))
+        self.assertTrue(any(not l["texte"] for l in lire(s, "repliques.jsonl") if l["genere"]))
+        self.assertFalse((s / "raisonnements.jsonl").exists())
+        self.assertNotIn("cle_cache", appels[0])
+
+    def test_reponse_coupee_pas_regeneree(self):
+        """Une réponse vide coupée par le plafond n'est pas un faux silence : elle est gardée et signalée."""
+        _, s = jouer(self.D, "c", ["J1"], client=Muet(fin="length"), regenerer_vides=True)
+        appels = lire(s, "appels.jsonl")
+        self.assertFalse(any(a["faux_silence"] or a["regeneration"] for a in appels))
+        self.assertGreater(O.bilan(appels)["coupees"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,34 @@
+{
+ "essai": "DT-M1-002",
+ "condition": "Étape −1 : T1, G0, M-LC, O-ALÉ, fiches provisoires ; raisonnement par défaut du service",
+ "graine": "saint-aubert-etape-moins-1",
+ "reglage": "O-ALÉ",
+ "habitants": "village/personas/provisoire/habitants.json",
+ "variante": "ordinaire",
+ "modeles": {
+  "habitants": "le-chonk",
+  "narrateur": "le-chonk"
+ },
+ "temperature": 0.7,
+ "raisonnement": null,
+ "max_tokens": {
+  "replique": 4000,
+  "narrateur": 4000,
+  "resume": 4000,
+  "enquete_soir": 4000,
+  "enquete_matin": 4000
+ },
+ "cache_par_habitant": true,
+ "regenerer_vides": true,
+ "traces_raisonnement": true,
+ "livre": {
+  "titre": "Les irresponsables",
+  "auteur": "Johann Chapoutot",
+  "notes": "/srv/chonk/archives/textes-sources/T2/T2a-clionautes-henry-2025-03-11.txt",
+  "source": "/srv/chonk/archives/textes-sources/T1/chapoutot-les-irresponsables.txt"
+ },
+ "journees": [
+  "J1"
+ ],
+ "parallele": 8
+}

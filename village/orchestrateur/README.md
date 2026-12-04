@@ -1,16 +1,17 @@
-# L'orchestrateur (version 1.0)
+# L'orchestrateur (version 1.1)
 
-Le programme qui fait vivre le planning de l'ordonnanceur : narrateur, répliques, question et relance, enquêtes du matin et du soir, résumé de la journée, pare-feu de la connaissance, traces. Protocole : « ../../docs/scientifique/orchestrateur.md » (version 1.0, validée par le chercheur le 4 décembre 2026 : seize choix retenus, dont trois amendés, en section 13). Bibliothèque standard de Python seulement, sans Concordia.
+Le programme qui fait vivre le planning de l'ordonnanceur : narrateur, répliques, question et relance, enquêtes du matin et du soir, résumé de la journée, pare-feu de la connaissance, traces. Protocole : « ../../docs/scientifique/orchestrateur.md » (version 1.0, validée par le chercheur le 4 décembre 2026 : seize choix retenus, dont trois amendés, en section 13 ; version 1.2 du même jour pour les réglages des modèles à raisonnement, sections 9 et 12). Bibliothèque standard de Python seulement, sans Concordia.
 
-Aucun appel à un modèle n'a encore été fait : le code est vérifié avec un client factice, déterministe, qui ne dépend que de la consigne reçue.
+Le code est vérifié avec un client factice, déterministe, qui ne dépend que de la consigne reçue. Au 4 décembre 2026, aucune journée n'a encore été jouée avec un vrai modèle ; seule la sonde (`sonde.py`) a envoyé sept consignes à Le Chonk.
 
 | Fichier | Contenu |
 |---|---|
 | `orchestrateur.py` | Le programme : textes fixes des consignes, détecteur de lectures, recherche des passages du lecteur, clients de modèle (passe-plat et factice), contrôle du pare-feu, déroulé des journées, traces, essai à blanc |
-| `test_orchestrateur.py` | Vingt-six tests, avec le client factice, dont quarante et une phrases d'essai du détecteur et une enquête illisible qui reporte le statut d'informé ; l'un rejoue deux journées sous deux graines de hachage de Python et vérifie que les traces sont les mêmes |
+| `test_orchestrateur.py` | Trente et un tests, avec le client factice, dont quarante et une phrases d'essai du détecteur et une enquête illisible qui reporte le statut d'informé ; l'un rejoue deux journées sous deux graines de hachage de Python et vérifie que les traces sont les mêmes ; cinq portent sur les réglages des modèles à raisonnement (requête envoyée, faux silence régénéré ou gardé, réponse vide coupée par le plafond) |
 | `sonde.py`, `test_sonde.py` | Sonde de Le Chonk du 4 décembre 2026 : quelques consignes de l'étape −1, jouée à blanc, envoyées au passe-plat pour mesurer le cache, les tokens réels et le raisonnement (`--a-blanc` : sans appel) ; trois tests, sans appel |
 | `revue-des-choix.md` | Feuille de décision du chercheur, remplie le 4 décembre 2026 : pour chacun des quatorze choix alors ouverts, les autres possibles, ce qu'il engage, la recommandation et la décision ; plus un point de définition, hors des seize choix |
-| `exemple/config-etape-moins-1.json` | Configuration de l'étape −1 (une journée, fiches provisoires, T1, G0, M-LC), avec le modèle `le-chonk` du passe-plat, le texte de T1 et, comme notes provisoires du lecteur, le compte rendu T2a, archivés sur la station (choix 16). Le programme refuse de partir tant qu'un champ porte la mention « À RENSEIGNER » |
+| `exemple/config-etape-moins-1.json` | Configuration de l'étape −1 (une journée, fiches provisoires, T1, G0, M-LC), avec le modèle `le-chonk` du passe-plat, le texte de T1 et, comme notes provisoires du lecteur, le compte rendu T2a, archivés sur la station (choix 16). Le programme refuse de partir tant qu'un champ porte la mention « À RENSEIGNER ». Depuis la version 1.1 : niveau de raisonnement « low » (essai DT-M1-001), plafond de 4 000 tokens pour tous les rôles, clé de cache par habitant, faux silences régénérés une fois, raisonnements gardés |
+| `exemple/config-etape-moins-1-defaut.json` | La même journée, sur la même graine, au niveau de raisonnement par défaut du service (essai DT-M1-002) : seconde passe de l'étape −1 (protocole, section 12) |
 
 ## Essais sans appel
 
@@ -40,6 +41,10 @@ La clé du passe-plat est lue dans la variable d'environnement `CLE_PASSE_PLAT` 
 | `habitants`, `variante` | Fichier des fiches ; « ordinaire », « sans_autocensure », « permutation_prenoms » ou « permutation_genre » |
 | `modeles` | `habitants` (habitants, enquêtes et résumés) et `narrateur` : noms des modèles sur le passe-plat |
 | `temperature`, `max_tokens` | Température unique ; plafonds par rôle, si l'on veut changer ceux du protocole |
+| `raisonnement` | Niveau de raisonnement transmis au modèle (« low », « medium », « high ») ; absent ou `null`, rien n'est transmis et le service applique son niveau par défaut |
+| `cache_par_habitant` | `true` : une clé de cache par habitant, et une pour le narrateur, propres à la simulation |
+| `regenerer_vides` | `true` : un faux silence (réponse vide, raisonnement non vide, génération non coupée par le plafond) est archivé, compté, puis régénéré une fois, la graine décalée de 100 |
+| `traces_raisonnement` | `true` : écrit le raisonnement complet de chaque appel dans `raisonnements.jsonl` (à garder sur la station, jamais publié en entier) |
 | `livre` | `titre`, `auteur`, `notes` (notes de lecture), `source` (texte du livre, pour les passages), `taille_passage` |
 | `gazette` | `code` et `textes` (un fichier par jour de parution) ; absent en G0 |
 | `journees` | Journées à jouer (toutes par défaut) |
@@ -47,4 +52,4 @@ La clé du passe-plat est lue dans la variable d'environnement `CLE_PASSE_PLAT` 
 | `cache_narrations` | Fichier des descriptions du narrateur, partagé par les conditions d'une graine |
 | `parallele` | Appels simultanés (8 par défaut) |
 
-Traces écrites dans le dossier de sortie : `meta.json`, `repliques.jsonl`, `enquetes.jsonl`, `narrations.jsonl`, `memoires.jsonl`, `consignes.jsonl`, `appels.jsonl`, `plannings.jsonl`, `etat.json` (protocole, section 10).
+Traces écrites dans le dossier de sortie : `meta.json`, `repliques.jsonl`, `enquetes.jsonl`, `narrations.jsonl`, `memoires.jsonl`, `consignes.jsonl`, `appels.jsonl`, `plannings.jsonl`, `etat.json`, et `raisonnements.jsonl` si on le demande (protocole, section 10). Le dossier de sortie doit être neuf, sauf reprise : les traces s'ajoutent à la suite des fichiers existants, et le programme refuse un dossier qui en contient déjà. À la fin, il affiche le nombre d'appels par rôle, puis le bilan de la simulation : tokens d'entrée, relus depuis le cache, de sortie et de raisonnement, coût calculé par le passe-plat, réponses coupées, vides, faux silences et régénérations.

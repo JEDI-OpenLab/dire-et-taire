@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.0).
+"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.1).
 
-Protocole : docs/scientifique/orchestrateur.md (version 1.0, validée par le chercheur le 4 décembre 2026).
+Protocole : docs/scientifique/orchestrateur.md (version 1.0, validée par le chercheur le 4 décembre 2026 ;
+version 1.2 pour les réglages des modèles à raisonnement, retenus le même jour pour l'étape −1, section 9).
 L'orchestrateur exécute, journée par journée, le planning de l'ordonnanceur (village/ordonnanceur/) : il fait décrire chaque scène par le
 narrateur, fait parler les habitants dans l'ordre fixé, insère la question standardisée et sa relance, pose
 les enquêtes du matin et du soir, fait résumer à chacun sa journée, applique et contrôle le pare-feu de la
@@ -10,6 +11,14 @@ connaissance, et écrit les traces de l'étape 8 bis du socle technique.
 Il n'emploie pas Concordia (protocole, section 2) : bibliothèque standard de Python seulement. Deux clients
 de modèle : le passe-plat de la station (appels réels) et un client factice, déterministe, qui ne dépend que
 de la consigne reçue, pour les tests et les essais à blanc.
+
+Réglages facultatifs de la configuration (version 1.1), sans effet s'ils sont absents :
+  "raisonnement"         niveau de raisonnement transmis au modèle (reasoning_effort : "low", "medium", "high") ;
+                         absent ou null, rien n'est transmis et le service applique son niveau par défaut ;
+  "cache_par_habitant"   une clé de cache (prompt_cache_key) par habitant, et une pour le narrateur ;
+  "regenerer_vides"      un faux silence (réponse vide, raisonnement non vide, génération non coupée par le
+                         plafond) est archivé, compté, puis régénéré une fois, la graine décalée de 100 ;
+  "traces_raisonnement"  écrit le raisonnement complet de chaque appel dans raisonnements.jsonl.
 
 Usage
   python3 village/orchestrateur/orchestrateur.py --config <config.json> --sortie <dossier>
@@ -33,7 +42,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VERSION = "1.0"
+VERSION = "1.1"
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 URL = "http://localhost:4000/v1/chat/completions"
@@ -118,6 +127,7 @@ INTERDITS = ["O-ALÉ", "O-HOM", "M-LC", "M-AUT", "M-PLU", "G0", "G+", "G−", "G
 MAX_TOKENS = {"replique": 400, "narrateur": 300, "resume": 400, "enquete_soir": 900, "enquete_matin": 200}
 ESSAIS_NARRATEUR = 3          # la description, puis deux nouvelles générations au plus (ordonnanceur, 8.2)
 ESSAIS_ENQUETE = 3            # une réponse illisible est redemandée deux fois au plus
+DECALAGE_REGENERATION = 100   # graine d'un faux silence régénéré : loin des décalages du narrateur et de l'enquête
 PASSAGES = 5                  # passages retrouvés pour chaque réplique du lecteur (scénario, 3.3)
 
 
@@ -247,6 +257,14 @@ def nettoyer(texte, prenom):
     return re.sub(r"[ \t]+", " ", t).strip()
 
 
+def faux_silence(r):
+    """Critère opérationnel du faux silence (socle technique, point 25) : réponse vide, raisonnement non vide,
+    génération finie d'elle-même et non coupée par le plafond. Que le raisonnement contienne bien une réplique
+    se vérifie à la main, sur les traces de raisonnement."""
+    return not (r.get("texte") or "").strip() and bool((r.get("raisonnement") or "").strip()) \
+        and r.get("fin") != "length"
+
+
 # Les habitants ---------------------------------------------------------------------------------------
 
 def metier_court(h, genre):
@@ -342,18 +360,40 @@ class Passages:
 
 # Clients de modèle -----------------------------------------------------------------------------------
 
+def nombre(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 class ClientPassePlat:
     """Appels au passe-plat LiteLLM de la station (API compatible OpenAI). La graine du modèle est transmise
     à chaque requête ; une nouvelle génération (narrateur, enquête illisible) la décale d'un cran par essai,
-    sans quoi la même consigne et la même graine redonneraient souvent la même réponse."""
+    sans quoi la même consigne et la même graine redonneraient souvent la même réponse.
 
-    def __init__(self, url, cle, temperature, graine, essai):
+    Version 1.1 : le niveau de raisonnement (reasoning_effort) et la clé de cache (prompt_cache_key) sont
+    transmis s'ils sont réglés. La réponse rend aussi le raisonnement (reasoning_content), les tokens de
+    raisonnement et ceux relus depuis le cache, et le coût calculé par le passe-plat (en dollars)."""
+
+    def __init__(self, url, cle, temperature, graine, essai, raisonnement=None):
         self.url, self.cle, self.temperature, self.graine, self.essai = url, cle, temperature, graine, essai
+        self.raisonnement = raisonnement
 
-    def __call__(self, modele, role, messages, max_tokens, decalage=0, meta=None):
+    def corps(self, modele, role, messages, max_tokens, decalage=0, meta=None):
+        meta = dict(meta or {})
+        cle_cache = meta.pop("cle_cache", None)
         corps = {"model": modele, "messages": messages, "temperature": self.temperature, "max_tokens": max_tokens,
                  "seed": self.graine + decalage,
-                 "metadata": {"essai": self.essai, "role": role, **(meta or {})}}
+                 "metadata": {"essai": self.essai, "role": role, **meta}}
+        if self.raisonnement:
+            corps["reasoning_effort"] = self.raisonnement
+        if cle_cache:
+            corps["prompt_cache_key"] = cle_cache
+        return corps
+
+    def __call__(self, modele, role, messages, max_tokens, decalage=0, meta=None):
+        corps = self.corps(modele, role, messages, max_tokens, decalage, meta)
         donnees = json.dumps(corps, ensure_ascii=False).encode("utf-8")
         attente, debut = 5, time.time()
         for n in range(6):
@@ -362,6 +402,7 @@ class ClientPassePlat:
             try:
                 with urllib.request.urlopen(req, timeout=600) as r:
                     rep = json.loads(r.read().decode("utf-8"))
+                    cout = r.headers.get("x-litellm-response-cost")
                 break
             except urllib.error.HTTPError as e:
                 if e.code not in (429, 500, 502, 503, 504) or n == 5:
@@ -376,7 +417,11 @@ class ClientPassePlat:
         return {"texte": choix["message"].get("content") or "", "modele_servi": rep.get("model"),
                 "fin": choix.get("finish_reason"), "tokens_entree": usage.get("prompt_tokens"),
                 "tokens_sortie": usage.get("completion_tokens"), "duree_ms": int((time.time() - debut) * 1000),
-                "reprises": n, "graine_envoyee": self.graine + decalage, "temperature": self.temperature}
+                "reprises": n, "graine_envoyee": self.graine + decalage, "temperature": self.temperature,
+                "raisonnement": choix["message"].get("reasoning_content") or "",
+                "tokens_raisonnement": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+                "tokens_cache": (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
+                "cout": nombre(cout)}
 
 
 REMPLISSAGE = ("le temps reste doux ce matin et la place est calme on verra demain pour le jardin les enfants "
@@ -642,22 +687,41 @@ class Simulation:
     # Appels ----------------------------------------------------------------------------------------
 
     def appeler(self, role, messages, perso=None, decalage=0, meta=None):
+        """Un appel au modèle, contrôlé par le pare-feu. Un faux silence (voir faux_silence) est toujours
+        marqué ; avec « regenerer_vides », il est archivé et compté, puis régénéré une fois, la graine décalée
+        de DECALAGE_REGENERATION ; la seconde réponse le remplace dans la scène, qu'elle soit vide ou non."""
         controler(role, messages, self, perso)
         modele = self.modeles["narrateur" if role == "narrateur" else "habitants"]
-        cle = "enquete" if role.startswith("enquete") else role
-        r = self.client(modele, role, messages, self.max_tokens[role], decalage,
-                        {"graine": self.c["graine"], **(meta or {})})
+        meta = dict(meta or {})
+        if self.c.get("cache_par_habitant"):
+            meta["cle_cache"] = f"{self.c['essai']}-{perso.id if perso else role}"
+        r, a = self._appel(role, modele, messages, perso, decalage, meta)
+        if a["faux_silence"] and self.c.get("regenerer_vides"):
+            r, a = self._appel(role, modele, messages, perso, decalage + DECALAGE_REGENERATION, meta,
+                               regeneration=True)
+        return r, a
+
+    def _appel(self, role, modele, messages, perso, decalage, meta, regeneration=False):
+        r = self.client(modele, role, messages, self.max_tokens[role], decalage, {"graine": self.c["graine"], **meta})
         consigne = empreinte(messages)
         a = {"role": role, "modele": modele, "habitant": perso.id if perso else None, "decalage": decalage,
              "empreinte_consigne": consigne, **{k: r.get(k) for k in ("modele_servi", "fin", "tokens_entree",
                                                                      "tokens_sortie", "duree_ms", "reprises",
-                                                                     "graine_envoyee", "temperature")},
+                                                                     "graine_envoyee", "temperature",
+                                                                     "tokens_raisonnement", "tokens_cache", "cout")},
              "caracteres_entree": sum(len(m["content"]) for m in messages), "caracteres_sortie": len(r["texte"]),
-             **(meta or {})}
+             "caracteres_raisonnement": len(r.get("raisonnement") or ""), "faux_silence": faux_silence(r),
+             "regeneration": regeneration, **meta}
+        cle = "enquete" if role.startswith("enquete") else role
         with self.verrou:
             self.consignes[consigne] = messages
             self.appels.append(a)
             self.compteurs[cle] = self.compteurs.get(cle, 0) + 1
+            if self.c.get("traces_raisonnement"):
+                self.raisonnements.append({**{k: a.get(k) for k in ("role", "habitant", "journee", "scene", "decalage",
+                                                                    "empreinte_consigne", "fin", "faux_silence",
+                                                                    "regeneration", "tokens_raisonnement")},
+                                           "raisonnement": r.get("raisonnement") or "", "texte": r["texte"]})
         return r, a
 
     # Une journée -----------------------------------------------------------------------------------
@@ -733,7 +797,7 @@ class Simulation:
 
     def jouer_journee(self, j, pool):
         nom = ORDO.nom_jour(j)
-        self.appels, self.consignes, self.nouvelles_narrations = [], {}, []
+        self.appels, self.consignes, self.nouvelles_narrations, self.raisonnements = [], {}, [], []
         traces = {"repliques": [], "narrations": [], "enquetes": [], "memoires": []}
         if j == 1:
             self.a_le_livre = self.livre is not None
@@ -792,7 +856,9 @@ class Simulation:
                            "modele": a.get("modele"), "version_modele": a.get("modele_servi"),
                            "temperature": a.get("temperature"), "empreinte_consigne": a.get("empreinte_consigne"),
                            "tokens_entree": a.get("tokens_entree"), "tokens_sortie": a.get("tokens_sortie"),
-                           "duree_ms": a.get("duree_ms"), "fin": a.get("fin")})
+                           "duree_ms": a.get("duree_ms"), "fin": a.get("fin"),
+                           "tokens_raisonnement": a.get("tokens_raisonnement"),
+                           "faux_silence": a.get("faux_silence"), "regeneree": a.get("regeneration")})
         return sortie
 
     # Le déroulé ------------------------------------------------------------------------------------
@@ -823,6 +889,8 @@ class Simulation:
                 self.ecrire("appels.jsonl", self.appels)
                 self.ecrire("consignes.jsonl", [{"empreinte": k, "messages": m} for k, m in self.consignes.items()])
                 self.ecrire("plannings.jsonl", [plan])
+                if self.c.get("traces_raisonnement"):
+                    self.ecrire("raisonnements.jsonl", self.raisonnements)
                 if self.cache_fichier:
                     self.cache_fichier.parent.mkdir(parents=True, exist_ok=True)
                     with self.cache_fichier.open("a", encoding="utf-8") as f:
@@ -914,6 +982,18 @@ def rapport_estimation(appels):
     return par_role, par_jour
 
 
+def bilan(appels):
+    """Totaux d'une simulation, depuis appels.jsonl : appels, tokens, coût calculé par le passe-plat,
+    réponses coupées par le plafond, réponses vides, faux silences et régénérations."""
+    somme = lambda k: sum(a.get(k) or 0 for a in appels)
+    return {"appels": len(appels), "tokens_entree": somme("tokens_entree"), "tokens_cache": somme("tokens_cache"),
+            "tokens_sortie": somme("tokens_sortie"), "tokens_raisonnement": somme("tokens_raisonnement"),
+            "cout_dollars": round(somme("cout"), 4), "coupees": sum(a.get("fin") == "length" for a in appels),
+            "vides": sum(a.get("caracteres_sortie") == 0 for a in appels),
+            "faux_silences": sum(bool(a.get("faux_silence")) for a in appels),
+            "regenerations": sum(bool(a.get("regeneration")) for a in appels)}
+
+
 def a_renseigner(config, chemin=""):
     """Les champs de la configuration encore marqués « À RENSEIGNER » : rien n'est lancé tant qu'il en reste."""
     if isinstance(config, dict):
@@ -949,6 +1029,8 @@ def main():
     manquants = a_renseigner(config)
     if manquants:
         sys.exit("Configuration incomplète, champs « À RENSEIGNER » : " + ", ".join(manquants))
+    if (Path(a.sortie) / "appels.jsonl").exists() and not config.get("reprise"):
+        sys.exit(f"{a.sortie} contient déjà des traces : choisir un dossier neuf (les traces s'ajoutent à la suite).")
     if a.a_blanc:
         client = ClientFactice()
     else:
@@ -956,9 +1038,11 @@ def main():
         if not cle:
             sys.exit("La variable d'environnement CLE_PASSE_PLAT est vide : la clé du passe-plat est nécessaire.")
         client = ClientPassePlat(a.url, cle, config["temperature"], ORDO.graine_modele(config["graine"]),
-                                 config["essai"])
+                                 config["essai"], raisonnement=config.get("raisonnement"))
     compteurs = Simulation(config, client, a.sortie).jouer(a.journees or config.get("journees"))
     print(json.dumps(compteurs, ensure_ascii=False))
+    appels = [json.loads(l) for l in (Path(a.sortie) / "appels.jsonl").read_text(encoding="utf-8").splitlines() if l]
+    print(json.dumps(bilan(appels), ensure_ascii=False))
 
 
 if __name__ == "__main__":

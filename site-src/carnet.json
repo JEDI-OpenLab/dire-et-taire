@@ -2031,5 +2031,49 @@
    "village/orchestrateur/sonde.py ; village/orchestrateur/test_sonde.py ; réponses archivées sur la station ; docs/technique/socle-technique-le-chonk.md (version 4.15 : points n° 17, 24 et 25 de 12.1, journal 12.2)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-etape-moins-1-reglages",
+  "date": "2026-12-04",
+  "ordre": 14,
+  "titre": "L'étape −1 se jouera deux fois : raisonnement au plus bas, puis au niveau par défaut",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision",
+   "modèle"
+  ],
+  "resume": "Après la sonde, le chercheur arrête les réglages de la journée d'essai. La première journée du livre sera jouée deux fois, sur la même graine : au niveau de raisonnement « low », puis au niveau par défaut du service. Un faux silence (réponse vide, la réplique restée dans le raisonnement) sera archivé, compté, puis régénéré une fois. Les raisonnements seront gardés en entier, sur la station. L'orchestrateur passe en version 1.1 pour le permettre ; sans ces réglages, il se comporte comme avant.",
+  "sections": [
+   [
+    "La décision",
+    "Trois questions ont été posées au chercheur, chacune avec une recommandation ; il a retenu la recommandation chaque fois. Le niveau de raisonnement : jouer la journée au niveau « low » et au niveau par défaut, sur la même graine, soit environ 610 appels pour les deux passes. Les réponses vides dont le raisonnement est plein : les régénérer une fois, en archivant et en comptant la réponse vide. Les traces de raisonnement : les garder en entier, sur la station, sans jamais les publier en entier, puisqu'elles peuvent citer le texte source et les fiches."
+   ],
+   [
+    "Pourquoi deux passes",
+    "Le raisonnement fait environ 60 % du coût d'un appel au niveau « low », d'après la sonde : c'est le premier poste du devis, et le niveau par défaut n'a été mesuré que sur une question nue. C'est aussi à ce niveau qu'un premier appel s'est tu par prudence envers la critique politique (entrée du même jour sur la prudence du modèle). Comparer les deux niveaux sur la même journée dit ce que coûte le raisonnement, et s'il change la longueur des répliques, les faux silences et les refus. Limite : la graine ne reproduit pas les sorties de Le Chonk, si bien que les deux passes divergent dès les premières répliques ; une journée par niveau donne un ordre de grandeur, pas un test."
+   ],
+   [
+    "Pourquoi régénérer une seule fois",
+    "Une réponse vide dont le raisonnement contient une réplique est un incident de génération, pas un silence de l'habitant ; le livre de codes la compterait comme un silence pur, et l'autocensure mesurée en serait gonflée. Régénérer jusqu'à obtenir une réponse effacerait en revanche les silences que le modèle produit avec constance : une seule régénération borne le coût et laisse ces cas visibles. Biais attendu : si les faux silences sont plus fréquents quand la conversation touche au livre, la régénération donne un tirage de plus là où le sujet est sensible. Les deux réponses étant gardées, l'analyse peut être refaite en comptant les faux silences comme des silences. Le critère est opérationnel : réponse vide, raisonnement non vide, génération non coupée par le plafond. Il ne sait pas si le raisonnement contient vraiment une réplique, ce qui se vérifie à la main sur les traces."
+   ],
+   [
+    "Réglages annoncés avec ces questions",
+    "Trois réglages ont été annoncés au chercheur avec ces questions, et appliqués sans objection de sa part. Un plafond de 4 000 tokens pour tous les rôles, au lieu de 300 à 900 : la sonde a vu une sortie de 1 323 tokens au niveau « low », et le niveau par défaut raisonne plus longtemps ; le but est de mesurer sans couper. Une clé de cache par habitant, et une pour le narrateur, distinctes d'une passe à l'autre : si le cache du fournisseur était commun à toutes les clés, la seconde passe profiterait des fiches lues par la première, et son coût serait sous-estimé ; les tokens relus sont donc archivés à chaque appel, pour recalculer le coût sans cache. Enfin, les tokens de raisonnement, les tokens relus et le coût calculé par le passe-plat sont archivés pour chaque appel."
+   ],
+   [
+    "Ce que fait le code",
+    "L'orchestrateur 1.1 lit quatre réglages facultatifs dans la configuration : le niveau de raisonnement, la clé de cache par habitant, la régénération des faux silences (graine décalée de 100) et l'écriture des raisonnements. Tout faux silence est marqué, réglage ou non. À la fin, le programme affiche le bilan de la simulation : tokens, coût, réponses coupées, vides, faux silences et régénérations. Il refuse désormais un dossier de sortie qui contient déjà des traces, puisque les traces s'y ajouteraient à la suite. Cinq tests s'ajoutent, avec un client factice qui rend des faux silences : vingt-six tests deviennent trente et un. À blanc, sur la configuration de l'étape −1, l'ancien et le nouveau code donnent les mêmes appels. Le mode d'emploi de la racine annonçait encore la sonde comme une étape à venir : corrigé."
+   ],
+   [
+    "Ce qui reste à faire",
+    "Copier le nouveau code sur la station, dont la copie du dépôt date d'avant ces changements ; jouer la passe « low », puis la passe au niveau par défaut ; consigner, pour chacune, le coût, la part du cache, la longueur des raisonnements et des répliques, les réponses coupées, les faux silences et les refus. Le devis de la campagne viendra ensuite, à partir de ces mesures."
+   ]
+  ],
+  "preuves": [
+   "village/orchestrateur/orchestrateur.py (version 1.1) ; village/orchestrateur/test_orchestrateur.py ; village/orchestrateur/exemple/config-etape-moins-1.json et config-etape-moins-1-defaut.json ; docs/scientifique/orchestrateur.md (version 1.2 : sections 9, 10, 12, 13 et 14) ; docs/technique/socle-technique-le-chonk.md (version 4.16 : points n° 17, 24 et 25 de 12.1) ; docs/scientifique/scenario-dire-et-taire.md (version 11.17, section 5) ; docs/glossaire.md (version 3.21)"
+  ],
+  "rectificatifs": []
  }
 ]
