@@ -2340,5 +2340,37 @@
    "docs/scientifique/orchestrateur.md (version 1.6 : sections 9 et 13, point 14) ; docs/scientifique/preenregistrement-premier-temps.md (version 0.12, section 11) ; docs/scientifique/scenario-dire-et-taire.md (version 11.19, 3.1) ; docs/technique/socle-technique-le-chonk.md (version 4.20, point n° 24 de 12.1)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-videos-etape-moins-1",
+  "date": "2026-12-04",
+  "ordre": 21,
+  "titre": "Les deux passes de l'étape −1, filmées sans un mot",
+  "volets": [
+   "site",
+   "station"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Les deux passes de l'étape −1 sont rejouées sur la carte du village avec l'option « sans paroles », filmées, puis préparées pour la page du village avec leur bilan, à la demande du chercheur : on y voit qui parle, où et combien de temps, aucun mot. Les deux sont rejouées à la même vitesse, dix fois le temps réel, pour que leurs durées se comparent.",
+  "sections": [
+   [
+    "Ce qu'on fait",
+    "Le bureau redéployé sur la station (relais avec le dossier des mesures en lecture seule), chaque passe est rejouée seule, grâce au sélecteur d'essai, et filmée depuis l'ordinateur du pilote par l'outil d'enregistrement du bureau, du premier au dernier appel : 1 min 51 s pour la première passe, 3 min 50 s pour la seconde. Aucun montage. Les images ont été vérifiées au début, au milieu et la nuit : aucune parole n'y figure."
+   ],
+   [
+    "Pourquoi ces réglages",
+    "La même vitesse pour les deux passes, parce que la différence de durée est un résultat : la seconde a pris 45 minutes contre 18. La page propose ×1, ×10, ×60 et ×300 ; à ×60, une bulle de 25 secondes ne resterait que 0,4 seconde à l'écran, d'où ×10. La compression la plus forte essayée garde les bulles lisibles et ramène les vidéos à 4 et 7 Mo, le poids des autres vidéos du site."
+   ],
+   [
+    "Ce que l'image peut faire croire",
+    "La durée d'une bulle est celle de l'appel, raisonnement compris : la seconde passe paraît plus lente parce que le modèle y raisonne plus, pas parce que les habitants parlent plus. Une bulle montre qu'un appel a eu lieu, pas ce qu'il a produit : les 45 réponses vides de la seconde passe s'affichent comme les autres. La nuit, les bulles sont les enquêtes du soir et les résumés de mémoire, que les métadonnées des appels ne permettent pas de distinguer ; ce ne sont pas des conversations. L'horloge du haut est celle du tournage. La légende et une note de la page le disent, et une aide explique chaque élément de l'image."
+   ]
+  ],
+  "preuves": [
+   "site/assets/etape-moins-1-dt-m1-001.mp4 et etape-moins-1-dt-m1-002.mp4 ; page du village, section « La carte du village » ; fichier lisez-moi du dossier bureau/ (réglages du tournage)"
+  ],
+  "rectificatifs": []
  }
 ]

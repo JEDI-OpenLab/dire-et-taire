@@ -146,5 +146,14 @@
       "<b>Pourquoi un exemple joué par le code</b> : une consigne recopiée à la main pourrait diverger de celle du programme. Ici, la page fait jouer au code les journées J−3 à J2 du planning d'exemple et affiche les consignes qu'il assemble ; la construction s'arrête si le message système d'une réplique n'est pas la fiche seule.",
       "<b>Plié, déplié</b> : les messages longs sont pliés ; un clic les ouvre."
     ]
+  },
+  "sans-paroles": {
+    "titre": "Lire les vidéos sans paroles",
+    "texte": [
+      "<b>Une bulle à trois points, bordée de pointillés</b> : l'habitant a interrogé le modèle et attend sa réponse.",
+      "<b>Une bulle à barres</b> : la réponse est arrivée. Les barres remplacent les mots ; le chiffre est la durée de l'appel, raisonnement compris. Au-dessus, l'habitant et le lieu de la scène, que le sous-titre redit en bas de l'écran.",
+      "<b>Les cercles au sol</b> : ambre, une scène publique (café, marché) ; rose, un tête-à-tête chez un habitant. Les cinq points en haut marquent les créneaux de la journée, du matin à la soirée ; la lumière les suit jusqu'à la nuit.",
+      "<b>Attention</b> : une bulle montre qu'un appel a eu lieu, pas ce qu'il a produit. Une réponse vide, coupée par le plafond, s'affiche comme les autres."
+    ]
   }
 }

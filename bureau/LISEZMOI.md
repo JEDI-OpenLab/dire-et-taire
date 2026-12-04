@@ -8,7 +8,7 @@
 | `app/relais.py` | Relais : suit les fichiers d'événements et les fichiers en direct des simulations, flux SSE, compteurs du jour, rediffusion par journée et par essai, planning d'une simulation, sert les pages. Bibliothèque standard seulement | `/srv/chonk/bureau/app/` |
 | `app/page/` | Page du bureau (`index.html`, SVG animé) et carte du village (`village.html`, canvas dessiné par le programme, visite guidée comprise), avec son panneau de conversation (`panneau.js`) ; JavaScript sans bibliothèque, aucune ressource extérieure | `/srv/chonk/bureau/app/page/` |
 | `docker-compose.yml` | Conteneur du relais, écoute sur `127.0.0.1:8080` ; dossier des mesures monté en lecture seule (`/srv/chonk/mesures`, vu comme `/sorties/mesures`) | `/srv/chonk/bureau/` |
-| `outils/enregistrer.mjs` | Filme le bureau ou la carte avec Chrome sans écran (images horodatées, puis ffmpeg) : a servi aux deux vidéos du site | ordinateur du pilote |
+| `outils/enregistrer.mjs` | Filme le bureau ou la carte avec Chrome sans écran (images horodatées, puis ffmpeg) : a servi aux vidéos du site | ordinateur du pilote |
 | `outils/appels-video.sh` | Les six appels réels joués pendant l'enregistrement de la vidéo | `/srv/chonk/bureau/outils/` |
 
 Déployer depuis l'ordinateur du pilote, à la racine du dépôt :
@@ -49,9 +49,9 @@ Le bouton « Sans paroles » des deux pages (ou `&paroles=0`) masque toutes les 
 Filmer une passe de l'étape −1 sans paroles, sur l'ordinateur du pilote, une fois les passes finies et le bureau redéployé : ouvrir le tunnel (`ssh -L 8080:localhost:8080 pilote@station`), puis
 
 ```
-node bureau/outils/enregistrer.mjs "http://127.0.0.1:8080/village?mode=rediffusion&date=2026-12-04&essai=DT-M1-001&vitesse=60&paroles=0" dossier durée_ms
+node bureau/outils/enregistrer.mjs "http://127.0.0.1:8080/village?mode=rediffusion&date=2026-12-04&essai=DT-M1-001&vitesse=10&paroles=0" dossier 112000
 ```
 
-et ffmpeg, comme indiqué en tête de l'outil (même chose avec `/bureau?…`). Les répliques de l'étape −1 ne sont pas publiées (protocole de l'orchestrateur, section 12) : aucune parole dans une vidéo publique.
+et ffmpeg, comme indiqué en tête de l'outil (même chose avec `/bureau?…`). Ce sont les réglages des deux vidéos du site (4 décembre 2026) : vitesse ×10 pour les deux passes, pour que leurs durées se comparent (la page ne propose que ×1, ×10, ×60 et ×300, et une autre valeur retombe à ×10 ; à ×60, une bulle de 25 secondes resterait 0,4 seconde à l'écran) ; durée d'enregistrement : celle de la rediffusion plus quelques secondes, 112 000 ms pour DT-M1-001 et 230 000 pour DT-M1-002 ; ffmpeg avec `-preset slow -crf 35`, qui garde les bulles lisibles pour 4 et 7 Mo. Les répliques de l'étape −1 ne sont pas publiées (protocole de l'orchestrateur, section 12) : aucune parole dans une vidéo publique.
 
 Essayer en local, sans la station : `PYTHONDONTWRITEBYTECODE=1 BUREAU_EVENEMENTS=un-dossier BUREAU_SORTIES=un-dossier-de-sorties BUREAU_PORT=8097 python3 relais.py` dans `bureau/app` ; une simulation à blanc de l'orchestrateur (client factice) avec `"en_direct": true` dans un sous-dossier de `un-dossier-de-sorties` fournit des événements sans aucun appel.
