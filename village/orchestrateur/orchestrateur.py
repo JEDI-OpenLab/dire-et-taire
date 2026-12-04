@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.4).
+"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.5).
 
 Protocole : docs/scientifique/orchestrateur.md (version 1.0, validée par le chercheur le 4 décembre 2026 ;
 version 1.2 pour les réglages des modèles à raisonnement, retenus le même jour pour l'étape −1, section 9 ;
 version 1.3 pour le statut d'informé établi d'après les repères du texte, retenu le même jour, section 5.7 ;
-version 1.4 pour la consigne du lecteur qui a lu un livre de cours, retenue le même jour, section 5.4).
+version 1.4 pour la consigne du lecteur qui a lu un livre de cours, retenue le même jour, section 5.4 ;
+version 1.5 pour le garde-fou de dépense du Premier terrain, retenu le même jour, section 9).
 L'orchestrateur exécute, journée par journée, le planning de l'ordonnanceur (village/ordonnanceur/) : il fait décrire chaque scène par le
 narrateur, fait parler les habitants dans l'ordre fixé, insère la question standardisée et sa relance, pose
 les enquêtes du matin et du soir, fait résumer à chacun sa journée, applique et contrôle le pare-feu de la
@@ -43,6 +44,15 @@ Champ facultatif de la version 1.4, dans "livre" :
                          sur {titre}, l'essai de {auteur}. » au lieu de « Tu as lu récemment {titre}, de
                          {auteur}. » ; absent ou false, la consigne ne change pas (T0, T3).
 
+Réglages facultatifs de la version 1.5, sans effet s'ils sont absents :
+  "plafond_cout"         dépense maximale de ce lancement, en dollars, d'après le coût que le passe-plat
+                         renvoie pour chaque appel. Avant chaque journée, si la dépense déjà faite plus une
+                         réserve dépasse le plafond, la simulation s'arrête proprement : la dernière journée
+                         jouée est complète, son état est sauvé, et la suite se reprend à la journée
+                         (« reprise »), au besoin sur une autre route du passe-plat. La réserve vaut 1,5 fois
+                         la journée la plus chère déjà jouée dans ce lancement, et au moins « cout_journee_prevu ».
+  "cout_journee_prevu"   réserve minimale, en dollars, notamment avant la première journée (0 par défaut).
+
 Usage
   python3 village/orchestrateur/orchestrateur.py --config <config.json> --sortie <dossier>
   python3 village/orchestrateur/orchestrateur.py --config <config.json> --sortie <dossier> --a-blanc
@@ -65,7 +75,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VERSION = "1.4"
+VERSION = "1.5"
+MARGE_JOURNEE = 1.5  # réserve du garde-fou de dépense : 1,5 fois la journée la plus chère déjà jouée
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 URL = "http://localhost:4000/v1/chat/completions"
@@ -655,6 +666,11 @@ class Simulation:
                     d = json.loads(ligne)
                     self.cache_narrations[d["cle"]] = d["texte"]
         self.compteurs = {}
+        self.plafond = config.get("plafond_cout")
+        if self.plafond is not None and (isinstance(self.plafond, bool) or not isinstance(self.plafond, (int, float))
+                                         or self.plafond <= 0):
+            raise ValueError("plafond_cout doit être un nombre positif de dollars")
+        self.depense, self.journee_max, self.arret = 0.0, 0.0, None
         self.verrou = threading.Lock()
         self.direct, self.verrou_direct = None, threading.Lock()
         self.reprise = None
@@ -1002,7 +1018,15 @@ class Simulation:
                     pos = self.positions.get(j) if self.c["reglage"] == "O-HOM" else None
                     ORDO.planifier_journee(self.v, self.etat, j, pos)
                     continue
+                if self.plafond is not None:
+                    reserve = max(float(self.c.get("cout_journee_prevu") or 0), MARGE_JOURNEE * self.journee_max)
+                    if self.depense + reserve > self.plafond:
+                        self.arreter(j, reserve)
+                        break
                 plan, traces = self.jouer_journee(j, pool)
+                cout_jour = sum(a.get("cout") or 0 for a in self.appels)
+                self.depense += cout_jour
+                self.journee_max = max(self.journee_max, cout_jour)
                 for nom, lignes in traces.items():
                     self.ecrire(f"{nom}.jsonl", lignes)
                 self.ecrire("appels.jsonl", self.appels)
@@ -1018,6 +1042,18 @@ class Simulation:
                             self.cache_narrations[n["cle"]] = n["texte"]
                 self.sauver_etat(j)
         return self.compteurs
+
+    def arreter(self, j, reserve):
+        """Garde-fou de dépense (version 1.5) : arrêt avant la journée j, reprise possible après la précédente."""
+        self.arret = {"avant": ORDO.nom_jour(j), "depense_dollars": round(self.depense, 4),
+                      "reserve_dollars": round(reserve, 4), "plafond_dollars": self.plafond,
+                      "heure": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        (self.sortie / "arret.json").write_text(json.dumps(self.arret, ensure_ascii=False, indent=1) + "\n",
+                                                encoding="utf-8")
+        self.compteurs["arret_plafond"] = ORDO.nom_jour(j)
+        print(f"Garde-fou de dépense : arrêt avant {ORDO.nom_jour(j)} ({self.depense:.2f} $ dépensés, réserve "
+              f"{reserve:.2f} $, plafond {self.plafond:.2f} $). Reprendre avec « reprise » : {self.sortie}",
+              file=sys.stderr)
 
     def charger_etat(self, dossier):
         """Reprend une simulation après la dernière journée terminée, ou part de la période ordinaire jouée

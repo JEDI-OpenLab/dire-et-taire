@@ -2618,5 +2618,57 @@
   "preuves": [
    "analyses/devis/devis.py ; analyses/devis/resultats.md (section « En appels, en caractères et en tokens ») ; analyses/devis/README.md ; traces de l'essai DT-M1-001 sur la station (appels.jsonl, champs tokens_raisonnement et caracteres_sortie)"
   ]
+ },
+ {
+  "id": "j-2026-12-04-premier-terrain",
+  "date": "2026-12-04",
+  "ordre": 28,
+  "titre": "Le Premier terrain : jouer tout de suite ce que le crédit permet",
+  "volets": [
+   "protocole",
+   "station",
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Les crédits nécessaires à la campagne ne sont pas acquis, et le projet dispose d'environ 36 dollars pour Le Chonk. Le chercheur décide de ne pas attendre : le projet joue tout de suite ce que ce crédit permet, en choisissant ce qui servira quoi qu'il arrive. C'est le Premier terrain : une simulation complète par Le Chonk, la même jouée gratuitement par Mistral Small 4, et le début d'une seconde, pour 28 à 31 dollars, lancés le 7 décembre. Un plafond de dépense arrête une simulation entre deux journées plutôt qu'au milieu.",
+  "sections": [
+   [
+    "La réalité budgétaire",
+    "Le devis recalculé après l'étape −1 chiffre une simulation complète jouée par Le Chonk à environ 19 dollars, et la seule priorité 1 à environ 1 200 dollars. Ces crédits ne sont pas acquis : le devis est prêt pour une demande aux organisateurs de la bêta, et un financement de la campagne complète reste incertain. Au 4 décembre 2026, le projet dispose d'un crédit d'environ 36 dollars pour Le Chonk. Les modèles servis par ILaaS (Mistral Small 4, Qwen, Gemma) ne sont pas facturés au projet à ce jour."
+   ],
+   [
+    "Le principe de terrain",
+    "Plutôt que d'attendre des crédits incertains, le projet travaille sur le terrain réel de son budget : il joue tout de suite ce que le crédit permet, en choisissant ce qui servira quoi qu'il arrive ensuite. Trois demandes guident le choix : être utile au projet, pour qu'il puisse repartir avec un financement ; donner quelque chose à voir ; donner de premiers résultats, descriptifs et déclarés comme tels. Quatre scénarios à budget constant ont été comparés (une vie entière, trois débuts, les étapes préalables d'abord, un contraste entre deux textes) ; le premier, amendé, est retenu : il est le seul à répondre aux trois demandes à la fois et à pouvoir partir dès les fiches relues. Le Premier terrain n'est pas la campagne, ni une réduction de la campagne : c'est une partie du pilote (étape 6 du scénario), jouée plus tôt et avec moins de moyens. Comme tout le pilote, il n'entre pas dans l'analyse. Le nom dit ce que c'est : la première fois que le village vit en entier ; « village jumeau » a été écarté, parce qu'il ne désigne qu'une des pièces."
+   ],
+   [
+    "Ce qui est joué",
+    "Les notes de lecture du lecteur, extraites du cours de T1 par Le Chonk et validées par le chercheur (moins de 1 dollar). Un essai du jumeau, une journée J1 jouée par Mistral Small 4, hors données (gratuit). Passage 1 : une simulation complète, T1, sans gazette (G0), de J−3 à J15, jouée par Le Chonk (19 dollars, de 18,40 à 21). Passage 2 : la même graine, donc le même planning, jouée en entier par Mistral Small 4, habitants, lecteur, narrateur, enquêtes et résumés compris (gratuit). Passage 3 : une seconde graine, de J−3 à J5, jouée par Le Chonk (environ 8,20 dollars), si le crédit restant couvre son hypothèse haute plus 10 %. Total prévu : de 28 à 31 dollars ; la marge, de 5 à 8 dollars, sert aux journées à rejouer. Le choix de Mistral Small 4 pour le jumeau est celui du chercheur, le 4 décembre."
+   ],
+   [
+    "Ce qui est écarté",
+    "Les dyades contrôlées et les chaînes de transmission sont des données, qui entrent telles quelles dans l'analyse : les dyades demandent T0, qui n'a encore ni notes ni repères, et le modèle derrière l'alias « latest » peut changer d'ici la campagne ; les chaînes attendront le dépôt du premier temps du préenregistrement, ou seront jouées comme un essai déclaré, par un modèle d'ILaaS. Un essai séparé du cache est inutile : la clé de cache par habitant est déjà retenue, et le passage 1 en mesurera le gain. Pas de gazette : ses textes ne sont pas écrits."
+   ],
+   [
+    "Qui joue quoi, et quand",
+    "Samedi 5 décembre : Le Chonk extrait les notes de lecture et Mistral Small 4 joue l'essai du jumeau, chacun après accord du chercheur. Dimanche 6 : aucun modèle ne travaille ; le chercheur relit et corrige les fiches (l'audit humain, avancé du 8 au 6 décembre), valide les notes et les repères de T1, fige le cours et l'ébauche du préenregistrement avec leur empreinte, et la mise en veille de la station est interdite. Lundi 7 : Le Chonk joue le passage 1 et Mistral Small 4 le passage 2, en même temps ; puis Le Chonk joue le passage 3. Les juges n'interviennent pas : les livres de codes ne sont pas écrits. Une page du site schématise ces trois jours, acteur par acteur."
+   ],
+   [
+    "Le plafond de dépense",
+    "Une simulation qui dépasserait le crédit s'arrêterait au milieu d'une journée, perdue. L'orchestrateur passe en version 1.5 (protocole 1.11, section 9) : le coût de chaque appel, renvoyé par le passe-plat, est additionné journée par journée ; avant chaque journée, la dépense plus une réserve (le plus grand du coût prévu d'une journée et d'une fois et demie la journée la plus chère déjà jouée) est comparée au plafond de la simulation ; s'il serait dépassé, la simulation s'arrête entre deux journées, l'écrit dans arret.json, et repart plus tard par la reprise. Trois tests s'ajoutent, dont un qui vérifie qu'une simulation arrêtée puis reprise redonne, mot pour mot, la journée qu'elle aurait jouée d'une traite."
+   ],
+   [
+    "Ce qui change dans les documents",
+    "Un document nouveau, « premier-terrain.md », et une page du site, « Premier terrain ». Le scénario (11.24) et le préenregistrement (0.18) déclarent l'inversion de l'ordre prévu : une partie du pilote est jouée avant les étapes 0a à 5 et avant le dépôt du premier temps. L'ébauche du préenregistrement sera figée avant le lancement, son empreinte consignée ici ; toute modification ultérieure des hypothèses ou des règles de décision sera datée et signalée comme postérieure au Premier terrain. La feuille de route reçoit la demande de crédits et le Premier terrain."
+   ],
+   [
+    "Biais attendus",
+    "Un pilote joué avant les étapes qui devaient le préparer : ses paramètres devront peut-être être revus. Des données avant le préenregistrement : d'où l'ébauche figée. Une seule graine complète : les contrastes sont descriptifs, et le nombre de graines de la campagne ne peut pas en être tiré. Un jumeau qui a la forme de M-AUT sans en avoir le modèle (Mistral Medium en version datée, à défaut Qwen 3.8, à choisir à l'étape 1). Les mêmes notes de lecture pour les deux modèles. Un cours pas encore relu par un tiers, et des fiches pas encore relues par des modèles. Un alias, non une version, pour Le Chonk. La branche de la connaissance préalable non tranchée : le Premier terrain suit la branche par défaut, titre et auteur nommés."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/premier-terrain.md ; site-src/terrain.html (page « Premier terrain ») ; docs/scientifique/scenario-dire-et-taire.md, section 5, après le tableau ; docs/scientifique/preenregistrement-premier-temps.md, section 9 ; docs/scientifique/orchestrateur.md, section 9 ; village/orchestrateur/orchestrateur.py (version 1.5) et test_orchestrateur.py (classe Plafond) ; analyses/devis/resultats.md"
+  ]
  }
 ]

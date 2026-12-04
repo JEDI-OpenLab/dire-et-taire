@@ -21,6 +21,7 @@ PAGES = [
     ("village.html", "Voir le village", "Voir le village · Dire et taire"),
     ("technique.html", "Technique", "Technique · Dire et taire"),
     ("deroule.html", "Déroulé", "Déroulé · Dire et taire"),
+    ("terrain.html", "Premier terrain", "Premier terrain · Dire et taire"),
     ("glossaire.html", "Glossaire", "Glossaire · Dire et taire"),
     ("journal.html", "Carnet de labo", "Carnet de labo · Dire et taire"),
     ("feuille-de-route.html", "Feuille de route", "Feuille de route · Dire et taire"),

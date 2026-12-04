@@ -545,9 +545,61 @@ class Cours(unittest.TestCase):
                 _, s = jouer(D, lecture, ["J1"], livre={**D.config()["livre"], "cours": cours})
                 m = json.loads((s / "meta.json").read_text(encoding="utf-8"))
                 self.assertEqual(m["livre"]["lecture"], lecture)
-                self.assertEqual(m["version"], "1.4")
+                self.assertEqual(m["version"], O.VERSION)
         finally:
             D.fin()
+
+
+
+class Payant(O.ClientFactice):
+    """Client factice qui facture un millième de dollar par appel, comme le passe-plat renvoie un coût."""
+
+    def __call__(self, modele, role, messages, max_tokens, decalage=0, meta=None):
+        r = super().__call__(modele, role, messages, max_tokens, decalage, meta)
+        r["cout"] = 0.001
+        return r
+
+
+class Plafond(unittest.TestCase):
+    """Version 1.5 : le garde-fou de dépense du Premier terrain (protocole, section 9)."""
+
+    def setUp(self):
+        self.D = Dossier()
+
+    def tearDown(self):
+        self.D.fin()
+
+    def test_arret_et_reprise(self):
+        jours = ["J−3", "J−2", "J−1"]
+        _, libre = jouer(self.D, "libre", jours, client=Payant())
+        couts = {}
+        for a in lire(libre, "appels.jsonl"):
+            couts[a["journee"]] = couts.get(a["journee"], 0) + a["cout"]
+        # Assez pour J−3 et J−2, pas pour la réserve d'une troisième journée.
+        plafond = couts["J−3"] + couts["J−2"] + 0.5 * max(couts.values())
+        sim, s = jouer(self.D, "plafond", jours, client=Payant(), plafond_cout=plafond)
+        self.assertEqual(sorted({a["journee"] for a in lire(s, "appels.jsonl")}), ["J−2", "J−3"])
+        arret = json.loads((s / "arret.json").read_text(encoding="utf-8"))
+        self.assertEqual(arret["avant"], "J−1")
+        self.assertEqual(sim.compteurs["arret_plafond"], "J−1")
+        self.assertEqual(json.loads((s / "etat.json").read_text(encoding="utf-8"))["apres"], "J−2")
+        _, suite = jouer(self.D, "suite", ["J−1"], client=Payant(), reprise=str(s))
+        r1 = [l for l in lire(libre, "repliques.jsonl") if l["journee"] == "J−1"]
+        r2 = lire(suite, "repliques.jsonl")
+        self.assertEqual([l["texte"] for l in r1], [l["texte"] for l in r2])
+
+    def test_avant_la_premiere_journee(self):
+        sim, s = jouer(self.D, "rien", ["J−3"], client=Payant(), plafond_cout=0.01, cout_journee_prevu=1.0)
+        self.assertEqual(lire(s, "appels.jsonl"), [])
+        self.assertEqual(sim.arret["avant"], "J−3")
+
+    def test_valeurs(self):
+        for mauvais in (0, -1, "20", True):
+            with self.assertRaises(ValueError):
+                O.Simulation(self.D.config(plafond_cout=mauvais), O.ClientFactice(), self.D.d / "x")
+        sim, s = jouer(self.D, "sans", ["J−3"], client=Payant())
+        self.assertIsNone(sim.arret)
+        self.assertFalse((s / "arret.json").exists())
 
 
 if __name__ == "__main__":

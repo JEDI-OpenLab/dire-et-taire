@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Premier terrain · Dire et taire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Dire et taire : un village de 40 agents génératifs pour étudier la circulation d'un savoir savant, le dire et le taire. Recherche en sciences de l'information et de la communication et en sciences de l'éducation et de la formation, JEDI-OpenLab, Centrale Lille.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=f1cc98f388">
+</head>
+<body>
+<nav class="site-nav" aria-label="Sections du site"><div class="in">
+<div class="marque"><a class="portail" href="https://jedi-openlab.github.io/jedi/" title="Portail JEDI-OpenLab"><img src="https://jedi-openlab.github.io/jedi/PIX/jedi-favicon-180-2026.png" alt="JEDI-OpenLab, retour au portail" width="40" height="40"></a>
+<a class="brand" href="index.html">Dire et taire <span>· village simulé</span></a></div>
+<ul><li><a href="index.html">Accueil</a></li><li><a href="cadre.html">Cadre scientifique</a></li><li><a href="scenario.html">Le scénario</a></li><li><a href="habitants.html">Les habitants</a></li><li><a href="rencontres.html">Les rencontres</a></li><li><a href="consignes.html">Les consignes</a></li><li><a href="village.html">Voir le village</a></li><li><a href="technique.html">Technique</a></li><li><a href="deroule.html">Déroulé</a></li><li><a href="terrain.html" aria-current="page">Premier terrain</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="journal.html">Carnet de labo</a></li><li><a href="feuille-de-route.html">Feuille de route</a></li></ul></div></nav>
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Premier terrain</div>
+      <h1>Le village en entier, avec le crédit dont on dispose</h1>
+      <p class="lead">Les crédits nécessaires à la campagne ne sont pas acquis. Plutôt que de les attendre, le projet joue tout de suite ce que son crédit permet : une simulation complète par Le Chonk, la même jouée par un autre modèle, et le début d'une seconde. C'est le Premier terrain : la première fois que le village vit en entier, sur le terrain réel du budget.</p>
+      <p class="small muted">Plan retenu par le chercheur le 4 décembre 2026 ; lancement prévu le lundi 7 décembre. Rien n'est encore joué ni dépensé. Le détail est dans le <a href="https://github.com/JEDI-OpenLab/dire-et-taire/blob/main/docs/scientifique/premier-terrain.md">document du Premier terrain</a> (version 1.0).</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="pourquoi">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">La réalité budgétaire</div>
+      <h2>Faire le mieux possible avec environ 36 dollars</h2>
+      <p>Le <a href="journal.html#j-2026-12-04-devis">devis recalculé après l'étape −1</a> chiffre une simulation complète jouée par Le Chonk à environ 19 dollars, et la seule priorité 1 à environ 1 200 dollars. Au 4 décembre 2026, le projet dispose d'un crédit d'environ 36 dollars pour Le Chonk. Les modèles servis par <abbr title="service public d&#x27;accès à des modèles ouverts">ILaaS</abbr> (service public d'accès à des modèles ouverts) ne sont pas facturés au projet à ce jour : ils travaillent sans rien prendre au crédit.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="tag">utile</span><h3>Pour repartir</h3><p>Mesurer, sur une simulation entière, ce que le devis suppose encore : il en sortira plus sûr, pour une demande de crédits.</p></div>
+      <div class="card"><span class="tag circ">à voir</span><h3>Une preuve visuelle</h3><p>Quinze journées de village, du début à la fin, dans le bureau des agents et sur la carte ; et deux villages côte à côte.</p></div>
+      <div class="card"><span class="tag dire">résultats</span><h3>De premiers résultats</h3><p>Descriptifs, et déclarés comme tels : le Premier terrain fait partie du pilote, qui n'entre pas dans l'analyse.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="schema">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Qui joue quoi, et quand</div>
+      <h2>Trois jours, quatre acteurs</h2>
+      <p>Le Chonk n'est mobilisé que deux fois : le samedi pour les notes de lecture, le lundi pour les passages 1 et 3. Mistral Small 4, servi par <abbr title="service public d&#x27;accès à des modèles ouverts">ILaaS</abbr>, fait l'essai du jumeau le samedi, puis joue le village jumeau le lundi, en même temps que le passage 1. Le dimanche, aucun modèle ne travaille : c'est le jour du chercheur.</p>
+    </div>
+    <figure>
+      <div class="fig">
+        <svg class="wide" viewBox="0 0 900 490" role="img" aria-label="Schéma en couloirs du Premier terrain. Samedi 5 décembre : Le Chonk extrait les notes de lecture de T1 à partir du cours, pour moins de 1 dollar ; Mistral Small 4 joue une journée d'essai, J1, hors données, gratuitement ; le chercheur donne son accord pour ces appels. Dimanche 6 décembre : aucun modèle ne travaille ; le chercheur relit et corrige les fiches, valide les notes et les repères, fige le cours et l'ébauche du préenregistrement, et interdit la mise en veille de la station. Lundi 7 décembre : Le Chonk joue le passage 1, une vie entière, de J−3 à J15, environ 5 heures, 19 dollars ; Mistral Small 4 joue en même temps le passage 2, le village jumeau, sur la même graine, gratuitement ; puis, si le crédit restant le permet, Le Chonk joue le passage 3, une autre graine de J−3 à J5, environ 8,20 dollars ; le chercheur lance et suit dans le bureau des agents. Plus tard, les juges, servis par ILaaS, coderont les traces quand les livres de codes seront écrits. Total prévu : de 28 à 31 dollars sur environ 36.">
+          <defs><marker id="art" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-m"/></marker></defs>
+          <g class="t-m" font-weight="600">
+            <text x="230" y="28" text-anchor="middle">Samedi 5 décembre</text>
+            <text x="440" y="28" text-anchor="middle">Dimanche 6 décembre</text>
+            <text x="724" y="28" text-anchor="middle">Lundi 7 décembre</text>
+          </g>
+          <g class="edge dash" opacity=".45">
+            <path d="M140 40 L140 448"/><path d="M340 40 L340 448"/><path d="M540 40 L540 448"/>
+            <path d="M8 158 L892 158"/><path d="M8 266 L892 266"/><path d="M8 374 L892 374"/>
+          </g>
+
+          <text x="12" y="98" class="t-l">Le Chonk</text>
+          <text x="12" y="116" class="t-s muted">payant, sur le crédit</text>
+          <rect x="150" y="64" width="170" height="82" rx="8" class="box-v"/>
+          <text x="235" y="86" text-anchor="middle" class="t-m" font-weight="600">Notes de lecture</text>
+          <text x="235" y="103" text-anchor="middle" class="t-s">de T1, extraites</text>
+          <text x="235" y="119" text-anchor="middle" class="t-s">du cours</text>
+          <text x="235" y="136" text-anchor="middle" class="t-s mono">moins de 1 $</text>
+          <text x="440" y="108" text-anchor="middle" class="t-s muted">aucun appel</text>
+          <rect x="560" y="64" width="180" height="82" rx="8" class="box-v"/>
+          <text x="650" y="86" text-anchor="middle" class="t-m" font-weight="600">Passage 1</text>
+          <text x="650" y="103" text-anchor="middle" class="t-s">une vie entière</text>
+          <text x="650" y="119" text-anchor="middle" class="t-s">T1, G0, J−3 à J15 · ≈ 5 h</text>
+          <text x="650" y="136" text-anchor="middle" class="t-s mono">19 $ (18,40 à 21)</text>
+          <path d="M740 105 L756 105" class="edge" marker-end="url(#art)"/>
+          <rect x="758" y="64" width="132" height="82" rx="8" class="box-v dash"/>
+          <text x="824" y="86" text-anchor="middle" class="t-m" font-weight="600">Passage 3</text>
+          <text x="824" y="103" text-anchor="middle" class="t-s">une autre graine</text>
+          <text x="824" y="119" text-anchor="middle" class="t-s">J−3 à J5 · ≈ 8,20 $</text>
+          <text x="824" y="136" text-anchor="middle" class="t-s muted">si le crédit le permet</text>
+
+          <text x="12" y="206" class="t-l">Mistral Small 4</text>
+          <text x="12" y="224" class="t-s muted">par ILaaS, gratuit</text>
+          <rect x="150" y="172" width="170" height="82" rx="8" class="box-t"/>
+          <text x="235" y="194" text-anchor="middle" class="t-m" font-weight="600">Essai du jumeau</text>
+          <text x="235" y="211" text-anchor="middle" class="t-s">une journée, J1</text>
+          <text x="235" y="227" text-anchor="middle" class="t-s">hors données</text>
+          <text x="235" y="244" text-anchor="middle" class="t-s mono">0 $</text>
+          <text x="440" y="216" text-anchor="middle" class="t-s muted">aucun appel</text>
+          <rect x="560" y="172" width="180" height="82" rx="8" class="box-t"/>
+          <text x="650" y="194" text-anchor="middle" class="t-m" font-weight="600">Passage 2</text>
+          <text x="650" y="211" text-anchor="middle" class="t-s">le village jumeau</text>
+          <text x="650" y="227" text-anchor="middle" class="t-s">même graine, J−3 à J15</text>
+          <text x="650" y="244" text-anchor="middle" class="t-s mono">0 $</text>
+          <path d="M650 147 L650 170" class="edge-t dash"/>
+          <rect x="655" y="152" width="166" height="14" style="fill:var(--surface);stroke:none"/>
+          <text x="658" y="162" class="t-s muted">en même temps, même planning</text>
+
+          <text x="12" y="314" class="t-l">Le chercheur</text>
+          <text x="12" y="332" class="t-s muted">relectures, décisions</text>
+          <rect x="150" y="280" width="170" height="82" rx="8" class="box-a"/>
+          <text x="235" y="310" text-anchor="middle" class="t-m" font-weight="600">Accord</text>
+          <text x="235" y="327" text-anchor="middle" class="t-s">pour les appels</text>
+          <text x="235" y="343" text-anchor="middle" class="t-s">du samedi</text>
+          <rect x="360" y="274" width="160" height="94" rx="8" class="box-a"/>
+          <text x="440" y="293" text-anchor="middle" class="t-m" font-weight="600">Avant le lancement</text>
+          <text x="440" y="310" text-anchor="middle" class="t-s">fiches relues, corrigées</text>
+          <text x="440" y="326" text-anchor="middle" class="t-s">notes et repères validés</text>
+          <text x="440" y="342" text-anchor="middle" class="t-s">cours, ébauche : figés</text>
+          <text x="440" y="358" text-anchor="middle" class="t-s">veille interdite</text>
+          <rect x="560" y="280" width="330" height="82" rx="8" class="box-a"/>
+          <text x="725" y="315" text-anchor="middle" class="t-m" font-weight="600">Lancement et suivi</text>
+          <text x="725" y="333" text-anchor="middle" class="t-s">dans le bureau des agents et sur la carte du village</text>
+
+          <g class="edge">
+            <path d="M320 112 C 348 112, 334 300, 358 300" marker-end="url(#art)"/>
+            <path d="M320 220 C 344 220, 336 324, 358 324" marker-end="url(#art)"/>
+            <path d="M520 300 C 548 300, 534 112, 558 112" marker-end="url(#art)"/>
+            <path d="M520 324 C 546 324, 536 220, 558 220" marker-end="url(#art)"/>
+          </g>
+
+          <text x="12" y="408" class="t-l">Les juges</text>
+          <text x="12" y="426" class="t-s muted">par ILaaS, gratuit</text>
+          <rect x="150" y="390" width="740" height="44" rx="8" class="box-s dash"/>
+          <text x="520" y="417" text-anchor="middle" class="t-s">Plus tard : codage des traces, quand les livres de codes seront écrits (étape 3) · 0 $</text>
+
+          <text x="450" y="474" text-anchor="middle" class="t-m">Total prévu sur le crédit : de 28 à 31 dollars, sur environ 36 ; marge de 5 à 8 dollars</text>
+        </svg>
+      </div>
+      <figcaption><span class="aide"><button type="button" class="aide-b" aria-expanded="false" aria-describedby="aide-terrain-1" aria-label="Aide : Lire le schéma">?</button><span class="aide-bulle" role="tooltip" id="aide-terrain-1"><b>Lire le schéma.</b> <b>Une ligne par acteur</b> : Le Chonk, payé sur le crédit ; Mistral Small 4 et les juges, servis gratuitement par <abbr title="service public d&#x27;accès à des modèles ouverts">ILaaS</abbr> ; le chercheur.<span class="aide-l"><b>Une colonne par jour</b>, du samedi 5 au lundi 7 décembre 2026. Deux cases dans la même colonne tournent le même jour ; les passages 1 et 2 tournent en même temps.</span><span class="aide-l"><b>Couleur</b> : l'acteur. Violet, Le Chonk ; sarcelle, Mistral Small 4 ; ambre, le chercheur ; gris, les juges. <b>Cadre en pointillés</b> : ce qui est conditionnel (le passage 3) ou à venir (le codage).</span><span class="aide-l"><b>Les flèches</b> disent ce qui doit être fini avant : les notes de lecture et l'essai du jumeau passent par le chercheur le dimanche, avant les passages du lundi.</span><span class="aide-l"><b>Les coûts</b> sont ceux du devis recalculé après l'étape −1 ; les durées, celles du débit mesuré ce jour-là (322 appels en 18 minutes). Le débit de Mistral Small 4 n'est pas connu avant l'essai du samedi.</span></span></span> Violet : Le Chonk, payé sur le crédit. Sarcelle : Mistral Small 4, gratuit. Ambre : le chercheur. Gris : les juges, plus tard. Cadre en pointillés : conditionnel ou à venir. Les flèches disent ce qui doit être fini avant.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="pieces">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Les pièces</div>
+      <h2>Ce qui est joué, par quel modèle, et pour quoi</h2>
+    </div>
+    <div class="table">
+      <table>
+        <thead><tr><th>Pièce</th><th>Contenu</th><th>Modèle</th><th>Coût prévu</th><th>Ce qu'elle apporte</th></tr></thead>
+        <tbody>
+          <tr><td>Notes de lecture</td><td>Extraites du cours de <abbr title="le livre de Chapoutot">T1</abbr> (le livre de Chapoutot) (étape 2 du scénario, pour <abbr title="le livre de Chapoutot">T1</abbr> seul), puis validées par le chercheur</td><td>Le Chonk</td><td class="n">moins de 1 $</td><td>Ce que le lecteur a retenu de sa lecture ; les deux villages reçoivent les mêmes</td></tr>
+          <tr><td>Essai du jumeau</td><td>Une journée, <abbr title="journée 1">J1</abbr>, hors données</td><td>Mistral Small 4</td><td class="n">0 $</td><td>La route répond-elle ? Son débit, ses réponses vides, son raisonnement éventuel ; les réglages du passage 2</td></tr>
+          <tr><td>Passage 1 : une vie entière</td><td><abbr title="le livre de Chapoutot">T1</abbr>, sans gazette (<abbr title="sans gazette">G0</abbr>), de <abbr title="journée −3">J−3</abbr> à <abbr title="journée 15">J15</abbr>, tout le village joué par Le Chonk (<abbr title="tout le village joué par Le Chonk">M-LC</abbr>)</td><td>Le Chonk</td><td class="n">19 $ (18,40 à 21)</td><td>Le coût réel, journée par journée ; la saturation et la mémoire longue sur quinze journées ; le film du village</td></tr>
+          <tr><td>Passage 2 : le village jumeau</td><td>La même graine, donc le même planning, tout le village joué par un autre modèle</td><td>Mistral Small 4</td><td class="n">0 $</td><td>Un premier contraste, descriptif, entre deux villages joués par deux modèles</td></tr>
+          <tr><td>Passage 3 : un second début</td><td>Une autre graine, de <abbr title="journée −3">J−3</abbr> à <abbr title="journée 5">J5</abbr>, <abbr title="le livre de Chapoutot">T1</abbr>, <abbr title="sans gazette">G0</abbr>, par Le Chonk</td><td>Le Chonk</td><td class="n">≈ 8,20 $</td><td>Un premier regard sur l'écart entre deux graines, sur les premières journées</td></tr>
+          <tr><td><b>Total</b></td><td></td><td></td><td class="n"><b>28 à 31 $</b></td><td>Sur environ 36 dollars : la marge sert aux journées à rejouer</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>Ce qui a été écarté.</b> Les dyades contrôlées et les chaînes de transmission sont des données, qui entrent telles quelles dans l'analyse : elles attendront que tout soit prêt (<abbr title="le livre sans enjeu, de Quellier">T0</abbr> [le livre sans enjeu, de Quellier], préenregistrement), et le modèle derrière l'alias « latest » peut changer d'ici la campagne. Un essai séparé du cache est inutile : la clé de cache par habitant est déjà retenue, et le passage 1 en mesurera le gain. Pas de gazette : ses textes ne sont pas écrits.</p>
+  </div>
+</section>
+
+<section class="band" id="plafond">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Le plafond de dépense</div>
+      <h2>S'arrêter entre deux journées, jamais au milieu</h2>
+      <p>Une simulation qui dépasserait le crédit s'arrêterait au milieu d'une journée, et cette journée serait perdue. L'<a href="consignes.html">orchestrateur</a> porte donc un plafond de dépense par passage (version 1.5 du code, <a href="https://github.com/JEDI-OpenLab/dire-et-taire/blob/main/docs/scientifique/orchestrateur.md">protocole</a>, section 9).</p>
+      <ul>
+        <li>Le coût de chaque appel, renvoyé par le passe-plat, est additionné journée par journée.</li>
+        <li>Avant chaque journée, la dépense du passage, plus une réserve, est comparée au plafond. La réserve est le plus grand de deux montants : le coût prévu d'une journée, et une fois et demie la journée la plus chère déjà jouée, parce que les journées s'allongent avec la mémoire.</li>
+        <li>Si le plafond serait dépassé, le passage s'arrête avant la journée, et le dit.</li>
+        <li>Il repart plus tard de la dernière journée terminée. Un test vérifie qu'un passage arrêté puis repris redonne, mot pour mot, la journée qu'il aurait jouée d'une traite.</li>
+      </ul>
+      <p><b>Règle d'ordre.</b> Le passage 1 passe avant le passage 3. Le passage 3 ne part que si le crédit restant couvre son hypothèse haute, plus 10 % ; sinon il est raccourci, ou reporté.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="avant">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Avant le lancement</div>
+      <h2>Ce qui sera figé dimanche</h2>
+      <ol>
+        <li>Les fiches des quarante habitants, relues et corrigées par le chercheur. Les relectures par des modèles viennent après : une correction qu'elles appelleraient ferait du Premier terrain un essai sur une version antérieure des fiches.</li>
+        <li>Le cours de <abbr title="le livre de Chapoutot">T1</abbr>, dans la version qui sert au Premier terrain, avec son empreinte. La relecture de fidélité par un tiers peut venir après, puisque le pilote n'entre pas dans l'analyse.</li>
+        <li>Les notes de lecture, extraites samedi, validées par le chercheur.</li>
+        <li>Les repères de <abbr title="le livre de Chapoutot">T1</abbr>, qui établissent le statut d'informé, validés.</li>
+        <li>Les réglages du jumeau, d'après l'essai du samedi.</li>
+        <li>La station, sans mise en veille, pour une journée de calcul sans coupure.</li>
+        <li><b>L'ébauche du préenregistrement</b>, figée avant le lancement, son empreinte consignée dans le carnet : les données du Premier terrain arrivent avant le dépôt ; toute modification des hypothèses faite ensuite sera datée et signalée comme postérieure.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mesure">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Portée</div>
+      <h2>Ce qu'il mesure, et ce qu'il ne mesure pas</h2>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="tag circ">mesure</span><h3>Pour le devis</h3><p>Le coût réel d'une simulation entière ; la sortie de l'enquête du matin, jamais mesurée ; l'allongement du raisonnement quand la mémoire s'allonge ; le gain réel du cache.</p></div>
+      <div class="card"><span class="tag circ">mesure</span><h3>Pour le pilote</h3><p>La saturation sur quinze journées, la mémoire longue, la durée de la vie ordinaire, la diversité des versions, les faux silences, le débit.</p></div>
+      <div class="card"><span class="tag taire">ne mesure pas</span><h3>Aucune hypothèse</h3><p>Une seule simulation complète par modèle ne dit rien de la variance entre graines : le nombre de graines de la campagne ne peut pas en être tiré. Rien sur la gazette, <abbr title="le livre sans enjeu, de Quellier">T0</abbr> ou <abbr title="rencontres entre proches d&#x27;opinion">O-HOM</abbr> (rencontres entre proches d'opinion).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="biais">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Biais attendus</div>
+      <h2>Ce qu'il faudra garder en tête en lisant les traces</h2>
+      <ol>
+        <li><b>Un pilote joué trop tôt.</b> Le scénario le place après le profil des modèles, les dyades, la cohérence des personas, les livres de codes et la gazette. Les paramètres qu'il fixe devront peut-être être revus.</li>
+        <li><b>Des données avant le préenregistrement</b> : d'où l'ébauche figée et les modifications signalées.</li>
+        <li><b>Une seule graine complète</b> : les contrastes sont descriptifs.</li>
+        <li><b>Le jumeau a la forme de <abbr title="le village joué par un autre modèle">M-AUT</abbr> (le village joué par un autre modèle), pas son modèle.</b> Le scénario prévoit pour <abbr title="le village joué par un autre modèle">M-AUT</abbr> Mistral Medium en version datée, à défaut Qwen 3.8, à choisir à l'étape 1. Mistral Small 4 est retenu ici parce qu'il est servi gratuitement.</li>
+        <li><b>Les mêmes notes pour deux modèles</b> : le jumeau lit des notes extraites par Le Chonk, comme dans le scénario, où les notes sont communes à toutes les conditions.</li>
+        <li><b>Un cours pas encore relu par un tiers.</b></li>
+        <li><b>Un alias, non une version</b> : Le Chonk peut changer sans préavis derrière « latest » ; l'identifiant servi est relevé à chaque appel.</li>
+        <li><b>La branche de la connaissance préalable n'est pas tranchée</b> : le Premier terrain suit la branche par défaut, titre et auteur nommés.</li>
+        <li><b>Une dépense qui peut s'arrêter</b> : un passage repris plus tard peut tomber sur un autre modèle derrière l'alias ; l'arrêt et la reprise sont consignés.</li>
+      </ol>
+    </div>
+    <div class="next"><a class="btn" href="deroule.html">Le déroulé d'une simulation</a><a class="btn primary" href="feuille-de-route.html">La feuille de route</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-foot"><div class="in">
+<span>JEDI-OpenLab, Centrale Lille. Projet de recherche en sciences de l'information et de la communication et en sciences de l'éducation et de la formation, mené par Jean Debaecker.</span>
+<span><a href="https://jediopenlab.hypotheses.org/">Carnet de recherche</a> · <a href="https://github.com/JEDI-OpenLab/dire-et-taire/">Documents et code</a></span>
+</div></footer>
+<script>
+/* Aide contextuelle : un clic, une touche ou un toucher ouvre la bulle ; Échap ou un clic ailleurs la ferme */
+(function () {
+  function fermer(sauf) {
+    document.querySelectorAll(".aide.ouvert").forEach(function (a) {
+      if (a !== sauf) { a.classList.remove("ouvert"); a.querySelector(".aide-b").setAttribute("aria-expanded", "false"); }
+    });
+  }
+  function placer(a) {
+    var b = a.querySelector(".aide-bulle"); if (!b) return;
+    b.style.setProperty("--decal", "0px");
+    var r = b.getBoundingClientRect(), w = document.documentElement.clientWidth, d = 0;
+    if (r.width === 0) return;
+    if (r.right > w - 10) d = w - 10 - r.right;
+    if (r.left + d < 10) d = 10 - r.left;
+    b.style.setProperty("--decal", d + "px");
+  }
+  document.addEventListener("click", function (e) {
+    var bt = e.target.closest && e.target.closest(".aide-b");
+    if (bt) {
+      var a = bt.parentNode, o = !a.classList.contains("ouvert");
+      fermer(a); a.classList.toggle("ouvert", o); bt.setAttribute("aria-expanded", o ? "true" : "false");
+      if (o) placer(a);
+      e.preventDefault(); return;
+    }
+    if (!(e.target.closest && e.target.closest(".aide-bulle"))) fermer();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
+  document.addEventListener("mouseover", function (e) {
+    var a = e.target.closest && e.target.closest(".aide");
+    if (a && !a.dataset.place) { a.dataset.place = "1"; placer(a); setTimeout(function () { delete a.dataset.place; }, 400); }
+  });
+})();
+</script>
+</body>
+</html>

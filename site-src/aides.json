@@ -155,5 +155,15 @@
       "<b>Les cercles au sol</b> : ambre, une scène publique (café, marché) ; rose, un tête-à-tête chez un habitant. Les cinq points en haut marquent les créneaux de la journée, du matin à la soirée ; la lumière les suit jusqu'à la nuit.",
       "<b>Attention</b> : une bulle montre qu'un appel a eu lieu, pas ce qu'il a produit. Une réponse vide, coupée par le plafond, s'affiche comme les autres."
     ]
+  },
+  "terrain": {
+    "titre": "Lire le schéma",
+    "texte": [
+      "<b>Une ligne par acteur</b> : Le Chonk, payé sur le crédit ; Mistral Small 4 et les juges, servis gratuitement par ILaaS ; le chercheur.",
+      "<b>Une colonne par jour</b>, du samedi 5 au lundi 7 décembre 2026. Deux cases dans la même colonne tournent le même jour ; les passages 1 et 2 tournent en même temps.",
+      "<b>Couleur</b> : l'acteur. Violet, Le Chonk ; sarcelle, Mistral Small 4 ; ambre, le chercheur ; gris, les juges. <b>Cadre en pointillés</b> : ce qui est conditionnel (le passage 3) ou à venir (le codage).",
+      "<b>Les flèches</b> disent ce qui doit être fini avant : les notes de lecture et l'essai du jumeau passent par le chercheur le dimanche, avant les passages du lundi.",
+      "<b>Les coûts</b> sont ceux du devis recalculé après l'étape −1 ; les durées, celles du débit mesuré ce jour-là (322 appels en 18 minutes). Le débit de Mistral Small 4 n'est pas connu avant l'essai du samedi."
+    ]
   }
 }
