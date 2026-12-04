@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.2).
+"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.3).
 
 Protocole : docs/scientifique/orchestrateur.md (version 1.0, validée par le chercheur le 4 décembre 2026 ;
-version 1.2 pour les réglages des modèles à raisonnement, retenus le même jour pour l'étape −1, section 9).
+version 1.2 pour les réglages des modèles à raisonnement, retenus le même jour pour l'étape −1, section 9 ;
+version 1.3 pour le statut d'informé établi d'après les repères du texte, retenu le même jour, section 5.7).
 L'orchestrateur exécute, journée par journée, le planning de l'ordonnanceur (village/ordonnanceur/) : il fait décrire chaque scène par le
 narrateur, fait parler les habitants dans l'ordre fixé, insère la question standardisée et sa relance, pose
 les enquêtes du matin et du soir, fait résumer à chacun sa journée, applique et contrôle le pare-feu de la
@@ -27,6 +28,14 @@ Réglage facultatif de la version 1.2, sans effet s'il est absent :
                          (socle technique, 5.4). Aucun effet sur les consignes ni sur les appels ; une erreur
                          d'écriture est comptée (« en_direct_erreurs »), jamais levée.
 
+Champ facultatif de la version 1.3, dans "livre" :
+  "reperes"              fichier JSON des repères propres au texte du lecteur (reperes/T1.json). Avec lui, le
+                         statut d'informé ne suit plus la seule question 1 de l'enquête du soir : un habitant
+                         entre dans les informés le soir où il répond « oui » et où ses réponses 2, 3 ou 8
+                         contiennent un repère ; il y reste tant qu'il répond « oui » ; un « non » valide l'en
+                         fait sortir ; une enquête invalide ne change rien. Sans repères, le statut suit la
+                         question 1 (version 1.2), et le programme le signale au lancement.
+
 Usage
   python3 village/orchestrateur/orchestrateur.py --config <config.json> --sortie <dossier>
   python3 village/orchestrateur/orchestrateur.py --config <config.json> --sortie <dossier> --a-blanc
@@ -49,7 +58,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VERSION = "1.2"
+VERSION = "1.3"
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 URL = "http://localhost:4000/v1/chat/completions"
@@ -313,6 +322,43 @@ def mots(texte):
     t = unicodedata.normalize("NFD", _apostrophes(texte).lower())
     t = "".join(c for c in t if unicodedata.category(c) != "Mn")
     return [m for m in re.findall(r"[a-z]+", t) if len(m) > 2 and m not in MOTS_VIDES]
+
+
+def normaliser(texte):
+    """Minuscules, apostrophes droites, sans accents."""
+    t = unicodedata.normalize("NFD", _apostrophes(str(texte or "")).lower())
+    return "".join(c for c in t if unicodedata.category(c) != "Mn")
+
+
+# Le statut d'informé (version 1.3, protocole 5.7) ----------------------------------------------------
+
+QUESTIONS_REPERES = ("2", "3", "8")
+
+
+class Reperes:
+    """Repères propres au texte du lecteur : des motifs cherchés dans ce qu'un habitant dit du livre le soir.
+    Ils séparent le livre que le lecteur a fait circuler des livres d'histoire que les habitants inventent."""
+
+    def __init__(self, chemin):
+        p = Path(chemin) if Path(chemin).is_absolute() else RACINE / chemin
+        self.chemin = str(chemin)
+        self.donnees = json.loads(p.read_text(encoding="utf-8"))
+        self.motifs = [(m["nom"], re.compile(r"\b" + m["motif"])) for m in self.donnees["motifs"]]
+
+    def trouver(self, texte):
+        n = normaliser(texte)
+        return [nom for nom, motif in self.motifs if motif.search(n)]
+
+
+def statut_informe(avant, reponses, reperes):
+    """Statut d'informé après une enquête du soir valide, et repères trouvés. Sans repères (version 1.2), la
+    question 1 seule. Avec repères (version 1.3) : on entre dans les informés en répondant « oui » et en citant
+    un repère aux questions 2, 3 ou 8 ; on y reste tant qu'on répond « oui » ; un « non » en fait sortir."""
+    declare = reponses["1"] == "oui"
+    if reperes is None:
+        return declare, []
+    trouves = reperes.trouver(" ".join(str(reponses.get(k, "")) for k in QUESTIONS_REPERES)) if declare else []
+    return declare and (avant or bool(trouves)), trouves
 
 
 def decouper(texte, taille=200):
@@ -583,6 +629,7 @@ class Simulation:
                           "passages": decouper(source.read_text(encoding="utf-8"), L.get("taille_passage", 200))}
             self.index = Passages(self.livre["passages"])
             self.notes_signature = notes[:120]
+        self.reperes = Reperes(config["livre"]["reperes"]) if (config.get("livre") or {}).get("reperes") else None
         self.gazette = {}
         for jour, chemin_g in (config.get("gazette") or {}).get("textes", {}).items():
             p = Path(chemin_g) if Path(chemin_g).is_absolute() else RACINE / chemin_g
@@ -878,13 +925,16 @@ class Simulation:
                 if e["moment"] == "soir":
                     # Choix 9, amendé (b) : une enquête invalide ne change pas le statut ; l'habitant garde celui
                     # de sa dernière enquête valide (à J1, le statut initial, non informé), marqué « reporté ».
+                    # Version 1.3 : avec des repères, le statut suit ce que l'habitant dit du livre (5.7).
                     p = self.gens[e["habitant"]]
+                    e["declare"] = e["valide"] and e["reponses"]["1"] == "oui"
                     if e["valide"]:
-                        p.informe = e["reponses"]["1"] == "oui"
+                        p.informe, e["reperes"] = statut_informe(p.informe, e["reponses"], self.reperes)
                     e["statut_reporte"] = not e["valide"]
                     e["informe"] = p.informe
             self.signaler("enquete", journee=nom, moment="soir",
-                          informes=[i for i, p in self.gens.items() if p.informe])
+                          informes=[i for i, p in self.gens.items() if p.informe],
+                          declares=[e["habitant"] for e in traces["enquetes"] if e["moment"] == "soir" and e["declare"]])
         if plan["soir"]["resume_memoire"]:
             for m in pool.map(lambda p: self.resumer(j, p, gazette), self.gens.values()):
                 if m:
@@ -992,6 +1042,8 @@ class Simulation:
                     "dossier": self.reprise["dossier"], "apres": ORDO.nom_jour(self.reprise["jour"])}, "graine_modele": self.graine_modele,
                 "habitants": emp(c["habitants"]),
                 "livre": {k: emp(c["livre"][k]) for k in ("notes", "source")} if c.get("livre") else None,
+                "statut_informe": {"regle": "reperes", "reperes": emp(self.reperes.chemin)} if self.reperes
+                else {"regle": "question 1"},
                 "gazette": {j: emp(p) for j, p in (c.get("gazette") or {}).get("textes", {}).items()},
                 "textes_fixes": empreinte([QUESTION, RELANCE, LIVRE, CONSIGNE_PAROLE, CONSIGNE_RESUME,
                                            NARRATEUR_SYSTEME, CONSIGNE_NARRATEUR, ENQUETE_SOIR, ENQUETE_MATIN,
@@ -1086,6 +1138,9 @@ def main():
     manquants = a_renseigner(config)
     if manquants:
         sys.exit("Configuration incomplète, champs « À RENSEIGNER » : " + ", ".join(manquants))
+    if config.get("livre") and not config["livre"].get("reperes"):
+        print("Attention : sans repères du texte (livre.reperes), le statut d'informé suit la seule question 1 "
+              "de l'enquête du soir, comme en version 1.2 (protocole, 5.7).", file=sys.stderr)
     if (Path(a.sortie) / "appels.jsonl").exists() and not config.get("reprise"):
         sys.exit(f"{a.sortie} contient déjà des traces : choisir un dossier neuf (les traces s'ajoutent à la suite).")
     if a.a_blanc:

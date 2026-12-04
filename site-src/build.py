@@ -875,7 +875,7 @@ def consignes():
         "CON_LECTEUR": message(lec["messages"][1], f"Message utilisateur d'une réplique {de(lecteur_p)}, {lec_quand}", plie=True),
         "CON_GAZETTE": message({"content": gazette}, "Bloc ajouté aux consignes de chaque habitant, le jour de parution"),
         "CON_SOIR": message(soir["messages"][1], f"Message utilisateur de l'enquête du soir {de(P(q1))}, le même jour", plie=True),
-        "CON_MATIN": message(matin[1], f"Message utilisateur de l'enquête du matin {de(P(q1))}, le lendemain, s'il s'est dit informé", plie=True),
+        "CON_MATIN": message(matin[1], f"Message utilisateur de l'enquête du matin {de(P(q1))}, le lendemain, s'il a été reconnu informé", plie=True),
         "CON_RESUME": message(res["messages"][1], f"Message utilisateur du résumé du soir {de(P(q1))}, le même jour", plie=True),
         "CON_QUESTION": html.escape(O.QUESTION.format(prenom="[Prénom]"), quote=False),
         "CON_RELANCE": html.escape(O.RELANCE, quote=False),

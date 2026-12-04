@@ -2372,5 +2372,88 @@
    "site/assets/etape-moins-1-dt-m1-001.mp4 et etape-moins-1-dt-m1-002.mp4 ; page du village, section « La carte du village » ; fichier lisez-moi du dossier bureau/ (réglages du tournage)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-statut-reperes",
+  "date": "2026-12-04",
+  "ordre": 22,
+  "titre": "Être informé, c'est citer le livre : le statut d'informé suit désormais des repères propres au texte",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Pour corriger l'imprévu de l'étape −1, où presque tout le village se disait informé en pensant à des livres inventés, le chercheur retient la première piste : la question de l'enquête reste celle du scénario, mais le statut d'informé suit ce que l'habitant dit du livre. Il faut citer au moins un repère propre au texte, cherché par le code. Sur les deux passes, les repères retiennent exactement les habitantes qui ont pu entendre parler du livre.",
+  "sections": [
+   [
+    "La décision",
+    "Trois pistes étaient soumises : (a) établir le statut d'après ce que l'habitant raconte du livre, (b) préciser la question sans nommer le livre, (c) les deux. Le chercheur retient (a), le 4 décembre 2026. La question 1 (« As-tu entendu parler d'un livre d'histoire récemment ? ») est gardée mot pour mot, et sa réponse reste archivée comme une déclaration. Un habitant devient informé le soir où il répond « oui » et cite, en racontant ce qu'il sait du livre, de qui il le tient ou ce qu'il en a dit (questions 2, 3 et 8), au moins un repère propre au texte. Il le reste tant qu'il répond « oui », même sans repère, puisqu'il a déjà montré qu'il connaissait le livre. Un « non » l'en fait sortir : l'oubli reste un résultat. Une enquête invalide ne change rien, comme avant."
+   ],
+   [
+    "Les repères de T1",
+    "Le nom de l'auteur, le titre, la République de Weimar, les acteurs de la thèse (Hindenburg, Papen, Schleicher, Brüning), 1933, l'« extrême centre », et deux motifs de proximité : Hitler ou les nazis à moins de treize mots du pouvoir, les élites à moins de treize mots de Hitler, des nazis ou des Allemands. Sont écartés les mots qu'un livre d'histoire locale inventé peut contenir : Hitler, nazi ou Reich seuls, guerre, Occupation, Résistance, élites ou libéral seuls. Le code cherche ces motifs le soir même, sans appel de modèle, si bien que le statut est connu avant l'enquête du matin et avant le planning du réglage O-HOM, où les rencontres suivent les positions du matin. Cette liste est une proposition, à valider par le chercheur."
+   ],
+   [
+    "Vérifié sur l'étape −1",
+    "Avant d'être retenue, la liste a été essayée sur les traces des deux passes, gardées sur la station. Première passe : 37 habitants se déclaraient informés, les repères n'en retiennent que deux, la lectrice et la voisine qu'elle a reçue, seules à avoir pu entendre parler du livre. Seconde passe : 21 déclarés, la lectrice seule retenue, sa voisine ayant rendu une enquête invalide. Aucun repère dans les 55 descriptions de livres inventés, dont sept parlent de la guerre ou de l'Occupation (ce qui justifie d'écarter ces mots), ni dans les répliques prononcées hors de la scène de la lectrice. C'est une vérification sur peu de cas : au premier jour, le livre n'a presque pas circulé."
+   ],
+   [
+    "Pourquoi pas les autres voies",
+    "Préciser la question changerait l'instrument préenregistré, et toute précision informerait ou orienterait : citer l'Allemagne ou les années 1930 dirait à chacun de quoi parle le livre. Les modèles ont de plus tendance à répondre « oui ». Un juge, c'est-à-dire un modèle qui lirait chaque description, coûterait un appel par habitant et par soir, ajouterait ses propres biais et ralentirait la journée."
+   ],
+   [
+    "Biais à déclarer",
+    "Un habitant qui parle du livre par une paraphrase lointaine, sans aucun repère, n'est pas compté : la circulation est sous-estimée, surtout au début, la règle de maintien limitant l'effet après la première citation. Un livre inventé qui croiserait un repère serait compté à tort, ce que les mots écartés rendent rare sans l'exclure. Surtout, chaque texte (T0, T1, T2, T3) a sa liste : si leur erreur diffère, la comparaison entre textes en est biaisée. L'erreur est donc mesurée au pilote, texte par texte, sur des descriptions codées à la main, et les taux sont refaits avec le statut déclaré, en analyse de sensibilité. Les listes de T0, T2 et T3 seront écrites à partir des notes de lecture (étape 2), et toutes seront figées au second temps du préenregistrement."
+   ],
+   [
+    "Ce qui change",
+    "L'orchestrateur passe en version 1.3 : un champ « reperes » du livre, la déclaration et les repères trouvés archivés avec chaque enquête, la règle et l'empreinte du fichier de repères dans les métadonnées ; trois tests s'ajoutent (trente-sept). Sans repères, le statut suit la seule question 1, comme avant, et le programme le signale au lancement. L'enquête du matin n'est plus posée aux habitants qui ont parlé la veille d'un livre inventé."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/orchestrateur.md (version 1.7 : 5.7, sections 10 et 13, point 9, limite 10) ; docs/scientifique/scenario-dire-et-taire.md (version 11.20, 4.1) ; docs/scientifique/preenregistrement-premier-temps.md (version 0.13, sections 6 et 11) ; docs/glossaire.md (version 3.22) ; village/orchestrateur/reperes/T1.json ; village/orchestrateur/test_orchestrateur.py"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-devis",
+  "date": "2026-12-04",
+  "ordre": 23,
+  "titre": "Ce que coûtera la campagne : environ 19 dollars par simulation, le devis recalculé après l'étape −1",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "modèle"
+  ],
+  "resume": "Le devis de la campagne jouée par Le Chonk est recalculé à partir de ce que l'étape −1 a mesuré, par un script publié avec le dépôt. Une simulation complète coûterait environ 19 dollars au niveau de raisonnement « low », soit plus que le premier chiffrage, fait avant toute mesure, ne le prévoyait : le raisonnement est deux fois plus long que supposé. La priorité 1 complète demanderait environ 1 200 dollars.",
+  "sections": [
+   [
+    "Pourquoi refaire le devis",
+    "Un premier chiffrage, fait le matin même avant toute mesure, supposait environ 400 tokens de raisonnement par appel, d'après une seule question sans fiche, et laissait ouverte la part du cache. Il donnait de 8,5 à 15,4 dollars par simulation au niveau « low ». L'étape −1 a remplacé ces hypothèses par des mesures : 912 tokens de sortie par appel en moyenne, raisonnement compris ; des tokens d'entrée de 3 à 5 % moins nombreux que l'estimation ; 10 % de répliques de plus qu'à blanc, parce que le modèle évoque des lectures et déclenche des relances plus souvent que le client factice ; un cache négligeable (1,3 %). Le décompte de la passerelle de la bêta, 690 appels et 3,19 dollars pour la journée, concorde avec celui du passe-plat (les deux passes, la sonde et trois appels d'essai) : le coût archivé à chaque appel est fiable."
+   ],
+   [
+    "La méthode",
+    "Sans aucun appel de modèle : le profil d'une simulation complète, jouée à blanc par l'orchestrateur (5 315 appels, de J−3 à J15), est multiplié, rôle par rôle, par les valeurs mesurées à la première passe, puis par les prix de la bêta (0,70 dollar par million de tokens d'entrée, 2,10 par million de tokens de sortie) ; le résultat est appliqué au plan d'expérience du scénario, en comptant le pilote, les étapes préalables jouées par Le Chonk, ce qui est déjà dépensé et une marge de 10 % pour les simulations à rejouer. Une période ordinaire est comptée une fois par graine quand le scénario la partage. Le village joué par un autre modèle et les juges passent par ILaaS, sans facture à ce jour : ils ne comptent pas ici."
+   ],
+   [
+    "Une simulation",
+    "Environ 12 millions de tokens d'entrée (8,40 dollars) et 5,1 millions de tokens de sortie, raisonnement compris (10,70 dollars) : de 18,40 à 21 dollars selon les hypothèses, 19,10 dollars au centre, et environ 5 heures de calcul au débit de l'étape −1. Au niveau de raisonnement par défaut, ce serait environ deux fois plus, sans compter les réponses perdues au plafond."
+   ],
+   [
+    "Les scénarios",
+    "<div class=\"table\"><table><thead><tr><th>Scénario</th><th>Simulations jouées par Le Chonk</th><th>Coût (fourchette)</th><th>Heures de calcul</th></tr></thead><tbody><tr><td>A, l'expérience entière (priorités 1 à 3)</td><td>100</td><td>2 100 à 2 400 dollars</td><td>environ 550</td></tr><tr><td>B, la priorité 1 complète</td><td>60</td><td>1 150 à 1 350 dollars</td><td>environ 280</td></tr><tr><td>C, le repli préenregistré à 5 graines</td><td>35</td><td>700 à 800 dollars</td><td>environ 170</td></tr><tr><td>C', le second repli</td><td>30</td><td>620 à 720 dollars</td><td>environ 150</td></tr><tr><td>D, un budget de 200 dollars</td><td>6 à 8</td><td>200 dollars</td><td>environ 45</td></tr></tbody></table></div> Les heures supposent une simulation à la fois ; plusieurs simulations en parallèle les diviseraient, si le débit accordé le permet. Le scénario D serait un démonstrateur de faible puissance, déclaré comme tel, et non le plan préenregistré."
+   ],
+   [
+    "Ce qui reste incertain",
+    "L'enquête du matin, absente à J1, n'est pas mesurée (de 600 à 1 500 tokens supposés). Le raisonnement pourrait s'allonger avec la mémoire, puisque les consignes de J15 sont presque deux fois plus longues que celles de J1 (de −5 % à +15 % supposés). Les blocs particuliers (lecture intégrale, mémoire sans résumé, durée longue) et les étapes préalables sont estimés, non mesurés. Une seule journée a été mesurée, et la graine ne reproduit pas les sorties du modèle. Le pilote mesurera une simulation entière, et le devis sera refait avant la campagne. Le nombre de graines reste fixé par le calcul de puissance, non par le budget : c'est l'argument du scénario B, le seul qui rende l'hypothèse centrale décidable avec la puissance prévue."
+   ]
+  ],
+  "preuves": [
+   "analyses/devis/devis.py ; analyses/devis/resultats.md ; analyses/devis/README.md ; docs/scientifique/scenario-dire-et-taire.md (sections 5 et 6) ; docs/scientifique/orchestrateur.md (sections 11 et 12)"
+  ],
+  "rectificatifs": []
  }
 ]

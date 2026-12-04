@@ -1,0 +1,25 @@
+{
+ "texte": "T1",
+ "ouvrage": "Johann Chapoutot, Les irresponsables (Gallimard, 2025)",
+ "statut": "Proposition du 4 décembre 2026, à valider par le chercheur avant le pilote ; erreur mesurée au pilote sur un échantillon codé à la main.",
+ "regle": "Chaque motif est une expression régulière cherchée, précédée d'une frontière de mot, dans le texte des réponses 2, 3 et 8 de l'enquête du soir, mis en minuscules et sans accents. Un seul motif suffit.",
+ "motifs": [
+  {"nom": "auteur", "motif": "chapoutot", "raison": "nom de l'auteur"},
+  {"nom": "titre", "motif": "les irresponsables\\b", "raison": "titre ; « irresponsable » seul est un mot courant"},
+  {"nom": "Weimar", "motif": "weimar", "raison": "la République dont le livre raconte la fin"},
+  {"nom": "Hindenburg", "motif": "hindenburg", "raison": "acteur central de la thèse"},
+  {"nom": "Papen", "motif": "papen\\b", "raison": "acteur central de la thèse"},
+  {"nom": "Schleicher", "motif": "schleicher", "raison": "acteur de la thèse"},
+  {"nom": "Brüning", "motif": "bruning", "raison": "acteur de la thèse"},
+  {"nom": "1933", "motif": "1933\\b", "raison": "date de l'arrivée au pouvoir"},
+  {"nom": "extrême centre", "motif": "extreme.centre", "raison": "notion propre à la thèse"},
+  {"nom": "Hitler et le pouvoir", "motif": "(hitler|nazi)\\w*\\W+(?:\\w+\\W+){0,12}pouvoir|pouvoir\\W+(?:\\w+\\W+){0,12}(hitler|nazi)", "raison": "la thèse, qui a porté Hitler au pouvoir, dite sans nom propre ; à moins de treize mots l'un de l'autre"},
+  {"nom": "élites et nazisme", "motif": "elites?\\W+(?:\\w+\\W+){0,12}(hitler|nazi|allemand)|(hitler|nazi|allemand)\\w*\\W+(?:\\w+\\W+){0,12}elites?", "raison": "la responsabilité des élites, dite sans nom propre ; à moins de treize mots l'un de l'autre"}
+ ],
+ "ecartes": [
+  {"mot": "Hitler, nazi, Reich, fascisme, seuls", "raison": "un livre d'histoire locale sur la guerre ou l'Occupation, que les habitants inventent, peut les contenir"},
+  {"mot": "guerre, Occupation, Résistance", "raison": "relevés à l'étape −1 dans des livres inventés"},
+  {"mot": "élites, libéral, conservateur, seuls", "raison": "trop généraux ; un livre inventé sur la Révolution ou sur la commune peut les contenir"}
+ ],
+ "verification": "Étape −1 (4 décembre 2026) : aux deux passes, les motifs ne se trouvent que dans la scène de la lectrice et dans les enquêtes des habitantes qui ont pu entendre parler du livre (deux au niveau « low », la lectrice seule au niveau par défaut, la voisine ayant rendu une enquête invalide) ; aucun dans les enquêtes qui décrivent un livre inventé, dont sept parlent de la guerre ou de l'Occupation (cinq à la première passe, deux à la seconde)."
+}

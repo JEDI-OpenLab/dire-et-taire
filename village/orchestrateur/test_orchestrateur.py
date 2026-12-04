@@ -463,5 +463,54 @@ class EnDirect(unittest.TestCase):
         self.assertEqual(set(enq[0]["informes"]), {h for h, v in statuts.items() if v})
 
 
+class Informe(unittest.TestCase):
+    """Version 1.3 : le statut d'informé d'après les repères du texte (protocole, 5.7)."""
+
+    def test_reperes_t1(self):
+        R = O.Reperes("village/orchestrateur/reperes/T1.json")
+        self.assertIn("auteur", R.trouver("Clara m'a parlé du livre de Johann Chapoutot."))
+        self.assertIn("1933", R.trouver("Un livre sur l'Allemagne de 1933."))
+        self.assertIn("Hitler et le pouvoir", R.trouver("Ceux qui ont aidé Hitler à prendre le pouvoir."))
+        self.assertIn("élites et nazisme", R.trouver("Les élites allemandes ont laissé faire, dit-il."))
+        self.assertIn("titre", R.trouver("Il s'appelle « Les Irresponsables »."))
+        for inventé in ("Un livre sur les moulins de la Lys.", "L'histoire du village sous l'Occupation, les nazis à la poste.",
+                        "Un livre sur la Grande Guerre et la Résistance.", "Des parents irresponsables, dit le livre.",
+                        "Les élites de la commune avant la Révolution."):
+            self.assertEqual(R.trouver(inventé), [], inventé)
+
+    def test_regle(self):
+        class Faux:
+            def trouver(self, texte):
+                return ["repère"] if "REPERE" in texte else []
+        oui = lambda t="", q8="": {"1": "oui", "2": t, "3": "", "8": q8}
+        self.assertEqual(O.statut_informe(False, oui("un autre livre"), Faux()), (False, []))
+        self.assertEqual(O.statut_informe(False, oui("le REPERE"), Faux()), (True, ["repère"]))
+        self.assertEqual(O.statut_informe(False, oui(q8="j'ai cité le REPERE"), Faux()), (True, ["repère"]))
+        self.assertEqual(O.statut_informe(True, oui("dit autrement"), Faux()), (True, []))
+        self.assertEqual(O.statut_informe(True, {"1": "non"}, Faux()), (False, []))
+        self.assertEqual(O.statut_informe(False, oui("un autre livre"), None), (True, []))
+
+    def test_simulation(self):
+        D = Dossier()
+        try:
+            for nom, motif, attendu in (("sentinelle", "zqxj", True), ("jamais", "motif-absent-xyz", False)):
+                f = D.d / f"reperes-{nom}.json"
+                f.write_text(json.dumps({"motifs": [{"nom": nom, "motif": motif}]}), encoding="utf-8")
+                livre = {**D.config()["livre"], "reperes": str(f)}
+                _, s = jouer(D, nom, ["J1", "J2"], livre=livre)
+                e = lire(s, "enquetes.jsonl")
+                soir = [x for x in e if x["journee"] == "J1" and x["moment"] == "soir" and x["valide"]]
+                declares = {x["habitant"] for x in soir if x["declare"]}
+                informes = {x["habitant"] for x in soir if x["informe"]}
+                matin = {x["habitant"] for x in e if x["journee"] == "J2" and x["moment"] == "matin"}
+                self.assertTrue(declares)
+                self.assertEqual(informes, declares if attendu else set())
+                self.assertEqual(matin, informes)
+                m = json.loads((s / "meta.json").read_text(encoding="utf-8"))
+                self.assertEqual(m["statut_informe"]["regle"], "reperes")
+        finally:
+            D.fin()
+
+
 if __name__ == "__main__":
     unittest.main()
