@@ -160,10 +160,10 @@
     "titre": "Lire le schéma",
     "texte": [
       "<b>Une ligne par acteur</b> : Le Chonk, payé sur le crédit ; Mistral Small 4 et les juges, servis gratuitement par ILaaS ; le chercheur.",
-      "<b>Une colonne par jour</b>, du samedi 5 au lundi 7 décembre 2026. Deux cases dans la même colonne tournent le même jour ; les passages 1 et 2 tournent en même temps.",
+      "<b>Une colonne par jour</b> : le vendredi 4 décembre 2026 au soir (ce qui était prévu le samedi, fait un jour plus tôt), le dimanche 6 et le lundi 7. Deux cases dans la même colonne tournent le même jour ; les passages 1 et 2 tournent en même temps.",
       "<b>Couleur</b> : l'acteur. Violet, Le Chonk ; sarcelle, Mistral Small 4 ; ambre, le chercheur ; gris, les juges. <b>Cadre en pointillés</b> : ce qui est conditionnel (le passage 3) ou à venir (le codage).",
       "<b>Les flèches</b> disent ce qui doit être fini avant : les notes de lecture et l'essai du jumeau passent par le chercheur le dimanche, avant les passages du lundi.",
-      "<b>Les coûts</b> sont ceux du devis recalculé après l'étape −1 ; les durées, celles du débit mesuré ce jour-là (322 appels en 18 minutes). Le débit de Mistral Small 4 n'est pas connu avant l'essai du samedi."
+      "<b>Les coûts</b> sont ceux du devis recalculé après l'étape −1, et, pour ce qui est fait, ceux qui ont été dépensés ; les durées, celles du débit mesuré (322 appels en 18 minutes pour Le Chonk, 302 en moins de deux minutes pour Mistral Small 4)."
     ]
   }
 }

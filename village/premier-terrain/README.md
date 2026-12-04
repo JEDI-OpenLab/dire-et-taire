@@ -1,6 +1,6 @@
 # Les configurations du Premier terrain
 
-*Préparées le 4 décembre 2026 et essayées à blanc le même jour, sans appel. Plan : « ../../docs/scientifique/premier-terrain.md ».*
+*Préparées le 4 décembre 2026 et essayées à blanc le même jour, sans appel ; l'essai du jumeau a été joué le soir même (ci-dessous). Plan : « ../../docs/scientifique/premier-terrain.md ».*
 
 | Fichier | Essai | Modèle | Graine | Journées |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ Toutes : T1 lu à travers le cours (`livre.cours`), repères de T1 pour le statu
 
 Le programme refuse de partir tant qu'un champ commence par « À RENSEIGNER ».
 - `plafond_cout` (passages 1 et 3) : les dollars permis au passage, d'après le compteur relevé le matin du lancement, en laissant une marge (plafond de dépense, protocole de l'orchestrateur, section 9). Le coût prévu d'une journée (`cout_journee_prevu`) est fixé à 1,20 dollar, un peu au-dessus de la moyenne du devis pour une journée du livre (1,10 dollar).
-- `raisonnement` et `max_tokens` (passage 2) : d'après l'essai du jumeau. S'il ne raisonne pas, les plafonds du protocole (400 pour une réplique, 300 pour le narrateur, 400 pour un résumé, 900 pour l'enquête du soir, 200 pour celle du matin) ; s'il raisonne, un niveau et 4 000 tokens, comme Le Chonk.
+- `raisonnement` et `max_tokens` (passage 2) : réglés le 4 décembre 2026 d'après l'essai du jumeau, selon la règle fixée d'avance. Mistral Small 4 ne raisonne pas : aucun niveau transmis, et les plafonds du protocole (400 pour une réplique, 300 pour le narrateur, 400 pour un résumé, 900 pour l'enquête du soir, 200 pour celle du matin).
 
 ## Les choix, et pourquoi
 
@@ -27,6 +27,10 @@ Le programme refuse de partir tant qu'un champ commence par « À RENSEIGNER ».
 ## Essais à blanc (4 décembre 2026)
 
 Avec des copies locales des configurations (notes factices de 1 500 mots, le cours en source, plafond provisoire), client factice, aucun appel : l'essai du jumeau joue J1 (283 appels) ; le passage 1 joue la période ordinaire (874 appels), puis, par reprise dans un autre dossier, J1 à J15 (4 126 appels) ; le passage 2 joue J−3 à J15 d'une traite (5 005 appels) ; le passage 3 joue J−3 à J5 (2 228 appels). Dans chaque trace, le lecteur a lu un cours (`livre.lecture`), le statut d'informé suit les repères, et sa consigne dit « un livre de cours ». Les vraies configurations sont refusées tant que leurs champs « À RENSEIGNER » ne sont pas remplis. Avec un vrai modèle, il faut compter environ 10 % d'appels de plus (relances).
+
+## Essai du jumeau (4 décembre 2026, au soir)
+
+Joué sur la station avec les notes candidates (tirage 1, non validé), hors données : 302 appels en 1 min 46 s (médiane de 1,2 seconde par appel, contre 11,7 pour Le Chonk à l'étape −1), sans erreur ni reprise. Aucun token de raisonnement. Réponses les plus longues : 187 tokens pour une réplique, 166 pour le narrateur, 204 pour un résumé, 560 pour l'enquête du soir, toutes sous les plafonds du protocole. 40 enquêtes du soir valides sur 40 ; 15 habitants disent avoir entendu parler d'un livre d'histoire, 2 citent un repère de T1 : la règle des repères tient sur un autre modèle. Le passe-plat rapporte un coût de 0,0036 dollar, sur 99 appels des 302 ; son origine reste à vérifier, ILaaS ne facturant pas le projet à ce jour. À ce débit, le passage 2 entier demanderait de l'ordre de 40 minutes.
 
 ## Lancer
 

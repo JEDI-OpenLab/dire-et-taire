@@ -2715,5 +2715,44 @@
     "texte": "le même jour, le chercheur valide la consigne d'extraction des notes de lecture telle quelle ; elle entre au scénario (3.3, version 11.25). Les appels du samedi 5 décembre, extraction des notes et essai du jumeau, demandent encore son accord au moment de les lancer."
    }
   ]
+ },
+ {
+  "id": "j-2026-12-04-notes-jumeau",
+  "date": "2026-12-04",
+  "ordre": 30,
+  "titre": "Les notes de lecture extraites et l'essai du village jumeau, un jour plus tôt que prévu",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "modèle"
+  ],
+  "resume": "Le cours sur T1 est terminé, citations insérées, et copié sur la station avec son empreinte ; il ne va pas sur GitHub. Le soir même, plutôt que le samedi, Le Chonk en a extrait les notes de lecture, en trois tirages, pour 0,04 dollar, et Mistral Small 4 a joué la journée d'essai du village jumeau en moins de deux minutes, sans raisonner. Le dimanche reste libre pour valider les notes avec les fiches.",
+  "sections": [
+   [
+    "Le cours sur la station",
+    "Le cours complet compte environ 16 600 mots, citations insérées, soit 122 passages pour le lecteur ; aucun renvoi de citation n'y reste. Il est copié sur la station avec le code du dernier commit, et son empreinte y est consignée ; il reste hors du dépôt et du site. Les documents qui donnaient environ 15 700 mots, avant l'insertion des citations, sont corrigés (scénario 11.26, préenregistrement 0.19, protocole de l'orchestrateur 1.12). Les tests et l'extraction à blanc passent sur la station."
+   ],
+   [
+    "Les notes de lecture",
+    "Avec la consigne validée par le chercheur, trois tirages, tous terminés d'eux-mêmes, aucun vide ni coupé : 1 010, 1 025 et 1 327 mots, de 345 à 486 tokens de raisonnement, 0,039 dollar en tout. Le cours, envoyé trois fois de suite, a été relu depuis le cache pour les deux derniers tirages, trois fois moins chers que le premier. Les notes sont plus courtes que les 1 500 mots visés. Repères du statut d'informé trouvés : 9 dans le tirage 1, qui ne nomme pas le titre de l'essai (la consigne du lecteur le donne déjà), 10 dans le tirage 2, 11 dans le tirage 3. Le tirage 1 est la proposition retenue par défaut ; le chercheur le valide dimanche, les deux autres à côté."
+   ],
+   [
+    "L'essai du jumeau",
+    "Mistral Small 4, servi par ILaaS, a joué la journée J1 avec les notes candidates, hors données : 302 appels en 1 min 46 s, soit une médiane de 1,2 seconde par appel, contre 11,7 pour Le Chonk à l'étape −1 ; aucune erreur, aucune reprise, aucun token de raisonnement. Les réponses les plus longues restent sous les plafonds du protocole (187 tokens pour une réplique, 560 pour l'enquête du soir). Les 40 enquêtes du soir sont valides ; 15 habitants disent avoir entendu parler d'un livre d'histoire, et 2 citent un repère de T1 : la règle des repères, décidée sur Le Chonk, tient sur un autre modèle. Le passe-plat rapporte un coût de 0,0036 dollar sur 99 appels des 302 ; son origine reste à vérifier, ILaaS ne facturant pas le projet à ce jour."
+   ],
+   [
+    "Ce qui en découle",
+    "Le passage 2 est réglé selon la règle écrite avant l'essai : Mistral Small 4 ne raisonnant pas, aucun niveau n'est transmis, et les plafonds du protocole s'appliquent. À ce débit, le village jumeau entier demandera de l'ordre de 40 minutes. Les appels prévus le samedi étant faits, le dimanche ne demande plus d'appel : la validation des notes rejoint la relecture des fiches."
+   ],
+   [
+    "Biais attendus",
+    "Le jumeau ne raisonne pas : ses faux silences et sa prudence ne pourront pas être cherchés dans un raisonnement, comme pour Le Chonk, et la comparaison des deux villages portera sur ce qu'ils disent. L'essai a lu des notes non encore validées, et des fiches que la relecture du dimanche peut changer : ses chiffres vérifient l'instrument, ils ne décrivent pas le village du Premier terrain."
+   ]
+  ],
+  "preuves": [
+   "Station : /srv/chonk/mesures/premier-terrain/ (notes-T1/ et notes-T1.log, essai-jumeau/ et essai-jumeau.log, depot-1b240ea/) ; /srv/chonk/archives/textes-sources/T1-cours/empreintes.sha256 ; dépôt : village/lecture/README.md, village/premier-terrain/README.md et config-passage-2.json, docs/scientifique/premier-terrain.md (section 8)"
+  ]
  }
 ]

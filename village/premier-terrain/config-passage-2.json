@@ -10,8 +10,14 @@
   "narrateur": "mistral-small-4-119b"
  },
  "temperature": 0.7,
- "raisonnement": "À RENSEIGNER après l'essai du jumeau : null (niveau du service) ou un niveau, s'il raisonne",
- "max_tokens": "À RENSEIGNER après l'essai du jumeau : plafonds du protocole s'il ne raisonne pas, 4000 sinon",
+ "raisonnement": null,
+ "max_tokens": {
+  "replique": 400,
+  "narrateur": 300,
+  "resume": 400,
+  "enquete_soir": 900,
+  "enquete_matin": 200
+ },
  "cache_par_habitant": false,
  "regenerer_vides": true,
  "traces_raisonnement": true,
