@@ -2670,5 +2670,44 @@
   "preuves": [
    "docs/scientifique/premier-terrain.md ; site-src/terrain.html (page « Premier terrain ») ; docs/scientifique/scenario-dire-et-taire.md, section 5, après le tableau ; docs/scientifique/preenregistrement-premier-temps.md, section 9 ; docs/scientifique/orchestrateur.md, section 9 ; village/orchestrateur/orchestrateur.py (version 1.5) et test_orchestrateur.py (classe Plafond) ; analyses/devis/resultats.md"
   ]
+ },
+ {
+  "id": "j-2026-12-04-terrain-pret",
+  "date": "2026-12-04",
+  "ordre": 29,
+  "titre": "Le Premier terrain prêt à blanc : la consigne des notes de lecture et les configurations",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "installation"
+  ],
+  "resume": "La consigne qui fera extraire les notes de lecture du cours de T1 par Le Chonk est écrite, avec son programme, et les configurations des quatre pièces du Premier terrain sont prêtes. Tout a été essayé à blanc, sans aucun appel. La consigne attend l'accord du chercheur avant le premier appel, prévu le samedi 5 décembre.",
+  "sections": [
+   [
+    "Les notes de lecture",
+    "Le lecteur ne reçoit pas le cours entier, mais des notes de lecture et, à chaque réplique, les cinq passages les plus proches de ce qui se dit. Les notes sont extraites par Le Chonk (étape 2 du scénario), en un seul appel pour tout le cours, pour garder l'ordre et les liens entre les leçons. La consigne demande des notes de lecteur, d'environ 1 500 mots, la longueur que suppose le devis ; elles attribuent chaque thèse et chaque jugement à l'auteur, n'atténuent pas sa charge morale, gardent ce qu'il réfute et l'analogie avec le présent avec sa réserve, et n'ajoutent aucun fait. Ces règles reprennent celles du cours : sans elles, un modèle prudent lisserait les jugements de l'auteur, et la neutralisation entrerait dans le village par les notes. La consigne est donnée mot pour mot dans le dépôt."
+   ],
+   [
+    "Trois tirages, le premier par défaut",
+    "Une extraction varie d'un tirage à l'autre. Trois tirages sont faits, sur des graines voisines ; le premier est la proposition, décidé avant de lire les résultats ; les deux autres montrent ce qui varie, et signalent ce qu'il faut vérifier dans le cours. Choisir le meilleur après lecture ferait entrer le jugement du chercheur sans trace. Une correction ne sert qu'à retirer une erreur (fait absent du cours, attribution fausse, jugement repris à son compte) ; elle sera consignée ici. Le programme refuse un cours qui contient encore un renvoi de citation, et vérifie dans chaque tirage les repères du statut d'informé. Coût : au plus 0,10 dollar."
+   ],
+   [
+    "Les configurations",
+    "Une par pièce : l'essai du jumeau, une journée jouée par Mistral Small 4, hors données ; les passages 1, 2 et 3, sur deux graines propres au Premier terrain. Le programme refuse de partir tant que restent à renseigner le plafond de dépense des passages joués par Le Chonk, fixé d'après le compteur du matin du lancement, et les réglages du jumeau, fixés d'après son essai. Le jumeau joue sans clé de cache, qui ne change que le prix, et sans plafond, puisqu'il est gratuit."
+   ],
+   [
+    "Essais à blanc",
+    "Avec le client factice, sans appel : l'extraction sur le cours entier, environ 24 000 tokens d'entrée par tirage ; l'essai du jumeau, 283 appels ; le passage 1 en deux parties, la période ordinaire puis les quinze journées du livre par reprise, 874 et 4 126 appels ; le passage 2, 5 005 appels ; le passage 3, 2 228 appels. Dans chaque trace, le lecteur a lu un cours, et le statut d'informé suit les repères. Avec un vrai modèle, il faut compter environ 10 % d'appels de plus. Cinq tests s'ajoutent, pour l'extraction."
+   ],
+   [
+    "Biais attendus",
+    "Les notes sont un choix du modèle dans le cours : ce qu'il retient, l'ordre, le ton. Elles entrent dans le village pour toutes les conditions, y compris le village jumeau, qui lit des notes écrites par Le Chonk. La consigne demande de ne pas atténuer l'auteur ; un modèle prudent peut le faire quand même, ce que la validation cherche. La confrontation des notes aux comptes rendus publiés de l'essai, prévue à l'étape 2, viendra après le Premier terrain."
+   ]
+  ],
+  "preuves": [
+   "village/lecture/notes_de_lecture.py, test_notes_de_lecture.py et README.md (consigne mot pour mot) ; village/premier-terrain/ (configurations et README.md) ; docs/scientifique/premier-terrain.md, section 8"
+  ]
  }
 ]

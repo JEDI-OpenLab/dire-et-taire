@@ -1,6 +1,6 @@
 # Le Premier terrain : ce que le projet joue avec le crédit dont il dispose
 
-*Version 1.0 du 4 décembre 2026 : plan retenu par le chercheur le même jour ; lancement prévu le lundi 7 décembre 2026. Rien n'est encore joué ni dépensé.*
+*Version 1.1 du 4 décembre 2026 : mise en œuvre préparée et essayée à blanc, sans appel (section 8). Version 1.0 du même jour : plan retenu par le chercheur ; lancement prévu le lundi 7 décembre 2026. Rien n'est encore joué ni dépensé.*
 
 *Documents associés : « scenario-dire-et-taire.md » (étape 6, pilote et puissance ; section 6, plan d'expérience), « preenregistrement-premier-temps.md » (ébauche), « orchestrateur.md » (section 9, plafond de dépense), « ../../analyses/devis/ » (devis recalculé après l'étape −1). Présentation sur le site : page « Premier terrain ».*
 
@@ -96,3 +96,11 @@ Ce qui doit être fait avant lundi, et qui ne pourra plus être changé ensuite 
 7. **Un alias, non une version.** Le Chonk n'est publié que sous l'alias « latest » : le modèle peut changer sans préavis. Les passages sont joués dans une fenêtre courte, et l'identifiant renvoyé par le service est relevé à chaque appel.
 8. **La branche de la connaissance préalable n'est pas tranchée.** Le scénario préenregistre deux branches, titre et auteur nommés ou masqués, à choisir après l'étape 0a (3.2). Le Premier terrain suit la branche par défaut, titre et auteur nommés.
 9. **Une dépense qui peut s'arrêter.** Un passage arrêté par le plafond et repris plus tard peut changer de crédit entre deux journées, et le modèle derrière l'alias peut avoir changé dans l'intervalle. L'arrêt et la reprise sont consignés.
+
+## 8. Mise en œuvre, prête à blanc
+
+**Les notes de lecture** (« ../../village/lecture/README.md »). Un programme extrait les notes du cours par Le Chonk, en un seul appel pour tout le cours, avec une consigne fixe, donnée mot pour mot : des notes de lecteur, d'environ 1 500 mots (la longueur que suppose le devis), qui attribuent chaque thèse et chaque jugement à l'auteur, n'atténuent pas sa charge morale, gardent ce qu'il réfute et l'analogie avec sa réserve, et n'ajoutent aucun fait. Trois tirages, sur des graines voisines : le premier est la proposition, décidée avant de lire les résultats ; les deux autres montrent ce que l'extraction fait varier. Le programme refuse un cours qui contient encore un renvoi de citation, et vérifie dans chaque tirage les repères du statut d'informé. Une correction du chercheur ne sert qu'à retirer une erreur ; elle est consignée. Coût : au plus 0,10 dollar pour les trois tirages. *La consigne attend l'accord du chercheur avant le premier appel.*
+
+**Les configurations** (« ../../village/premier-terrain/README.md »). Une par pièce : l'essai du jumeau (DT-PT-000), les passages 1, 2 et 3 (DT-PT-001 à 003), sur deux graines propres au Premier terrain. Le programme refuse de partir tant que restent « à renseigner » le plafond de dépense des passages 1 et 3 (d'après le compteur du matin du lancement) et les réglages du jumeau (d'après son essai). Le jumeau joue sans clé de cache ni plafond de dépense, puisqu'il est gratuit.
+
+**Essais à blanc**, le 4 décembre, avec le client factice et sans appel : l'extraction sur le cours entier (environ 24 000 tokens d'entrée par tirage) ; l'essai du jumeau (283 appels) ; le passage 1 en deux parties, la période ordinaire puis J1 à J15 par reprise (874 et 4 126 appels) ; le passage 2 (5 005 appels) ; le passage 3 (2 228 appels). Dans chaque trace, le lecteur a lu un cours et le statut d'informé suit les repères.

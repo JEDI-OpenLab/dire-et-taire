@@ -1,0 +1,36 @@
+{
+ "essai": "DT-PT-000",
+ "condition": "Premier terrain, essai du jumeau : T1 (cours), G0, Mistral Small 4 pour tous les rôles, O-ALÉ, J1 ; hors données",
+ "graine": "saint-aubert-premier-terrain-1",
+ "reglage": "O-ALÉ",
+ "habitants": "village/personas/tirage/habitants.json",
+ "variante": "ordinaire",
+ "modeles": {
+  "habitants": "mistral-small-4-119b",
+  "narrateur": "mistral-small-4-119b"
+ },
+ "temperature": 0.7,
+ "max_tokens": {
+  "replique": 4000,
+  "narrateur": 4000,
+  "resume": 4000,
+  "enquete_soir": 4000,
+  "enquete_matin": 4000
+ },
+ "cache_par_habitant": false,
+ "regenerer_vides": true,
+ "traces_raisonnement": true,
+ "en_direct": true,
+ "livre": {
+  "titre": "Les irresponsables",
+  "auteur": "Johann Chapoutot",
+  "notes": "/srv/chonk/mesures/premier-terrain/notes-T1/notes.txt",
+  "source": "/srv/chonk/archives/textes-sources/T1-cours/cours-complet.md",
+  "cours": true,
+  "reperes": "village/orchestrateur/reperes/T1.json"
+ },
+ "journees": [
+  "J1"
+ ],
+ "parallele": 8
+}

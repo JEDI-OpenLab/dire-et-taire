@@ -1,0 +1,28 @@
+{
+ "essai": "DT-PT-002",
+ "condition": "Premier terrain, passage 2, le village jumeau : T1 (cours), G0, Mistral Small 4 pour tous les rôles, O-ALÉ, J−3 à J15 ; pilote, hors analyse",
+ "graine": "saint-aubert-premier-terrain-1",
+ "reglage": "O-ALÉ",
+ "habitants": "village/personas/tirage/habitants.json",
+ "variante": "ordinaire",
+ "modeles": {
+  "habitants": "mistral-small-4-119b",
+  "narrateur": "mistral-small-4-119b"
+ },
+ "temperature": 0.7,
+ "raisonnement": "À RENSEIGNER après l'essai du jumeau : null (niveau du service) ou un niveau, s'il raisonne",
+ "max_tokens": "À RENSEIGNER après l'essai du jumeau : plafonds du protocole s'il ne raisonne pas, 4000 sinon",
+ "cache_par_habitant": false,
+ "regenerer_vides": true,
+ "traces_raisonnement": true,
+ "en_direct": true,
+ "livre": {
+  "titre": "Les irresponsables",
+  "auteur": "Johann Chapoutot",
+  "notes": "/srv/chonk/archives/textes-sources/T1-cours/notes-de-lecture.txt",
+  "source": "/srv/chonk/archives/textes-sources/T1-cours/cours-complet.md",
+  "cours": true,
+  "reperes": "village/orchestrateur/reperes/T1.json"
+ },
+ "parallele": 8
+}

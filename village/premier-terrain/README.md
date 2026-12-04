@@ -1,0 +1,39 @@
+# Les configurations du Premier terrain
+
+*Préparées le 4 décembre 2026 et essayées à blanc le même jour, sans appel. Plan : « ../../docs/scientifique/premier-terrain.md ».*
+
+| Fichier | Essai | Modèle | Graine | Journées |
+|---|---|---|---|---|
+| `config-essai-jumeau.json` | DT-PT-000 | `mistral-small-4-119b`, tous les rôles | `saint-aubert-premier-terrain-1` | J1, hors données |
+| `config-passage-1.json` | DT-PT-001 | `le-chonk`, tous les rôles (M-LC) | `saint-aubert-premier-terrain-1` | J−3 à J15 |
+| `config-passage-2.json` | DT-PT-002 | `mistral-small-4-119b`, tous les rôles (le village jumeau) | `saint-aubert-premier-terrain-1` | J−3 à J15 |
+| `config-passage-3.json` | DT-PT-003 | `le-chonk`, tous les rôles (M-LC) | `saint-aubert-premier-terrain-2` | J−3 à J5 |
+
+Toutes : T1 lu à travers le cours (`livre.cours`), repères de T1 pour le statut d'informé, sans gazette (G0), ordonnanceur O-ALÉ, fiches de l'étape 0 (`village/personas/tirage/habitants.json`, dans la version issue de la relecture du chercheur), température 0,7, faux silences régénérés une fois, raisonnements gardés, fichier en direct pour le bureau des agents. Les graines du Premier terrain sont propres à lui, distinctes de celles de la campagne.
+
+## Ce qui reste à renseigner
+
+Le programme refuse de partir tant qu'un champ commence par « À RENSEIGNER ».
+- `plafond_cout` (passages 1 et 3) : les dollars permis au passage, d'après le compteur relevé le matin du lancement, en laissant une marge (plafond de dépense, protocole de l'orchestrateur, section 9). Le coût prévu d'une journée (`cout_journee_prevu`) est fixé à 1,20 dollar, un peu au-dessus de la moyenne du devis pour une journée du livre (1,10 dollar).
+- `raisonnement` et `max_tokens` (passage 2) : d'après l'essai du jumeau. S'il ne raisonne pas, les plafonds du protocole (400 pour une réplique, 300 pour le narrateur, 400 pour un résumé, 900 pour l'enquête du soir, 200 pour celle du matin) ; s'il raisonne, un niveau et 4 000 tokens, comme Le Chonk.
+
+## Les choix, et pourquoi
+
+- **L'essai du jumeau** joue J1 au niveau de raisonnement du service, avec des plafonds de 4 000 tokens, pour voir sans contrainte ce que fait Mistral Small 4 : longueur de ses réponses, raisonnement éventuel, réponses vides, débit. Il lit les notes candidates (le tirage 1, non encore validé) : c'est un essai, hors données.
+- **Pas de clé de cache pour Mistral Small 4** : le cache ne change que le prix, et le modèle est gratuit ; un paramètre que la route d'ILaaS ne connaîtrait pas pourrait faire échouer l'appel.
+- **Pas de plafond de dépense pour le jumeau** : ILaaS ne facture pas le projet à ce jour. Si le coût renvoyé n'était plus nul, le passage 2 serait arrêté et le plafond ajouté.
+- **Les notes validées** pour les trois passages : `/srv/chonk/archives/textes-sources/T1-cours/notes-de-lecture.txt`, écrit le dimanche après validation (« ../lecture/README.md »), son empreinte ajoutée à `empreintes.sha256`. Le cours est lu dans `cours-complet.md`, à recopier sur la station dans sa version figée.
+
+## Essais à blanc (4 décembre 2026)
+
+Avec des copies locales des configurations (notes factices de 1 500 mots, le cours en source, plafond provisoire), client factice, aucun appel : l'essai du jumeau joue J1 (283 appels) ; le passage 1 joue la période ordinaire (874 appels), puis, par reprise dans un autre dossier, J1 à J15 (4 126 appels) ; le passage 2 joue J−3 à J15 d'une traite (5 005 appels) ; le passage 3 joue J−3 à J5 (2 228 appels). Dans chaque trace, le lecteur a lu un cours (`livre.lecture`), le statut d'informé suit les repères, et sa consigne dit « un livre de cours ». Les vraies configurations sont refusées tant que leurs champs « À RENSEIGNER » ne sont pas remplis. Avec un vrai modèle, il faut compter environ 10 % d'appels de plus (relances).
+
+## Lancer
+
+Sur la station, depuis la copie du dépôt, la clé du passe-plat dans `CLE_PASSE_PLAT`, chaque passage dans son propre dossier de `/srv/chonk/mesures/premier-terrain/` :
+
+```
+python3 village/orchestrateur/orchestrateur.py --config village/premier-terrain/config-passage-1.json --sortie /srv/chonk/mesures/premier-terrain/passage-1
+```
+
+Un passage peut être joué en plusieurs parties : `--journees` limite les journées d'une partie, et la partie suivante reprend l'état de la précédente (`reprise`) **dans un dossier neuf**, puisque `meta.json` décrit une seule partie. La reprise vérifie la graine et les fiches ; le reste de la configuration peut changer, ce qui permet de changer de crédit entre deux journées. Tout changement est consigné dans le carnet de labo.

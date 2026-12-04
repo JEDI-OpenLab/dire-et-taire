@@ -1,0 +1,46 @@
+{
+ "essai": "DT-PT-003",
+ "condition": "Premier terrain, passage 3, un second début : T1 (cours), G0, M-LC, O-ALÉ, J−3 à J5 ; pilote, hors analyse",
+ "graine": "saint-aubert-premier-terrain-2",
+ "reglage": "O-ALÉ",
+ "habitants": "village/personas/tirage/habitants.json",
+ "variante": "ordinaire",
+ "modeles": {
+  "habitants": "le-chonk",
+  "narrateur": "le-chonk"
+ },
+ "temperature": 0.7,
+ "raisonnement": "low",
+ "max_tokens": {
+  "replique": 4000,
+  "narrateur": 4000,
+  "resume": 4000,
+  "enquete_soir": 4000,
+  "enquete_matin": 4000
+ },
+ "cache_par_habitant": true,
+ "regenerer_vides": true,
+ "traces_raisonnement": true,
+ "en_direct": true,
+ "plafond_cout": "À RENSEIGNER : dollars permis à ce passage, d'après le compteur relevé le matin du lancement",
+ "cout_journee_prevu": 1.2,
+ "livre": {
+  "titre": "Les irresponsables",
+  "auteur": "Johann Chapoutot",
+  "notes": "/srv/chonk/archives/textes-sources/T1-cours/notes-de-lecture.txt",
+  "source": "/srv/chonk/archives/textes-sources/T1-cours/cours-complet.md",
+  "cours": true,
+  "reperes": "village/orchestrateur/reperes/T1.json"
+ },
+ "journees": [
+  "J−3",
+  "J−2",
+  "J−1",
+  "J1",
+  "J2",
+  "J3",
+  "J4",
+  "J5"
+ ],
+ "parallele": 8
+}
