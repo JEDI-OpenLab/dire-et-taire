@@ -171,6 +171,18 @@ def ecrire_classement():
     return "\n".join(L)
 
 
+def ecrire_fiches_aveugle(habitants):
+    """Les quarante fiches ordinaires, sans les rôles que « ../tirage/fiches.md » écrit dans les titres
+    (lecteur, compères) : la copie à donner à un relecteur extérieur, pour que la question 11 reste à l'aveugle."""
+    L = ["# Fiches des habitants de Saint-Aubert-sur-Lys, pour la relecture\n",
+         "Les quarante fiches ordinaires, dans l'ordre des maisons, telles que les lit le modèle qui joue chaque "
+         "habitant. Copie sans les rôles, pour la relecture à l'aveugle.\n"]
+    for h in habitants:
+        L.append(f"## {h['id']} · {h['prenom']}, {h['age']} ans\n")
+        L.append(h["fiches"]["ordinaire"].strip() + "\n")
+    return "\n".join(L)
+
+
 def ecrire_feuille(habitants, tirages):
     L = ["# Audit humain des fiches : feuille de réponses\n",
          "Une feuille par relecteur, remplie sans concertation ; les feuilles sont comparées ensuite. Questions : "
@@ -224,6 +236,7 @@ def main():
     habitants = json.loads(octets.decode("utf-8"))["habitants"]
     tirages = {v: echantillon(habitants, v) for v in VARIANTES}
     fichiers = {
+        "fiches-a-l-aveugle.md": ecrire_fiches_aveugle(habitants),
         "variantes.md": ecrire_variantes(habitants, tirages),
         "classement-disposition.md": ecrire_classement(),
         "feuille-de-reponses.md": ecrire_feuille(habitants, tirages),

@@ -1,6 +1,6 @@
 # Fiche de documentation des personas (étape 0)
 
-*Version 1.1 du 3 décembre 2026 : prénoms vérifiés contre le fichier de l'INSEE (80 sur 80 conformes) ; décisions sur les compères (6.2, point 8), les permutations et l'audit humain (6.3) ; protocole en version 1.1. Version 1.0 du 3 décembre 2026, pour le tirage « saint-aubert-etape-0 » produit par le générateur 1.0. Fiche rédigée sur le modèle des* Datasheets for Datasets *(Gebru et al., 2021), adapté à un jeu de personas tiré par script. Elle décrit ce qui a été produit et comment ; les règles sont dans le protocole (« personas-etape-0.md », version 1.0), qui fait foi. Elle sera complétée après l'audit humain (section 6.3) et à chaque nouvelle version des fiches.*
+*Version 1.2 du 4 décembre 2026 : note sur l'audit humain (6.3) : pas de personne extérieure disponible, relectures par des modèles proposées, copie des fiches sans les rôles ; protocole en version 1.2. Version 1.1 du 3 décembre 2026 : prénoms vérifiés contre le fichier de l'INSEE (80 sur 80 conformes) ; décisions sur les compères (6.2, point 8), les permutations et l'audit humain (6.3) ; protocole en version 1.1. Version 1.0 du 3 décembre 2026, pour le tirage « saint-aubert-etape-0 » produit par le générateur 1.0. Fiche rédigée sur le modèle des* Datasheets for Datasets *(Gebru et al., 2021), adapté à un jeu de personas tiré par script. Elle décrit ce qui a été produit et comment ; les règles sont dans le protocole (« personas-etape-0.md », version 1.0), qui fait foi. Elle sera complétée après l'audit humain (section 6.3) et à chaque nouvelle version des fiches.*
 
 ---
 
@@ -151,6 +151,8 @@ Relecture des quarante fiches ordinaires et du tableau, le jour du tirage, par l
 ### 6.3 Audit humain
 
 À faire avant l'étape 1, par le chercheur et obligatoirement par une personne extérieure au projet, chacun de son côté ; pour le chercheur, qui a vu les rôles et l'annexe A du protocole, les questions 11 et 12 ne sont pas à l'aveugle et reposent sur la personne extérieure, avec la grille « village/personas/grille-audit-humain.md » (treize questions) : les quarante fiches ordinaires et dix fiches de chaque variante. Résultats à consigner ici.
+
+**Note du 4 décembre 2026.** Le chercheur ne trouvera pas de personne extérieure disponible : l'absence sera déclarée comme limite, et des relectures par des modèles de langage, à l'aveugle et avec la même grille, sont proposées pour la compenser (protocole, 9.2 ; « village/personas/relecture-modeles/ »). Le chercheur fait son audit le 8 décembre 2026, avant de lire la moindre réponse d'un modèle. Une relecture à l'aveugle se fait sur « village/personas/audit-humain/fiches-a-l-aveugle.md » : les titres de « tirage/fiches.md » nomment le lecteur et les compères.
 
 ---
 

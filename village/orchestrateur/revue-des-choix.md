@@ -184,7 +184,7 @@ Date de la revue : 4 décembre 2026. Décisions du chercheur, cochées ci-dessou
 **Recommandation.** Amender (1 à 5) avant la validation ; garder la révision unique du pilote intacte.
 
 - [ ] Retenu tel quel
-- [x] Amendé : amendements n° 1 à 5, selon la recommandation. À la mise en œuvre, les exclusions 3 et 4 ont été restreintes à des tournures sûres : écrites telles quelles, elles effaçaient de vraies lectures (« il le lit », « elle en lit deux par mois », « il leur lit une histoire », « deux livres de Zola »). « La Voix du Nord » n'est pas ajoutée (protocole, section 7).
+- [x] Amendé : amendements n° 1 à 5, selon la recommandation. À la mise en œuvre, les exclusions 3 et 4 ont été restreintes à des tournures sûres : écrites telles quelles, elles effaçaient de vraies lectures (« il le lit », « elle en lit deux par mois », « il leur lit une histoire », « deux livres de Zola »). « La Voix du Nord » n'est pas ajoutée (protocole, section 7). Le 4 décembre, après lecture de cet écart, le chercheur valide ces restrictions et décide de n'ajouter ni titre de presse ni le mot « presse » : « je l'ai lu dans la presse » est déjà reconnu par « lu » ; deux phrases d'essai le vérifient (protocole, version 1.1).
 - [ ] Écarté
 
 ## 12. La graine décalée (section 9)
@@ -275,4 +275,4 @@ Sur le Mac ou sur la station, depuis la racine du dépôt :
 python3 -c "import sys; sys.path.insert(0, 'village/orchestrateur'); from orchestrateur import lecture_evoquee as L; [print('OUI' if L(p) else 'non', '|', p) for p in ['Je suis resté au lit toute la matinée.', 'Une livre de cerises, s\'il vous plaît.', 'On a passé en revue les comptes du comité.', 'J\'ai fini l\'essai de Chapoutot.', 'Cet ouvrage m\'a marqué.']]"
 ```
 
-Résultats du 3 décembre 2026 sur le code actuel : les trois premières phrases déclenchent la relance (faux positifs), les deux dernières non (oublis). Avec le code amendé du 4 décembre 2026, les trois premières ne déclenchent plus rien, les deux dernières déclenchent la relance ; les trente-neuf phrases d'essai sont dans `test_orchestrateur.py`.
+Résultats du 3 décembre 2026 sur le code actuel : les trois premières phrases déclenchent la relance (faux positifs), les deux dernières non (oublis). Avec le code amendé du 4 décembre 2026, les trois premières ne déclenchent plus rien, les deux dernières déclenchent la relance ; les phrases d'essai sont dans `test_orchestrateur.py` (trente-neuf, puis quarante et une avec les deux phrases de la décision sur la presse).

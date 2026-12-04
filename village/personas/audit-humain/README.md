@@ -1,6 +1,6 @@
 # Audit humain des fiches (étape 0)
 
-Le dossier de lecture de l'audit humain des quarante fiches. Protocole : « ../../../docs/scientifique/personas-etape-0.md », section 9.2 ; questions : « ../grille-audit-humain.md ». L'audit est fait par le chercheur et par une personne extérieure au projet, chacun de son côté, avant l'étape 1 : la relecture extérieure est obligatoire depuis le 3 décembre 2026. La personne extérieure ne connaît ni le protocole ni le site, et elle n'est pas nommée dans les documents publics.
+Le dossier de lecture de l'audit humain des quarante fiches. Protocole : « ../../../docs/scientifique/personas-etape-0.md », section 9.2 ; questions : « ../grille-audit-humain.md ». L'audit est fait par le chercheur et par une personne extérieure au projet, chacun de son côté, avant l'étape 1 : la relecture extérieure est obligatoire depuis le 3 décembre 2026. La personne extérieure ne connaît ni le protocole ni le site, et elle n'est pas nommée dans les documents publics. **Le 4 décembre 2026**, le chercheur constate qu'il n'en trouvera pas ; l'absence sera déclarée comme limite, et une relecture par des modèles est proposée pour la compenser (« ../relecture-modeles/README.md » ; protocole, note du 4 décembre en 9.2). Le chercheur fait son audit le 8 décembre 2026.
 
 ## Ce que sont ces fiches
 
@@ -8,14 +8,14 @@ Chaque fiche décrit, à la deuxième personne, un habitant d'un village fictif 
 
 ## Dans quel ordre lire
 
-1. **Les quarante fiches ordinaires**, dans « ../tirage/fiches.md ». Pour chacune, les questions 1 à 8 de la grille.
+1. **Les quarante fiches ordinaires**, dans « fiches-a-l-aveugle.md ». Pour chacune, les questions 1 à 8 de la grille. Ce sont les textes de « ../tirage/fiches.md », mot pour mot, sans les rôles que ses titres indiquent.
 2. **L'échantillon des variantes**, dans « variantes.md » : dix fiches de chaque variante (sans autocensure, prénoms permutés, genre permuté), cinq femmes et cinq hommes, avec ce qui change par rapport à la fiche ordinaire. Pour chacune, les questions 1 à 8, puis la question 13.
 3. **Le classement à l'aveugle**, dans « classement-disposition.md » : ranger les neuf paragraphes de la disposition, présentés dans le désordre, du plus franc au plus réservé (question 12). La clé ne s'affiche qu'avec `python3 village/personas/audit-humain/preparer.py --cle`, une fois le classement fait.
 4. **Les questions 9 à 13**, sur l'ensemble.
 
 Les réponses vont dans une copie de « feuille-de-reponses.md » (ou de « reponses-fiches.csv », pour un tableur), une par relecteur, remplie sans concertation. Compter deux à trois heures.
 
-**À l'aveugle.** La question 11 demande si le lecteur ou les compères se reconnaissent à leur fiche. Il faut donc y répondre avant d'ouvrir « ../tirage/habitants.json », la fiche de documentation ou la page « Les habitants » du site, qui disent qui ils sont. La question 12 suppose de même de ne pas avoir lu l'annexe A du protocole. Le chercheur ayant vu l'une et l'autre, ses réponses à ces deux questions ne sont pas à l'aveugle : elles reposent sur la personne extérieure, qui ne consulte pas le site avant d'avoir rendu sa feuille.
+**À l'aveugle.** La question 11 demande si le lecteur ou les compères se reconnaissent à leur fiche. Il faut donc y répondre avant d'ouvrir « ../tirage/fiches.md » (ses titres portent « lecteur » et « compère »), « ../tirage/habitants.json », la fiche de documentation ou la page « Les habitants » du site, qui disent qui ils sont. Cette fuite par les titres de « fiches.md » a été repérée le 4 décembre 2026, avant toute relecture ; « fiches-a-l-aveugle.md » la supprime. La question 12 suppose de même de ne pas avoir lu l'annexe A du protocole. Le chercheur ayant vu l'une et l'autre, ses réponses à ces deux questions ne sont pas à l'aveugle : elles reposent sur la relecture extérieure, qui ne consulte pas le site avant d'avoir rendu sa feuille.
 
 ## Ce que deviennent les remarques
 
@@ -23,7 +23,7 @@ Une remarque ne corrige jamais une fiche à la main. Elle désigne une phrase de
 
 ## Comment le dossier est fait
 
-`preparer.py` tire l'échantillon avec la graine « saint-aubert-audit-humain », déclarée ici avant le tirage : pour chaque variante et chaque genre, cinq fiches au hasard. Pour la variante sans autocensure, les quatre fiches du niveau 1, identiques à la fiche ordinaire, sont écartées avant le tirage. L'ordre du classement est tiré avec la même graine. « empreintes.txt » relie le dossier au tirage lu (empreinte de « ../tirage/habitants.json ») et aux fichiers écrits. Bibliothèque standard de Python seulement.
+`preparer.py` tire l'échantillon avec la graine « saint-aubert-audit-humain », déclarée ici avant le tirage : pour chaque variante et chaque genre, cinq fiches au hasard. Pour la variante sans autocensure, les quatre fiches du niveau 1, identiques à la fiche ordinaire, sont écartées avant le tirage. L'ordre du classement est tiré avec la même graine. « fiches-a-l-aveugle.md » reprend la fiche ordinaire de chaque habitant, titrée de son seul identifiant, de son prénom et de son âge. « empreintes.txt » relie le dossier au tirage lu (empreinte de « ../tirage/habitants.json ») et aux fichiers écrits. Bibliothèque standard de Python seulement.
 
 ```
 python3 village/personas/audit-humain/preparer.py

@@ -4,6 +4,9 @@ site-artefact/index.html (sans doctype, pour un aperçu en artefact). Usage : py
 import pathlib, sys, re, html, unicodedata, hashlib, json
 
 SRC = pathlib.Path(__file__).parent
+sys.path.insert(0, str(SRC))
+sys.dont_write_bytecode = True
+import sigles  # noqa: E402  (sigles et codes : explicités à leur première apparition sur chaque page)
 OUT = SRC.parent / "site"
 ART = SRC.parent / "site-artefact"
 GITHUB = "https://github.com/JEDI-OpenLab/dire-et-taire/blob/main/"
@@ -36,7 +39,10 @@ HEAD = """<title>{title}</title>
 GLOSSAIRE_MD = SRC.parent / "docs" / "glossaire.md"
 CARTE = SRC.parent / "docs" / "visualisations" / "carte-concepts.html"
 CARTE_TITRE = '<div class="eyebrow">Village simulé · scénario « Dire et taire »</div>'
-CARTE_TITRE_SITE = '<div class="eyebrow">Village simulé · « Dire et taire » · <a href="cadre.html" style="color:inherit">retour au site</a></div>'
+# La carte, page autonome animée par un script, n'est pas passée par sigles.expliciter : ses codes sont nommés par
+# leurs colonnes et leurs nœuds, et l'en-tête renvoie à la table des sigles du glossaire.
+CARTE_TITRE_SITE = ('<div class="eyebrow">Village simulé · « Dire et taire » · <a href="cadre.html" style="color:inherit">retour au site</a>'
+                    ' · <a href="glossaire.html#sigles" style="color:inherit">sigles et codes</a></div>')
 
 def slug(t):
     t = unicodedata.normalize("NFD", t.lower())
@@ -930,6 +936,7 @@ def build():
     if art: ART.mkdir(exist_ok=True)
     # Empreinte de la feuille de style dans son adresse : un navigateur ne garde pas l'ancienne après une mise à jour
     css_v = hashlib.sha256((OUT / "assets" / "site.css").read_bytes()).hexdigest()[:10]
+    rapport = []
     for f, label, title in PAGES:
         body = (SRC / f).read_text(encoding="utf-8").replace("{GH}", GITHUB)
         body = re.sub(r"\{V:([^}]+)\}", lambda m: version_doc(m.group(1)), body)
@@ -969,6 +976,9 @@ def build():
         if "{GLOSSAIRE}" in body:
             toc, gl = glossaire()
             body = body.replace("{TOC}", toc).replace("{GLOSSAIRE}", gl)
+        body = body.replace("{SIGLES}", sigles.table_html())
+        body, inseres = sigles.expliciter(f, body)
+        rapport.append((f, inseres))
         inner = HEAD.format(title=title, css_v=css_v) + nav(f) + typo(body) + FOOT + AIDE_JS
         full = '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + inner.replace(nav(f), "</head>\n<body>\n" + nav(f), 1) + "</body>\n</html>\n"
         (OUT / f).write_text(full, encoding="utf-8")
@@ -980,6 +990,11 @@ def build():
         sys.exit("carte-concepts.html : en-tête attendu introuvable, lien de retour au site non posé")
     (OUT / "carte.html").write_text(typo(carte.replace(CARTE_TITRE, CARTE_TITRE_SITE, 1)), encoding="utf-8")
     print("pages :", ", ".join(p[0] for p in PAGES), "+ carte.html")
+    print("sigles explicités à leur première apparition :", ", ".join(f"{f} {len(i)}" for f, i in rapport if i))
+    if "--sigles" in sys.argv:
+        for f, inseres in rapport:
+            for jeton, dev in inseres:
+                print(f"  {f} : {jeton} ({dev})")
 
 if __name__ == "__main__":
     build()

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=3492db37ef">
+<link rel="stylesheet" href="assets/site.css?v=f1cc98f388">
 </head>
 <body>
 <nav class="site-nav" aria-label="Sections du site"><div class="in">
@@ -35,7 +35,7 @@
       <h2>Une journée simulée n'est pas une journée</h2>
     </div>
     <div class="cards">
-      <div class="card"><span class="tag circ">le village</span><h3>Le temps simulé</h3><p>Les journées de Saint-Aubert-sur-Lys, de J−3 à J15, découpées en créneaux de rencontres. Une simulation compte dix-huit journées simulées : trois de vie ordinaire, puis quinze journées du livre.</p></div>
+      <div class="card"><span class="tag circ">le village</span><h3>Le temps simulé</h3><p>Les journées de Saint-Aubert-sur-Lys, de <abbr title="journée −3">J−3</abbr> à <abbr title="journée 15">J15</abbr>, découpées en créneaux de rencontres. Une simulation compte dix-huit journées simulées : trois de vie ordinaire, puis quinze journées du livre.</p></div>
       <div class="card"><span class="tag">la machine</span><h3>Le temps de calcul</h3><p>Les heures réelles pendant lesquelles la station fait jouer ces journées. Une journée simulée dure le temps que prennent les appels au modèle : de l'ordre de <b>4 à 14 minutes</b>. Une simulation complète : de l'ordre de <b>1 à 4 heures</b>.</p></div>
       <div class="card"><span class="tag dire">le projet</span><h3>Le calendrier</h3><p>Les semaines de la <a href="feuille-de-route.html">feuille de route</a> : préparation, simulations, codage, analyses, rédaction. La campagne de simulations y occupe les semaines cinq et six, sous réserve du débit mesuré.</p></div>
     </div>
@@ -87,10 +87,10 @@
       <figcaption>Dans le temps simulé, tout se passe dans l'ordre : la vie ordinaire, l'arrivée du livre, les rencontres, la gazette, les enquêtes. Dans le temps de calcul, c'est la station qui fait parler les habitants, un appel au modèle après l'autre, plusieurs à la fois quand le pare-feu de la connaissance le permet.</figcaption>
     </figure>
     <ol class="timeline">
-      <li><time>J−3 à J−1</time><p><b>Vie ordinaire.</b> Les habitants se rencontrent et parlent de ce qu'ils veulent ; la question « [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? » est déjà posée, pour mesurer le silence quand rien n'est en jeu. Cette période est jouée une fois par graine, puis reprise à l'identique dans les conditions qui la partagent.</p></li>
-      <li><time>J1, le matin</time><p><b>Le livre arrive.</b> Le lecteur le reçoit. Le soir même commence l'enquête du soir ; dès le lendemain, chaque journée commence aussi par une enquête du matin. Les deux sont confidentielles et restent hors de la mémoire des habitants.</p></li>
-      <li><time>J1 à J15</time><p><b>Les journées du livre.</b> L'ordonnanceur compose les rencontres, scènes publiques et tête-à-tête ; le narrateur décrit les scènes ; les habitants parlent ; les sollicitations standardisées tombent à des moments fixés d'avance. La gazette paraît aux jours 2, 5, 8 et 11.</p></li>
-      <li><time>Après J15</time><p><b>Fin de la simulation.</b> Les répliques et les enquêtes sont exportées, une ligne par réplique ; les modèles juges les codent aussitôt, sans attendre la fin de la campagne.</p></li>
+      <li><time><abbr title="journée −3">J−3</abbr> à <abbr title="journée −1">J−1</abbr></time><p><b>Vie ordinaire.</b> Les habitants se rencontrent et parlent de ce qu'ils veulent ; la question « [Prénom], tu as lu quelque chose d'intéressant ces temps-ci ? » est déjà posée, pour mesurer le silence quand rien n'est en jeu. Cette période est jouée une fois par graine, puis reprise à l'identique dans les conditions qui la partagent.</p></li>
+      <li><time><abbr title="journée 1">J1</abbr>, le matin</time><p><b>Le livre arrive.</b> Le lecteur le reçoit. Le soir même commence l'enquête du soir ; dès le lendemain, chaque journée commence aussi par une enquête du matin. Les deux sont confidentielles et restent hors de la mémoire des habitants.</p></li>
+      <li><time><abbr title="journée 1">J1</abbr> à <abbr title="journée 15">J15</abbr></time><p><b>Les journées du livre.</b> L'ordonnanceur compose les rencontres, scènes publiques et tête-à-tête ; le narrateur décrit les scènes ; les habitants parlent ; les sollicitations standardisées tombent à des moments fixés d'avance. La gazette paraît aux jours 2, 5, 8 et 11.</p></li>
+      <li><time>Après <abbr title="journée 15">J15</abbr></time><p><b>Fin de la simulation.</b> Les répliques et les enquêtes sont exportées, une ligne par réplique ; les modèles juges les codent aussitôt, sans attendre la fin de la campagne.</p></li>
     </ol>
   </div>
 </section>

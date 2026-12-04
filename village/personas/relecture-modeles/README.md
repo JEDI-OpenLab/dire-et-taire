@@ -1,6 +1,6 @@
 # Relecture des fiches par des modèles (proposition, à valider)
 
-*Proposition du 3 décembre 2026. Le protocole de l'étape 0 (« ../../../docs/scientifique/personas-etape-0.md », 9.2) demande une relecture des fiches par une personne extérieure au projet. Le chercheur travaille seul et ne peut pas en trouver. Ce dossier propose de la remplacer par la relecture de trois modèles de langage, avec la même grille, sur les mêmes textes et à l'aveugle. Il ne remplace pas la lecture du chercheur.*
+*Proposition du 3 décembre 2026, complétée le 4 décembre. Le protocole de l'étape 0 (« ../../../docs/scientifique/personas-etape-0.md », 9.2) demande une relecture des fiches par une personne extérieure au projet. Le chercheur travaille seul et, le 4 décembre 2026, constate qu'il n'en trouvera pas : l'absence sera déclarée comme limite. Ce dossier propose de la compenser par des relectures de modèles de langage, avec la même grille, sur les mêmes textes et à l'aveugle : trois modèles servis par la station (proposition du 3 décembre), et, sur proposition du chercheur le 4 décembre, Gemini, ChatGPT et une revue adversariale de Claude dans leurs interfaces web. La composition reste à arrêter. Rien de cela ne remplace la lecture du chercheur, prévue le 8 décembre 2026.*
 
 ## Pourquoi des modèles, et lesquels
 
@@ -44,6 +44,23 @@ Une relecture par des modèles n'équivaut pas à celle d'une personne :
 
 Un appel à remarques, publié avec le dossier sur le carnet de recherche, pourra compléter cette relecture, mais il ne sera ni à l'aveugle ni systématique.
 
+## Relecture dans une interface web (Gemini, ChatGPT, Claude)
+
+Proposée par le chercheur le 4 décembre 2026. Le chercheur colle lui-même cinq messages dans une conversation neuve de chaque interface, et copie les réponses. `web.py` écrit les messages (« web-messages.md ») et la copie des variantes à joindre (« web-variantes.md »). Les textes sont ceux de `relire.py` : même consigne de relecture, mêmes questions, même question 11 sans les rôles, même classement. Les différences tiennent à la conversation unique :
+
+- **le classement d'abord** (message 1), avant la moindre fiche : l'échantillon de la première variante montre le paragraphe le plus franc, ce qui dévoilerait une partie de la réponse ;
+- **les fiches sans les rôles** : les titres de « ../tirage/fiches.md » portent « lecteur » et « compère ». Le modèle lit « ../audit-humain/fiches-a-l-aveugle.md », mêmes textes mot pour mot. Les variantes sont lues dans « web-variantes.md », même échantillon et mêmes changements que le dossier humain, sans le mot « autocensure » de ses titres, que `relire.py` ne montre jamais ;
+- **une seule passe**, sans répétition ni température fixée : l'interface choisit le modèle et ses réglages, qu'on note avec la réponse ;
+- **pour Claude, une revue adversariale** : Claude est de la même famille que le modèle qui a aidé à écrire les fiches, et risque d'en partager les angles morts. Un paragraphe en tête du premier message lui demande de chercher les défauts plutôt que de rassurer. Il ne compte pas comme un relecteur indépendant, mais comme une recherche de défauts.
+
+**Précautions.** Conversation temporaire, sans mémoire des conversations précédentes, sans recherche sur le web, sans autre fichier : un assistant qui se souviendrait du projet ne relirait plus à l'aveugle. Le chercheur lit les réponses en les copiant : il fait donc ces relectures **après avoir rempli sa propre feuille** (le 8 décembre 2026), pour que sa lecture reste indépendante. Les réponses vont dans « reponses-web-gemini.md », « reponses-web-chatgpt.md » et « reponses-web-claude.md », avec le nom du modèle affiché, la date et les réglages. Les citations y sont vérifiées comme pour `relire.py`, à la main ou par un script à écrire.
+
+**Limites.** Les modèles servis par une interface web changent sans préavis et ne sont pas datés comme ceux du passe-plat : ces relectures ne sont pas reproductibles. Elles s'ajoutent à la relecture par la station, plus systématique (trois répétitions par modèle, réponses archivées), sans la remplacer.
+
+```
+python3 village/personas/relecture-modeles/web.py    # écrit web-messages.md et web-variantes.md
+```
+
 ## Lancer
 
 Sur la station, depuis le dépôt, avec la clé du passe-plat dans la variable d'environnement `CLE_PASSE_PLAT`. La clé n'est jamais écrite dans un fichier.
@@ -52,7 +69,7 @@ Sur la station, depuis le dépôt, avec la clé du passe-plat dans la variable d
 python3 village/personas/relecture-modeles/relire.py --a-blanc /tmp/consignes    # relire les consignes, sans appel
 python3 village/personas/relecture-modeles/relire.py --appeler                    # 648 appels ; reprend où il s'est arrêté
 python3 village/personas/relecture-modeles/relire.py --synthese                   # écrit synthese.md
-python3 -m unittest discover -s village/personas/relecture-modeles -p 'test_*.py'
+python3 -m unittest discover -s village/personas/relecture-modeles -p 'test_*.py'    # treize tests, dont quatre pour web.py
 ```
 
 Les réponses brutes vont dans `reponses.jsonl`, une par ligne. Chaque ligne porte le modèle demandé et le modèle servi, l'empreinte de la consigne, la consommation de tokens et l'heure. Avant le premier appel, on vérifie que les trois noms de modèles sont bien ceux que sert le passe-plat. Bibliothèque standard de Python seulement.

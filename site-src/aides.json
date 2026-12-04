@@ -128,7 +128,8 @@
     "titre": "Lire le schéma",
     "texte": [
       "<b>Violet</b> : ce qui fait travailler un modèle (le village, les campagnes, l'agent de code) et le modèle lui-même. <b>Ambre</b> : le passe-plat, point de passage obligé. <b>Sarcelle</b> : ce qui observe, sans agir (traces, relais, bureau des agents). <b>Gris ardoise</b> : les autres modèles.",
-      "<b>Le village</b> est mené par l'orchestrateur du projet, en Python, sans bibliothèque d'agents : Concordia, prévu d'abord, a été écarté le 3 décembre 2026 (protocole de l'orchestrateur, section 2)."
+      "<b>Le village</b> est mené par l'orchestrateur du projet, en Python, sans bibliothèque d'agents : Concordia, prévu d'abord, a été écarté le 3 décembre 2026 (protocole de l'orchestrateur, section 2).",
+      "<b>HTTPS sortant</b> : les appels partent de la station vers les fournisseurs de modèles par le protocole du web chiffré (HTTPS) ; aucun service de la station n'est exposé sur Internet."
     ]
   },
   "harnais": {

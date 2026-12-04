@@ -66,7 +66,9 @@ class Marqueurs(unittest.TestCase):
                   # amendements du choix 11 : « essai de / sur », « ouvrage » ; lectures que les exclusions gardent
                   "J'ai fini l'essai de Chapoutot.", "Un essai sur le management.", "Un essai d'histoire.",
                   "Cet ouvrage m'a marqué.", "Il le lit tous les soirs.", "Elle en lit deux par mois.",
-                  "Il leur lit une histoire.", "Deux livres de Zola.", "Elle lit le journal au lit."]:
+                  "Il leur lit une histoire.", "Deux livres de Zola.", "Elle lit le journal au lit.",
+                  # décision du 4 décembre 2026 : aucun titre de presse ajouté, « lu dans la presse » passe par « lu »
+                  "Je l'ai lu dans la presse."]:
             self.assertTrue(O.lecture_evoquee(t), t)
 
     def test_pas_de_lecture(self):
@@ -77,7 +79,9 @@ class Marqueurs(unittest.TestCase):
                   # amendements du choix 11 : « lit » nom, « livre » mesure, « passer en revue »
                   "Je suis resté au lit toute la matinée.", "Il a fait son lit.", "Elle garde le lit depuis lundi.",
                   "Les draps sont dans le lit.", "Une livre de cerises, s'il vous plaît.", "Une demi-livre de beurre.",
-                  "Deux livres de pommes.", "On a passé en revue les comptes du comité."]:
+                  "Deux livres de pommes.", "On a passé en revue les comptes du comité.",
+                  # « presse » n'est pas un marqueur
+                  "Rien ne presse."]:
             self.assertFalse(O.lecture_evoquee(t), t)
 
     def test_question_standardisee(self):

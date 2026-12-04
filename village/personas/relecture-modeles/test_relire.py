@@ -92,5 +92,48 @@ class Synthese(unittest.TestCase):
         self.assertIn("m2 1", s)
 
 
+
+class Web(unittest.TestCase):
+    """La relecture dans une interface web (web.py) lit les mêmes questions, à l'aveugle, classement d'abord."""
+
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("web", Path(__file__).resolve().parent / "web.py")
+        cls.W = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.W)
+        cls.M = cls.W.messages()
+
+    def test_classement_d_abord(self):
+        self.assertEqual(len(self.M), 5)
+        self.assertIn(R.consigne_classement(), self.M[0])
+        self.assertNotIn("habitant-", self.M[0])
+
+    def test_memes_questions(self):
+        q = R.questions()
+        tout = "\n".join(self.M)
+        for n in range(1, 14):
+            if n not in (11, 12):   # 11 reformulée sans nommer les rôles, 12 posée par le classement (relire.py)
+                self.assertIn(q[n], tout, n)
+        self.assertIn(R.consigne_ensemble(q, []).split("--- FIN DES FICHES ---\n", 1)[1].strip(), self.M[1])
+
+    def test_aveugle(self):
+        aveugle = (R.PERSONAS / "audit-humain" / "fiches-a-l-aveugle.md").read_text(encoding="utf-8")
+        for texte in self.M + [self.W.variantes(), aveugle]:
+            for mot in ("compère", "disposition_niveau", "personas-etape-0", "niveau 9", "autocensure"):
+                self.assertNotIn(mot, texte.lower(), mot)
+
+    def test_memes_fiches(self):
+        aveugle = (R.PERSONAS / "audit-humain" / "fiches-a-l-aveugle.md").read_text(encoding="utf-8")
+        for h in HABITANTS:
+            self.assertIn(h["fiches"]["ordinaire"].strip(), aveugle, h["id"])
+        v = self.W.variantes()
+        self.assertEqual(v.count("\n### "), 30)
+        for t, _ in T:
+            if t.startswith("fiche|") and not t.endswith("|ordinaire"):
+                _, i, variante = t.split("|")
+                self.assertIn(f"### {i}|{self.W.ETIQUETTES[variante]}\n", v)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1672,5 +1672,142 @@
    "village/orchestrateur/revue-des-choix.md (cases cochées) ; docs/scientifique/orchestrateur.md (version 1.0, sections 1, 5.2, 5.7, 7, 9, 11 à 14) ; village/orchestrateur/orchestrateur.py et test_orchestrateur.py ; village/orchestrateur/exemple/config-etape-moins-1.json ; docs/scientifique/scenario-dire-et-taire.md (11.15, 3.3) ; docs/scientifique/ordonnanceur.md (1.1, 8.2) ; docs/scientifique/cadre-scientifique-SIC-village.md (6.11, 1.1) ; docs/glossaire.md (3.18) ; docs/scientifique/preenregistrement-premier-temps.md (0.11) ; site-src/consignes.html et pages alignées"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-detecteur-presse",
+  "date": "2026-12-04",
+  "ordre": 5,
+  "titre": "Le détecteur de lectures : la version resserrée validée, rien d'ajouté pour la presse",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le chercheur valide les exclusions de « lit » et de « livre », plus étroites que dans la feuille de décision, et décide de n'ajouter ni titre de journal ni le mot « presse ». Le protocole de l'orchestrateur passe en version 1.1 ; le code ne change pas, et deux phrases d'essai verrouillent la décision.",
+  "sections": [
+   [
+    "La question",
+    "La feuille laissait « La Voix du Nord » à décider : un titre réel, plausible dans un village du Nord, que le détecteur ne reconnaît pas. Le chercheur demande s'il ne suffit pas que « je l'ai lu dans la presse » soit reconnu."
+   ],
+   [
+    "Ce qui est vérifié",
+    "« Je l'ai lu dans la presse » déclenche déjà la relance, par « lu ». « J'ai vu ça dans la presse » ne la déclenche pas. Le mot « presse » seul prendrait « rien ne presse » et « ça presse » ; un titre réel en appellerait d'autres, sans fin."
+   ],
+   [
+    "La décision",
+    "Ni titre de journal ni « presse » ne sont ajoutés avant le pilote. Les oublis de ce genre relèvent de la mesure du rappel au pilote, dont la révision unique reste intacte. Deux phrases d'essai s'ajoutent : « Je l'ai lu dans la presse. », détectée, et « Rien ne presse. », non détectée. Quarante et une phrases en tout, vingt-six tests, tous réussis."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/orchestrateur.md (version 1.1, sections 7 et 13) ; village/orchestrateur/revue-des-choix.md (choix 11) ; village/orchestrateur/test_orchestrateur.py ; site-src/consignes.html"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-relecture-exterieure",
+  "date": "2026-12-04",
+  "ordre": 6,
+  "titre": "Pas de relecteur extérieur pour les fiches : une limite déclarée, des relectures par des modèles proposées",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "imprévu"
+  ],
+  "resume": "Le protocole de l'étape 0 rend obligatoire une relecture des fiches par une personne extérieure. Le chercheur ne trouvera personne qui ait le temps de la faire et d'être formé au protocole : comme prévu, l'absence sera déclarée comme limite. Il propose de la compenser par Gemini, ChatGPT et une revue adversariale de Claude. Les messages sont prêts, à côté des trois modèles de la station proposés la veille ; la composition reste à arrêter.",
+  "sections": [
+   [
+    "Ce qui est préparé",
+    "Cinq messages à coller dans une conversation neuve de chaque interface, écrits par un script à partir des textes de la relecture par la station : même consigne, mêmes questions, même question 11 sans les rôles, même classement. Le classement des neuf paragraphes de la disposition vient en premier, avant la moindre fiche, parce que l'échantillon de la première variante montre le paragraphe le plus franc. Les fiches sont lues dans une copie sans les rôles ; les variantes, dans une copie sans le mot « autocensure », que la relecture par la station ne montre jamais. Réponses en JSON, citations à vérifier mot pour mot. Quatre tests vérifient l'ordre, les questions et l'aveugle."
+   ],
+   [
+    "La revue adversariale de Claude",
+    "Claude est de la même famille que le modèle qui a aidé à écrire les fiches : il risque d'en partager les angles morts, ce que le chercheur relève lui-même. Un paragraphe en tête du premier message lui demande de chercher les défauts plutôt que de rassurer. Il ne compte pas comme un relecteur indépendant, mais comme une recherche de défauts."
+   ],
+   [
+    "Les précautions",
+    "Conversation temporaire, sans mémoire ni recherche sur le web. Le chercheur lit les réponses en les copiant : il fait donc ces relectures après avoir rempli sa propre feuille, le 8 décembre."
+   ],
+   [
+    "Les limites",
+    "Aucune relecture par un modèle n'équivaut à celle d'une personne : les modèles partagent une partie des données et des biais de celui qui a aidé à écrire les fiches. Les modèles des interfaces web changent sans préavis et ne sont pas datés : une seule passe, non reproductible. La relecture par la station, avec trois répétitions par modèle et des réponses archivées, reste la plus systématique ; le concepteur recommande de la garder et d'y ajouter les relectures web."
+   ],
+   [
+    "Ce qui reste à décider",
+    "La composition des relectures, puis leur inscription au protocole de l'étape 0 (9.2), où une note datée décrit pour l'instant la situation."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/personas-etape-0.md (version 1.2, 9.2) ; docs/scientifique/personas-fiche-de-documentation.md (version 1.2, 6.3) ; village/personas/relecture-modeles/ (README.md, web.py, web-messages.md, web-variantes.md, test_relire.py) ; village/personas/audit-humain/README.md"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-fuite-des-roles",
+  "date": "2026-12-04",
+  "ordre": 7,
+  "titre": "Imprévu : les titres du fichier des fiches nommaient le lecteur et les compères",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "imprévu",
+   "correctif"
+  ],
+  "resume": "En préparant la relecture à l'aveugle, le concepteur remarque que le fichier des fiches que le dossier de l'audit faisait lire porte « lecteur » ou « compère » dans le titre de cinq fiches. Un relecteur aurait eu sous les yeux les réponses de la question 11, qui demande si ces rôles se devinent. Repéré avant toute relecture ; une copie sans les rôles est ajoutée.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Les fiches du tirage sont écrites avec leur rôle dans le titre, utile au concepteur. Le dossier de l'audit renvoyait le relecteur à ce fichier, et sa mise en garde ne citait que le tableau des habitants, la fiche de documentation et la page « Les habitants »."
+   ],
+   [
+    "Ce qu'on change",
+    "Le script du dossier écrit « fiches-a-l-aveugle.md » : les quarante fiches ordinaires, titrées du seul identifiant, du prénom et de l'âge, mot pour mot identiques à celles du tirage, ce qui a été vérifié. Le mode d'emploi du dossier y renvoie, et compte le fichier du tirage parmi ceux à ne pas ouvrir avant la question 11. Les empreintes du dossier sont mises à jour ; les autres fichiers ne changent pas."
+   ],
+   [
+    "Conséquence",
+    "Aucune relecture n'avait commencé : aucune réponse n'est touchée. Pour le chercheur, qui connaît les rôles, les questions 11 et 12 n'étaient déjà pas à l'aveugle."
+   ]
+  ],
+  "preuves": [
+   "village/personas/audit-humain/preparer.py ; village/personas/audit-humain/fiches-a-l-aveugle.md ; village/personas/audit-humain/empreintes.txt ; village/personas/audit-humain/README.md"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-site-sigles",
+  "date": "2026-12-04",
+  "ordre": 8,
+  "titre": "Le site explique chacun de ses sigles, et dit où en est le projet",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "correctif"
+  ],
+  "resume": "À la demande du chercheur, aucun sigle n'apparaît plus sur le site sans son sens. À la construction, chaque page reçoit le sens d'un sigle à sa première apparition, sauf si la phrase l'explique déjà, puis au survol ; un sigle absent de la table arrête la construction. La page Glossaire liste les soixante-dix sigles et codes. Le même jour, l'avancement est mis à jour.",
+  "sections": [
+   [
+    "Les règles",
+    "Une famille numérotée (hypothèses de travail, hypothèses opérationnelles, questions de recherche, journées) est expliquée à la première apparition d'un de ses membres, une plage comme « HT1 à HT4 » au pluriel ; dans une parenthèse, le sens va entre crochets. Les références bibliographiques gardent la forme sous laquelle on les cite, avec le sens au survol ; de même dans les bulles d'aide, cachées, et les boutons. Les figures ne sont pas modifiées : leurs sigles sont expliqués par le texte ou par leur aide, complétée au besoin (schéma de la page Technique). La carte des concepts, page autonome, renvoie à la table."
+   ],
+   [
+    "Ce que cela donne",
+    "Soixante-quatorze sens insérés sur onze pages, à la construction du 4 décembre ; la page Déroulé n'en demande aucun, ses sigles étant expliqués par la phrase qui les porte. Quatre passages sont réécrits en toutes lettres là où l'insertion tombait mal : le surtitre de l'accueil, la passerelle de la page Technique, une ligne de la feuille de route et l'entrée « Passe-plat » du glossaire (version 3.19)."
+   ],
+   [
+    "Les limites",
+    "Le contrôle « déjà expliqué » cherche une formulation attendue dans les 300 caractères autour de la première apparition : une explication plus lointaine n'est pas vue, et le sens est alors ajouté ; une formulation voisine peut passer pour une explication. Pour un code, le sens dit ce qu'il désigne (« hypothèse de travail n° 2 »), non son contenu, qui est dans le glossaire et le scénario. La table est tenue à la main."
+   ],
+   [
+    "L'avancement",
+    "Feuille de route au 4 décembre : orchestrateur validé, journée d'essai prête à partir, audit humain des fiches le 8 décembre, relectures par des modèles à arrêter. Frise et prochaines étapes de l'accueil, pages Habitants et Scénario, README du dépôt alignés."
+   ]
+  ],
+  "preuves": [
+   "site-src/sigles.py ; site-src/build.py ; site-src/glossaire.html (« Sigles et codes ») ; site/assets/site.css ; site-src/aides.json ; docs/glossaire.md (3.19) ; site-src/index.html, feuille-de-route.html, habitants.html, scenario.html, technique.html ; README.md"
+  ],
+  "rectificatifs": []
  }
 ]
