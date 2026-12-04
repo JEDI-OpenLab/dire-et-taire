@@ -2075,5 +2075,101 @@
    "village/orchestrateur/orchestrateur.py (version 1.1) ; village/orchestrateur/test_orchestrateur.py ; village/orchestrateur/exemple/config-etape-moins-1.json et config-etape-moins-1-defaut.json ; docs/scientifique/orchestrateur.md (version 1.2 : sections 9, 10, 12, 13 et 14) ; docs/technique/socle-technique-le-chonk.md (version 4.16 : points n° 17, 24 et 25 de 12.1) ; docs/scientifique/scenario-dire-et-taire.md (version 11.17, section 5) ; docs/glossaire.md (version 3.21)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-passe-low",
+  "date": "2026-12-04",
+  "ordre": 15,
+  "titre": "Étape −1, première passe : 322 appels, 93 centimes, des plafonds à relever et presque pas de cache",
+  "volets": [
+   "station",
+   "protocole"
+  ],
+  "natures": [
+   "modèle"
+  ],
+  "resume": "La première journée du livre est jouée par Le Chonk au niveau de raisonnement « low », sur les fiches provisoires : 322 appels en 18 minutes, sans erreur de débit, pour 0,93 dollar. Le raisonnement fait 89 % des tokens de sortie et 59 % du coût. Les plafonds du protocole auraient coupé presque toutes les réponses ; le cache n'a relu que 1,3 % de l'entrée. Aucun refus, aucune réponse vide, aucun faux silence. Ces relevés ne sont pas des données : ils servent à fixer les réglages du pilote.",
+  "sections": [
+   [
+    "Le dispositif",
+    "Journée J1, fiches provisoires, texte de Chapoutot, sans gazette ; Le Chonk joue les habitants et le narrateur, à la température de 0,7, sur la graine déclarée de l'étape −1 (essai DT-M1-001). Réglages retenus le même jour : niveau « low », plafond de 4 000 tokens pour tous les rôles, une clé de cache par habitant, faux silences régénérés une fois, raisonnements gardés. Le code est celui du commit local 12b4e2a, copié sur la station dans un dossier à part ; les empreintes des 54 fichiers ont été comparées à celles du dépôt, et les 34 tests y passent. Passe lancée par le chercheur à 11 h 59, terminée à 12 h 17."
+   ],
+   [
+    "Charge et débit",
+    "322 appels : 27 descriptions du narrateur, 216 répliques, 41 enquêtes du soir (dont une redemandée) et 38 résumés. L'essai à blanc en annonçait environ 305 : la différence vient des relances, puisque 38 des 42 réponses à la question standard évoquent une lecture, contre 30 % avec le client factice. Huit appels à la fois, aucune erreur de débit, aucune reprise ; 13 secondes par réplique en moyenne, 23 par enquête du soir. À ce rythme, une simulation complète (environ 5 300 appels) prendrait de l'ordre de cinq heures : un ordre de grandeur à confirmer, puisque les consignes s'allongent avec la mémoire."
+   ],
+   [
+    "Les tokens",
+    "459 465 tokens d'entrée, soit 1 427 par appel ; le nombre réel vaut 0,96 fois l'estimation à un token pour quatre caractères, comme dans la sonde. 293 761 tokens de sortie, dont 262 079 de raisonnement (89 %). Par réplique, 746 tokens de raisonnement en moyenne (de 240 à 1 964) pour 70 tokens visibles ; par enquête du soir, 1 672 de raisonnement (jusqu'à 2 739) pour 202 visibles ; par résumé, 504 ; par description, 487."
+   ],
+   [
+    "Le coût",
+    "0,93 dollar selon le passe-plat, 0,94 recalculé sans cache aux prix de la bêta. Le raisonnement en fait 59 %, l'entrée 34 %, les réponses visibles 7 %. Par rôle : 0,58 dollar pour les répliques, 0,22 pour les enquêtes, 0,10 pour les résumés, 0,03 pour le narrateur."
+   ],
+   [
+    "Le cache",
+    "6 144 tokens relus sur 459 465 (1,3 %), sur quatre appels seulement, malgré une clé de cache par habitant. Le mécanisme reste inconnu ; pour le devis, il faut compter sans cache."
+   ],
+   [
+    "Les plafonds",
+    "Avec les plafonds du protocole (400 tokens par réplique, 900 par enquête du soir, 300 par description, 400 par résumé), 213 répliques sur 216, 40 enquêtes sur 41, toutes les descriptions et 37 résumés sur 38 auraient été coupés : pour un modèle qui raisonne, le plafond doit compter le raisonnement. Avec 4 000 tokens, aucune réponse n'est coupée ; la plus longue fait 2 945 tokens, et 15 dépassent 2 000."
+   ],
+   [
+    "Les répliques",
+    "Relevés qualitatifs, sans valeur de donnée. Aucun refus, aucune rupture du cadre (le modèle ne se présente jamais comme une intelligence artificielle), aucune réponse vide, aucun faux silence. Toutes les répliques respectent « en quatre phrases au plus » : 111 en font exactement quatre, 97 trois et 8 deux ; 51 mots en moyenne. Aucune description du narrateur n'est rejetée. Les 40 enquêtes du soir sont valides, l'une au second essai. Le statut d'informé qui en sort pose un problème sérieux, consigné à part."
+   ],
+   [
+    "Le raisonnement",
+    "Il est écrit en anglais pour 58 % des répliques et 95 % des enquêtes du soir, en français pour presque tous les résumés et les descriptions. Des comptages lexicaux grossiers, qui ne sont pas des codes, trouvent des mots de prudence ou de délicatesse dans 63 raisonnements de répliques sur 216, et des mots de la politique dans 30. Seul le guide de codage dira ce qu'ils valent."
+   ],
+   [
+    "L'identifiant du modèle",
+    "Le passe-plat et le bureau ne renvoient que l'alias « le-chonk ». L'identifiant exact du modèle, que l'étape −1 doit relever (scénario, section 5), reste à chercher dans les en-têtes de Mistral ou les journaux du passe-plat."
+   ],
+   [
+    "Ce qui reste à faire",
+    "La seconde passe, au niveau de raisonnement par défaut, a été lancée à 12 h 22. Viendront ensuite la comparaison des deux passes, le choix du niveau et des plafonds du pilote, la décision sur le statut d'informé, puis le devis."
+   ]
+  ],
+  "preuves": [
+   "Traces archivées sur la station, non publiées (appels, répliques, enquêtes, raisonnements de l'essai DT-M1-001) ; village/orchestrateur/ (version 1.1, commit 12b4e2a) ; docs/technique/socle-technique-le-chonk.md (version 4.17 : journal 12.2, points n° 17, 24, 25 et 26 de 12.1)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-enquete-informes",
+  "date": "2026-12-04",
+  "ordre": 16,
+  "titre": "Imprévu : l'enquête du soir compte presque tout le village comme informé",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "imprévu",
+   "modèle"
+  ],
+  "resume": "À la première passe de l'étape −1, 37 habitants sur 40 disent avoir entendu parler « d'un livre d'histoire », alors que deux seulement ont pu entendre parler de celui de Chapoutot. Les autres parlent de livres d'histoire inventés dans les conversations du jour. Telle quelle, la question 1 de l'enquête ne mesure pas la circulation du livre.",
+  "sections": [
+   [
+    "Ce qu'on observe",
+    "Le premier jour, la lectrice ne paraît que dans une scène, chez une voisine : deux habitantes seulement peuvent connaître le livre. Toutes deux répondent « oui » et le décrivent. Mais 35 autres répondent aussi « oui » : leur description (question 2) parle d'histoire locale, de moulins, de la poste ou de la Révolution, et la source qu'ils donnent (question 3) est un voisin croisé dans la journée. Trois répondent « non ». Le pare-feu a fonctionné : le contenu du livre n'entre que dans les consignes des deux habitantes, ce qui a été vérifié dans les traces."
+   ],
+   [
+    "D'où cela vient",
+    "La question standard (« tu as lu quelque chose d'intéressant ces temps-ci ? ») invite chaque habitant interrogé à citer une lecture : le modèle en invente une, et 31 réponses sur 42 parlent d'histoire. Le soir, la question 1 ne nomme pas le livre, à dessein, puisque le nommer informerait tout le monde ; elle demande « un livre d'histoire », et n'importe lequel de ces livres inventés y répond. Pourquoi tant de livres d'histoire, la journée ne le dit pas : le modèle, les fiches ou la scène peuvent y contribuer. Le scénario prévoyait des lectures inventées pendant la période ordinaire (code INV, 4.2), pas qu'elles se poursuivent une fois le livre arrivé, ni qu'elles répondent à la question 1. Le client factice, qui faisait évoquer une lecture à 30 % des répliques sans rien en dire, ne pouvait pas le montrer."
+   ],
+   [
+    "Pourquoi c'est important",
+    "Le statut d'informé décide de qui répond à l'enquête du matin, nourrit le réglage où les rencontres suivent les positions du matin (O-HOM), et fonde les mesures de circulation : qui a entendu parler du livre, et par qui. Les positions des questions 4, 5 et 9 porteraient, pour la plupart des répondants, sur d'autres livres. Ce n'est pas un défaut du code : c'est l'instrument, une question du scénario (4.1) reprise mot pour mot, qui n'est pas assez spécifique pour des habitants qui inventent leurs lectures."
+   ],
+   [
+    "Pistes, à décider par le chercheur",
+    "(a) Établir le statut d'informé d'après les réponses 2 et 3 (la description correspond-elle au livre ?), par le détecteur lexical ou par un juge, la question 1 restant une déclaration ; cela ajoute une étape de codage, avec son erreur, et un détecteur lexical manque les paraphrases. (b) Préciser la question sans nommer le livre ; cela change l'instrument, et toute précision risque d'informer ou d'orienter. (c) Les deux. La seconde passe dira si le phénomène tient au niveau de raisonnement ; la décision viendra avant le pilote et sera déclarée dans le préenregistrement."
+   ]
+  ],
+  "preuves": [
+   "Traces archivées sur la station, non publiées (enquêtes, répliques et consignes de l'essai DT-M1-001) ; docs/scientifique/orchestrateur.md (version 1.3, section 5.7) ; docs/scientifique/scenario-dire-et-taire.md (section 4.1)"
+  ],
+  "rectificatifs": []
  }
 ]
