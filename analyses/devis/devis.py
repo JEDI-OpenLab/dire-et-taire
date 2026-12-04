@@ -10,6 +10,9 @@ Méthode, sans aucun appel de modèle :
   3. multiplié par les prix décomptés par la bêta ;
   4. appliqué au plan d'expérience du scénario (section 6) et à ses étapes préalables (section 5).
 
+Le devis est donné en dollars et, pour pouvoir chiffrer d'autres fournisseurs (complément du 4 décembre 2026),
+en appels, en caractères et en tokens, la sortie étant séparée entre la réponse rendue et le raisonnement.
+
 Ce que l'étape −1 ne mesure pas, et qui est donc une hypothèse déclarée : la sortie de l'enquête du matin
 (absente à J1), l'allongement éventuel du raisonnement avec la mémoire (les consignes de J15 sont presque deux
 fois plus longues que celles de J1), le coût des blocs particuliers (lecture intégrale, mémoire sans résumé,
@@ -44,6 +47,19 @@ MATIN = {"bas": 600, "central": 1000, "haut": 1500}
 # le modèle évoque des lectures plus souvent que le client factice et déclenche plus de relances (216 contre 196) ;
 # moins de descriptions du narrateur (27 contre 31), le client factice en faisant refaire quelques-unes.
 APPELS = {"replique": 216 / 196, "narrateur": 27 / 31, "enquete_soir": 41 / 40, "resume": 1.0, "enquete_matin": 1.0}
+# Partage de la sortie, mesuré sur la même passe (appels.jsonl, champs tokens_raisonnement et caracteres_sortie) :
+# tokens de la réponse rendue par appel (sortie moins raisonnement) et caractères de cette réponse. Le reste de la
+# sortie est du raisonnement (89 % des tokens de sortie au niveau « low »). Enquête du matin : réponse supposée dans
+# la même part que celle du soir (202 tokens sur 1 875), sur la sortie centrale de 1 000 tokens.
+REPONSE = {"replique": 70, "enquete_soir": 202, "resume": 163, "narrateur": 77}
+CAR_REPONSE = {"replique": 295, "enquete_soir": 720, "resume": 709, "narrateur": 294}
+REPONSE["enquete_matin"] = MATIN["central"] * REPONSE["enquete_soir"] / SORTIE["enquete_soir"]
+CAR_REPONSE["enquete_matin"] = REPONSE["enquete_matin"] * CAR_REPONSE["enquete_soir"] / REPONSE["enquete_soir"]
+# Entrée mesurée à la même passe : 1 915 710 caractères pour 459 465 tokens, soit 4,2 caractères par token.
+CAR_PAR_TOKEN_ENTREE = 1915710 / 459465
+# Part du raisonnement dans les tokens de sortie : 262 079 sur 293 761 au niveau « low » (DT-M1-001), 839 613 sur
+# 875 440 au niveau par défaut (DT-M1-002).
+PART_RAISONNEMENT = {"low": 262079 / 293761, "défaut": 839613 / 875440}
 # Allongement du raisonnement au fil des journées, non mesuré : de −5 % à +15 % par rapport à J1.
 ALLONGEMENT = {"bas": 0.95, "central": 1.0, "haut": 1.15}
 # Débit mesuré à l'étape −1 : 322 appels en 18 minutes, huit appels à la fois.
@@ -59,30 +75,54 @@ def profil(gazette):
     return appels
 
 
-def cout(appels, cas, roles=None):
-    """Coût en dollars d'un ensemble d'appels, sous l'hypothèse « bas », « central » ou « haut »."""
-    entree = sortie = 0.0
+def mesures(appels, cas, roles=None):
+    """Appels réels, caractères et tokens d'un ensemble d'appels à blanc, et leur coût en dollars, sous l'hypothèse
+    « bas », « central » ou « haut ». L'allongement du raisonnement ne porte que sur le raisonnement : la réponse
+    rendue garde la longueur mesurée."""
+    m = dict.fromkeys(("appels", "car_entree", "tok_entree", "tok_sortie", "tok_reponse", "car_reponse"), 0.0)
     for a in appels:
         r = a["role"]
         if roles and r not in roles:
             continue
-        entree += a["caracteres_entree"] / 4 * RAPPORT[r] * APPELS[r]
-        sortie += (MATIN[cas] if r == "enquete_matin" else SORTIE[r]) * ALLONGEMENT[cas] * APPELS[r]
-    return (entree * PRIX_ENTREE + sortie * PRIX_SORTIE) / 1e6
+        k = APPELS[r]
+        m["appels"] += k
+        m["car_entree"] += a["caracteres_entree"] * k
+        m["tok_entree"] += a["caracteres_entree"] / 4 * RAPPORT[r] * k
+        m["tok_sortie"] += (MATIN[cas] if r == "enquete_matin" else SORTIE[r]) * ALLONGEMENT[cas] * k
+        m["tok_reponse"] += REPONSE[r] * k
+        m["car_reponse"] += CAR_REPONSE[r] * k
+    m["tok_raisonnement"] = m["tok_sortie"] - m["tok_reponse"]
+    m["cout"] = (m["tok_entree"] * PRIX_ENTREE + m["tok_sortie"] * PRIX_SORTIE) / 1e6
+    return m
+
+
+def somme(a, b):
+    return {k: a[k] + b[k] for k in a}
 
 
 def unites(sans, avec):
-    """Coûts élémentaires : période ordinaire, journées du livre sans et avec gazette, narrateur seul."""
+    """Unités élémentaires : période ordinaire, journées du livre sans et avec gazette, narrateur seul."""
     u = {}
     for cas in ("bas", "central", "haut"):
         u[cas] = {
-            "ordinaire": cout([a for a in sans if a["journee"] in ORDINAIRE], cas),
-            "livre": cout([a for a in sans if a["journee"] not in ORDINAIRE], cas),
-            "livre_gazette": cout([a for a in avec if a["journee"] not in ORDINAIRE], cas),
-            "narrateur": cout(sans, cas, roles={"narrateur"}),
+            "ordinaire": mesures([a for a in sans if a["journee"] in ORDINAIRE], cas),
+            "livre": mesures([a for a in sans if a["journee"] not in ORDINAIRE], cas),
+            "livre_gazette": mesures([a for a in avec if a["journee"] not in ORDINAIRE], cas),
+            "narrateur": mesures(sans, cas, roles={"narrateur"}),
         }
-        u[cas]["simulation"] = u[cas]["ordinaire"] + u[cas]["livre"]
+        u[cas]["simulation"] = somme(u[cas]["ordinaire"], u[cas]["livre"])
     return u
+
+
+def prealable(cas):
+    """Les étapes préalables, en appels de la taille d'une réplique mesurée à l'étape −1."""
+    n = APPELS_PREALABLES[cas]
+    m = {"appels": n, "car_entree": n * 1400 * CAR_PAR_TOKEN_ENTREE, "tok_entree": n * 1400,
+         "tok_sortie": n * 816 * ALLONGEMENT[cas], "tok_reponse": n * REPONSE["replique"],
+         "car_reponse": n * CAR_REPONSE["replique"]}
+    m["tok_raisonnement"] = m["tok_sortie"] - m["tok_reponse"]
+    m["cout"] = (m["tok_entree"] * PRIX_ENTREE + m["tok_sortie"] * PRIX_SORTIE) / 1e6
+    return m
 
 
 # Plan d'expérience (scénario, section 6). Chaque ligne : (bloc, simulations jouées par Le Chonk, dont avec
@@ -143,14 +183,15 @@ def fr(x, d=0):
     return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
 
 
-def bloc(lignes, u):
+def bloc(lignes, u, cle="cout"):
+    """Total d'une grandeur (coût, appels, caractères ou tokens de Le Chonk) sur des lignes du plan."""
     total = 0.0
     for _, n, gaz, ordinaires, coef in lignes:
-        livre = (n - gaz) * u["livre"] + gaz * u["livre_gazette"] + ordinaires * u["ordinaire"]
+        livre = (n - gaz) * u["livre"][cle] + gaz * u["livre_gazette"][cle] + ordinaires * u["ordinaire"][cle]
         if coef == "narrateur":
-            livre = n * u["narrateur"]
+            livre = n * u["narrateur"][cle]
         elif coef == "sans_narrateur":
-            livre = n * (u["simulation"] - u["narrateur"])
+            livre = n * (u["simulation"][cle] - u["narrateur"][cle])
         else:
             livre *= coef
         total += livre
@@ -166,8 +207,8 @@ def main():
     u = unites(sans, avec)
     n_livre = sum(APPELS[a["role"]] for a in sans if a["journee"] not in ORDINAIRE)
     n_ord = sum(APPELS[a["role"]] for a in sans if a["journee"] in ORDINAIRE)
-    prealables = {cas: APPELS_PREALABLES[cas] * (1400 * PRIX_ENTREE + 816 * ALLONGEMENT[cas] * PRIX_SORTIE) / 1e6
-                  for cas in u}
+    pre = {cas: prealable(cas) for cas in u}
+    prealables = {cas: pre[cas]["cout"] for cas in u}
     scenarios = {
         "A, l'expérience entière (priorités 1 à 3)": PRIORITE_1 + PRIORITE_2 + PRIORITE_3,
         "B, la priorité 1 complète": PRIORITE_1,
@@ -189,8 +230,8 @@ def main():
          "|---|---|---|---|---|"]
     for cas in ("bas", "central", "haut"):
         x = u[cas]
-        L.append(f"| {cas} | {fr(x['ordinaire'], 2)} $ | {fr(x['livre'], 2)} $ | {fr(x['livre_gazette'], 2)} $ | "
-                 f"**{fr(x['simulation'], 2)} $** |")
+        L.append(f"| {cas} | {fr(x['ordinaire']['cout'], 2)} $ | {fr(x['livre']['cout'], 2)} $ | "
+                 f"{fr(x['livre_gazette']['cout'], 2)} $ | **{fr(x['simulation']['cout'], 2)} $** |")
     L += ["", f"Hypothèse centrale : {fr(entree, 1)} millions de tokens d'entrée ({fr(entree * PRIX_ENTREE, 2)} $) et "
               f"{fr(sortie, 1)} millions de tokens de sortie, raisonnement compris ({fr(sortie * PRIX_SORTIE, 2)} $). "
               f"Durée au débit de l'étape −1 : {fr((n_livre + n_ord) / APPELS_PAR_HEURE, 1)} heures.\n",
@@ -208,11 +249,47 @@ def main():
                  f"{fr(heures)} |")
     budget = 200
     reste = {cas: budget - DEJA_DEPENSE - prealables[cas] - bloc(PILOTE, u[cas]) * (1 + MARGE) for cas in u}
-    nb = {cas: max(0, reste[cas]) / ((u[cas]["livre"] + u[cas]["ordinaire"] / 2) * (1 + MARGE)) for cas in u}
+    nb = {cas: max(0, reste[cas]) / ((u[cas]["livre"]["cout"] + u[cas]["ordinaire"]["cout"] / 2) * (1 + MARGE)) for cas in u}
     L += ["", f"**D, avec {budget} $** : une fois l'étape −1, les étapes préalables et le pilote payés, de "
               f"{fr(nb['haut'])} à {fr(nb['bas'])} simulations (hypothèse centrale : {fr(nb['central'])}), en comptant "
               "une période ordinaire pour deux simulations. Ce serait un démonstrateur de faible puissance, déclaré "
               "comme tel, et non le plan préenregistré.",
+          "", "## En appels, en caractères et en tokens\n",
+          "Pour chiffrer d'autres fournisseurs. Grandeurs de Le Chonk seul (le village joué par un autre modèle et les "
+          "juges n'y sont pas), hypothèse centrale, la sortie séparée entre la réponse rendue et le raisonnement ; "
+          "fourchette du raisonnement entre les hypothèses basse et haute.\n",
+          "| Une simulation | Appels | Entrée, caractères | Entrée, tokens | Réponses, tokens | Réponses, caractères | Raisonnement, tokens |",
+          "|---|---|---|---|---|---|---|"]
+    c = u["central"]
+    for nom, x in (("Période ordinaire", c["ordinaire"]), ("Journées du livre", c["livre"]),
+                   ("Journées du livre, avec gazette", c["livre_gazette"]), ("**Simulation complète**", c["simulation"])):
+        L.append(f"| {nom} | {fr(x['appels'])} | {fr(x['car_entree'] / 1e6, 1)} M | {fr(x['tok_entree'] / 1e6, 1)} M | "
+                 f"{fr(x['tok_reponse'] / 1e6, 2)} M | {fr(x['car_reponse'] / 1e6, 1)} M | {fr(x['tok_raisonnement'] / 1e6, 1)} M |")
+    L += ["", f"M : millions. Une simulation complète demande {fr(c['simulation']['tok_entree'] / 1e6, 1)} millions de "
+              f"tokens d'entrée et {fr(c['simulation']['tok_sortie'] / 1e6, 1)} millions de tokens de sortie, dont "
+              f"{fr(c['simulation']['tok_raisonnement'] / c['simulation']['tok_sortie'] * 100)} % de raisonnement : "
+              f"le raisonnement fait à lui seul {fr(c['simulation']['tok_raisonnement'] * PRIX_SORTIE / 1e6 / c['simulation']['cout'] * 100)} % "
+              "du coût en dollars.\n",
+          "| Scénario | Appels de Le Chonk | Entrée, caractères | Entrée, tokens | Réponses, tokens | Réponses, caractères | Raisonnement, tokens (bas à haut) |",
+          "|---|---|---|---|---|---|---|"]
+    tot = lambda lignes, cas, k: bloc(lignes + PILOTE, u[cas], k) * (1 + MARGE) + pre[cas][k]
+    for nom, lignes in scenarios.items():
+        g = lambda k, cas="central": tot(lignes, cas, k)
+        L.append(f"| {nom} | {fr(g('appels'))} | {fr(g('car_entree') / 1e6)} M | {fr(g('tok_entree') / 1e6)} M | "
+                 f"{fr(g('tok_reponse') / 1e6, 1)} M | {fr(g('car_reponse') / 1e6)} M | **{fr(g('tok_raisonnement') / 1e6)} M** "
+                 f"({fr(g('tok_raisonnement', 'bas') / 1e6)} à {fr(g('tok_raisonnement', 'haut') / 1e6)}) |")
+    L += ["", "Ces totaux comprennent, comme les montants en dollars, le pilote, les étapes préalables et la marge de "
+              f"{fr(MARGE * 100)} % ; ils ne comprennent pas ce qui est déjà consommé (1,08 million de tokens d'entrée et "
+              "1,18 million de tokens de sortie, d'après la passerelle de la bêta).\n",
+          "**Pour chiffrer un autre fournisseur.** (1) L'entrée se transpose par les caractères : Le Chonk compte "
+          f"{fr(CAR_PAR_TOKEN_ENTREE, 1)} caractères par token d'entrée sur ces consignes en français ; un autre modèle "
+          "découpe le texte autrement, et son propre rapport, ou une mesure, convertit les caractères en tokens. "
+          "(2) Les réponses se transposent de même, à condition que l'autre modèle réponde aussi long, ce qu'une "
+          "journée d'essai vérifierait. (3) Le raisonnement ne se transpose pas : il est propre au modèle et à son "
+          f"niveau ({fr(PART_RAISONNEMENT['low'] * 100)} % des tokens de sortie de Le Chonk au niveau « low », "
+          f"{fr(PART_RAISONNEMENT['défaut'] * 100)} % au niveau par défaut) ; un modèle qui ne raisonne pas n'en "
+          "produit pas, un autre modèle qui raisonne doit être mesuré. (4) Le cache n'est pas compté ; les prix "
+          "sont ceux du fournisseur, souvent distincts pour l'entrée, la sortie et le cache.",
           "", "## Pour comparaison\n",
           "Le premier chiffrage, fait le matin du 4 décembre avant toute mesure, supposait 404 tokens de "
           "raisonnement par appel (une seule question, sans fiche), une entrée de 0 à 20 % supérieure à "

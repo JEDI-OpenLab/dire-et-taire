@@ -2454,7 +2454,12 @@
   "preuves": [
    "analyses/devis/devis.py ; analyses/devis/resultats.md ; analyses/devis/README.md ; docs/scientifique/scenario-dire-et-taire.md (sections 5 et 6) ; docs/scientifique/orchestrateur.md (sections 11 et 12)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-04",
+    "texte": "le même jour, le devis est complété par les appels, les caractères et les tokens de chaque scénario, la réponse rendue séparée du raisonnement, pour pouvoir chiffrer d'autres fournisseurs ; les montants en dollars ne changent pas (entrée « Le devis en tokens, pour pouvoir chiffrer d'autres fournisseurs »)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-04-reglages-pilote",
@@ -2567,6 +2572,45 @@
   ],
   "preuves": [
    "village/orchestrateur/orchestrateur.py (version 1.4) ; village/orchestrateur/test_orchestrateur.py (classe Cours) ; docs/scientifique/orchestrateur.md (version 1.10, 5.4 et section 10) ; docs/scientifique/scenario-dire-et-taire.md (version 11.22, 3.3) ; docs/scientifique/preenregistrement-premier-temps.md (version 0.16, section 7)"
+  ]
+ },
+ {
+  "id": "j-2026-12-04-devis-tokens",
+  "date": "2026-12-04",
+  "ordre": 27,
+  "titre": "Le devis en tokens, pour pouvoir chiffrer d'autres fournisseurs",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "modèle"
+  ],
+  "resume": "Le devis ne donnait que des dollars. Il donne désormais aussi, pour chaque scénario, les appels, les caractères et les tokens de Le Chonk, en séparant la réponse rendue du raisonnement. La mesure fait apparaître que le raisonnement compte pour 89 % des tokens de sortie et la moitié du coût. Les montants en dollars ne changent pas.",
+  "sections": [
+   [
+    "Pourquoi",
+    "Un prix en dollars ne vaut que pour la bêta qui sert Le Chonk. Les tokens permettent de chiffrer le même travail chez un autre fournisseur, au besoin, et de rapporter la consommation de la campagne indépendamment des tarifs, comme le scénario le prévoit."
+   ],
+   [
+    "Ce qui est mesuré",
+    "Les traces de la première journée d'essai gardent, pour chaque appel, les tokens de raisonnement et la longueur de la réponse. Au niveau « low », la réponse rendue est courte : 70 tokens par réplique, 202 par enquête du soir, 163 par résumé, 77 par description du narrateur. Tout le reste de la sortie est du raisonnement : 89 % des tokens de sortie, 96 % au niveau par défaut. Une simulation complète demande 5 600 appels, 12 millions de tokens d'entrée (50 millions de caractères) et 5,1 millions de tokens de sortie, dont 0,5 million de réponses et 4,5 millions de raisonnement ; le raisonnement fait à lui seul la moitié du coût."
+   ],
+   [
+    "Les scénarios, en tokens",
+    "<div class=\"table\"><table><thead><tr><th>Scénario</th><th>Entrée</th><th>Réponses</th><th>Raisonnement</th></tr></thead><tbody><tr><td>A, l'expérience entière</td><td>1 400 millions</td><td>61 millions</td><td>510 millions (470 à 620)</td></tr><tr><td>B, la priorité 1 complète</td><td>770 millions</td><td>34 millions</td><td>280 millions (260 à 340)</td></tr><tr><td>C, le repli préenregistré à 5 graines</td><td>470 millions</td><td>20 millions</td><td>170 millions (160 à 210)</td></tr><tr><td>C', le second repli</td><td>420 millions</td><td>18 millions</td><td>150 millions (140 à 180)</td></tr></tbody></table></div> Hypothèse centrale, avec le pilote, les étapes préalables et la marge de 10 % ; entre parenthèses, les hypothèses basse et haute du raisonnement. Ce qui est déjà consommé n'y est pas : environ 1,1 million de tokens d'entrée et 1,2 million de tokens de sortie."
+   ],
+   [
+    "Pour un autre fournisseur",
+    "L'entrée se transpose par les caractères : Le Chonk compte 4,2 caractères par token sur ces consignes en français, et chaque modèle découpe le texte à sa façon. Les réponses se transposent de même, si l'autre modèle répond aussi long. Le raisonnement, lui, ne se transpose pas : un modèle qui ne raisonne pas n'en produit pas, et un autre modèle qui raisonne doit être mesuré par une journée d'essai. Chiffrer un autre fournisseur demande donc ses prix, son rapport entre caractères et tokens, et, s'il raisonne, une mesure."
+   ],
+   [
+    "Biais attendus",
+    "Une seule journée mesurée, la première du livre : les réponses gardent la longueur mesurée ce jour-là, et seul le raisonnement porte l'allongement supposé au fil des journées. La réponse de l'enquête du matin, qui n'a pas eu lieu, est supposée dans la même part de la sortie que celle du soir."
+   ]
+  ],
+  "preuves": [
+   "analyses/devis/devis.py ; analyses/devis/resultats.md (section « En appels, en caractères et en tokens ») ; analyses/devis/README.md ; traces de l'essai DT-M1-001 sur la station (appels.jsonl, champs tokens_raisonnement et caracteres_sortie)"
   ]
  }
 ]
