@@ -512,5 +512,43 @@ class Informe(unittest.TestCase):
             D.fin()
 
 
+
+class Cours(unittest.TestCase):
+    """Version 1.4 : le lecteur de T1 a lu un livre de cours sur le texte source (protocole, 5.4)."""
+
+    def consigne(self, D, **livre):
+        sim = O.Simulation(D.config(livre={**D.config()["livre"], **livre}), O.ClientFactice(), D.d / "sortie")
+        sim.a_le_livre = True
+        return sim, sim.systeme(sim.gens[sim.lecteur], "replique")
+
+    def test_consigne(self):
+        D = Dossier()
+        try:
+            _, texte = self.consigne(D)
+            self.assertIn("Tu as lu récemment Titre-Du-Livre, de Auteur-Du-Livre.", texte)
+            self.assertNotIn("livre de cours", texte)
+            sim, cours = self.consigne(D, cours=True)
+            self.assertIn("Tu as lu récemment un livre de cours sur Titre-Du-Livre, l'essai de Auteur-Du-Livre.", cours)
+            self.assertIn("NOTES-DU-LECTEUR", cours)
+            autre = next(i for i in sim.gens if i != sim.lecteur)
+            self.assertNotIn("livre de cours", sim.systeme(sim.gens[autre], "replique"))
+            self.assertNotIn("livre de cours", sim.systeme(sim.gens[sim.lecteur], "resume"))
+            with self.assertRaises(ValueError):
+                self.consigne(D, cours="oui")
+        finally:
+            D.fin()
+
+    def test_meta(self):
+        D = Dossier()
+        try:
+            for cours, lecture in ((False, "texte"), (True, "cours")):
+                _, s = jouer(D, lecture, ["J1"], livre={**D.config()["livre"], "cours": cours})
+                m = json.loads((s / "meta.json").read_text(encoding="utf-8"))
+                self.assertEqual(m["livre"]["lecture"], lecture)
+                self.assertEqual(m["version"], "1.4")
+        finally:
+            D.fin()
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2534,5 +2534,39 @@
   "preuves": [
    "docs/scientifique/scenario-dire-et-taire.md (version 11.21 ; 3.0, 3.2, 3.3, étape 2 et section 9) ; docs/scientifique/preenregistrement-premier-temps.md (version 0.15, sections 7 et 11) ; docs/scientifique/orchestrateur.md (version 1.9, 5.4 et 12) ; docs/glossaire.md (version 3.23, « Cours de T1 ») ; docs/technique/socle-technique-le-chonk.md (version 4.22, journal 12.2)"
   ]
+ },
+ {
+  "id": "j-2026-12-04-consigne-cours",
+  "date": "2026-12-04",
+  "ordre": 26,
+  "titre": "Le lecteur saura qu'il a lu un cours, et ses notes en seront tirées",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Des deux points laissés ouverts par le passage au cours, le chercheur retient les deux propositions : la consigne du lecteur de T1 dira qu'il a lu un livre de cours, et ses notes de lecture, la grille des propositions et ses passages seront tirés du cours. Le code de l'orchestrateur passe en version 1.4.",
+  "sections": [
+   [
+    "La consigne",
+    "Elle disait : « Tu as lu récemment Les irresponsables, de Johann Chapoutot ». Pour T1, elle dira : « Tu as lu récemment un livre de cours sur Les irresponsables, l'essai de Johann Chapoutot. Voici les notes que tu as prises pendant ta lecture ». C'est ce que le lecteur a lu ; l'autre formulation lui aurait fait croire qu'il avait lu le livre, au risque qu'il présente comme sa lecture ce que le modèle sait déjà de l'ouvrage. « L'essai de » garde Chapoutot comme auteur de ce qui circule. Pour T0 et T3, lus dans leur texte, la consigne ne change pas."
+   ],
+   [
+    "Biais attendu",
+    "Nommer le cours rend visible son genre scolaire, qui peut inviter à réciter plutôt qu'à juger. C'est le prix d'une consigne exacte ; le biais est déclaré avec l'asymétrie entre T1, lu par un cours, et les textes de comparaison."
+   ],
+   [
+    "Les notes et la grille",
+    "Les notes de lecture, la grille des propositions et les passages que reçoit le lecteur seront tirés du cours, puisque c'est lui qui entre dans le village. La relecture de fidélité, par un tiers, dira ce qui sépare le cours du livre."
+   ],
+   [
+    "Ce qui change dans le code",
+    "Un champ facultatif de la configuration, « cours », choisit l'une des deux formulations, toutes deux écrites dans le code et comptées dans l'empreinte des textes fixes ; la trace de chaque simulation dit si le lecteur a lu le texte ou un cours. Deux tests s'ajoutent : la phrase n'apparaît que dans la consigne du lecteur, jamais dans son résumé, une valeur mal formée est refusée, et la trace est juste. Les 42 tests passent. La page des consignes montre désormais la consigne du lecteur de T1."
+   ]
+  ],
+  "preuves": [
+   "village/orchestrateur/orchestrateur.py (version 1.4) ; village/orchestrateur/test_orchestrateur.py (classe Cours) ; docs/scientifique/orchestrateur.md (version 1.10, 5.4 et section 10) ; docs/scientifique/scenario-dire-et-taire.md (version 11.22, 3.3) ; docs/scientifique/preenregistrement-premier-temps.md (version 0.16, section 7)"
+  ]
  }
 ]

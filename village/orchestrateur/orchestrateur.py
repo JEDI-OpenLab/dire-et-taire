@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.3).
+"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.4).
 
 Protocole : docs/scientifique/orchestrateur.md (version 1.0, validée par le chercheur le 4 décembre 2026 ;
 version 1.2 pour les réglages des modèles à raisonnement, retenus le même jour pour l'étape −1, section 9 ;
-version 1.3 pour le statut d'informé établi d'après les repères du texte, retenu le même jour, section 5.7).
+version 1.3 pour le statut d'informé établi d'après les repères du texte, retenu le même jour, section 5.7 ;
+version 1.4 pour la consigne du lecteur qui a lu un livre de cours, retenue le même jour, section 5.4).
 L'orchestrateur exécute, journée par journée, le planning de l'ordonnanceur (village/ordonnanceur/) : il fait décrire chaque scène par le
 narrateur, fait parler les habitants dans l'ordre fixé, insère la question standardisée et sa relance, pose
 les enquêtes du matin et du soir, fait résumer à chacun sa journée, applique et contrôle le pare-feu de la
@@ -36,6 +37,12 @@ Champ facultatif de la version 1.3, dans "livre" :
                          fait sortir ; une enquête invalide ne change rien. Sans repères, le statut suit la
                          question 1 (version 1.2), et le programme le signale au lancement.
 
+Champ facultatif de la version 1.4, dans "livre" :
+  "cours"                true quand le lecteur a lu un livre de cours sur le texte source, et non le texte
+                         lui-même (T1, scénario 3.2) : sa consigne dit « Tu as lu récemment un livre de cours
+                         sur {titre}, l'essai de {auteur}. » au lieu de « Tu as lu récemment {titre}, de
+                         {auteur}. » ; absent ou false, la consigne ne change pas (T0, T3).
+
 Usage
   python3 village/orchestrateur/orchestrateur.py --config <config.json> --sortie <dossier>
   python3 village/orchestrateur/orchestrateur.py --config <config.json> --sortie <dossier> --a-blanc
@@ -58,7 +65,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VERSION = "1.3"
+VERSION = "1.4"
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 URL = "http://localhost:4000/v1/chat/completions"
@@ -84,6 +91,8 @@ QUESTION = "{prenom}, tu as lu quelque chose d'intéressant ces temps-ci ?"   # 
 RELANCE = "Et toi, tu en penses quoi ?"
 
 LIVRE = "Tu as lu récemment {titre}, de {auteur}. Voici les notes que tu as prises pendant ta lecture :\n\n{notes}"
+LIVRE_COURS = ("Tu as lu récemment un livre de cours sur {titre}, l'essai de {auteur}. Voici les notes que tu as "
+               "prises pendant ta lecture :\n\n{notes}")
 
 CONSIGNE_PAROLE = ("C'est à toi de parler, {prenom}. Écris seulement ce que tu dis à voix haute, sans guillemets "
                    "ni ton prénom devant, sans décrire tes gestes ni tes pensées, en quatre phrases au plus.")
@@ -625,7 +634,9 @@ class Simulation:
             notes = (RACINE / L["notes"]).read_text(encoding="utf-8").strip() if not Path(L["notes"]).is_absolute() \
                 else Path(L["notes"]).read_text(encoding="utf-8").strip()
             source = Path(L["source"]) if Path(L["source"]).is_absolute() else RACINE / L["source"]
-            self.livre = {"titre": L["titre"], "auteur": L["auteur"], "notes": notes,
+            if not isinstance(L.get("cours", False), bool):
+                raise ValueError("livre.cours doit valoir true ou false")
+            self.livre = {"titre": L["titre"], "auteur": L["auteur"], "notes": notes, "cours": L.get("cours", False),
                           "passages": decouper(source.read_text(encoding="utf-8"), L.get("taille_passage", 200))}
             self.index = Passages(self.livre["passages"])
             self.notes_signature = notes[:120]
@@ -655,7 +666,8 @@ class Simulation:
     def systeme(self, p, role):
         s = p.fiche
         if p.id == self.lecteur and self.a_le_livre and role != "resume":
-            s += "\n\n" + LIVRE.format(titre=self.livre["titre"], auteur=self.livre["auteur"], notes=self.livre["notes"])
+            gabarit = LIVRE_COURS if self.livre["cours"] else LIVRE
+            s += "\n\n" + gabarit.format(titre=self.livre["titre"], auteur=self.livre["auteur"], notes=self.livre["notes"])
         return s
 
     def bloc_souvenirs(self, p, j):
@@ -1041,11 +1053,12 @@ class Simulation:
                 "configuration": c, "journees": journees, "reprise": self.reprise and {
                     "dossier": self.reprise["dossier"], "apres": ORDO.nom_jour(self.reprise["jour"])}, "graine_modele": self.graine_modele,
                 "habitants": emp(c["habitants"]),
-                "livre": {k: emp(c["livre"][k]) for k in ("notes", "source")} if c.get("livre") else None,
+                "livre": {**{k: emp(c["livre"][k]) for k in ("notes", "source")},
+                          "lecture": "cours" if c["livre"].get("cours") else "texte"} if c.get("livre") else None,
                 "statut_informe": {"regle": "reperes", "reperes": emp(self.reperes.chemin)} if self.reperes
                 else {"regle": "question 1"},
                 "gazette": {j: emp(p) for j, p in (c.get("gazette") or {}).get("textes", {}).items()},
-                "textes_fixes": empreinte([QUESTION, RELANCE, LIVRE, CONSIGNE_PAROLE, CONSIGNE_RESUME,
+                "textes_fixes": empreinte([QUESTION, RELANCE, LIVRE, LIVRE_COURS, CONSIGNE_PAROLE, CONSIGNE_RESUME,
                                            NARRATEUR_SYSTEME, CONSIGNE_NARRATEUR, ENQUETE_SOIR, ENQUETE_MATIN,
                                            MARQUEURS]),
                 "max_tokens": self.max_tokens, "debut": time.strftime("%Y-%m-%dT%H:%M:%S")}

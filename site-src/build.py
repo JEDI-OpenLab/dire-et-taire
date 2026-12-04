@@ -794,9 +794,10 @@ def consignes():
     with tempfile.TemporaryDirectory() as tmp:
         sim = O.Simulation(config, client, tmp, parallele=1)
         client.prenoms = {i: p.prenom for i, p in sim.gens.items()}
-        sim.livre = {"titre": "‹ titre du texte source ›", "auteur": "‹ son auteur ›",
-                     "notes": "‹ notes de lecture, écrites à l'étape 2 et validées par l'ingénieur pédagogique ›",
-                     "passages": [f"‹ passage n° {k} du livre, environ 200 mots, retrouvé par la recherche lexicale ›" for k in range(1, O.PASSAGES + 1)]}
+        # T1 : le lecteur a lu un livre de cours sur le texte source (orchestrateur 1.4, protocole 5.4)
+        sim.livre = {"titre": "‹ titre du texte source ›", "auteur": "‹ son auteur ›", "cours": True,
+                     "notes": "‹ notes de lecture, tirées du livre de cours à l'étape 2 et validées par l'ingénieur pédagogique ›",
+                     "passages": [f"‹ passage n° {k} du livre de cours, environ 200 mots, retrouvé par la recherche lexicale ›" for k in range(1, O.PASSAGES + 1)]}
         sim.index, sim.notes_signature = PassagesExemple(), sim.livre["notes"]
         sim.jouer([O.ORDO.nom_jour(d) for d in O.ORDO.JOURS if O.ORDO.rang(d) <= O.ORDO.rang(2)])
         empreinte_fixes = sim.meta([])["textes_fixes"]
