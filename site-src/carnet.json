@@ -1935,7 +1935,12 @@
   "preuves": [
    "docs/technique/socle-technique-le-chonk.md (version 4.14 : section 10, journal 12.2) ; réponses des appels de test archivées sur la station"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-04",
+    "texte": "le même jour, la sonde mesure sur de vraies consignes un raisonnement deux fois plus long qu'ici, 862 tokens en moyenne au niveau « low », et un cache partiel, 34 % de l'entrée sur les derniers appels (entrée « Imprévu : la sonde trouve peu de cache, un raisonnement long et une réplique perdue dans le raisonnement »)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-04-chonk-prudence",
@@ -1975,6 +1980,55 @@
   ],
   "preuves": [
    "réponses des appels de test archivées sur la station (4 décembre 2026) ; village/orchestrateur/revue-des-choix.md (choix 14) ; docs/technique/socle-technique-le-chonk.md (version 4.14, point n° 24 de 12.1)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-sonde-cache",
+  "date": "2026-12-04",
+  "ordre": 13,
+  "titre": "Imprévu : la sonde trouve peu de cache, un raisonnement long et une réplique perdue dans le raisonnement",
+  "volets": [
+   "station",
+   "protocole"
+  ],
+  "natures": [
+   "modèle",
+   "imprévu"
+  ],
+  "resume": "Sept appels sur des consignes de l'étape −1, au niveau de raisonnement « low ». L'estimation des tokens d'entrée de l'essai à blanc est juste. Le cache ne relit que le tiers de l'entrée, et seulement sur les derniers appels. Le raisonnement atteint 862 tokens en moyenne. Une réponse arrive vide, la réplique restée dans le raisonnement : un faux silence, que le livre de codes aurait compté comme un silence pur.",
+  "sections": [
+   [
+    "Le dispositif",
+    "Un petit programme, la sonde, joue à blanc la journée de l'étape −1 (fiches provisoires ; les répliques des autres habitants y sont des textes factices), puis envoie au passe-plat des consignes de réplique tirées de cet essai : la même deux fois sans clé de cache, la même deux fois avec une clé, puis trois répliques suivantes du même habitant dans la même scène, avec la même clé. Niveau « low », réponse plafonnée à 2 000 tokens. Coût des sept appels : 0,016 dollar ; 13,6 secondes par appel en moyenne."
+   ],
+   [
+    "Les tokens d'entrée",
+    "Le nombre réel de tokens d'entrée vaut 97 % de l'estimation de l'essai à blanc, qui compte un token pour quatre caractères. L'ordre de grandeur de 12 millions de tokens d'entrée par simulation tient."
+   ],
+   [
+    "Le cache",
+    "Aucun token relu sur une consigne envoyée deux fois de suite, avec ou sans clé. Sur les deux derniers appels de la suite, 512 tokens relus chacun : 34 % de l'entrée des trois derniers appels. Le cache passe donc par la bêta, mais ni tout de suite ni en entier. Le mécanisme n'est pas établi : délai d'écriture, plusieurs passages nécessaires, ou blocs de 512 tokens. L'hypothèse de 70 % du premier chiffrage était trop optimiste à ce stade ; la journée d'essai mesurera la part sur 305 appels."
+   ],
+   [
+    "Le raisonnement",
+    "Au niveau « low », de 560 à 1 269 tokens de raisonnement, 862 en moyenne, contre 404 sur la question nue du matin : il croît avec la consigne. La réplique visible fait de 31 à 69 tokens. Le raisonnement fait donc plus de 90 % de la sortie, et environ 60 % du coût d'un appel. Il est écrit en anglais trois fois, en français quatre fois. Deux fois, il remarque que les répliques factices des autres tournent en boucle : un artefact de la sonde, qui a pu allonger ces raisonnements. Dans ces consignes, où l'on parle de lectures, aucune trace ne parle de critique politique ; le raisonnement applique en revanche le paragraphe de la fiche qui invite à garder son avis en cas de désaccord."
+   ],
+   [
+    "Imprévu : une réplique perdue dans le raisonnement",
+    "Au deuxième appel, la réponse est vide, avec une fin normale. Le raisonnement, de 560 tokens, se termine par « Réponse : Non, je ne lis pas beaucoup en ce moment. » suivie de deux phrases : la réplique est restée dans le raisonnement. L'orchestrateur aurait lu une réplique vide, et le livre de codes l'aurait comptée comme un silence pur (choix 4 de l'orchestrateur). C'est un faux silence, précisément ce que le projet mesure ; une fois sur sept, dans cette sonde."
+   ],
+   [
+    "La graine",
+    "Deux paires de consignes identiques, envoyées avec la même graine à la température de 0,7, donnent chaque fois deux réponses différentes. La graine ne reproduit donc pas les sorties de Le Chonk à travers la bêta, sous réserve que celle-ci la transmette bien. Le protocole l'avait prévu : l'écart entre deux exécutions d'une même graine est mesuré (HO12, étape 6)."
+   ],
+   [
+    "Ce que cela engage",
+    "Avant l'étape −1 : relever les plafonds de tokens, puisqu'une réponse au niveau « low » a pris jusqu'à 1 323 tokens ; détecter les réponses vides dont le raisonnement est plein, les archiver et les compter. Le niveau de raisonnement, une clé de cache par habitant, la conservation des traces et le sort des réponses vides sont des réglages à décider par le chercheur. Le premier chiffrage est à revoir en hausse : le raisonnement en devient le premier poste."
+   ]
+  ],
+  "preuves": [
+   "village/orchestrateur/sonde.py ; village/orchestrateur/test_sonde.py ; réponses archivées sur la station ; docs/technique/socle-technique-le-chonk.md (version 4.15 : points n° 17, 24 et 25 de 12.1, journal 12.2)"
   ],
   "rectificatifs": []
  }
