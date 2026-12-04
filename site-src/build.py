@@ -834,10 +834,14 @@ def consignes():
         return m.replace("?", "")
     marqueurs = ", ".join(lisible(m) for m in O.MARQUEURS)
     choix = md_liste(md_section(doc, "13."))
-    retenus = sum("**Retenu" in c for c in choix)
-    liste_choix = "".join(
-        f'<li><span class="tag {"circ" if "**Retenu" in c else "dire"}">{"retenu" if "**Retenu" in c else "à valider"}</span> {inline(c)}</li>'
-        for c in choix)
+    tete = lambda c: c.split("**")[1] if c.startswith("**") else ""   # « Retenu le …, amendé. Titre »
+    retenus = sum(tete(c).startswith("Retenu") for c in choix)
+    amendes = sum(tete(c).startswith("Retenu") and "amendé" in tete(c) for c in choix)
+    def etiquette(c):
+        if not tete(c).startswith("Retenu"):
+            return '<span class="tag dire">à valider</span>'
+        return f'<span class="tag circ">{"retenu, amendé" if "amendé" in tete(c) else "retenu"}</span>'
+    liste_choix = "".join(f'<li>{etiquette(c)} {inline(c)}</li>' for c in choix)
     plafonds = "".join(f"<tr><td>{r}</td><td class=\"n\">{n}</td></tr>" for r, n in [
         ("Réplique", O.MAX_TOKENS["replique"]), ("Description du narrateur", O.MAX_TOKENS["narrateur"]),
         ("Résumé du soir", O.MAX_TOKENS["resume"]), ("Enquête du soir", O.MAX_TOKENS["enquete_soir"]),
@@ -850,6 +854,7 @@ def consignes():
         "CON_GRAINE": html.escape(graine),
         "CON_RETENUS": nombres[retenus],
         "CON_A_VALIDER": nombres[len(choix) - retenus],
+        "CON_AMENDES": nombres[amendes],
         "CON_TOTAL": nombres[len(choix)],
         "CON_JOURNEE": md_tableau(md_section(doc, "4.")),
         "CON_CHARGE": md_tableau(md_section(doc, "11.")),

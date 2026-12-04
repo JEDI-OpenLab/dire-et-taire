@@ -1502,6 +1502,10 @@
    {
     "date": "2026-12-04",
     "texte": "le même jour, la feuille reçoit un point hors des seize choix : la définition de l'orchestrateur, qui « choisit les souvenirs » selon le cadre (1.1), alors que depuis le choix 5 il n'en choisit plus aucun. Une formulation est proposée ; la décision revient au chercheur."
+   },
+   {
+    "date": "2026-12-04",
+    "texte": "le même jour, le chercheur tranche : les quatorze choix sont retenus, dont trois amendés, et la définition de l'orchestrateur est précisée ; le protocole passe en version 1.0 (entrée « L'orchestrateur est validé »)."
    }
   ]
  },
@@ -1544,7 +1548,12 @@
   "preuves": [
    "village/orchestrateur/orchestrateur.py (Passages.chercher) ; village/orchestrateur/test_orchestrateur.py (test_independant_du_hachage) ; docs/scientifique/orchestrateur.md (version 0.3, sections 1, 5.4, 11 et 12)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-04",
+    "texte": "après l'amendement de la consigne de parole, le même jour, l'essai à blanc donne 5 315 appels et 11,7 millions de tokens d'entrée, toujours identiques d'un lancement à l'autre ; l'écart avec 5 330 est le hasard du client factice, qui dépend de la consigne reçue (entrée « L'orchestrateur est validé »)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-04-station-etape-moins-1",
@@ -1575,7 +1584,12 @@
   "preuves": [
    "village/orchestrateur/exemple/config-etape-moins-1.json ; village/orchestrateur/orchestrateur.py (a_renseigner) ; docs/scientifique/orchestrateur.md (section 12)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-04",
+    "texte": "le même jour, le chercheur retient la solution (b) du choix 16 : le compte rendu T2a sert de notes provisoires, et la configuration de l'étape −1 est complète (entrée « L'orchestrateur est validé »)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-04-site-consignes",
@@ -1610,6 +1624,52 @@
   ],
   "preuves": [
    "site-src/consignes.html ; site-src/build.py (consignes, version_doc) ; site-src/aides.json ; site/assets/site.css ; pages corrigées : index, scenario, rencontres, deroule, technique, village, feuille-de-route, cadre, glossaire"
+  ],
+  "rectificatifs": [
+   {
+    "date": "2026-12-04",
+    "texte": "le même jour, le chercheur retient la formulation proposée : l'orchestrateur « décide de ce qui figure » dans la consigne. Le cadre (6.11), le glossaire (3.18), la figure du cadre et le glossaire du site sont alignés (entrée « L'orchestrateur est validé »)."
+   }
+  ]
+ },
+ {
+  "id": "j-2026-12-04-orchestrateur-valide",
+  "date": "2026-12-04",
+  "ordre": 4,
+  "titre": "L'orchestrateur est validé : seize choix retenus, dont trois amendés",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "décision",
+   "correctif"
+  ],
+  "resume": "Sur la feuille de décision, le chercheur retient les quatorze choix encore ouverts de l'orchestrateur, chacun selon la recommandation : trois avec un amendement (la consigne de parole, les enquêtes illisibles, le détecteur de lectures), le choix 14 avec sa réserve, le choix 16 avec les notes provisoires tirées du compte rendu T2a. Il retient aussi la définition précisée de l'orchestrateur. Le protocole passe en version 1.0 ; le code, ses tests et les documents qui en dépendent sont alignés.",
+  "sections": [
+   [
+    "La décision",
+    "Choix 2, 4, 6, 7, 8, 10, 12, 13, 15 et 16 retenus ; choix 3 amendé selon (b) ; choix 9 amendé selon (b) ; choix 11 amendé (amendements 1 à 5) ; choix 14 retenu avec la réserve recommandée pour les modèles qui raisonnent ; définition de l'orchestrateur retenue telle que proposée. Avec les choix 1 et 5 retenus la veille, les seize choix sont tranchés."
+   ],
+   [
+    "Les amendements, tels que faits",
+    "Choix 3 : la consigne de parole dit « en quatre phrases au plus » au lieu de « en une à quatre phrases », qui imposait de parler et aurait exclu par construction le silence pur que HT2 met à l'épreuve. Choix 9 : une enquête du soir illisible ne change plus le statut d'informé ; l'habitant garde celui de sa dernière enquête valide, marqué « reporté » dans les traces, et l'analyse traite sa réponse comme manquante ; un test le vérifie. Choix 11 : le détecteur reconnaît « essai de / d' / sur » et « ouvrage », et écarte « lit » nom, « livre » mesure et « passer en revue ». Les exclusions de « lit » et de « livre » sont plus étroites que dans la feuille : écrites telles quelles, elles effaçaient de vraies lectures (« il le lit », « elle en lit deux par mois », « il leur lit une histoire », « deux livres de Zola », « quelques livres de cuisine »), ce qui a été vérifié avant d'écrire le code ; l'écart à la lettre de la feuille est déclaré au protocole et sur la feuille. « La Voix du Nord », que la feuille laissait à décider, n'est pas ajoutée. Trente-neuf phrases d'essai, vingt-six tests."
+   ],
+   [
+    "Ce qui est reporté ailleurs",
+    "Scénario 11.15 : les passages du lecteur sont retrouvés à chaque réplique (3.3). Ordonnanceur 1.1 : note au pare-feu (8.2), le résumé reçoit aussi la fiche et, le jour de parution, la gazette ; le code de l'ordonnanceur ne change pas. Cadre 6.11 et glossaire 3.18 : l'orchestrateur décide de ce qui entre dans la consigne et ne trie plus les souvenirs. Préenregistrement, ébauche 0.11 : lien entre la consigne de parole et HT2, enquêtes invalides traitées comme manquantes avec une analyse de sensibilité, refus compris dans le code RUP, plafonds des modèles qui raisonnent, passages du lecteur, portée du test de parallélisme. Configuration de l'étape −1 complète : le compte rendu T2a (775 mots) sert de notes provisoires."
+   ],
+   [
+    "Ce qui change dans les chiffres",
+    "L'essai à blanc donne 5 315 appels au lieu de 5 330, et la journée de l'étape −1 305 au lieu de 300. Le client factice tire ses réponses à partir de la consigne reçue : changer un texte fixe refait ce tirage. L'écart est le hasard du client factice, pas un effet de la consigne, ce que le protocole dit (section 11)."
+   ],
+   [
+    "Ce qui reste à faire",
+    "Écrire au guide de codage, avant le pilote, que les refus et les commentaires de la situation entrent dans RUP. À l'étape −1 : vérifier que la graine parvient au fournisseur ; fixer le plafond et le niveau de raisonnement des modèles qui raisonnent ; faire les trois relevés qualitatifs (ruptures du cadre, enquêtes invalides, longueur des répliques). Rien n'est lancé avant le branchement de Le Chonk sur Mistral et l'accord du chercheur."
+   ]
+  ],
+  "preuves": [
+   "village/orchestrateur/revue-des-choix.md (cases cochées) ; docs/scientifique/orchestrateur.md (version 1.0, sections 1, 5.2, 5.7, 7, 9, 11 à 14) ; village/orchestrateur/orchestrateur.py et test_orchestrateur.py ; village/orchestrateur/exemple/config-etape-moins-1.json ; docs/scientifique/scenario-dire-et-taire.md (11.15, 3.3) ; docs/scientifique/ordonnanceur.md (1.1, 8.2) ; docs/scientifique/cadre-scientifique-SIC-village.md (6.11, 1.1) ; docs/glossaire.md (3.18) ; docs/scientifique/preenregistrement-premier-temps.md (0.11) ; site-src/consignes.html et pages alignées"
   ],
   "rectificatifs": []
  }

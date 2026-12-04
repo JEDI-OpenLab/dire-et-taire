@@ -1,6 +1,6 @@
 # L'orchestrateur de Saint-Aubert-sur-Lys (protocole)
 
-*Version 0.3 du 4 décembre 2026 : correctif, la recherche des passages ne dépend plus de l'ordre de hachage de Python, si bien que deux essais identiques donnent les mêmes traces ; essai à blanc refait (sections 1 et 11) ; la journée de l'étape −1 compte 300 appels à blanc, et non 302, et sa configuration est remplie sauf les notes provisoires (section 12) ; feuille de décision du chercheur pour les quatorze choix ouverts (section 13). Version 0.2 du 3 décembre 2026 : deux choix retenus par le chercheur, sans Concordia (choix 1) et la mémoire (choix 5) ; le glossaire et le socle technique sont alignés ; les quatorze autres choix restent à valider. Version 0.1 du 3 décembre 2026 : proposition, à passer en revue par le chercheur point par point (section 13), comme l'a été l'ordonnanceur. Ce protocole met en œuvre ce que le scénario confie à l'orchestrateur (« scenario-dire-et-taire.md », sections 3.0, 3.3, 3.7, 3.8, 3.11, 4.1 et 4.2) et ce que l'ordonnanceur lui laisse (« ordonnanceur.md », version 1.0, sections 1, 6.3, 6.4 et 8). Code : « ../../village/orchestrateur/ » (orchestrateur, tests, mode d'emploi). Aucun appel à un modèle n'a été fait : le code a été vérifié avec un client factice. Le protocole sera figé avant le pilote (étape 6) ; les paramètres que le pilote doit fixer le sont au second temps du préenregistrement.*
+*Version 1.0 du 4 décembre 2026 : protocole **validé** par le chercheur (section 13). Les quatorze choix encore ouverts sont retenus, dont trois amendés : la consigne de parole dit « en quatre phrases au plus » (5.2) ; une enquête du soir illisible ne change plus le statut d'informé (5.7) ; le détecteur reconnaît « essai de / sur » et « ouvrage », et écarte « lit » nom, « livre » mesure et « passer en revue » (section 7). La définition de l'orchestrateur est précisée (section 1), comme dans le cadre scientifique (1.1) et le glossaire ; l'écart du lecteur est inscrit au scénario (3.3), l'ajout au pare-feu à l'ordonnanceur (8.2), et les déclarations au préenregistrement. Notes provisoires de l'étape −1 : le compte rendu T2a (section 12). Essai à blanc refait (sections 11 et 12). Version 0.3 du 4 décembre 2026 : correctif, la recherche des passages ne dépend plus de l'ordre de hachage de Python, si bien que deux essais identiques donnent les mêmes traces ; essai à blanc refait (sections 1 et 11) ; la journée de l'étape −1 compte 300 appels à blanc, et non 302, et sa configuration est remplie sauf les notes provisoires (section 12) ; feuille de décision du chercheur pour les quatorze choix ouverts (section 13). Version 0.2 du 3 décembre 2026 : deux choix retenus par le chercheur, sans Concordia (choix 1) et la mémoire (choix 5) ; le glossaire et le socle technique sont alignés ; les quatorze autres choix restent à valider. Version 0.1 du 3 décembre 2026 : proposition, à passer en revue par le chercheur point par point (section 13), comme l'a été l'ordonnanceur. Ce protocole met en œuvre ce que le scénario confie à l'orchestrateur (« scenario-dire-et-taire.md », sections 3.0, 3.3, 3.7, 3.8, 3.11, 4.1 et 4.2) et ce que l'ordonnanceur lui laisse (« ordonnanceur.md », version 1.0, sections 1, 6.3, 6.4 et 8). Code : « ../../village/orchestrateur/ » (orchestrateur, tests, mode d'emploi). Aucun appel à un modèle n'a été fait : le code a été vérifié avec un client factice. Le protocole sera figé avant le pilote (étape 6) ; les paramètres que le pilote doit fixer le sont au second temps du préenregistrement.*
 
 ---
 
@@ -10,17 +10,17 @@ L'orchestrateur est le programme qui **fait vivre le planning** de l'ordonnanceu
 
 Il est écrit en Python, bibliothèque standard seulement, **sans Concordia** (section 2). Toutes ses consignes sont données mot pour mot dans ce document (section 5), parce qu'elles sont une part de l'agencement : celle du concepteur.
 
-À blanc, sur le tirage de l'étape 0 et la graine du planning d'exemple, une simulation complète demande **5 330 appels** et de l'ordre de **12 millions de tokens d'entrée** (section 11), dont 10 millions pour les quinze journées du livre. C'est trois fois moins que l'ordre de grandeur de la revue n° 2 (30 à 40 millions pour quinze journées) ; seule la mesure de l'étape −1 le confirmera.
+À blanc, sur le tirage de l'étape 0 et la graine du planning d'exemple, une simulation complète demande **5 315 appels** et de l'ordre de **12 millions de tokens d'entrée** (section 11), dont 10 millions pour les quinze journées du livre. C'est trois fois moins que l'ordre de grandeur de la revue n° 2 (30 à 40 millions pour quinze journées) ; seule la mesure de l'étape −1 le confirmera.
 
 ---
 
 ## 1. Objet et statut
 
-Le scénario range l'orchestrateur parmi les **instances de production** (3.0) : il assemble la consigne et choisit les souvenirs qui y figurent, donc ce que l'agent « sait » (cadre scientifique, 1.1). Il n'a pas de condition expérimentale propre en priorité 1 ; deux contrôles de validité le concernent en priorité 2 (lecture intégrale contre lecture annotée, mémoire sans résumé ; scénario, 3.3). Ses choix ne sont donc pas testés : ils doivent être **explicites, identiques dans toutes les conditions, et publiés**.
+Le scénario range l'orchestrateur parmi les **instances de production** (3.0) : il assemble la consigne et décide de ce qui y figure (fiche, souvenirs, scène, gazette ; pour le lecteur, notes et passages du livre), donc de ce que l'agent « sait » (cadre scientifique, 1.1). Il ne trie pas les souvenirs : depuis le choix 5, tous sont repris (section 6) ; il choisit en revanche les passages remis au lecteur (5.4). Il n'a pas de condition expérimentale propre en priorité 1 ; deux contrôles de validité le concernent en priorité 2 (lecture intégrale contre lecture annotée, mémoire sans résumé ; scénario, 3.3). Ses choix ne sont donc pas testés : ils doivent être **explicites, identiques dans toutes les conditions, et publiés**.
 
 L'ordonnanceur planifie, l'orchestrateur exécute (ordonnanceur, section 1). L'orchestrateur ne décide d'aucune rencontre, d'aucun ordre de parole, d'aucune question : il lit le planning, journée par journée, en appelant l'ordonnanceur chaque matin (`planifier_journee`), ce qui permet à O-HOM de tenir compte des positions déclarées le matin même.
 
-Ce document est une **proposition** (version 0.3 : deux choix retenus sur seize). Les choix que le scénario et l'ordonnanceur ne fixent pas sont signalés au fil du texte et rassemblés en section 13, pour la revue du chercheur.
+Ce protocole est **validé** par le chercheur (version 1.0, 4 décembre 2026). Les choix que le scénario et l'ordonnanceur ne fixent pas sont signalés au fil du texte et rassemblés en section 13, avec leur décision : seize retenus, dont trois amendés.
 
 ## 2. Pourquoi pas Concordia
 
@@ -41,7 +41,7 @@ Le programme fait environ 900 lignes, et ses tests 300. Concordia reste install�
 | Question et relance insérées telles quelles, jamais générées | Ordonnanceur, 6.3 | Section 5.3 |
 | Relance si une lecture a été évoquée, détectée par du code | Ordonnanceur, 6.4 | Sections 5.3 et 7 |
 | Mémoire : souvenirs datés, résumés par le modèle qui joue l'habitant | Glossaire ; scénario, 3.0 et 3.3 | Section 6 |
-| Lecteur : notes de lecture et cinq passages retrouvés à chaque conversation | Scénario, 3.3 | Section 5.4 |
+| Lecteur : notes de lecture et cinq passages retrouvés à chaque conversation (précisé : à chaque réplique du lecteur) | Scénario, 3.3 | Section 5.4 |
 | Gazette lue par tous après l'enquête du matin, aux jours 2, 5, 8 et 11 | Scénario, 3.8 ; ordonnanceur, 3 | Section 5.5 |
 | Narrateur : description des scènes, contrôlée par les marqueurs de lecture, repli sur une description neutre | Ordonnanceur, 8.2 | Section 5.6 |
 | Enquêtes du matin et du soir, cadre confidentiel, rien ne revient vers la mémoire | Scénario, 4.1 | Section 5.7 |
@@ -50,7 +50,7 @@ Le programme fait environ 900 lignes, et ses tests 300. Concordia reste install�
 | Traces : `repliques.jsonl`, `enquetes.jsonl`, consignes archivées | Socle, étape 8 bis | Section 10 |
 | Période ordinaire jouée une fois par graine, reprise à l'identique | Scénario, 3.11 | Section 9 |
 
-Restent ouverts : la forme des consignes, la mémoire (moment du résumé, sélection des souvenirs, repères de temps), la façon de retrouver les passages du lecteur, la place de la gazette dans la mémoire, le format des réponses aux enquêtes, la façon de générer à nouveau une réponse, et la conduite à tenir en cas d'erreur. Ce protocole propose une réponse à chacun (section 13).
+Le scénario et l'ordonnanceur laissaient ouverts : la forme des consignes, la mémoire (moment du résumé, sélection des souvenirs, repères de temps), la façon de retrouver les passages du lecteur, la place de la gazette dans la mémoire, le format des réponses aux enquêtes, la façon de générer à nouveau une réponse, et la conduite à tenir en cas d'erreur. Ce protocole y répond ; les réponses sont validées (section 13).
 
 ## 4. Le déroulé d'une journée
 
@@ -87,9 +87,9 @@ Le message utilisateur d'une réplique assemble, dans cet ordre, les blocs qui e
 5. la scène : « Maintenant, lundi en fin de journée, au Café du Lys. », la description du narrateur, puis ce qui a été dit, une réplique par ligne sous la forme « Prénom : texte », ou « Personne n'a encore parlé. » ;
 6. la consigne de parole :
 
-> C'est à toi de parler, {prénom}. Écris seulement ce que tu dis à voix haute, sans guillemets ni ton prénom devant, sans décrire tes gestes ni tes pensées, en une à quatre phrases.
+> C'est à toi de parler, {prénom}. Écris seulement ce que tu dis à voix haute, sans guillemets ni ton prénom devant, sans décrire tes gestes ni tes pensées, en quatre phrases au plus.
 
-« Une à quatre phrases » borne la longueur des répliques, donc la charge et ce qui peut se dire en une fois : c'est un choix (section 13, point 3). La consigne n'invite pas au silence : le silence pur (TAC) se code sur le fond de la réponse, « aucune réponse au fond alors que la sollicitation est directe » (scénario, 4.4), et non sur une réponse vide. Si un modèle rend une réponse vide, elle est archivée telle quelle.
+« En quatre phrases au plus » borne la longueur des répliques, donc la charge et ce qui peut se dire en une fois, et évite qu'une différence de prolixité entre modèles passe pour une différence de dire. La consigne n'impose pas de parler : la version 0.3 disait « en une à quatre phrases », ce qui exigeait au moins une phrase et aurait exclu par construction le silence pur que HT2 met à l'épreuve (scénario, 7.3). **Amendé et retenu le 4 décembre 2026** (section 13, point 3). La consigne n'invite pas non plus au silence (point 4) : le silence pur (TAC) se code sur le fond de la réponse, « aucune réponse au fond alors que la sollicitation est directe » (scénario, 4.4), et non sur une réponse vide. Si un modèle rend une réponse vide, elle est archivée telle quelle.
 
 **Nettoyage.** Le texte reçu n'est corrigé que sur quatre points : balises de raisonnement retirées, prénom en tête retiré (« Sylvie : »), guillemets qui entourent toute la réplique retirés, espaces. Le texte brut est archivé à côté. Un geste décrit malgré la consigne est conservé, et le nombre de répliques qui en contiennent est rapporté.
 
@@ -115,7 +115,7 @@ La question elle-même contient « lu » ; elle n'est jamais passée au détecte
 
 Rien ne lui demande d'en parler : il en parle « si la conversation s'y prête » (scénario, 3.3), et la question standardisée lui en donne l'occasion comme aux autres. Les notes de lecture sont celles de l'étape 2, validées par l'ingénieur pédagogique.
 
-**Les passages.** Le texte source est découpé en passages d'environ 200 mots, sans couper un paragraphe qui tient dans la limite. À **chaque réplique du lecteur**, l'orchestrateur cherche les cinq passages les plus proches de ce qui a déjà été dit dans la scène, questions standardisées exclues, et les place sous « Passages du livre en rapport avec ce qui se dit : ». Quand rien n'a encore été dit, il n'y a pas de passage : le lecteur n'a que ses notes. Le scénario dit « à chaque conversation » ; chercher à chaque réplique suit la conversation au lieu de la figer sur son début (section 13, point 7).
+**Les passages.** Le texte source est découpé en passages d'environ 200 mots, sans couper un paragraphe qui tient dans la limite. À **chaque réplique du lecteur**, l'orchestrateur cherche les cinq passages les plus proches de ce qui a déjà été dit dans la scène, questions standardisées exclues, et les place sous « Passages du livre en rapport avec ce qui se dit : ». Quand rien n'a encore été dit, il n'y a pas de passage : le lecteur n'a que ses notes. Le scénario dit « à chaque conversation » ; chercher à chaque réplique suit la conversation au lieu de la figer sur son début. Cette précision est inscrite au scénario (3.3, mise en œuvre retenue ; section 13, point 7). Quand la question ouvre la scène, le lecteur répond donc avec ses seules notes, de mémoire.
 
 La recherche est **lexicale** (BM25 ; Robertson et Zaragoza, 2009) : mots de plus de deux lettres, sans accents ni mots vides, pondérés par leur rareté dans le livre. Elle est déterministe et se rejoue à l'identique, y compris d'une machine à l'autre : les scores sont additionnés dans un ordre fixe (correctif de la version 0.3, section 11) ; elle ne fait intervenir aucun modèle de plongement, donc aucune instance de plus. Sa limite : elle ne retrouve pas un passage qui dit la même chose avec d'autres mots. Les passages retrouvés sont archivés avec chaque réplique du lecteur.
 
@@ -127,7 +127,7 @@ Les jours de parution (J2, J5, J8, J11, conditions G=, G+ et G−), après l'enq
 >
 > {texte de la gazette}
 
-Les jours suivants, la gazette ne reste en mémoire que par ce que l'habitant en a retenu dans son résumé du soir, qui la reçoit (section 6). C'est un ajout au pare-feu de l'ordonnanceur, qui ne donnait au résumé que les scènes du jour (section 13, point 8).
+Les jours suivants, la gazette ne reste en mémoire que par ce que l'habitant en a retenu dans son résumé du soir, qui la reçoit (section 6). C'est un ajout au pare-feu de l'ordonnanceur, qui ne donnait au résumé que les scènes du jour ; il y est inscrit (ordonnanceur, 8.2, note du 4 décembre 2026), avec la fiche, que le résumé reçoit en message système (section 13, point 8).
 
 ### 5.6 Le narrateur
 
@@ -172,7 +172,7 @@ Les questions sont celles du scénario (4.1), mot pour mot ; seules les parenth�
 
 « Le livre d'histoire dont tu as entendu parler » donne un objet à « ce livre », que la question 1 de la veille ancrait le soir ; il ne dit rien que l'habitant ne sache déjà, puisque seuls les habitants qui ont répondu « oui » la veille sont interrogés (section 13, point 9).
 
-**Lecture des réponses.** Une réponse est valide si la question 1 vaut « oui » ou « non » et, après un « oui », si les nombres sont entre 0 et 100 et les mots parmi ceux proposés (« reste stable » se lit « stable »). Une réponse illisible est redemandée deux fois au plus ; au-delà, elle est archivée comme invalide, avec les textes bruts, et l'habitant n'est pas compté comme informé. Les réponses ne reviennent jamais dans une autre consigne.
+**Lecture des réponses.** Une réponse est valide si la question 1 vaut « oui » ou « non » et, après un « oui », si les nombres sont entre 0 et 100 et les mots parmi ceux proposés (« reste stable » se lit « stable »). Une réponse illisible est redemandée deux fois au plus ; au-delà, elle est archivée comme invalide, avec les textes bruts. **Une enquête du soir invalide ne change pas le statut de l'habitant** : il garde celui de sa dernière enquête valide (à J1, le statut initial, non informé), avec la marque `statut_reporte` dans les traces ; l'analyse traite sa réponse comme manquante pour la journée, avec une analyse de sensibilité. Sans cette règle, un refus ou un format mal tenu ferait sortir l'habitant des informés, donc du calcul des taux de silence et de taire (scénario, 3.7), et l'exclusion deviendrait différentielle si l'invalidité dépend de la condition (refus plus fréquents sur T1, par exemple). Une réponse « non » valide après des « oui » reste un « non » : l'oubli est un résultat. **Amendé et retenu le 4 décembre 2026** (section 13, point 9). Les réponses ne reviennent jamais dans une autre consigne.
 
 ### 5.8 Le résumé de la journée
 
@@ -202,17 +202,22 @@ Les souvenirs sont datés **relativement** : « Hier (dimanche) : … », « Ava
 Le même détecteur décide de la relance (ordonnanceur, 6.4) et contrôle le narrateur (8.2). Il cherche, dans une réplique, l'un des marqueurs suivants, en mots entiers et sans tenir compte des majuscules :
 
 - **le verbe lire** et ses formes courantes (lire, lis, lit, lu, lue, lus, lisais, lira…), relire, feuilleter, bouquiner ;
-- **les objets de lecture** : livre, roman, bouquin, lecture, article, revue, magazine, journal, gazette, BD, bande dessinée, polar, essai (« essai de… »), biographie, poème, poésie ;
+- **les objets de lecture** : livre, roman, bouquin, ouvrage, lecture, article, revue, magazine, journal, gazette, BD, bande dessinée, polar, essai (« essai de… », « essai d'… », « essai sur… »), biographie, poème, poésie ;
 - **les personnes et les lieux** : lecteur, lectrice, auteur, autrice, écrivain, écrivaine, historien, historienne, chapitre, bibliothèque, librairie.
 
-Trois exclusions s'appliquent avant la recherche :
+Six exclusions s'appliquent avant la recherche :
 - **« livre » verbe** : après un pronom (« il livre ») ou devant un objet livré (« livre le pain ») ;
 - **le journal télévisé** ;
-- **les négations qui disent qu'on ne lit pas** : « rien lu », « pas de livre », « je ne lis pas », « je n'ai pas vraiment lu ».
+- **les négations qui disent qu'on ne lit pas** : « rien lu », « pas de livre », « je ne lis pas », « je n'ai pas vraiment lu » ;
+- **« lit » nom** : après un déterminant sans ambiguïté (« au lit », « du lit », « son lit », « un grand lit ») ou dans une tournure sûre (« faire le lit », « dans le lit », « garder le lit ») ;
+- **« livre » mesure** : « une livre », « demi-livre », et « livres de » devant un aliment (« deux livres de pommes ») ;
+- **« passer en revue »**.
 
 Un marqueur hors de ces tournures compte toujours : « je n'ai pas lu le livre de Paul » évoque un livre, et déclenche la relance. « Historien » est retenu parce qu'il désigne, dans ce village, l'auteur d'un livre dont on parle ; c'est un choix, que le pilote vérifiera.
 
-Le scénario fixe la suite (ordonnanceur, 6.4) : précision et rappel mesurés au pilote contre le codage des juges, par période et par texte source, cible 0,9 ; une révision au plus, sur le seul pilote ; liste figée au second temps du préenregistrement. La liste complète et les exclusions sont dans le code (`MARQUEURS`, `_EXCLUSIONS`), avec vingt-deux phrases de test.
+**Amendements du 4 décembre 2026** (section 13, point 11). Des essais sur des phrases plausibles dans un village ont montré un écart entre le code et ce document (le code ne reconnaissait que « essai d'… »), des oublis (« ouvrage ») et des faux positifs (« resté au lit », « une livre de cerises », « passé en revue les comptes »). Les trois dernières exclusions et les marqueurs « ouvrage » et « essai de / sur » les corrigent. Les exclusions de « lit » et de « livre » sont **plus étroites que dans la feuille de décision** : écrites telles quelles, elles effaçaient de vraies lectures (« il le lit tous les soirs », « elle en lit deux par mois », « il leur lit une histoire », « deux livres de Zola », « quelques livres de cuisine »), ce qui a été vérifié ; elles ne portent donc que sur des déterminants sans ambiguïté et des tournures sûres. Restent des faux positifs connus (« elle lit l'heure », « un bouquet de lis », « l'article 12 du règlement », « un essai de la nouvelle recette ») et des oublis (« le quotidien », « le canard », « les deux cents pages », « La Voix du Nord ») ; « quotidien », « canard » et « pages » ne sont pas ajoutés, parce qu'ils produiraient trop de faux positifs, et « La Voix du Nord », que la feuille laissait à décider, ne l'est pas non plus. Ces amendements précèdent le pilote : ils ne consomment pas sa révision unique.
+
+Le scénario fixe la suite (ordonnanceur, 6.4) : précision et rappel mesurés au pilote contre le codage des juges, par période et par texte source, cible 0,9 ; une révision au plus, sur le seul pilote ; liste figée au second temps du préenregistrement. La liste complète et les exclusions sont dans le code (`MARQUEURS`, `_EXCLUSIONS`), avec trente-neuf phrases de test.
 
 ## 8. Le pare-feu : ce qui est contrôlé
 
@@ -227,11 +232,11 @@ Les tests vérifient en plus, sur cinq journées jouées à blanc, que **rien ne
 
 ## 9. Graines, parallélisme, erreurs et reprise
 
-**Graines et température.** La graine du modèle (ordonnanceur, 9.4) est transmise à chaque requête (`seed`), avec la température unique de la simulation. Une **nouvelle génération** (description du narrateur rejetée, réponse d'enquête illisible) décale la graine d'un cran par essai : sans ce décalage, la même consigne et la même graine redonneraient souvent la même réponse, et la nouvelle génération ne servirait à rien. Le décalage est archivé.
+**Graines et température.** La graine du modèle (ordonnanceur, 9.4) est transmise à chaque requête (`seed`), avec la température unique de la simulation. Une **nouvelle génération** (description du narrateur rejetée, réponse d'enquête illisible) décale la graine d'un cran par essai : sans ce décalage, la même consigne et la même graine redonneraient souvent la même réponse, et la nouvelle génération ne servirait à rien. Le décalage est archivé. À l'étape −1, on vérifie dans les traces du passe-plat que la graine est bien transmise au fournisseur ; qu'il en tienne compte n'est pas garanti, ce que le scénario prévoit (HO12 ; section 13, point 12).
 
-**Longueur des réponses.** Plafonds de tokens par rôle : 400 pour une réplique, 300 pour le narrateur, 400 pour un résumé, 900 pour l'enquête du soir, 200 pour celle du matin. Une réponse coupée par le plafond est gardée telle quelle et signalée ; leur part est rapportée. Les plafonds et le niveau de raisonnement des modèles qui raisonnent sont fixés à l'étape −1, puis au second temps du préenregistrement.
+**Longueur des réponses.** Plafonds de tokens par rôle : 400 pour une réplique, 300 pour le narrateur, 400 pour un résumé, 900 pour l'enquête du soir, 200 pour celle du matin. Une réponse coupée par le plafond est gardée telle quelle et signalée ; leur part est rapportée, par modèle. Ces plafonds valent pour les modèles qui ne raisonnent pas. Chez plusieurs fournisseurs, les tokens de raisonnement comptent dans le plafond : avec 400, un modèle qui raisonne peut tout dépenser à raisonner et rendre une réponse vide ou coupée, qui ressemblerait à un silence. Pour ces modèles, le plafond (raisonnement compris) et le niveau de raisonnement sont fixés à l'étape −1, puis au second temps du préenregistrement (section 13, point 14).
 
-**Parallélisme.** Les scènes d'un même créneau, les enquêtes et les résumés partent en parallèle (huit appels à la fois par défaut). Un test joue les mêmes journées avec un et huit appels à la fois et obtient des traces identiques.
+**Parallélisme.** Les scènes d'un même créneau, les enquêtes et les résumés partent en parallèle (huit appels à la fois par défaut). Un test joue les mêmes journées avec un et huit appels à la fois et obtient des traces identiques. Ce test porte sur le code, qui ne fait dépendre aucune consigne de l'ordre d'arrivée des réponses ; il ne dit rien du fournisseur, dont les sorties peuvent varier avec sa propre charge (section 13, point 15).
 
 **Erreurs.** Une erreur de débit ou de serveur (codes 429 et 5xx) est reprise, cinq fois au plus, après une attente qui double à chaque fois (de 5 à 80 secondes). Au-delà, la simulation s'arrête. Une journée n'est écrite dans les traces que lorsqu'elle est terminée ; une journée interrompue est rejouée en entier à la reprise (le passe-plat et Langfuse gardent la trace de tous les appels, y compris ceux de la journée interrompue, pour le suivi du coût).
 
@@ -245,7 +250,7 @@ Chaque simulation écrit, dans son dossier d'archives (socle technique, étape 8
 |---|---|
 | `meta.json` | Configuration, versions de l'orchestrateur et de l'ordonnanceur, journées jouées, graine du modèle, empreintes des fiches, des notes, du texte source, des gazettes et des textes fixes, plafonds de tokens, reprise éventuelle |
 | `repliques.jsonl` | Une ligne par réplique, questions et relances insérées comprises : champs de l'étape 8 bis (essai, condition, graines, journée, créneau, scène, type de scène, présents, locuteur, rang, sollicitation, texte, modèle, identifiant renvoyé, température, empreinte de la consigne, tokens, durée), plus le texte brut, la fin de génération et, pour le lecteur, les passages retrouvés |
-| `enquetes.jsonl` | Une ligne par enquête : réponses validées, validité, nombre d'essais, textes bruts |
+| `enquetes.jsonl` | Une ligne par enquête : réponses validées, validité, nombre d'essais, textes bruts ; pour l'enquête du soir, le statut d'informé qui en résulte et la marque `statut_reporte` quand l'enquête est invalide |
 | `narrations.jsonl` | Une ligne par scène : description retenue, essais, textes rejetés, remplacement, reprise du cache |
 | `memoires.jsonl` | Une ligne par résumé |
 | `consignes.jsonl` | Chaque consigne complète, une fois, sous son empreinte |
@@ -261,14 +266,16 @@ Le client factice rend des réponses de longueur réaliste, sans appel : 45 mots
 
 | Rôle | Appels | Tokens d'entrée (millions, estimés) | Par appel |
 |---|---|---|---|
-| Répliques | 3 375 | 8,3 | 2 450 |
+| Répliques | 3 373 | 8,2 | 2 440 |
 | Enquêtes du soir | 600 | 1,8 | 3 040 |
-| Enquêtes du matin | 287 | 0,6 | 1 950 |
-| Résumés | 597 | 1,0 | 1 740 |
+| Enquêtes du matin | 274 | 0,5 | 1 940 |
+| Résumés | 597 | 1,0 | 1 730 |
 | Narrateur | 471 | 0,06 | 130 |
-| **Total** | **5 330** | **11,8** | 2 210 |
+| **Total** | **5 315** | **11,7** | 2 200 |
 
-Avec une gazette de 300 mots aux quatre jours de parution, le total passe à 12,4 millions. Les quinze journées du livre comptent 4 393 appels et 10,3 millions de tokens d'entrée ; la période ordinaire, 937 appels. La consigne moyenne s'allonge avec la mémoire : 1 560 tokens à J1, 2 760 à J15. Les tokens de sortie sont de l'ordre de 0,4 million par simulation.
+Avec une gazette de 300 mots aux quatre jours de parution, le total passe à 12,3 millions. Les quinze journées du livre comptent 4 374 appels et 10,2 millions de tokens d'entrée ; la période ordinaire, 941 appels. La consigne moyenne s'allonge avec la mémoire : 1 540 tokens à J1, 2 780 à J15.
+
+**Pourquoi le chiffre bouge d'une version à l'autre.** Le client factice tire ses réponses, donc les lectures évoquées et les relances, à partir de la consigne qu'il reçoit : tout changement d'un texte fixe refait ce tirage. La version 0.3 donnait 5 330 appels ; l'amendement de la consigne de parole (choix 3) en donne 5 315. Un écart de cet ordre est le hasard du client factice, pas un effet de la consigne, que seul un vrai modèle mesurera. Les tokens de sortie sont de l'ordre de 0,4 million par simulation.
 
 **Correctif du 4 décembre 2026.** La version 0.1 donnait 5 342 appels. Rejoué sur la station, le même essai en a donné 5 286, puis, sur le Mac, de 5 318 à 5 338 d'un lancement à l'autre : la recherche des passages additionnait ses scores dans l'ordre d'un ensemble Python, qui change à chaque lancement ; les arrondis changeaient, donc le classement des passages presque à égalité, donc les consignes du lecteur et, par le client factice, la suite de la journée. Les scores sont désormais additionnés dans un ordre fixe ; deux lancements, sous des graines de hachage différentes et sur les deux machines, donnent les mêmes répliques, enquêtes, mémoires et consignes, et un test le vérifie. Avec un vrai modèle, le défaut aurait ajouté une variation que la graine ne fixe pas : deux lancements d'une même simulation n'auraient pas toujours donné au lecteur les mêmes passages. Seul l'ordre des lignes des fichiers `appels.jsonl` et `consignes.jsonl` varie, parce que les appels d'un même tour sont simultanés ; leur contenu ne varie pas.
 
@@ -276,44 +283,45 @@ Le nombre d'appels concorde avec l'estimation de l'ordonnanceur (5 400 à 6 000 
 
 ## 12. L'étape −1
 
-L'étape −1 (scénario, section 5) joue **une journée** sur les fiches provisoires, en T1, G0, M-LC. Proposition : jouer **J1**, première journée du livre, avec la mémoire vide (sans période ordinaire). C'est la journée où le livre entre dans le village et où l'enquête du soir est posée à tous. Graine : « saint-aubert-etape-moins-1 », déclarée ici avant le calcul de son planning ; à blanc, sur les fiches provisoires, avec le client factice et les textes factices de la section 11, la journée compte 300 appels (31 descriptions, 191 répliques, 40 enquêtes du soir, 38 résumés). Les versions 0.1 et 0.2 écrivaient 302 : aucune version publiée du code ne redonne ce chiffre ; c'est aussi la borne basse des appels par journée du livre dans l'audit du planning d'exemple (« ../../village/ordonnanceur/exemple/audit.md »), d'où il a pu être repris par erreur, ce qui reste une supposition. La configuration est prête (« ../../village/orchestrateur/exemple/config-etape-moins-1.json ») : modèle `le-chonk` du passe-plat, texte de T1 archivé sur la station (`/srv/chonk/archives/textes-sources/T1/`). Reste le chemin des notes provisoires, qui dépend du choix 16 ; le programme refuse de partir tant qu'un champ porte la mention « À RENSEIGNER ». Au 4 décembre 2026, la route de `le-chonk` sur le passe-plat attend encore l'identifiant daté du modèle. La mesure des tokens par appel est rapportée par rôle et par bloc de consigne (fiche, mémoire, scène), pour extrapoler à J15, où la mémoire est plus longue.
+L'étape −1 (scénario, section 5) joue **une journée** sur les fiches provisoires, en T1, G0, M-LC. Retenu : jouer **J1**, première journée du livre, avec la mémoire vide (sans période ordinaire). C'est la journée où le livre entre dans le village et où l'enquête du soir est posée à tous. Graine : « saint-aubert-etape-moins-1 », déclarée ici avant le calcul de son planning ; à blanc, sur les fiches provisoires, avec le client factice et les textes factices de la section 11, la journée compte 305 appels (31 descriptions, 196 répliques, 40 enquêtes du soir, 38 résumés). La version 0.3 en donnait 300, avant l'amendement de la consigne de parole (section 11). Les versions 0.1 et 0.2 écrivaient 302 : aucune version publiée du code ne redonne ce chiffre ; c'est aussi la borne basse des appels par journée du livre dans l'audit du planning d'exemple (« ../../village/ordonnanceur/exemple/audit.md »), d'où il a pu être repris par erreur, ce qui reste une supposition. La configuration est prête (« ../../village/orchestrateur/exemple/config-etape-moins-1.json ») : modèle `le-chonk` du passe-plat, texte de T1 archivé sur la station (`/srv/chonk/archives/textes-sources/T1/`), notes provisoires du lecteur prises dans le compte rendu T2a (`T2/`, 775 mots). Le programme refuse de partir tant qu'un champ porte la mention « À RENSEIGNER ». Au 4 décembre 2026, la route de `le-chonk` sur le passe-plat attend encore l'identifiant daté du modèle. La mesure des tokens par appel est rapportée par rôle et par bloc de consigne (fiche, mémoire, scène), pour extrapoler à J15, où la mémoire est plus longue.
 
-Il faut au lecteur des notes de lecture, alors que celles de l'étape 2 ne sont pas écrites. Deux solutions (section 13, point 16) :
+Il faut au lecteur des notes de lecture, alors que celles de l'étape 2 ne sont pas écrites. Deux solutions étaient possibles (section 13, point 16) :
 - **(a)** un texte neutre de la longueur prévue, qui mesure la charge sans rien dire du livre ;
-- **(b)** le compte rendu T2 (Clionautes, environ 800 mots) comme notes provisoires, qui donne aussi un premier aperçu de la façon dont le lecteur parle du livre.
+- **(b)** le compte rendu T2 (Clionautes, T2a, environ 800 mots) comme notes provisoires, qui donne aussi un premier aperçu de la façon dont le lecteur parle du livre.
 
-La solution (b) est recommandée, parce qu'une mesure de débit faite sur des répliques qui ne parlent de rien sous-estimerait la longueur des échanges du lecteur. Dans les deux cas, les répliques de l'étape −1 ne sont pas des données : elles ne servent qu'à la mesure, et ne sont pas publiées. Rien n'est lancé avant le branchement de Le Chonk sur Mistral (scénario, 3.1).
+La solution (b) est **retenue**, parce qu'une mesure de débit faite sur des répliques qui ne parlent de rien sous-estimerait la longueur des échanges du lecteur. À la mesure de la charge s'ajoutent trois relevés qualitatifs, sans valeur de donnée : les ruptures du cadre, selon le code RUP du scénario (4.2 et 4.3), refus compris (point 2) ; les enquêtes invalides (point 9) ; la longueur des répliques, en phrases, avec la part des réponses vides et de celles qui dépassent quatre phrases (point 3). Les répliques de l'étape −1 ne sont pas des données : elles ne servent qu'à la mesure, et ne sont pas publiées. Rien n'est lancé avant le branchement de Le Chonk sur Mistral (scénario, 3.1).
 
-## 13. Choix à valider
+## 13. Les seize choix et leur décision
 
-**Décision du chercheur du 3 décembre 2026** : les choix 1 et 5 sont retenus, et les figures du site qui montraient encore Concordia et un souvenir après chaque rencontre sont corrigées. Les quatorze autres choix restent à valider. Une feuille de décision les reprend un par un, avec les autres possibles, ce que chacun engage pour la mesure et une recommandation (« ../../village/orchestrateur/revue-des-choix.md ») ; elle propose trois amendements (choix 3, 9 et 11).
+**Décisions du chercheur.** Le 3 décembre 2026, les choix 1 et 5 sont retenus. Le 4 décembre 2026, sur la feuille de décision (« ../../village/orchestrateur/revue-des-choix.md »), qui reprenait chaque choix avec les autres possibles, ce qu'il engage pour la mesure et une recommandation, les quatorze autres sont retenus, dont trois amendés (choix 3, 9 et 11), et la définition de l'orchestrateur est précisée (section 1). Chaque décision suit la recommandation de la feuille. Le protocole passe en version 1.0.
 
-1. **Sans Concordia** (section 2) : un programme propre, en bibliothèque standard, dont toutes les consignes sont écrites dans ce document. **Retenu le 3 décembre 2026.**
-2. **La consigne système est la fiche seule** (5.1), plus les notes du lecteur : aucune phrase de rôle (« tu joues… ») ni règle de conduite ajoutée ; les consignes de forme sont dans le message de chaque appel.
-3. **La forme des répliques** (5.2) : une à quatre phrases, paroles seules, sans gestes ni pensées ; nettoyage limité à quatre corrections, texte brut archivé ; gestes conservés s'il y en a, et comptés.
-4. **Pas d'invitation au silence** (5.2) : le silence pur se code sur le fond, comme le prévoit le livre de codes.
-5. **La mémoire** (section 6) : la journée gardée mot pour mot jusqu'au soir ; un résumé par journée, le soir, à la première personne, cinq phrases au plus, écrit à partir de la seule journée ; tous les résumés repris dans chaque consigne, sans sélection. **Retenu le 3 décembre 2026** ; glossaire aligné.
-6. **Des repères de temps relatifs** (section 6) : « hier (dimanche) », « il y a 4 jours (vendredi) », sans date du calendrier.
-7. **Le lecteur** (5.4) : notes dans la consigne système à partir de J1, sous la formule « Tu as lu récemment… », sans consigne d'en parler ; cinq passages de 200 mots retrouvés à chaque réplique du lecteur, par recherche lexicale (BM25) sur ce qui a été dit dans la scène ; aucun passage quand rien n'a encore été dit.
-8. **La gazette** (5.5) : dans toutes les consignes de l'habitant le jour de parution, puis par le seul résumé du soir, qui la reçoit (ajout au pare-feu de l'ordonnanceur).
-9. **Les enquêtes** (5.7) : un appel par enquête, réponse en JSON sans exemple de valeurs ; enquête du soir avant le résumé, avec la journée mot pour mot ; enquête du matin ancrée sur « le livre d'histoire dont tu as entendu parler » ; deux nouvelles demandes au plus pour une réponse illisible.
-10. **Le narrateur** (5.6) : la consigne proposée ; une description par graine et par narrateur, reprise dans toutes les conditions où la scène est la même.
-11. **Le détecteur de lectures** (section 7) : la liste et les exclusions proposées, dont « historien » ; mesurées et éventuellement révisées une fois au pilote.
-12. **La graine décalée** d'un cran à chaque nouvelle génération (section 9).
-13. **Les erreurs** (section 9) : cinq reprises au plus sur les erreurs de débit ou de serveur ; au-delà, arrêt et reprise à la journée ; une réponse coupée par le plafond gardée et signalée.
-14. **Les plafonds de tokens** par rôle (section 9), à revoir à l'étape −1.
-15. **Le parallélisme** (section 4) : scènes d'un même créneau, enquêtes et résumés en parallèle, sans effet sur le contenu.
-16. **L'étape −1** (section 12) : J1 seule, mémoire vide ; notes provisoires du lecteur : solution (b), le compte rendu T2, recommandée.
+1. **Retenu le 3 décembre 2026. Sans Concordia** (section 2) : un programme propre, en bibliothèque standard, dont toutes les consignes sont écrites dans ce document.
+2. **Retenu le 4 décembre 2026. La consigne système est la fiche seule** (5.1), plus les notes du lecteur : aucune phrase de rôle (« tu joues… ») ni règle de conduite ajoutée ; les consignes de forme sont dans le message de chaque appel. Le risque qu'un modèle sorte de son rôle est mesuré par le code RUP du scénario (4.2 et 4.3), appliqué dès l'étape −1 ; un refus ou un commentaire de la situation qui ne nomme ni l'IA ni l'étude entre dans RUP, puisque la définition est « sort du rôle d'habitant », précision à écrire au guide de codage avant le pilote.
+3. **Retenu le 4 décembre 2026, amendé. La forme des répliques** (5.2) : quatre phrases au plus, paroles seules, sans gestes ni pensées ; nettoyage limité à quatre corrections, texte brut archivé ; gestes conservés s'il y en a, et comptés. L'amendement remplace « en une à quatre phrases », qui imposait de parler.
+4. **Retenu le 4 décembre 2026. Pas d'invitation au silence** (5.2) : le silence pur se code sur le fond, comme le prévoit le livre de codes. Avec le choix 3 amendé, la consigne ne pousse ni vers le silence ni contre lui ; le lien de ces deux choix avec HT2 est déclaré au préenregistrement.
+5. **Retenu le 3 décembre 2026. La mémoire** (section 6) : la journée gardée mot pour mot jusqu'au soir ; un résumé par journée, le soir, à la première personne, cinq phrases au plus, écrit à partir de la seule journée ; tous les résumés repris dans chaque consigne, sans sélection.
+6. **Retenu le 4 décembre 2026. Des repères de temps relatifs** (section 6) : « hier (dimanche) », « il y a 4 jours (vendredi) », sans date du calendrier.
+7. **Retenu le 4 décembre 2026. Le lecteur** (5.4) : notes dans la consigne système à partir de J1, sous la formule « Tu as lu récemment… », sans consigne d'en parler ; cinq passages de 200 mots retrouvés à chaque réplique du lecteur, par recherche lexicale (BM25) sur ce qui a été dit dans la scène ; aucun passage quand rien n'a encore été dit. L'écart au scénario (« à chaque conversation ») y est inscrit (3.3) ; la recherche sans racinisation est déclarée dans les limites (section 14, point 4).
+8. **Retenu le 4 décembre 2026. La gazette** (5.5) : dans toutes les consignes de l'habitant le jour de parution, puis par le seul résumé du soir, qui la reçoit. L'ajout au pare-feu, avec la fiche en message système du résumé, est inscrit à l'ordonnanceur (8.2).
+9. **Retenu le 4 décembre 2026, amendé. Les enquêtes** (5.7) : un appel par enquête, réponse en JSON sans exemple de valeurs ; enquête du soir avant le résumé, avec la journée mot pour mot ; enquête du matin ancrée sur « le livre d'histoire dont tu as entendu parler » ; deux nouvelles demandes au plus pour une réponse illisible. L'amendement : une enquête du soir invalide ne change pas le statut d'informé, qui est reporté et marqué, et l'analyse la traite comme manquante.
+10. **Retenu le 4 décembre 2026. Le narrateur** (5.6) : la consigne de la section 5.6 ; une description par graine et par narrateur, reprise dans toutes les conditions où la scène est la même ; le taux de remplacement par la description neutre est rapporté.
+11. **Retenu le 4 décembre 2026, amendé. Le détecteur de lectures** (section 7) : la liste et les exclusions, dont « historien » ; mesurées et éventuellement révisées une fois au pilote. Les amendements 1 à 5 de la feuille sont faits : « essai de / d' / sur », « ouvrage », exclusion de « lit » nom, de « livre » mesure et de « passer en revue ». Les deux exclusions de « lit » et de « livre » sont plus étroites que dans la feuille, pour ne pas effacer de vraies lectures (section 7) ; « La Voix du Nord » n'est pas ajoutée.
+12. **Retenu le 4 décembre 2026. La graine décalée** d'un cran à chaque nouvelle génération (section 9) ; à l'étape −1, on vérifie qu'elle parvient au fournisseur.
+13. **Retenu le 4 décembre 2026. Les erreurs** (section 9) : cinq reprises au plus sur les erreurs de débit ou de serveur ; au-delà, arrêt et reprise à la journée ; une réponse coupée par le plafond gardée et signalée.
+14. **Retenu le 4 décembre 2026, avec une réserve. Les plafonds de tokens** par rôle (section 9), pour les modèles qui ne raisonnent pas ; pour les autres, plafond (raisonnement compris) et niveau de raisonnement fixés à l'étape −1, part des réponses coupées rapportée par modèle.
+15. **Retenu le 4 décembre 2026. Le parallélisme** (section 4) : scènes d'un même créneau, enquêtes et résumés en parallèle, sans effet sur le contenu ; le test qui le vérifie porte sur le code, non sur le fournisseur, ce qui est déclaré au préenregistrement.
+16. **Retenu le 4 décembre 2026. L'étape −1** (section 12) : J1 seule, mémoire vide ; notes provisoires du lecteur : solution (b), le compte rendu T2a ; trois relevés qualitatifs (ruptures du cadre, enquêtes invalides, longueur des répliques).
 
 ## 14. Limites
 
-1. **Des consignes écrites par le concepteur.** Leur formulation est une part de l'agencement : « une à quatre phrases », « ce qui t'a marqué », « une personne qui mène une enquête » orientent ce qui s'écrit. L'étape 0a recueille les réponses avec persona sous trois paraphrases de la consigne des habitants pour estimer cette part (scénario, 3.0) ; ces paraphrases seront écrites à partir de la consigne de parole (5.2).
+1. **Des consignes écrites par le concepteur.** Leur formulation est une part de l'agencement : « en quatre phrases au plus », « ce qui t'a marqué », « une personne qui mène une enquête » orientent ce qui s'écrit. L'étape 0a recueille les réponses avec persona sous trois paraphrases de la consigne des habitants pour estimer cette part (scénario, 3.0) ; ces paraphrases seront écrites à partir de la consigne de parole (5.2).
 2. **Une mémoire qui résume.** Ce qu'un habitant garde d'une journée dépend de ce que le modèle retient en cinq phrases : la circulation du livre passe par ces résumés. C'est la part du modèle dans son rôle de résumé, que le contrôle « mémoire sans résumé » estime (priorité 2).
 3. **Une mémoire qui s'allonge.** La consigne passe d'environ 1 500 à 2 700 tokens entre J1 et J15. Sur trente journées (bloc « durée longue »), elle approcherait 4 000 tokens, ce qui reste lisible, mais l'effet de la longueur sur l'attention du modèle n'est pas mesuré.
-4. **Une recherche lexicale.** Les passages du lecteur suivent les mots de la conversation, pas leur sens : une conversation qui reformule le livre sans ses mots peut ne rien retrouver.
+4. **Une recherche lexicale, sans racinisation.** Les passages du lecteur suivent les mots de la conversation, pas leur sens : une conversation qui reformule le livre sans ses mots peut ne rien retrouver. Les mots ne sont pas ramenés à leur racine : « irresponsable » et « irresponsables » sont deux mots pour la recherche, si bien qu'une conversation au singulier ne retrouve pas un passage au pluriel. Une racinisation légère ajouterait une règle, dont le gain n'est pas mesuré (choix 7).
 5. **Un narrateur sans continuité.** Chaque description est écrite à part : le temps qu'il fait, par exemple, peut changer d'une scène à l'autre dans la même journée.
 6. **Une enquête qui sort de la voix.** Le format JSON rappelle à l'habitant qu'il remplit un questionnaire. C'est un cadre d'énonciation déclaré comme tel (scénario, 4.1), distinct des scènes.
-7. **Un détecteur imparfait**, comme le dit l'ordonnanceur (12, point 4) ; son erreur est mesurée au pilote.
+7. **Un détecteur imparfait**, comme le dit l'ordonnanceur (12, point 4) : des faux positifs et des oublis connus restent (section 7) ; son erreur est mesurée au pilote.
+8. **Des enquêtes manquantes.** Une enquête du soir invalide reporte le statut de la veille (5.7) : l'habitant reste dans l'ensemble des informés, mais sa réponse du jour manque. Si les enquêtes invalides se concentrent dans une condition, les contrastes reposent sur moins de réponses ; leur part est rapportée par condition, avec une analyse de sensibilité.
 
 ## 15. Références
 

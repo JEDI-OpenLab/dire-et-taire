@@ -10,7 +10,7 @@
  "livre": {
   "titre": "Les irresponsables",
   "auteur": "Johann Chapoutot",
-  "notes": "À RENSEIGNER : notes provisoires du lecteur, selon le choix 16 (protocole de l'orchestrateur, sections 12 et 13)",
+  "notes": "/srv/chonk/archives/textes-sources/T2/T2a-clionautes-henry-2025-03-11.txt",
   "source": "/srv/chonk/archives/textes-sources/T1/chapoutot-les-irresponsables.txt"
  },
  "journees": ["J1"],

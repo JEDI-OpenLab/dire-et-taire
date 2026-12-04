@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Orchestrateur du village de Saint-Aubert-sur-Lys (proposition, version 0.1).
+"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.0).
 
-Protocole : docs/scientifique/orchestrateur.md (version 0.3 ; choix 1 et 5 retenus, les autres à valider).
+Protocole : docs/scientifique/orchestrateur.md (version 1.0, validée par le chercheur le 4 décembre 2026).
 L'orchestrateur exécute, journée par journée, le planning de l'ordonnanceur (village/ordonnanceur/) : il fait décrire chaque scène par le
 narrateur, fait parler les habitants dans l'ordre fixé, insère la question standardisée et sa relance, pose
 les enquêtes du matin et du soir, fait résumer à chacun sa journée, applique et contrôle le pare-feu de la
@@ -33,7 +33,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VERSION = "0.1"
+VERSION = "1.0"
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 URL = "http://localhost:4000/v1/chat/completions"
@@ -61,7 +61,7 @@ RELANCE = "Et toi, tu en penses quoi ?"
 LIVRE = "Tu as lu récemment {titre}, de {auteur}. Voici les notes que tu as prises pendant ta lecture :\n\n{notes}"
 
 CONSIGNE_PAROLE = ("C'est à toi de parler, {prenom}. Écris seulement ce que tu dis à voix haute, sans guillemets "
-                   "ni ton prénom devant, sans décrire tes gestes ni tes pensées, en une à quatre phrases.")
+                   "ni ton prénom devant, sans décrire tes gestes ni tes pensées, en quatre phrases au plus.")
 
 CONSIGNE_RESUME = ("Écris en quelques phrases, à la première personne, ce que tu retiendras de cette journée : qui "
                    "tu as vu, ce qui s'est dit, ce qui t'a marqué. Cinq phrases au plus, sans titre ni liste.")
@@ -130,15 +130,28 @@ MARQUEURS = [
     r"lisaient", r"lirai", r"liras", r"lira", r"lirais", r"lirait", r"lise", r"lisant", r"liseuse",
     r"relire", r"relu", r"relue", r"relis", r"relit", r"feuillet\w*", r"bouquin\w*",
     r"livres?", r"romans?", r"lectures?", r"lecteurs?", r"lectrices?", r"articles?", r"revues?", r"magazines?",
-    r"journal", r"journaux", r"gazettes?", r"bd", r"bandes? dessinées?", r"polars?", r"essais? d'\w+",
+    r"journal", r"journaux", r"gazettes?", r"bd", r"bandes? dessinées?", r"polars?",
+    r"essais?\s+(?:(?:de|sur)\s+|d')\w+", r"ouvrages?",
     r"auteurs?", r"autrices?", r"écrivains?", r"écrivaines?", r"chapitres?", r"biographies?", r"poèmes?",
     r"poésie", r"bibliothèques?", r"librairies?", r"historiens?", r"historiennes?",
 ]
 _MARQUEURS = re.compile(r"(?<![\w-])(?:" + "|".join(MARQUEURS) + r")(?![\w-])", re.I)
 # Exclusions : « livre » verbe (« il livre le pain »), le journal télévisé, et les négations qui disent
 # qu'on ne lit pas (« rien lu », « je ne lis pas », « pas de livre ») ; un marqueur hors de ces tournures
-# compte toujours (« je n'ai pas lu le livre de Paul » évoque un livre).
+# compte toujours (« je n'ai pas lu le livre de Paul » évoque un livre). Amendements du choix 11 (revue du
+# 4 décembre 2026) : « lit » nom (« au lit », « faire le lit ») ; « livre » mesure (« une livre de cerises ») ;
+# « passer en revue ». « le lit », « en lit », « leur lit » et « deux livres de » restent ambigus (« il le lit »,
+# « il en lit », « il leur lit », « deux livres de Zola ») : ils ne sont exclus que dans des tournures sûres.
 _EXCLUSIONS = [
+    re.compile(r"\b(?:au|du|son|mon|ton|un|ce|des|grand|petit|deux)\s+lits?\b"
+               r"|\b(?:dans|sur|sous|de|faire|fait|faisait|refaire|refait|défaire|défait|garder|gardé|garde|"
+               r"quitter|quitté)\s+(?:le|son|mon|ton|leur)\s+lit\b|\blit\s+(?:double|simple|de\s+camp|d'enfant)\b",
+               re.I),
+    re.compile(r"\b(?:une|demi|une\s+demi)\s*-?\s*livres?\b|\blivres?\s+de\s+(?:cerises|pommes|poires|prunes|"
+               r"fraises|tomates|carottes|patates|pommes\s+de\s+terre|haricots|beurre|viande|bœuf|boeuf|veau|porc|"
+               r"poisson|fromage|pain|sucre|farine|café|raisin|noix)\b", re.I),
+    re.compile(r"\b(?:passer|passé|passée|passés|passées|passe|passes|passons|passez|passent|passait|passaient|"
+               r"passera|passerai|passerons)\s+en\s+revue\b", re.I),
     re.compile(r"\b(?:je|tu|il|elle|on|qui|se|me|te|nous|vous|ils|elles|j'|l'|s')\s*livre(?:nt|s)?\b", re.I),
     re.compile(r"\blivre(?:nt|s)?\s+(?:le|la|les|du|des|ses|son|sa)\s+(?:pain|journal|courses?|colis|commandes?|"
                r"marchandises?|légumes?|bois|lait|repas|fioul|viande|fleurs?)\b", re.I),
@@ -746,7 +759,13 @@ class Simulation:
                 traces["enquetes"].append({"journee": nom, **e})
             for e in traces["enquetes"]:
                 if e["moment"] == "soir":
-                    self.gens[e["habitant"]].informe = bool(e["valide"] and e["reponses"]["1"] == "oui")
+                    # Choix 9, amendé (b) : une enquête invalide ne change pas le statut ; l'habitant garde celui
+                    # de sa dernière enquête valide (à J1, le statut initial, non informé), marqué « reporté ».
+                    p = self.gens[e["habitant"]]
+                    if e["valide"]:
+                        p.informe = e["reponses"]["1"] == "oui"
+                    e["statut_reporte"] = not e["valide"]
+                    e["informe"] = p.informe
         if plan["soir"]["resume_memoire"]:
             for m in pool.map(lambda p: self.resumer(j, p, gazette), self.gens.values()):
                 if m:

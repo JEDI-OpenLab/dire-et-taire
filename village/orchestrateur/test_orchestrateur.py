@@ -62,14 +62,22 @@ class Marqueurs(unittest.TestCase):
     def test_lectures_evoquees(self):
         for t in ["J'ai lu un bon roman.", "Tu as vu l'article dans la gazette ?", "Je n'ai pas lu le livre de Paul.",
                   "Je lis un polar en ce moment.", "Un historien dit que c'était voulu.", "Rien lu, à part le journal.",
-                  "Je suis passée à la bibliothèque.", "C'est une BD.", "Un bouquin sur la guerre.", "J'ai relu ça."]:
+                  "Je suis passée à la bibliothèque.", "C'est une BD.", "Un bouquin sur la guerre.", "J'ai relu ça.",
+                  # amendements du choix 11 : « essai de / sur », « ouvrage » ; lectures que les exclusions gardent
+                  "J'ai fini l'essai de Chapoutot.", "Un essai sur le management.", "Un essai d'histoire.",
+                  "Cet ouvrage m'a marqué.", "Il le lit tous les soirs.", "Elle en lit deux par mois.",
+                  "Il leur lit une histoire.", "Deux livres de Zola.", "Elle lit le journal au lit."]:
             self.assertTrue(O.lecture_evoquee(t), t)
 
     def test_pas_de_lecture(self):
         for t in ["Non, rien lu ces temps-ci.", "Je ne lis pas beaucoup.", "Pas de livre en ce moment.",
                   "Le boulanger livre le pain le matin.", "J'ai vu ça au journal télévisé.", "Il fait beau.",
                   "Je n'ai pas vraiment lu, non.", "Je ne lis jamais.", "Lucie est venue hier.", "Allez, à plus !",
-                  "Je n'ai rien lu de spécial.", "Elle lisse sa nappe."]:
+                  "Je n'ai rien lu de spécial.", "Elle lisse sa nappe.",
+                  # amendements du choix 11 : « lit » nom, « livre » mesure, « passer en revue »
+                  "Je suis resté au lit toute la matinée.", "Il a fait son lit.", "Elle garde le lit depuis lundi.",
+                  "Les draps sont dans le lit.", "Une livre de cerises, s'il vous plaît.", "Une demi-livre de beurre.",
+                  "Deux livres de pommes.", "On a passé en revue les comptes du comité."]:
             self.assertFalse(O.lecture_evoquee(t), t)
 
     def test_question_standardisee(self):
@@ -95,7 +103,7 @@ class Outils(unittest.TestCase):
 
     def test_configuration_incomplete(self):
         c = json.loads((O.ICI / "exemple" / "config-etape-moins-1.json").read_text(encoding="utf-8"))
-        self.assertEqual(O.a_renseigner(c), ["livre.notes"])
+        self.assertEqual(O.a_renseigner(c), [])
         self.assertEqual(O.a_renseigner({"a": ["x", "À RENSEIGNER"]}), ["a[1]"])
 
     def test_passages(self):
@@ -227,6 +235,28 @@ class Simulations(unittest.TestCase):
                        and x["valide"] and x["reponses"]["1"] == "oui"}
         matin_j2 = {x["habitant"] for x in e if x["journee"] == "J2" and x["moment"] == "matin"}
         self.assertEqual(informes_j1, matin_j2)
+
+    def test_enquete_illisible_statut_reporte(self):
+        """Choix 9, amendé (b) : une enquête du soir illisible ne fait pas perdre le statut d'informé."""
+        class Illisible(O.ClientFactice):
+            def __call__(self, modele, role, messages, max_tokens, decalage=0, meta=None):
+                r = super().__call__(modele, role, messages, max_tokens, decalage, meta)
+                if role == "enquete_soir" and (meta or {}).get("journee") == "J2":
+                    r = {**r, "texte": "Je préfère ne pas répondre."}
+                return r
+        D = Dossier()
+        try:
+            _, s = jouer(D, "illisible", ["J1", "J2", "J3"], client=Illisible(sentinelle=SENTINELLE))
+            e = lire(s, "enquetes.jsonl")
+            j1 = {x["habitant"] for x in e if x["journee"] == "J1" and x["moment"] == "soir" and x["informe"]}
+            j2 = [x for x in e if x["journee"] == "J2" and x["moment"] == "soir"]
+            self.assertTrue(j1)
+            self.assertTrue(all(not x["valide"] and x["statut_reporte"] and x["essais"] == O.ESSAIS_ENQUETE
+                                for x in j2))
+            self.assertEqual({x["habitant"] for x in j2 if x["informe"]}, j1)
+            self.assertEqual({x["habitant"] for x in e if x["journee"] == "J3" and x["moment"] == "matin"}, j1)
+        finally:
+            D.fin()
 
     def test_meta(self):
         m = json.loads((self.sortie / "meta.json").read_text(encoding="utf-8"))

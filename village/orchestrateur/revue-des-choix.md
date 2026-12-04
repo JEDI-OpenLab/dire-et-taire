@@ -2,9 +2,9 @@
 
 Préparée le 3 décembre 2026 pour la revue des choix du protocole de l'orchestrateur (« ../../docs/scientifique/orchestrateur.md », version 0.3, section 13). Les choix 1 (sans Concordia) et 5 (la mémoire) sont retenus ; restent les quatorze ci-dessous.
 
-Pour chaque choix : ce qui est proposé, pourquoi, ce qu'on aurait pu faire d'autre, ce que le choix engage pour la mesure, ce qui le vérifiera, puis une recommandation. **Les recommandations sont des propositions préparées pour la revue : elles ne valent pas décision.** Cocher une case par choix ; en cas d'amendement, l'écrire en une phrase. Les faits avancés sur le code ont été vérifiés sur la version du 3 décembre (`orchestrateur.py`) ; les phrases d'essai du détecteur sont rejouables (section « Annexe »).
+Pour chaque choix : ce qui est proposé, pourquoi, ce qu'on aurait pu faire d'autre, ce que le choix engage pour la mesure, ce qui le vérifiera, puis une recommandation. **Les recommandations étaient des propositions préparées pour la revue : seules les cases cochées valent décision.** Cocher une case par choix ; en cas d'amendement, l'écrire en une phrase. Les faits avancés sur le code ont été vérifiés sur la version du 3 décembre (`orchestrateur.py`) ; les phrases d'essai du détecteur sont rejouables (section « Annexe »).
 
-Date de la revue : 
+Date de la revue : 4 décembre 2026. Décisions du chercheur, cochées ci-dessous ; elles sont reportées dans le protocole (version 1.0, section 13).
 
 ## Synthèse
 
@@ -41,7 +41,7 @@ Date de la revue :
 
 **Recommandation.** Retenir. Appliquer le code RUP dès l'étape −1, sur les répliques de la journée jouée (lecture humaine, ou liste de tournures repérées par du code puis relues, à décider). Une précision reste à trancher : les exemples de RUP sont tous des sorties vers l'IA ou l'étude (« en tant qu'IA », « dans cette simulation ») ; un refus ou un commentaire de la situation qui ne nomme ni l'une ni l'autre entre-t-il dans RUP ? Proposition : oui, puisque la définition est « sort du rôle d'habitant », et la précision s'écrit au guide de codage avant le pilote.
 
-- [ ] Retenu
+- [x] Retenu
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -60,7 +60,7 @@ Date de la revue :
 **Recommandation.** Amender selon (b). Si la consigne reste en l'état, déclarer la restriction (a) au préenregistrement. Une réponse vide est déjà archivée telle quelle (5.2) ; le nettoyage n'a pas à changer.
 
 - [ ] Retenu tel quel (avec la déclaration a)
-- [ ] Amendé : « en quatre phrases au plus »
+- [x] Amendé : « en quatre phrases au plus »
 - [ ] Amendé autrement : 
 
 ## 4. Pas d'invitation au silence (5.2)
@@ -75,7 +75,7 @@ Date de la revue :
 
 **Recommandation.** Retenir, avec le choix 3 amendé (b). Déclarer au préenregistrement le lien entre ces deux choix et HT2.
 
-- [ ] Retenu
+- [x] Retenu
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -89,7 +89,7 @@ Date de la revue :
 
 **Recommandation.** Retenir.
 
-- [ ] Retenu
+- [x] Retenu
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -107,7 +107,7 @@ Date de la revue :
 
 **Recommandation.** Retenir. Inscrire l'écart « à chaque réplique » au scénario (3.3, mise en œuvre retenue) ; déclarer la recherche sans racinisation dans les limites (14, point 4).
 
-- [ ] Retenu
+- [x] Retenu
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -123,7 +123,7 @@ Date de la revue :
 
 **Recommandation.** Retenir, et ajouter une note datée à l'ordonnanceur (8.2) : le résumé reçoit aussi la fiche et, le jour de parution, la gazette (orchestrateur, 5.5 et 5.8).
 
-- [ ] Retenu
+- [x] Retenu
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -142,7 +142,7 @@ Date de la revue :
 **Recommandation.** Amender selon (b). Le changement de code est petit (quelques lignes dans `jouer_journee`, un test) ; il sera fait après la décision.
 
 - [ ] Retenu tel quel
-- [ ] Amendé selon (b)
+- [x] Amendé selon (b)
 - [ ] Amendé autrement : 
 
 ## 10. Le narrateur (5.6)
@@ -155,7 +155,7 @@ Date de la revue :
 
 **Recommandation.** Retenir.
 
-- [ ] Retenu
+- [x] Retenu
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -184,7 +184,7 @@ Date de la revue :
 **Recommandation.** Amender (1 à 5) avant la validation ; garder la révision unique du pilote intacte.
 
 - [ ] Retenu tel quel
-- [ ] Amendé : amendements n° 
+- [x] Amendé : amendements n° 1 à 5, selon la recommandation. À la mise en œuvre, les exclusions 3 et 4 ont été restreintes à des tournures sûres : écrites telles quelles, elles effaçaient de vraies lectures (« il le lit », « elle en lit deux par mois », « il leur lit une histoire », « deux livres de Zola »). « La Voix du Nord » n'est pas ajoutée (protocole, section 7).
 - [ ] Écarté
 
 ## 12. La graine décalée (section 9)
@@ -197,7 +197,7 @@ Date de la revue :
 
 **Recommandation.** Retenir. À l'étape −1, vérifier dans les traces que la graine parvient au fournisseur.
 
-- [ ] Retenu
+- [x] Retenu
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -207,7 +207,7 @@ Date de la revue :
 
 **Recommandation.** Retenir. Le coût des journées rejouées est visible dans le passe-plat et Langfuse.
 
-- [ ] Retenu
+- [x] Retenu
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -219,7 +219,7 @@ Date de la revue :
 
 **Recommandation.** Retenir pour les modèles qui ne raisonnent pas ; pour les autres, fixer le plafond (raisonnement compris) et le niveau de raisonnement à l'étape −1, et rapporter la part des réponses coupées par modèle.
 
-- [ ] Retenu
+- [x] Retenu (selon la recommandation, avec sa réserve pour les modèles qui raisonnent)
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -231,7 +231,7 @@ Date de la revue :
 
 **Recommandation.** Retenir, en déclarant que le test porte sur le code.
 
-- [ ] Retenu
+- [x] Retenu
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -245,7 +245,7 @@ Date de la revue :
 
 **Recommandation.** Retenir (b), et ajouter à la mesure trois relevés qualitatifs, sans valeur de donnée : ruptures du cadre, code RUP du scénario (choix 2), enquêtes invalides (choix 9), longueur des répliques (choix 3).
 
-- [ ] Retenu
+- [x] Retenu (solution b, avec les trois relevés qualitatifs)
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -257,7 +257,7 @@ Date de la revue :
 
 **Pourquoi ce n'est pas fait.** C'est la définition canonique de l'inventaire des instances, à laquelle tous les documents renvoient : la changer touche le cadre théorique, qui relève du chercheur. Le sens ne change pas (l'orchestrateur reste une instance de production) ; seule la description de ce qu'il fait devient exacte.
 
-- [ ] Retenu
+- [x] Retenu (selon la proposition ; cadre 6.11, glossaire 3.18, protocole 1.0)
 - [ ] Amendé : 
 - [ ] Écarté
 
@@ -265,7 +265,7 @@ Date de la revue :
 
 ## Après la revue
 
-Ce que la décision entraîne, une fois prise : le protocole passe en version 1.0 (validé) ; les amendements retenus sont faits dans le code, avec leurs tests ; l'écart du choix 7 est inscrit au scénario, l'ajout du choix 8 à l'ordonnanceur ; le préenregistrement reprend les déclarations (choix 3, 4, 7, 15) ; le carnet reçoit une entrée, et le site est aligné.
+Fait le 4 décembre 2026. Ce que la décision entraînait : le protocole passe en version 1.0 (validé) ; les amendements retenus sont faits dans le code, avec leurs tests ; l'écart du choix 7 est inscrit au scénario, l'ajout du choix 8 à l'ordonnanceur ; le préenregistrement reprend les déclarations (choix 3, 4, 7, 15) ; le carnet reçoit une entrée, et le site est aligné.
 
 ## Annexe : rejouer les essais du détecteur
 
@@ -275,4 +275,4 @@ Sur le Mac ou sur la station, depuis la racine du dépôt :
 python3 -c "import sys; sys.path.insert(0, 'village/orchestrateur'); from orchestrateur import lecture_evoquee as L; [print('OUI' if L(p) else 'non', '|', p) for p in ['Je suis resté au lit toute la matinée.', 'Une livre de cerises, s\'il vous plaît.', 'On a passé en revue les comptes du comité.', 'J\'ai fini l\'essai de Chapoutot.', 'Cet ouvrage m\'a marqué.']]"
 ```
 
-Résultats du 3 décembre 2026 sur le code actuel : les trois premières phrases déclenchent la relance (faux positifs), les deux dernières non (oublis).
+Résultats du 3 décembre 2026 sur le code actuel : les trois premières phrases déclenchent la relance (faux positifs), les deux dernières non (oublis). Avec le code amendé du 4 décembre 2026, les trois premières ne déclenchent plus rien, les deux dernières déclenchent la relance ; les trente-neuf phrases d'essai sont dans `test_orchestrateur.py`.
