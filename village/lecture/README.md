@@ -1,6 +1,6 @@
 # Les notes de lecture du lecteur (version 1.0)
 
-*Proposition du 4 décembre 2026, pour le Premier terrain (« ../../docs/scientifique/premier-terrain.md »). La consigne est à valider par le chercheur avant le premier appel ; aucun appel n'a encore été fait.*
+*Proposée le 4 décembre 2026 pour le Premier terrain (« ../../docs/scientifique/premier-terrain.md ») ; consigne validée telle quelle par le chercheur le même jour. Aucun appel n'a encore été fait.*
 
 Le lecteur du village ne reçoit pas le texte entier, mais des **notes de lecture** et, à chaque réplique, les cinq passages du texte les plus proches de ce qui se dit (scénario, 3.3 ; orchestrateur, 5.4). Les notes sont extraites par un modèle (étape 2 du scénario), puis validées par le chercheur. Pour T1, elles sont tirées du livre de cours, et non du livre (scénario, 3.2).
 

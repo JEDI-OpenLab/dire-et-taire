@@ -2708,6 +2708,12 @@
   ],
   "preuves": [
    "village/lecture/notes_de_lecture.py, test_notes_de_lecture.py et README.md (consigne mot pour mot) ; village/premier-terrain/ (configurations et README.md) ; docs/scientifique/premier-terrain.md, section 8"
+  ],
+  "rectificatifs": [
+   {
+    "date": "2026-12-04",
+    "texte": "le même jour, le chercheur valide la consigne d'extraction des notes de lecture telle quelle ; elle entre au scénario (3.3, version 11.25). Les appels du samedi 5 décembre, extraction des notes et essai du jumeau, demandent encore son accord au moment de les lancer."
+   }
   ]
  }
 ]
