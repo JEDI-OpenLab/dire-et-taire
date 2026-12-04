@@ -14,7 +14,13 @@ services:
       BUREAU_HOTE: 127.0.0.1
       BUREAU_PORT: "8080"
       BUREAU_PASSE_PLAT: http://127.0.0.1:4000/health/liveliness
+      # Dossiers des simulations : fichiers en direct de l'orchestrateur (répliques entières, panneau de
+      # conversation seulement), plannings, meta.json et copie du dépôt (prénoms). Lecture seule.
+      BUREAU_SORTIES: /sorties
     volumes:
       - ./app:/app:ro
       - ./evenements:/evenements:ro
+      - /srv/chonk/mesures:/sorties/mesures:ro
+      # à ajouter quand les simulations du pilote auront leur dossier d'archives, par exemple :
+      # - /srv/chonk/archives/simulations:/sorties/simulations:ro
       - /etc/localtime:/etc/localtime:ro

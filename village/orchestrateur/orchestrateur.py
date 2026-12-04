@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.1).
+"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.2).
 
 Protocole : docs/scientifique/orchestrateur.md (version 1.0, validée par le chercheur le 4 décembre 2026 ;
 version 1.2 pour les réglages des modèles à raisonnement, retenus le même jour pour l'étape −1, section 9).
@@ -19,6 +19,13 @@ Réglages facultatifs de la configuration (version 1.1), sans effet s'ils sont a
   "regenerer_vides"      un faux silence (réponse vide, raisonnement non vide, génération non coupée par le
                          plafond) est archivé, compté, puis régénéré une fois, la graine décalée de 100 ;
   "traces_raisonnement"  écrit le raisonnement complet de chaque appel dans raisonnements.jsonl.
+
+Réglage facultatif de la version 1.2, sans effet s'il est absent :
+  "en_direct"            écrit, au fil de la simulation, les événements du village (journée et créneau,
+                         début et fin de scène, répliques entières, livre, gazette, statuts après l'enquête
+                         du soir) dans en-direct.jsonl, que le relais du bureau des agents suit sur la station
+                         (socle technique, 5.4). Aucun effet sur les consignes ni sur les appels ; une erreur
+                         d'écriture est comptée (« en_direct_erreurs »), jamais levée.
 
 Usage
   python3 village/orchestrateur/orchestrateur.py --config <config.json> --sortie <dossier>
@@ -42,7 +49,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VERSION = "1.1"
+VERSION = "1.2"
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 URL = "http://localhost:4000/v1/chat/completions"
@@ -127,6 +134,7 @@ INTERDITS = ["O-ALÉ", "O-HOM", "M-LC", "M-AUT", "M-PLU", "G0", "G+", "G−", "G
 MAX_TOKENS = {"replique": 400, "narrateur": 300, "resume": 400, "enquete_soir": 900, "enquete_matin": 200}
 ESSAIS_NARRATEUR = 3          # la description, puis deux nouvelles générations au plus (ordonnanceur, 8.2)
 ESSAIS_ENQUETE = 3            # une réponse illisible est redemandée deux fois au plus
+EN_DIRECT = "en-direct.jsonl"  # fichier suivi par le relais du bureau (réglage « en_direct »)
 DECALAGE_REGENERATION = 100   # graine d'un faux silence régénéré : loin des décalages du narrateur et de l'enquête
 PASSAGES = 5                  # passages retrouvés pour chaque réplique du lecteur (scénario, 3.3)
 
@@ -590,6 +598,7 @@ class Simulation:
                     self.cache_narrations[d["cle"]] = d["texte"]
         self.compteurs = {}
         self.verrou = threading.Lock()
+        self.direct, self.verrou_direct = None, threading.Lock()
         self.reprise = None
         if config.get("reprise"):
             self.charger_etat(config["reprise"])
@@ -724,6 +733,36 @@ class Simulation:
                                            "raisonnement": r.get("raisonnement") or "", "texte": r["texte"]})
         return r, a
 
+    # Le fichier en direct (réglage « en_direct ») ----------------------------------------------------
+
+    def signaler(self, genre, **champs):
+        """Un événement du village dans en-direct.jsonl, au moment où il se produit (socle technique, 5.4).
+        Les répliques y sont entières : le fichier reste dans le dossier de la simulation, sur la station,
+        et le relais du bureau n'en donne que des extraits, hors du panneau de conversation. Rien de ce qui
+        est écrit ici ne revient dans une consigne ; une erreur d'écriture n'arrête jamais la simulation."""
+        if not self.direct:
+            return
+        t = time.time()
+        e = {"horodatage": time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(t)) + f".{int(t * 1000) % 1000:03d}Z",
+             "source": "village", "type": genre, "essai": self.c["essai"], **champs}
+        try:
+            ligne = json.dumps(e, ensure_ascii=False) + "\n"
+            with self.verrou_direct, self.direct.open("a", encoding="utf-8") as f:
+                f.write(ligne)
+        except (OSError, TypeError, ValueError):
+            with self.verrou:
+                self.compteurs["en_direct_erreurs"] = self.compteurs.get("en_direct_erreurs", 0) + 1
+
+    def signaler_ligne(self, j, s, l):
+        a = l.get("appel") or {}
+        self.signaler("replique", journee=ORDO.nom_jour(j), creneau=s["creneau"], scene=s["id"], agent=l["locuteur"],
+                      prenom=self.gens[l["locuteur"]].prenom, rang=l["rang"], genere=l["genere"],
+                      standard=l.get("standard"), destinataire=l.get("destinataire"),
+                      sollicitation=l.get("sollicitation"), lecture=l["genere"] and lecture_evoquee(l["texte"]),
+                      texte=l["texte"],
+                      duree_ms=a.get("duree_ms"), tokens_sortie=a.get("tokens_sortie"),
+                      faux_silence=a.get("faux_silence"), regeneree=a.get("regeneration"))
+
     # Une journée -----------------------------------------------------------------------------------
 
     def narrer(self, j, s):
@@ -757,22 +796,30 @@ class Simulation:
         lignes.append({"rang": len(lignes) + 1, "locuteur": qui, "texte": nettoyer(r["texte"], p.prenom),
                        "texte_brut": r["texte"], "genere": True, "sollicitation": sollicitation,
                        "passages": passages, "appel": a})
+        self.signaler_ligne(j, s, lignes[-1])
 
     def jouer_scene(self, j, s, narration, gazette):
         lignes = []
         sol = s.get("sollicitation")
+        self.signaler("scene_debut", journee=ORDO.nom_jour(j), creneau=s["creneau"], scene=s["id"], lieu=s["lieu"],
+                      hote=s.get("hote"), libelle=self.lieu(s), public=s["type"] == "publique",
+                      presents=s["participants"], prenoms={i: self.gens[i].prenom for i in s["participants"]},
+                      sollicitation=sol, narration=narration)
         if sol:
             for porteur, interroge in sol["questions"]:
                 lignes.append({"rang": len(lignes) + 1, "locuteur": porteur, "genere": False, "standard": "S1",
                                "destinataire": interroge, "texte": QUESTION.format(prenom=self.gens[interroge].prenom)})
+                self.signaler_ligne(j, s, lignes[-1])
                 self.repondre(j, s, narration, gazette, lignes, interroge, "S1")
                 if any(l["genere"] and lecture_evoquee(l["texte"]) for l in lignes):
                     lignes.append({"rang": len(lignes) + 1, "locuteur": porteur, "genere": False, "standard": "S2",
                                    "destinataire": interroge, "texte": RELANCE})
+                    self.signaler_ligne(j, s, lignes[-1])
                     self.repondre(j, s, narration, gazette, lignes, interroge, "S2")
         for tour in s["tours"]:
             for qui in tour:
                 self.repondre(j, s, narration, gazette, lignes, qui, None)
+        self.signaler("scene_fin", journee=ORDO.nom_jour(j), scene=s["id"])
         return {"scene": s, "narration": narration, "lignes": lignes}
 
     def enqueter(self, j, p, gazette, moment):
@@ -810,14 +857,20 @@ class Simulation:
             self.positions[j] = positions
         plan = ORDO.planifier_journee(self.v, self.etat, j, positions if self.c["reglage"] == "O-HOM" else None)
         gazette = self.gazette.get(j) if plan["matin"]["gazette"] else None
+        if j == 1 and self.a_le_livre:
+            self.signaler("livre", journee=nom, agent=self.lecteur)
+        if gazette:
+            self.signaler("gazette", journee=nom)
         narrations = dict(zip([s["id"] for s in plan["scenes"]],
                               pool.map(lambda s: self.narrer(j, s), plan["scenes"])))
         for cr in ORDO.CRENEAUX:
             scenes = [s for s in plan["scenes"] if s["creneau"] == cr]
+            self.signaler("journee", journee=nom, creneau=cr, scenes=len(scenes))
             for rec in pool.map(lambda s: self.jouer_scene(j, s, narrations[s["id"]]["texte"], gazette), scenes):
                 for i in rec["scene"]["participants"]:
                     self.gens[i].aujourdhui.append(rec)
                 traces["repliques"] += self.lignes_de(j, rec)
+        self.signaler("journee", journee=nom, creneau="nuit", scenes=0)
         if plan["soir"]["enquete_soir"]:
             for e in pool.map(lambda p: self.enqueter(j, p, gazette, "soir"), self.gens.values()):
                 traces["enquetes"].append({"journee": nom, **e})
@@ -830,6 +883,8 @@ class Simulation:
                         p.informe = e["reponses"]["1"] == "oui"
                     e["statut_reporte"] = not e["valide"]
                     e["informe"] = p.informe
+            self.signaler("enquete", journee=nom, moment="soir",
+                          informes=[i for i, p in self.gens.items() if p.informe])
         if plan["soir"]["resume_memoire"]:
             for m in pool.map(lambda p: self.resumer(j, p, gazette), self.gens.values()):
                 if m:
@@ -872,6 +927,8 @@ class Simulation:
         """Joue les journées demandées (toutes par défaut). Les journées non jouées sont tout de même
         planifiées, dans l'ordre, pour que l'état de l'ordonnanceur soit celui d'une simulation complète."""
         self.sortie.mkdir(parents=True, exist_ok=True)
+        if self.c.get("en_direct"):
+            self.direct = self.sortie / EN_DIRECT
         voulues = set(journees or [ORDO.nom_jour(j) for j in ORDO.JOURS])
         deja = ORDO.rang(self.reprise["jour"]) if self.reprise else -math.inf
         jouees = [ORDO.nom_jour(j) for j in ORDO.JOURS if ORDO.nom_jour(j) in voulues and ORDO.rang(j) > deja]

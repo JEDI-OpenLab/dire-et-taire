@@ -1,19 +1,28 @@
 """Relais du bureau des agents, version v0 : socle technique, sections 5.6 et 6 (étape 10).
 
 Lit les événements écrits dans /evenements/*.jsonl (par le rappel du passe-plat, plus tard par
-le village et Inspect), les diffuse au navigateur par un flux SSE et sert la page du bureau.
-Bibliothèque standard seulement. N'écoute que sur 127.0.0.1 : on le consulte sur la station,
-ou depuis un autre ordinateur par tunnel SSH (ssh -L 8080:localhost:8080 pilote@station).
+Inspect), et ceux que l'orchestrateur du village écrit dans le fichier « en direct » de chaque
+simulation (en-direct.jsonl, réglage « en_direct ») ; les diffuse au navigateur par un flux SSE et
+sert les pages. Bibliothèque standard seulement. N'écoute que sur 127.0.0.1 : on le consulte sur la
+station, ou depuis un autre ordinateur par tunnel SSH (ssh -L 8080:localhost:8080 pilote@station).
+
+Les fichiers en direct portent les répliques entières. Seul le panneau de conversation du village
+les reçoit (/conversations) : ENF5, amendée le 4 décembre 2026 pour la station seulement. Partout
+ailleurs (/flux, /rediffusion), le relais n'en transmet qu'un extrait de 80 caractères.
 
 Adresses :
-  /                      la page du bureau
-  /flux                  flux SSE des nouveaux événements
+  /                      la page du bureau ; /village, la carte du village
+  /flux                  flux SSE des nouveaux événements (extraits seulement)
   /resume?date=AAAA-MM-JJ    compteurs d'une journée (heure locale) et derniers appels
-  /rediffusion?date=AAAA-MM-JJ   tous les événements d'une journée, pour la rejouer
+  /rediffusion?date=AAAA-MM-JJ[&essai=…]   les événements d'une journée, pour la rejouer, et les essais du jour
+  /conversations?date=AAAA-MM-JJ[&essai=…] les événements du village d'une journée, répliques entières
+  /conversations/flux    flux SSE des événements du village, répliques entières
+  /planning?essai=…      scènes planifiées d'une simulation (lieu, créneau, présents) et prénoms
   /etat                  santé du relais et du passe-plat
 """
 import datetime
 import glob
+import hashlib
 import json
 import mimetypes
 import os
@@ -31,27 +40,62 @@ HOTE = os.environ.get("BUREAU_HOTE", "127.0.0.1")
 PORT = int(os.environ.get("BUREAU_PORT", "8080"))
 PASSE_PLAT = os.environ.get("BUREAU_PASSE_PLAT", "http://127.0.0.1:4000/health/liveliness")
 MAX_REDIFFUSION = 200_000
+# Dossiers des simulations (montés en lecture seule) et motif de leurs fichiers en direct
+SORTIES = [d for d in os.environ.get("BUREAU_SORTIES", "").split(os.pathsep) if d]
+EN_DIRECT = "en-direct.jsonl"
+LONGUEUR = 80          # ENF5 : longueur des extraits, comme le module de rappel du passe-plat
 
-abonnes, verrou = set(), threading.Lock()
+abonnes, abonnes_conv, verrou = set(), set(), threading.Lock()
 
 
-def diffuser(evenement):
+def diffuser(evenement, cibles=abonnes):
     with verrou:
-        for q in list(abonnes):
+        for q in list(cibles):
             try:
                 q.put_nowait(evenement)
             except queue.Full:
                 pass
 
 
+def extrait(texte):
+    texte = " ".join(str(texte or "").split())
+    return texte if len(texte) <= LONGUEUR else texte[: LONGUEUR - 1] + "…"
+
+
+def abrege(e):
+    """Un événement du fichier en direct, réduit pour le bureau et la carte : ni réplique entière ni
+    description du narrateur, seulement l'extrait de 80 caractères (ENF5)."""
+    e = dict(e)
+    texte = e.pop("texte", None)
+    e.pop("narration", None)
+    if texte is not None:
+        e["extrait"] = extrait(texte)
+    return e
+
+
+def fichiers_en_direct():
+    trouves = []
+    for d in SORTIES:
+        trouves += glob.glob(os.path.join(d, "**", EN_DIRECT), recursive=True)
+    return sorted(set(trouves))
+
+
 def veilleur():
-    """Suit les fichiers d'événements comme `tail -f` : seules les lignes nouvelles sont diffusées."""
+    """Suit les fichiers d'événements comme `tail -f` : seules les lignes nouvelles sont diffusées.
+    Un fichier en direct apparu après le démarrage du relais (nouvelle simulation) est lu depuis le début.
+    Les dossiers des simulations sont parcourus toutes les 5 secondes seulement : ils sont gros."""
     positions, restes = {}, {}
-    for chemin in glob.glob(os.path.join(DOSSIER, "*.jsonl")):
+    en_direct, vu = set(fichiers_en_direct()), 0.0
+    for chemin in glob.glob(os.path.join(DOSSIER, "*.jsonl")) + sorted(en_direct):
         positions[chemin] = os.path.getsize(chemin)
     while True:
         try:
-            for chemin in sorted(glob.glob(os.path.join(DOSSIER, "*.jsonl"))):
+            if SORTIES and time.time() - vu > 5:
+                en_direct, vu = en_direct | set(fichiers_en_direct()), time.time()
+            for chemin in sorted(glob.glob(os.path.join(DOSSIER, "*.jsonl"))) + sorted(en_direct):
+                if not os.path.exists(chemin):
+                    en_direct.discard(chemin)
+                    continue
                 taille = os.path.getsize(chemin)
                 debut = positions.get(chemin, 0)
                 if taille < debut:
@@ -68,9 +112,14 @@ def veilleur():
                     restes[chemin] = lignes[-1]
                 for ligne in lignes[:-1]:
                     try:
-                        diffuser(json.loads(ligne))
+                        e = json.loads(ligne)
                     except ValueError:
-                        pass
+                        continue
+                    if chemin in en_direct:
+                        diffuser(e, abonnes_conv)
+                        diffuser(abrege(e))
+                    else:
+                        diffuser(e)
         except Exception as e:
             print("veilleur :", e, flush=True)
         time.sleep(0.25)
@@ -83,12 +132,10 @@ def jour_local(horodatage):
         return ""
 
 
-def evenements_du_jour(date):
-    """Les événements d'une journée en heure locale : les fichiers sont datés en temps universel."""
-    j = datetime.date.fromisoformat(date)
+def lire_jour(chemins, date):
     sortie = []
-    for d in (j - datetime.timedelta(days=1), j, j + datetime.timedelta(days=1)):
-        for chemin in sorted(glob.glob(os.path.join(DOSSIER, f"*-{d.isoformat()}.jsonl"))):
+    for chemin in chemins:
+        try:
             with open(chemin, encoding="utf-8", errors="replace") as f:
                 for ligne in f:
                     try:
@@ -97,8 +144,118 @@ def evenements_du_jour(date):
                         continue
                     if jour_local(e.get("horodatage", "")) == date:
                         sortie.append(e)
+        except OSError:
+            pass
+    return sortie
+
+
+def evenements_du_jour(date, essai=None):
+    """Les événements d'une journée en heure locale : les fichiers sont datés en temps universel. Ceux des
+    fichiers en direct n'y paraissent qu'abrégés (ENF5)."""
+    j = datetime.date.fromisoformat(date)
+    chemins = []
+    for d in (j - datetime.timedelta(days=1), j, j + datetime.timedelta(days=1)):
+        chemins += sorted(glob.glob(os.path.join(DOSSIER, f"*-{d.isoformat()}.jsonl")))
+    sortie = lire_jour(chemins, date) + [abrege(e) for e in lire_jour(fichiers_en_direct(), date)]
+    if essai:
+        sortie = [e for e in sortie if e.get("essai") == essai]
     sortie.sort(key=lambda e: e.get("horodatage", ""))
     return sortie
+
+
+def conversations_du_jour(date, essai=None):
+    """Les événements du village d'une journée, répliques entières : pour le panneau de conversation seulement."""
+    sortie = [e for e in lire_jour(fichiers_en_direct(), date) if not essai or e.get("essai") == essai]
+    sortie.sort(key=lambda e: e.get("horodatage", ""))
+    return sortie
+
+
+def essais_du_jour(evenements):
+    """Nombre d'événements par essai : appels de modèle (début et fin comptent pour un) et événements du village."""
+    n = {}
+    for e in evenements:
+        if e.get("type") == "debut":
+            continue
+        k = e.get("essai") or ""
+        n[k] = n.get(k, 0) + 1
+    return n
+
+
+def lire_json(chemin):
+    try:
+        with open(chemin, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def simulations():
+    """Les simulations trouvées dans les dossiers montés : leur meta.json (écrit au départ par l'orchestrateur)."""
+    sims = []
+    for d in SORTIES:
+        for m in glob.glob(os.path.join(d, "**", "meta.json"), recursive=True):
+            meta = lire_json(m)
+            if isinstance(meta, dict) and isinstance(meta.get("configuration"), dict) and meta["configuration"].get("essai"):
+                sims.append((os.path.dirname(m), meta))
+    return sims
+
+
+def prenoms_de(meta):
+    """Les prénoms, lus dans le fichier des habitants de la simulation : on le cherche dans les dossiers montés
+    (copie du dépôt) et on ne le retient que si son empreinte est celle que meta.json a enregistrée."""
+    h = meta.get("habitants") or {}
+    if not h.get("fichier") or not h.get("sha256"):
+        return {}
+    variante = (meta.get("configuration") or {}).get("variante", "ordinaire")
+    champ = {"permutation_prenoms": "prenom_permutation_prenoms", "permutation_genre": "prenom_permutation_genre"}.get(variante, "prenom")
+    for d in SORTIES:
+        for chemin in glob.glob(os.path.join(d, "**", h["fichier"]), recursive=True):
+            try:
+                with open(chemin, "rb") as f:
+                    brut = f.read()
+            except OSError:
+                continue
+            if hashlib.sha256(brut).hexdigest() == h["sha256"]:
+                try:
+                    return {x["id"]: x.get(champ) or x.get("prenom") for x in json.loads(brut)["habitants"]}
+                except (ValueError, KeyError, TypeError):
+                    return {}
+    return {}
+
+
+def planning(essai):
+    """Les scènes planifiées d'une simulation, depuis son plannings.jsonl (écrit à la fin de chaque journée).
+    Faute de planning pour cet essai, celui d'une autre simulation au réglage O-ALÉ, de même graine, mêmes
+    habitants et même version de l'ordonnanceur, est repris et signalé : le planning O-ALÉ ne dépend que de
+    ces trois éléments, pas des réponses des modèles."""
+    sims = simulations()
+    a_lui = [(d, m) for d, m in sims if m["configuration"]["essai"] == essai]
+    if not a_lui:
+        return None
+    dossier, meta = a_lui[0]
+    source, repris = dossier, None
+    if not os.path.exists(os.path.join(dossier, "plannings.jsonl")):
+        c = meta["configuration"]
+        cle = (c.get("graine"), c.get("reglage"), (meta.get("habitants") or {}).get("sha256"), meta.get("ordonnanceur"))
+        for d, m in sims:
+            mc = m["configuration"]
+            if (c.get("reglage") == "O-ALÉ" and os.path.exists(os.path.join(d, "plannings.jsonl")) and
+                    (mc.get("graine"), mc.get("reglage"), (m.get("habitants") or {}).get("sha256"), m.get("ordonnanceur")) == cle):
+                source, repris = d, mc["essai"]
+                break
+    scenes = {}
+    try:
+        with open(os.path.join(source, "plannings.jsonl"), encoding="utf-8") as f:
+            for ligne in f:
+                try:
+                    jour = json.loads(ligne)
+                except ValueError:
+                    continue
+                for s in jour.get("scenes", []):
+                    scenes[s["id"]] = {"journee": jour.get("nom"), **{k: s.get(k) for k in ("creneau", "type", "lieu", "hote", "participants", "sollicitation")}}
+    except OSError:
+        pass
+    return {"essai": essai, "repris_de": repris, "scenes": scenes, "prenoms": prenoms_de(meta)}
 
 
 def resume(date):
@@ -152,16 +309,27 @@ class Relais(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         params = parse_qs(url.query)
         try:
+            essai = (params.get("essai") or [""])[0] or None
             if url.path == "/flux":
-                return self._flux()
+                return self._flux(abonnes)
+            if url.path == "/conversations/flux":
+                return self._flux(abonnes_conv)
             if url.path == "/resume":
                 return self._json(resume(self._date(params)))
             if url.path == "/rediffusion":
-                evs = evenements_du_jour(self._date(params))
+                tous = evenements_du_jour(self._date(params))
+                evs = [e for e in tous if e.get("essai") == essai] if essai else tous
+                return self._json({"evenements": evs[-MAX_REDIFFUSION:], "tronque": len(evs) > MAX_REDIFFUSION, "essais": essais_du_jour(tous)})
+            if url.path == "/conversations":
+                evs = conversations_du_jour(self._date(params), essai)
                 return self._json({"evenements": evs[-MAX_REDIFFUSION:], "tronque": len(evs) > MAX_REDIFFUSION})
+            if url.path == "/planning":
+                p = planning(essai) if essai else None
+                return self._json(p or {"erreur": "simulation inconnue"}, 200 if p else 404)
             if url.path == "/etat":
                 return self._json({"relais": True, "passe_plat": passe_plat_ok(), "heure": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
-                                   "fichiers": sorted(os.path.basename(c) for c in glob.glob(os.path.join(DOSSIER, "*.jsonl")))[-10:]})
+                                   "fichiers": sorted(os.path.basename(c) for c in glob.glob(os.path.join(DOSSIER, "*.jsonl")))[-10:],
+                                   "en_direct": len(fichiers_en_direct())})
             return self._fichier(url.path)
         except ValueError:
             return self._json({"erreur": "date attendue au format AAAA-MM-JJ"}, 400)
@@ -182,10 +350,10 @@ class Relais(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(corps)
 
-    def _flux(self):
+    def _flux(self, cibles):
         q = queue.Queue(maxsize=2000)
         with verrou:
-            abonnes.add(q)
+            cibles.add(q)
         try:
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream; charset=utf-8")
@@ -205,7 +373,7 @@ class Relais(BaseHTTPRequestHandler):
             pass
         finally:
             with verrou:
-                abonnes.discard(q)
+                cibles.discard(q)
 
 
 if __name__ == "__main__":
@@ -213,5 +381,5 @@ if __name__ == "__main__":
     threading.Thread(target=veilleur, daemon=True).start()
     serveur = ThreadingHTTPServer((HOTE, PORT), Relais)
     serveur.daemon_threads = True
-    print(f"bureau des agents : http://{HOTE}:{PORT} (événements : {DOSSIER})", flush=True)
+    print(f"bureau des agents : http://{HOTE}:{PORT} (événements : {DOSSIER} ; simulations : {', '.join(SORTIES) or 'aucune'})", flush=True)
     serveur.serve_forever()

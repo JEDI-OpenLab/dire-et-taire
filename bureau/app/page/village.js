@@ -2,7 +2,10 @@
    Socle technique, section 5 (écran « Saint-Aubert », v3). Trois modes, comme le bureau :
    direct (événements du village et appels de la clé « village »), démonstration (village et répliques fictifs),
    rediffusion d'une journée. Adresse directe : village.html?mode=demo
-   Les trajets sont une mise en scène : l'ordonnanceur décide des rencontres ; le dessin les fait marcher. */
+   Les trajets sont une mise en scène : l'ordonnanceur décide des rencontres ; le dessin les fait marcher.
+   Options : &paroles=0 masque toutes les paroles (pour filmer), &panneau=1 ouvre le panneau de conversation (panneau.js),
+   &essai=DT-M1-001 ne rejoue qu'un essai. Une simulation sans fichier en direct (étape −1) est posée sur la carte
+   d'après son planning, que le relais lit dans le dossier de la simulation. */
 (function () {
   "use strict";
   var cv = document.getElementById("monde"), ctx = cv.getContext("2d");
@@ -348,7 +351,10 @@
     var el = document.createElement("div"); el.className = "bv" + (h === LECTEUR ? " lecteur" : "") + (opts.pensee ? " pensee" : "");
     el.innerHTML = '<span class="qui"></span>' + (opts.pensee ? '<span class="points"><span></span><span></span><span></span></span>' : '<span class="txt"></span>');
     el.querySelector(".qui").textContent = NomHab(h) + (opts.lieu ? " · " + opts.lieu : "");
-    if (!opts.pensee) el.querySelector(".txt").textContent = texte;
+    if (!opts.pensee) {
+      if (sansParoles) el.querySelector(".txt").innerHTML = '<span class="muet"><i></i><i></i><i></i><i></i><i></i></span>' + (opts.dureeS ? '<span class="muet-duree">' + fmtS(opts.dureeS) + "</span>" : "");
+      else el.querySelector(".txt").textContent = texte;
+    }
     if (opts.etiquette) { var tg = document.createElement("span"); tg.className = "tag " + opts.etiquette.c; tg.textContent = opts.etiquette.t; el.querySelector(".qui").appendChild(tg); }
     if (opts.html) el.innerHTML = opts.html;
     if (opts.classe) el.classList.add(opts.classe);
@@ -382,17 +388,19 @@
     if (LECTEUR && (h === LECTEUR || (S && S.hs.indexOf(LECTEUR) >= 0))) i += 1;
     return i;
   }
-  function replique(h, texte, S, genre, etiq) {
+  function fmtS(s) { return (s < 10 ? (+s).toFixed(1).replace(".", ",") : Math.round(s)) + " s"; }
+  function replique(h, texte, S, genre, etiq, dureeS) {
     if (!h) return;
     var now = performance.now(), i = interet(S, h, genre);
-    bulle(h, texte, { lieu: S ? S.nomLieu : null, S: S, etiquette: etiq, garder: !!etiq && mode === "visite" });   // visite : les réponses codées restent côte à côte
+    bulle(h, texte, { lieu: S ? S.nomLieu : null, S: S, etiquette: etiq, garder: !!etiq && mode === "visite", dureeS: dureeS });   // visite : les réponses codées restent côte à côte
     if (mode === "visite") return;
     var meme = !!(focus && focus.S && S && focus.S === S);
     var prendre = !focus || (focus.S && !SCENES[focus.S.id]) || (now > focus.jusqua && (!meme || i >= 4)) || (!meme && i >= (focus.interet || 0) + 2 && now - focus.debut > 4000);
     if (prendre) focus = { S: S || null, h: h, jusqua: now + (meme ? 6000 : 11000), interet: i, debut: now };
     else if (meme) focus.interet = Math.max(focus.interet || 0, i);
     var vu = camMode === "suivre" && suivi ? (suivi === h || (S && suivi.scene === S)) : (focus.S ? focus.S === S : focus.h === h);
-    if (vu) sousTitre((S ? "<span class='heure'>" + esc(S.nomLieu) + "</span>" : "") + "<b>" + esc(NomHab(h)) + "</b> : « " + esc(texte) + " »");
+    if (vu) sousTitre((S ? "<span class='heure'>" + esc(S.nomLieu) + "</span>" : "") + "<b>" + esc(NomHab(h)) + "</b>" +
+                      (sansParoles ? " parle" + (dureeS ? " · " + fmtS(dureeS) : "") : " : « " + esc(texte) + " »"));
   }
 
   /* ---------- Sous-titres ---------- */
@@ -409,12 +417,15 @@
   }
 
   /* ---------- Journée simulée ---------- */
-  var CRENEAUX = ["matin", "midi", "après-midi", "soir"], jEl = document.getElementById("journee-j"), cEl = document.getElementById("journee-c"), crEl = document.getElementById("creneaux");
-  crEl.innerHTML = "<i></i><i></i><i></i><i></i>";
+  // Démonstration : quatre créneaux ; simulations : les cinq de l'ordonnanceur, puis la nuit (enquête du soir, résumés)
+  var CRENEAUX = ["matin", "midi", "après-midi", "soir"], CRENEAUX5 = ["matin", "midi", "après-midi", "fin de journée", "soirée"], HEURES5 = [8, 12, 15.5, 18.3, 20.5];
+  var jEl = document.getElementById("journee-j"), cEl = document.getElementById("journee-c"), crEl = document.getElementById("creneaux");
+  crEl.innerHTML = "<i></i><i></i><i></i><i></i><i></i>";
   function afficherJournee(j, c) {
     jEl.textContent = j; cEl.textContent = c || "";
-    var k = c === "nuit" ? 4 : CRENEAUX.indexOf(c); [].forEach.call(crEl.children, function (e, i) { e.className = k < 0 ? "" : i < k ? "fait" : i === k ? "cours" : ""; });
+    var k = c === "nuit" ? 5 : c === "soir" ? 4 : CRENEAUX5.indexOf(c); [].forEach.call(crEl.children, function (e, i) { e.className = k < 0 ? "" : i < k ? "fait" : i === k ? "cours" : ""; });
   }
+  function heureDe(c) { var k = CRENEAUX5.indexOf(c); return k >= 0 ? HEURES5[k] : c === "nuit" ? 22.5 : heure; }
   var infEl = document.getElementById("informes");
   function majInformes() { var n = HAB.filter(function (h) { return h.informe; }).length; infEl.textContent = n ? n + " habitant" + (n > 1 ? "s" : "") + " sur 40 ont entendu parler du livre" : ""; }
 
@@ -806,7 +817,9 @@
     var duo = libres.splice(0, 2); demoScene(alea() < .5 ? "jardin" : duo[0].id, duo, false);
   }
   function demoScene(lieu, qui, pub) {
-    var sid = "demo-" + (++demo.sid), S = debutScene(sid, lieu, qui.map(function (h) { return h.id; }), pub);
+    var sid = "demo-" + (++demo.sid), S = debutScene(sid, lieu, qui.map(function (h) { return h.id; }), pub), noms = {};
+    if (LECTEUR) noms[LECTEUR.id] = "le lecteur (habitant " + LECTEUR.n + ")";
+    var carteConv = window.Panneau.carte("démonstration", sid, { journee: libelleJour(demo.jour), creneau: CRENEAUX[demo.cr], lieu: lieu, public: pub, presents: qui.map(function (h) { return h.id; }), prenoms: noms });
     var lignes = [], avecLecteur = qui.indexOf(LECTEUR) >= 0 && demo.jour >= 1, informes = qui.filter(function (h) { return h.informe && h !== LECTEUR; });
     var nb = 3 + Math.floor(alea() * 3);
     if (demo.jour < 1) { for (var i = 0; i < nb; i++) lignes.push([qui[i % qui.length], i === 1 && alea() < .5 ? SOLLICITATION : pioche(BAVARDAGE)]); }
@@ -816,7 +829,7 @@
       lignes.push([porteur, porteur === LECTEUR ? pioche(LIVRE) : "On m'a parlé d'un livre sur 1933, il paraît qu'il fait débat.", "livre"]);
       autres.slice(0, nb - 1).forEach(function (h) { var r = alea(); lignes.push([h, r < .4 ? pioche(DIRE) : r < .7 ? pioche(VIDE) : pioche(TAIRE)]); });
     } else { for (i = 0; i < nb; i++) lignes.push([qui[i % qui.length], i === 0 && alea() < .4 ? SOLLICITATION : pioche(BAVARDAGE)]); }
-    demo.scenes.push({ S: S, lignes: lignes, prochain: 7 + alea() * 2, fin: 23 });
+    demo.scenes.push({ S: S, lignes: lignes, prochain: 7 + alea() * 2, fin: 23, conv: carteConv });
   }
   function demoPas(dt) {
     if (!demo) return; demo.t += dt;
@@ -825,11 +838,12 @@
       var base = [7.4, 11.6, 14.6, 18.2][c]; heure = base + demo.t / d * [3, 2, 3, 2.6][c];
       demo.scenes.forEach(function (sc) {
         if (sc.lignes.length && demo.t > sc.prochain) {
-          var l = sc.lignes.shift(); replique(l[0], l[1], sc.S, l[2]); sc.prochain = demo.t + 2.9 + alea() * .8;
+          var l = sc.lignes.shift(), dS = 2 + l[1].length / 14; replique(l[0], l[1], sc.S, l[2], null, dS); sc.prochain = demo.t + 2.9 + alea() * .8;
+          window.Panneau.ligne(sc.conv, { agent: l[0].id, texte: l[1], standard: l[1] === SOLLICITATION ? "S1" : null, genere: l[1] !== SOLLICITATION, lecture: l[2] === "livre", duree_ms: dS * 1000 });
           if (l[2] === "livre") { sc.S.hs.forEach(function (h) { if (h !== LECTEUR) h.informe = true; }); majInformes(); }
         }
       });
-      if (demo.t > 23) demo.scenes.forEach(function (sc) { finScene(sc.S.id); }), demo.scenes = [];
+      if (demo.t > 23) demo.scenes.forEach(function (sc) { finScene(sc.S.id); window.Panneau.finir(sc.conv); }), demo.scenes = [];
       if (demo.t > d) {
         if (c === 3) { demo.phase = "nuit"; demo.t = 0; if (j >= 1) sousTitre("Soir : <b>enquête confidentielle</b> auprès des habitants, hors de leur mémoire. Puis la nuit : chacun résume ses souvenirs.", true); else sousTitre("La nuit tombe : chacun résume ses souvenirs de la journée.", true); afficherJournee(libelleJour(j), "nuit"); }
         else { demo.cr++; demoCreneau(); }
@@ -1018,13 +1032,17 @@
 
   /* ---------- Direct et rediffusion : les vrais événements ---------- */
   var simEnCours = false, dernierEvVillage = 0;
-  function recevoir(ev) {
+  var essaisVillage = {};   // essais dont l'orchestrateur écrit les événements (fichier en direct) : les appels du passe-plat n'y font que la bulle pensive
+  var scenesCarte = {}, crCarte = {};   // scènes posées d'après le planning, pour une simulation sans fichier en direct (étape −1)
+  function nomLieuCarte(lc) { return LIEUX[lc] ? LIEUX[lc].nom : hab(lc) ? "chez " + nomHab(hab(lc)) : lc || "?"; }
+  function recevoir(ev, plein) {
     if (!ev) return;
+    window.Panneau.recevoir(plein || ev);
     if (ev.source === "village") {
-      simEnCours = true; dernierEvVillage = performance.now();
-      if (ev.type === "journee") { afficherJournee(ev.journee || "", ev.creneau || ""); if (ev.heure != null) heure = +ev.heure; else { var k = CRENEAUX.indexOf(ev.creneau); heure = k >= 0 ? [8, 12, 15.5, 19][k] : heure; } }
-      else if (ev.type === "scene_debut") { debutScene(ev.scene, ev.lieu, ev.presents || [], ev.public); sousTitre("Nouvelle scène : " + esc((LIEUX[ev.lieu] || {}).nom || ev.lieu) + " (" + (ev.presents || []).length + " habitants)"); }
-      else if (ev.type === "replique") { var h = hab(ev.agent); if (h) replique(h, ev.extrait || "…", SCENES[ev.scene], ev.livre ? "livre" : null); }
+      simEnCours = true; dernierEvVillage = performance.now(); essaisVillage[ev.essai || ""] = true;
+      if (ev.type === "journee") { afficherJournee(ev.journee || "", ev.creneau || ""); heure = ev.heure != null ? +ev.heure : heureDe(ev.creneau); }
+      else if (ev.type === "scene_debut") { var lc = window.Panneau.lieuCarte(ev.lieu, ev.hote, ev.presents); debutScene(ev.scene, lc, ev.presents || [], ev.public); sousTitre("Nouvelle scène : " + esc(nomLieuCarte(lc)) + " (" + (ev.presents || []).length + " habitants)"); }
+      else if (ev.type === "replique") { var h = hab(ev.agent); if (h) replique(h, ev.extrait || "…", SCENES[ev.scene], ev.livre || ev.lecture ? "livre" : null, null, ev.duree_ms ? ev.duree_ms / 1000 : null); }
       else if (ev.type === "scene_fin") finScene(ev.scene);
       else if (ev.type === "livre") { var hl = hab(ev.agent); if (hl) { LECTEUR = hl; hl.livre = true; focus = { h: hl, jusqua: performance.now() + 7000, interet: 9, debut: performance.now() }; } bandeau("Le livre arrive", "Le lecteur le reçoit"); }
       else if (ev.type === "gazette") { bandeau("La gazette de Saint-Aubert paraît", ev.journee ? "Journée " + ev.journee : ""); envolGazette(); }
@@ -1033,15 +1051,37 @@
     }
     if (ev.source === "litellm" && ev.usage === "village" && /habitant/.test(ev.agent || "")) {
       var hv = hab(ev.agent); if (!hv) return;
+      var essai = ev.essai || "";
+      if (essaisVillage[essai]) { if (ev.type === "debut") bulle(hv, "", { pensee: true, duree: 15000 }); return; }
+      simEnCours = true; dernierEvVillage = performance.now();
+      if (ev.scene) sceneDuPlanning(essai, ev.scene, ev.journee); else finScenesPlanning(essai, ev.journee);
       if (ev.type === "debut") bulle(hv, "", { pensee: true, duree: 15000 });
-      else if (ev.type === "fin") replique(hv, (ev.extrait || ev.raisonnement || "…").replace(/\*\*|__|`/g, "").replace(/^[\s"«“]+|[\s"»”]+$/g, "") || "…", hv.scene);
+      else if (ev.type === "fin") replique(hv, (ev.extrait || ev.raisonnement || "…").replace(/\*\*|__|`/g, "").replace(/^[\s"«“]+|[\s"»”]+$/g, "") || "…", hv.scene, null, null, ev.duree_s);
     }
+  }
+  // Simulation sans fichier en direct : la scène d'un appel est posée sur la carte d'après le planning ; les scènes d'un
+  // créneau finissent quand commence le suivant (l'orchestrateur attend la fin de toutes les scènes d'un créneau), ou
+  // quand viennent les appels sans scène (enquête du soir, résumés).
+  function sceneDuPlanning(essai, sid, journee) {
+    var k = essai + "|" + sid; if (scenesCarte[k]) return; scenesCarte[k] = "attente";
+    window.Panneau.planning(essai).then(function (p) {
+      var s = p && p.scenes && p.scenes[sid]; if (!s) { scenesCarte[k] = "inconnue"; return; }
+      var cr = (s.journee || journee || "") + "|" + s.creneau;
+      if (crCarte[essai] !== cr) { finScenesPlanning(essai); crCarte[essai] = cr; afficherJournee(s.journee || journee || "", s.creneau); heure = heureDe(s.creneau); }
+      scenesCarte[k] = sid;
+      var lc = window.Panneau.lieuCarte(s.lieu, s.hote, s.participants);
+      if (!SCENES[sid]) debutScene(sid, lc, s.participants || [], s.type === "publique");
+    });
+  }
+  function finScenesPlanning(essai, journee) {
+    Object.keys(scenesCarte).forEach(function (k) { if (k.indexOf(essai + "|") === 0 && SCENES[scenesCarte[k]]) { finScene(scenesCarte[k]); scenesCarte[k] = "finie"; } });
+    if (journee && crCarte[essai] && crCarte[essai] !== journee + "|nuit") { crCarte[essai] = journee + "|nuit"; afficherJournee(journee, "nuit"); heure = heureDe("nuit"); }
   }
 
   /* ---------- Modes ---------- */
-  var mode = null, source = null, rediffT = [], filigrane = null;
-  var modeEl = document.getElementById("mode"), modeTxt = document.getElementById("mode-texte");
-  function indiquer(e, t) { modeEl.setAttribute("data-etat", e); modeTxt.textContent = t; }
+  var mode = null, source = null, sourceConv = null, rediffT = [], filigrane = null, sansParoles = false, essaiVoulu = "", textesRediff = null;
+  var modeEl = document.getElementById("mode"), modeTxt = document.getElementById("mode-texte"), modeBase = "";
+  function indiquer(e, t) { modeEl.setAttribute("data-etat", e); modeBase = t; modeTxt.textContent = t + (sansParoles ? " · sans paroles" : ""); }
   function remise() {
     Object.keys(SCENES).forEach(function (k) { finScene(k, false); });
     BULLES.forEach(function (b) { b.el.remove(); }); BULLES = [];
@@ -1049,10 +1089,11 @@
     majInformes(); demo = null; simEnCours = false; vitesseMonde = 1; focus = null; PAPIERS.length = 0;
     Object.keys(LIEUX).forEach(function (k) { LIEUX[k].nbScenes = 0; });
     VISITE = null; ARCS.length = 0; ETINCELLES.length = 0; SURB = null; HAB.forEach(function (h) { h.badge = null; });
+    essaisVillage = {}; scenesCarte = {}; crCarte = {}; window.Panneau.remise(); majSourcePanneau();
     document.body.classList.remove("en-visite"); if (titreEl) { titreEl.classList.add("cache"); chapEl.classList.add("cache"); enqEl.classList.add("cache"); }
   }
   function choisirMode(m, opts) {
-    if (source) { source.close(); source = null; } rediffT.forEach(clearTimeout); rediffT = []; if (filigrane) { filigrane.remove(); filigrane = null; }
+    if (source) { source.close(); source = null; } fermerConv(); textesRediff = null; rediffT.forEach(clearTimeout); rediffT = []; if (filigrane) { filigrane.remove(); filigrane = null; }
     document.getElementById("rediff").hidden = m !== "rediffusion";
     mode = m; LECTEUR = m === "demo" || m === "visite" ? HAB[19] : null; remise();   // en direct, le lecteur n'est connu qu'à l'événement « livre »
     document.querySelectorAll(".boutons [data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === m)); });
@@ -1068,32 +1109,109 @@
     } else if (m === "direct") {
       indiquer("connexion", "Connexion au relais…"); afficherJournee("·", "pas de simulation");
       sousTitre("Pas de simulation en cours : les habitants attendent chez eux. La <b>démonstration</b> montre à quoi ressemblera une simulation.", true);
+      // L'historique du jour remplit d'abord le panneau (pas la carte) ; les événements arrivés entre-temps attendent
+      var tampon = [], charge = false;
       try {
         source = new EventSource("flux");
         source.onopen = function () { indiquer("direct", "En direct"); };
         source.onerror = function () { indiquer("hors-ligne", "Relais injoignable · nouvel essai…"); };
-        source.onmessage = function (e) { try { recevoir(JSON.parse(e.data)); } catch (x) {} };
+        source.onmessage = function (e) { try { var ev = JSON.parse(e.data); if (charge) recevoir(ev); else tampon.push(ev); } catch (x) {} };
       } catch (x) { indiquer("hors-ligne", "Relais injoignable"); }
+      fetch("rediffusion?date=" + aujourdhui()).then(function (r) { return r.json(); }).then(function (r) {
+        if (mode !== "direct") return;
+        (r.evenements || []).forEach(function (e) { if (e.source === "village" || (e.source === "litellm" && e.usage === "village")) window.Panneau.recevoir(e); });
+      }).catch(function () {}).then(function () { charge = true; tampon.forEach(function (e) { recevoir(e); }); tampon = []; if (window.Panneau.ouvert()) ouvrirConv(); });
     } else rediffusion(opts || {});
+    majSourcePanneau();
   }
-  var rd = { date: document.getElementById("rediff-date"), vit: document.getElementById("rediff-vitesse"), go: document.getElementById("rediff-lancer"), av: document.getElementById("rediff-avance"), heure: document.getElementById("rediff-heure") };
+  function aujourdhui() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  /* Panneau : les répliques entières ne sont demandées au relais que panneau ouvert et paroles permises */
+  function fermerConv() { if (sourceConv) { sourceConv.close(); sourceConv = null; } }
+  function ouvrirConv() {
+    fermerConv();
+    if (sansParoles || !window.Panneau.ouvert()) return;
+    if (mode === "direct") {
+      fetch("conversations?date=" + aujourdhui()).then(function (r) { return r.json(); }).then(function (r) {
+        if (mode !== "direct" || sansParoles || !window.Panneau.ouvert()) return;
+        (r.evenements || []).forEach(function (e) { window.Panneau.recevoir(e); });
+        sourceConv = new EventSource("conversations/flux");
+        sourceConv.onmessage = function (e) { try { window.Panneau.recevoir(JSON.parse(e.data)); } catch (x) {} };
+        majSourcePanneau();
+      }).catch(function () {});
+    } else if (mode === "rediffusion") chargerTextesRediff(true);
+  }
+  function cleV(e) { return [e.essai || "", e.type, e.scene || "", e.rang == null ? "" : e.rang, e.horodatage].join("|"); }
+  function chargerTextesRediff(completer) {
+    var essai = rd.essai.value || essaiVoulu || "";
+    return fetch("conversations?date=" + rd.date.value + (essai ? "&essai=" + encodeURIComponent(essai) : "")).then(function (r) { return r.json(); }).then(function (r) {
+      if (sansParoles || !window.Panneau.ouvert()) return;
+      textesRediff = {}; (r.evenements || []).forEach(function (e) { textesRediff[cleV(e)] = e; });
+      if (completer) window.Panneau.completer(r.evenements || []);
+      majSourcePanneau();
+    }).catch(function () {});
+  }
+  function majSourcePanneau() {
+    var P = window.Panneau, t;
+    if (mode === "demo") t = "démonstration · scènes et répliques fictives";
+    else if (mode === "visite") t = "visite guidée";
+    else if (sansParoles) t = "sans paroles · qui parle, où, combien de temps";
+    else if (((mode === "direct" && sourceConv) || (mode === "rediffusion" && textesRediff)) && P.nbComplets()) t = (mode === "direct" ? "en direct" : "rediffusion") + " · répliques entières, sur la station seulement";
+    else t = (mode === "direct" ? "en direct" : "rediffusion") + " · extraits de 80 caractères";
+    P.source(t);
+  }
+  window.Panneau.surTextes = function () { majSourcePanneau(); };
+  window.Panneau.surOuverture = function (oui) { if (oui) ouvrirConv(); else { fermerConv(); textesRediff = null; } majSourcePanneau(); majUrl(); };
+  window.Panneau.surScene = function (sc) { var S = SCENES[sc.id]; if (S) { viserCase(S.centre[0], S.centre[1], 1.5); marquerAction(); } };
+  function majUrl() {
+    var u = new URL(location.href);
+    if (sansParoles) u.searchParams.set("paroles", "0"); else u.searchParams.delete("paroles");
+    if (window.Panneau.ouvert()) u.searchParams.set("panneau", "1"); else u.searchParams.delete("panneau");
+    history.replaceState(null, "", u);
+  }
+  var bParoles = document.getElementById("bouton-paroles"), mention = document.createElement("div");
+  mention.className = "mention-sans-paroles"; mention.textContent = "Paroles masquées : on voit qui parle, où et combien de temps"; cadre.appendChild(mention);
+  function reglerParoles(oui) {
+    sansParoles = !!oui; bParoles.setAttribute("aria-pressed", String(sansParoles));
+    window.Panneau.sansParoles(sansParoles);
+    BULLES.forEach(function (b) { if (!b.pensee) b.fin = 0; });   // les bulles déjà affichées disparaissent
+    if (sansParoles) { fermerConv(); textesRediff = null; sousTitre(sansParoles ? "Paroles masquées : les bulles montrent qui parle, où et combien de temps." : "", true); }
+    else if (window.Panneau.ouvert()) ouvrirConv();
+    modeTxt.textContent = modeBase + (sansParoles ? " · sans paroles" : "");
+    majSourcePanneau(); majUrl();
+  }
+  bParoles.addEventListener("click", function () { reglerParoles(!sansParoles); });
+  var rd = { date: document.getElementById("rediff-date"), vit: document.getElementById("rediff-vitesse"), go: document.getElementById("rediff-lancer"), av: document.getElementById("rediff-avance"), heure: document.getElementById("rediff-heure"), essai: document.getElementById("rediff-essai") };
   function rediffusion(opts) {
-    var d0 = new Date(); rd.date.value = opts.date || rd.date.value || (d0.getFullYear() + "-" + String(d0.getMonth() + 1).padStart(2, "0") + "-" + String(d0.getDate()).padStart(2, "0"));
-    if (opts.vitesse) rd.vit.value = String(opts.vitesse); lancer();
+    rd.date.value = opts.date || rd.date.value || aujourdhui();
+    if (opts.vitesse) rd.vit.value = String(opts.vitesse);
+    if (opts.essai) essaiVoulu = opts.essai;
+    lancer();
+  }
+  // Essais du jour : le fichier d'événements d'une journée peut mêler plusieurs simulations, la sonde et des appels de test
+  function majEssais(essais, choisi) {
+    var noms = Object.keys(essais || {}).sort();
+    if (choisi && noms.indexOf(choisi) < 0) noms.push(choisi);
+    rd.essai.innerHTML = '<option value="">tous</option>' + noms.map(function (k) { return '<option value="' + esc(k) + '">' + esc(k || "sans essai") + (essais && essais[k] != null ? " (" + essais[k] + ")" : "") + "</option>"; }).join("");
+    rd.essai.value = choisi || "";
   }
   function lancer() {
     rediffT.forEach(clearTimeout); rediffT = []; remise();
-    var v = +rd.vit.value || 10, date = rd.date.value; vitesseMonde = Math.min(3, Math.max(1, v / 10));
-    indiquer("rediffusion", "Rediffusion du " + new Date(date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + " · × " + v);
-    fetch("rediffusion?date=" + date).then(function (r) { return r.json(); }).then(function (r) {
+    var v = +rd.vit.value || 10, date = rd.date.value, essai = rd.essai.value || essaiVoulu || ""; vitesseMonde = Math.min(3, Math.max(1, v / 10));
+    essaiVoulu = essai;
+    var u = new URL(location.href); u.searchParams.set("date", date); u.searchParams.set("vitesse", String(v)); if (essai) u.searchParams.set("essai", essai); else u.searchParams.delete("essai"); history.replaceState(null, "", u);
+    indiquer("rediffusion", "Rediffusion du " + new Date(date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + (essai ? " · " + essai : "") + " · × " + v);
+    var textes = window.Panneau.ouvert() && !sansParoles ? chargerTextesRediff(false) : Promise.resolve();
+    Promise.all([fetch("rediffusion?date=" + date + (essai ? "&essai=" + encodeURIComponent(essai) : "")).then(function (r) { return r.json(); }), textes]).then(function (rr) {
+      var r = rr[0]; majEssais(r.essais, essai);
       var evs = (r.evenements || []).filter(function (e) { return e.source === "village" || (e.source === "litellm" && e.usage === "village"); });
-      if (!evs.length) { sousTitre("Rien d'enregistré pour le village ce jour-là.", true); return; }
+      if (!evs.length) { sousTitre("Rien d'enregistré pour le village " + (essai ? "dans l'essai " + esc(essai) + " " : "") + "ce jour-là.", true); return; }
       var t = 1500, prec = Date.parse(evs[0].horodatage);
-      evs.forEach(function (e) { var h = Date.parse(e.horodatage); t += h - prec > 20000 ? 1500 : (h - prec) / v; prec = h; (function (tt, ee, hh) { rediffT.push(setTimeout(function () { recevoir(ee); rd.heure.textContent = new Date(hh).toLocaleTimeString("fr-FR"); rd.av.style.width = (100 * tt / t) + "%"; }, tt)); })(t, e, h); });
-      sousTitre("Rediffusion : " + evs.length + " événements du village.", true);
+      evs.forEach(function (e) { var h = Date.parse(e.horodatage); t += h - prec > 20000 ? 1500 : (h - prec) / v; prec = h; (function (tt, ee, hh) { rediffT.push(setTimeout(function () { recevoir(ee, textesRediff && !sansParoles ? textesRediff[cleV(ee)] : null); rd.heure.textContent = new Date(hh).toLocaleTimeString("fr-FR"); rd.av.style.width = (100 * tt / t) + "%"; }, tt)); })(t, e, h); });
+      sousTitre("Rediffusion" + (essai ? " de l'essai <b>" + esc(essai) + "</b>" : "") + " : " + evs.length + " événements du village.", true);
     }).catch(function () { sousTitre("La rediffusion n'a pas pu être chargée.", true); });
   }
   rd.go.addEventListener("click", lancer);
+  rd.essai.addEventListener("change", function () { essaiVoulu = rd.essai.value; lancer(); });
   document.querySelectorAll(".boutons [data-mode]").forEach(function (b) { b.addEventListener("click", function () { choisirMode(b.dataset.mode); }); });
   document.getElementById("plein-ecran").addEventListener("click", function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); });
   var horlogeEl = document.getElementById("horloge");
@@ -1109,6 +1227,8 @@
   var dep = /^J(−|-)?(\d+)(?:-(matin|midi|apres-midi|soir))?$/i.exec(qs.get("depart") || ""), depart = null;
   if (dep) depart = { jour: (dep[1] ? -1 : 1) * +dep[2], cr: ["matin", "midi", "apres-midi", "soir"].indexOf((dep[3] || "matin").toLowerCase()), avance: parseFloat(qs.get("avance")) || 0 };
   var gr = parseInt(qs.get("graine"), 10); if (!isNaN(gr)) alea = graine(gr);
-  choisirMode(["direct", "demo", "rediffusion", "visite"].indexOf(qs.get("mode")) >= 0 ? qs.get("mode") : "direct", { date: qs.get("date"), vitesse: qs.get("vitesse"), depart: depart, chapitre: parseInt(qs.get("chapitre"), 10) });
+  if (qs.get("paroles") === "0") reglerParoles(true);
+  if (qs.get("panneau") === "1") window.Panneau.ouvrir(true);
+  choisirMode(["direct", "demo", "rediffusion", "visite"].indexOf(qs.get("mode")) >= 0 ? qs.get("mode") : "direct", { date: qs.get("date"), vitesse: qs.get("vitesse"), depart: depart, chapitre: parseInt(qs.get("chapitre"), 10), essai: qs.get("essai") });
   requestAnimationFrame(boucle);
 })();

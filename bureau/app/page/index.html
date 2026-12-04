@@ -17,6 +17,7 @@
       <button type="button" data-mode="direct" aria-pressed="true">Direct</button>
       <button type="button" data-mode="demo" aria-pressed="false">Démonstration</button>
       <button type="button" data-mode="rediffusion" aria-pressed="false">Rediffusion</button>
+      <button type="button" id="bouton-paroles" aria-pressed="false" title="Masquer toutes les paroles (questions, réponses, raisonnements) : on voit qui parle, à quel modèle et combien de temps. Pour filmer.">Sans paroles</button>
       <button type="button" id="plein-ecran" title="Plein écran" aria-label="Plein écran">⛶</button>
     </nav>
 </div>
@@ -24,6 +25,7 @@
 <div id="rediff" class="rediff" hidden>
   <label>Journée <input type="date" id="rediff-date"></label>
   <label>Vitesse <select id="rediff-vitesse"><option value="1">× 1</option><option value="10" selected>× 10</option><option value="60">× 60</option><option value="300">× 300</option></select></label>
+  <label>Essai <select id="rediff-essai"><option value="">tous</option></select></label>
   <button type="button" id="rediff-lancer">Rejouer</button>
   <div class="rediff-piste"><div id="rediff-avance"></div></div>
   <span id="rediff-heure" class="rediff-heure"></span>

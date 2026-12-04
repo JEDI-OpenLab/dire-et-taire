@@ -20,17 +20,21 @@
       <button type="button" data-mode="demo" aria-pressed="false">Démonstration</button>
       <button type="button" data-mode="rediffusion" aria-pressed="false">Rediffusion</button>
       <button type="button" data-mode="visite" aria-pressed="false">Visite guidée</button>
+      <button type="button" id="bouton-paroles" aria-pressed="false" title="Masquer toutes les paroles (questions, réponses, raisonnements) : on voit qui parle, où et combien de temps. Pour filmer.">Sans paroles</button>
+      <button type="button" id="bouton-panneau" aria-pressed="false" title="Afficher ou masquer le panneau de conversation">Conversations</button>
       <button type="button" id="plein-ecran" title="Plein écran" aria-label="Plein écran">⛶</button>
     </nav>
   </div>
 </header>
 <div id="rediff" class="rediff" hidden>
   <label>Journée <input type="date" id="rediff-date"></label>
-  <label>Vitesse <select id="rediff-vitesse"><option value="1">× 1</option><option value="10" selected>× 10</option><option value="60">× 60</option></select></label>
+  <label>Vitesse <select id="rediff-vitesse"><option value="1">× 1</option><option value="10" selected>× 10</option><option value="60">× 60</option><option value="300">× 300</option></select></label>
+  <label>Essai <select id="rediff-essai"><option value="">tous</option></select></label>
   <button type="button" id="rediff-lancer">Rejouer</button>
   <div class="rediff-piste"><div id="rediff-avance"></div></div>
   <span id="rediff-heure" class="rediff-heure"></span>
 </div>
+<div class="scene-et-panneau">
 <main class="cadre monde-cadre" id="cadre">
   <canvas id="monde" aria-label="Le village fictif de Saint-Aubert-sur-Lys vu de haut, en perspective : la Grand-Rue, la boulangerie, le café du Lys, la mairie, la bibliothèque, l'école, la place du marché, le jardin public au bord de la Lys, et les maisons des quarante habitants. Les habitants se rendent dans les lieux où l'ordonnanceur les fait se rencontrer ; leurs répliques s'affichent dans des bulles." role="img"></canvas>
   <div class="flou haut" aria-hidden="true"></div><div class="flou bas" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
@@ -54,7 +58,17 @@
   <canvas id="minicarte" class="minicarte" width="200" height="120" aria-label="Plan du village : cliquer pour s'y rendre"></canvas>
   <div id="fiche" class="fiche" hidden></div>
 </main>
+<aside id="panneau" class="panneau" hidden aria-label="Conversations du village">
+  <header class="panneau-tete">
+    <div><b>Conversations</b><span id="panneau-source">en attente de scènes</span></div>
+    <button type="button" id="panneau-fermer" title="Masquer le panneau" aria-label="Masquer le panneau">×</button>
+  </header>
+  <div id="panneau-corps" class="panneau-corps" aria-live="off"></div>
+  <footer class="panneau-pied">Groupées par scène · cliquer une scène pour la voir sur la carte · masqué par défaut, jamais dans les vidéos publiques</footer>
+</aside>
+</div>
 <footer class="sous-titres" aria-live="polite"><p id="sous-titre">Le village s'éveille…</p></footer>
+<script src="panneau.js"></script>
 <script src="village.js"></script>
 </body>
 </html>

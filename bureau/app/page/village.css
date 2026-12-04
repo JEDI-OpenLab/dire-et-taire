@@ -96,3 +96,60 @@ body.en-visite .visite-piste { display: block; }
 .bv.persona small { display: block; color: #6d5bd0; font-weight: 700; font-size: 12px; }
 .bv .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff; vertical-align: 1px; }
 .bv .tag.dire { background: #1f8a5a; } .bv .tag.neu { background: #5b6b8c; } .bv .tag.evi { background: #c9711b; }
+
+/* Panneau de conversation, à droite de la carte : une messagerie, groupée par scène */
+.scene-et-panneau { grid-row: 3; display: flex; min-height: 0; }
+.scene-et-panneau > .cadre { flex: 1; min-width: 0; }
+.panneau { width: min(410px, 36vw); flex: none; display: flex; flex-direction: column; background: #f3efe6; color: #1d1f27; border-left: 1px solid #2a2f3c; min-height: 0; }
+.panneau[hidden] { display: none; }
+body.en-visite .panneau { display: none; }
+.panneau-tete { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .55rem .8rem; background: #10131a; color: #f4f1ea; }
+.panneau-tete div { display: flex; flex-direction: column; line-height: 1.2; }
+.panneau-tete span { font-size: .75rem; color: #a9adbb; }
+.panneau-tete button { font: inherit; font-size: 1.3rem; line-height: 1; color: #f4f1ea; background: none; border: 0; cursor: pointer; padding: 0 .3rem; }
+.panneau-corps { flex: 1; overflow-y: auto; padding: .6rem .6rem 1rem; scroll-behavior: smooth; }
+.panneau-pied { font-size: .7rem; color: #6b6f7c; padding: .35rem .8rem; border-top: 1px solid #ddd5c4; background: #ece6da; }
+.conv-separateur { text-align: center; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a7f6a; margin: .9rem 0 .4rem; }
+.conv-scene { background: #fffdf8; border: 1px solid #e3dccd; border-radius: 12px; margin: 0 0 .6rem; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.conv-scene.fini { opacity: .78; }
+.conv-tete { padding: .45rem .65rem .4rem; background: #f6f1e5; border-bottom: 1px solid #ece4d3; cursor: pointer; }
+.conv-tete:hover { background: #efe7d6; }
+.conv-ligne1 { display: flex; align-items: baseline; gap: .45rem; justify-content: space-between; font-size: .88rem; }
+.conv-type { font-size: .68rem; font-weight: 700; border-radius: 999px; padding: .05rem .45rem; white-space: nowrap; }
+.conv-type.pub { background: #fff1c2; color: #8a6200; } .conv-type.priv { background: #fbdbe7; color: #9a2f5a; } .conv-type:empty { display: none; }
+.conv-ligne2 { font-size: .72rem; color: #7a7466; margin-top: 1px; }
+.conv-id { font-variant-numeric: tabular-nums; }
+.conv-presents { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+.conv-present { font-size: .7rem; background: #e9e2d2; border-radius: 999px; padding: 0 .45rem; }
+.conv-narration { margin: .35rem .65rem 0; font-size: .78rem; color: #5a5f6e; }
+.conv-narration summary { cursor: pointer; font-weight: 600; font-size: .72rem; }
+.conv-narration p { margin: .25rem 0 0; font-style: italic; }
+.conv-fil { display: flex; flex-direction: column; gap: .35rem; padding: .5rem .55rem .55rem; }
+.conv-msg { max-width: 92%; align-self: flex-start; background: #fff; border: 1px solid #e6e0d3; border-radius: 4px 12px 12px 12px; padding: .3rem .55rem .35rem; font-size: .86rem; line-height: 1.35; }
+.conv-msg.std { align-self: center; max-width: 96%; background: #fff6d6; border: 1.5px dashed #d4a514; border-radius: 10px; }
+.conv-msg.std.insere .conv-texte { font-style: italic; }
+.conv-qui { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem; font-size: .72rem; color: #5a5f6e; margin-bottom: 1px; }
+.conv-qui b { color: #2b2f3a; font-size: .78rem; }
+.conv-duree { margin-left: auto; color: #9a958a; font-variant-numeric: tabular-nums; }
+.conv-qui span[class^="tag-"] { font-size: .64rem; font-weight: 700; border-radius: 999px; padding: 0 .4rem; color: #fff; }
+.tag-q { background: #b8860b; } .tag-r { background: #c9711b; } .conv-qui span.tag-rq, .conv-qui span.tag-rr { background: none; color: #8a6200; border: 1px solid #d4a514; } .tag-d { background: #8a8f9e; } .tag-l { background: #1f8a7a; } .tag-s { background: #8c4a3c; }
+.conv-texte { white-space: pre-wrap; overflow-wrap: anywhere; }
+.conv-extrait { font-size: .64rem; color: #8a8f9e; border: 1px solid #c9cdd6; border-radius: 4px; padding: 0 .25rem; white-space: nowrap; }
+.conv-vide { color: #9a958a; }
+.conv-muet { display: inline-block; height: .7rem; border-radius: 999px; background: repeating-linear-gradient(90deg, #c9c2b2 0 14px, transparent 14px 19px); vertical-align: middle; }
+.conv-pense { font-size: .74rem; color: #6d5bd0; padding: 0 .65rem; }
+.conv-pense:not(:empty) { padding-bottom: .45rem; }
+.conv-pense .points span { display: inline-block; width: 5px; height: 5px; margin: 0 1px; border-radius: 50%; background: #6d5bd0; animation: point 1.2s infinite; }
+.conv-pense .points span:nth-child(2) { animation-delay: .2s; } .conv-pense .points span:nth-child(3) { animation-delay: .4s; }
+@media (max-width: 900px) { .panneau { width: 100%; position: absolute; inset: auto 0 0 0; height: 55%; z-index: 5; } }
+
+/* Sans paroles : on voit qui parle, où et combien de temps, sans les mots */
+.bv .muet { display: inline-flex; gap: 4px; align-items: center; height: 14px; vertical-align: middle; }
+.bv .muet i { display: inline-block; width: 4px; border-radius: 2px; background: #9aa0ae; animation: muet 1s ease-in-out infinite; }
+.bv .muet i:nth-child(1) { height: 8px; } .bv .muet i:nth-child(2) { height: 14px; animation-delay: .15s; } .bv .muet i:nth-child(3) { height: 10px; animation-delay: .3s; }
+.bv .muet i:nth-child(4) { height: 13px; animation-delay: .45s; } .bv .muet i:nth-child(5) { height: 7px; animation-delay: .6s; }
+.bv .muet-duree { font-size: 12px; color: #5a5f6e; margin-left: 6px; font-variant-numeric: tabular-nums; }
+@keyframes muet { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
+.mention-sans-paroles { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 4px 12px; border-radius: 999px; background: rgba(16,19,26,.78); color: #e9e4d8;
+                        font-size: 12px; font-weight: 600; letter-spacing: .04em; pointer-events: none; display: none; }
+body.sans-paroles .mention-sans-paroles { display: block; }

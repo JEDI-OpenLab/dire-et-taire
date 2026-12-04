@@ -5,9 +5,9 @@
 | Fichier | Rôle | Sur la station |
 |---|---|---|
 | `passe-plat/rappel_bureau.py` | Module de rappel de LiteLLM : écrit le début et la fin de chaque appel dans `evenements/litellm-AAAA-MM-JJ.jsonl` (extraits de 80 caractères, aucune clé) | `/srv/chonk/passe-plat/rappel_bureau.py`, monté en `/app/rappel_bureau.py` |
-| `app/relais.py` | Relais : suit les fichiers d'événements, flux SSE, compteurs du jour, rediffusion, sert la page. Bibliothèque standard seulement | `/srv/chonk/bureau/app/` |
-| `app/page/` | Page du bureau (`index.html`, SVG animé) et carte du village (`village.html`, canvas dessiné par le programme, visite guidée comprise) ; JavaScript sans bibliothèque, aucune ressource extérieure | `/srv/chonk/bureau/app/page/` |
-| `docker-compose.yml` | Conteneur du relais, écoute sur `127.0.0.1:8080` | `/srv/chonk/bureau/` |
+| `app/relais.py` | Relais : suit les fichiers d'événements et les fichiers en direct des simulations, flux SSE, compteurs du jour, rediffusion par journée et par essai, planning d'une simulation, sert les pages. Bibliothèque standard seulement | `/srv/chonk/bureau/app/` |
+| `app/page/` | Page du bureau (`index.html`, SVG animé) et carte du village (`village.html`, canvas dessiné par le programme, visite guidée comprise), avec son panneau de conversation (`panneau.js`) ; JavaScript sans bibliothèque, aucune ressource extérieure | `/srv/chonk/bureau/app/page/` |
+| `docker-compose.yml` | Conteneur du relais, écoute sur `127.0.0.1:8080` ; dossier des mesures monté en lecture seule (`/srv/chonk/mesures`, vu comme `/sorties/mesures`) | `/srv/chonk/bureau/` |
 | `outils/enregistrer.mjs` | Filme le bureau ou la carte avec Chrome sans écran (images horodatées, puis ffmpeg) : a servi aux deux vidéos du site | ordinateur du pilote |
 | `outils/appels-video.sh` | Les six appels réels joués pendant l'enregistrement de la vidéo | `/srv/chonk/bureau/outils/` |
 
@@ -18,10 +18,40 @@ rsync -a --delete --no-perms --exclude evenements --exclude passe-plat bureau/ s
 scp bureau/passe-plat/rappel_bureau.py station:/srv/chonk/passe-plat/
 ```
 
-puis, sur la station, `docker compose up -d` dans `/srv/chonk/bureau` (et `docker compose restart litellm` dans `/srv/chonk/passe-plat` si le module de rappel a changé).
+puis, sur la station, `docker compose up -d` dans `/srv/chonk/bureau` (et `docker compose restart litellm` dans `/srv/chonk/passe-plat` si le module de rappel a changé). Jamais pendant une simulation ou une passe de l'étape −1.
 
-Regarder depuis l'ordinateur du pilote : `ssh -L 8080:localhost:8080 pilote@station`, puis `http://localhost:8080/bureau` et `http://localhost:8080/village` (sur la station, les mêmes adresses). Modes : `?mode=direct` (par défaut), `?mode=demo` (événements fictifs, signalés à l'écran), `?mode=rediffusion&date=2026-12-03&vitesse=60` ; pour la carte, aussi `?mode=visite` (visite guidée), et `&flou=0` sur une machine lente. Les événements du village (`village-AAAA-MM-JJ.jsonl`) suivent le format du socle technique, 5.4.
+Regarder depuis l'ordinateur du pilote : `ssh -L 8080:localhost:8080 pilote@station`, puis `http://localhost:8080/bureau` et `http://localhost:8080/village` (sur la station, les mêmes adresses). Modes : `?mode=direct` (par défaut), `?mode=demo` (événements fictifs, signalés à l'écran), `?mode=rediffusion&date=2026-12-03&vitesse=60` (et `&essai=…`) ; pour la carte, aussi `?mode=visite` (visite guidée), et `&flou=0` sur une machine lente. Options des deux pages : `&paroles=0` (sans paroles) ; de la carte : `&panneau=1` (panneau de conversation). Les événements du village (`village-AAAA-MM-JJ.jsonl`) suivent le format du socle technique, 5.4.
 
 Filmer la visite guidée, sur l'ordinateur du pilote : lancer un relais local dans `bureau/app` (`BUREAU_EVENEMENTS=un-dossier-vide BUREAU_PORT=8097 python3 relais.py`), puis `node bureau/outils/enregistrer.mjs "http://127.0.0.1:8097/village?mode=visite" dossier 107600` et ffmpeg, comme indiqué en tête de l'outil.
 
 Les fichiers d'événements restent sur la station (`/srv/chonk/bureau/evenements/`) : ils ne sont pas versionnés.
+
+## Panneau de conversation du village
+
+Le bouton « Conversations » de la carte (ou `&panneau=1`) ouvre, à droite, un panneau où les conversations se lisent comme dans une messagerie : une carte par scène (lieu, journée et créneau, présents), le prénom de chaque locuteur, la question standardisée et la relance marquées (« question standardisée », « relance », et « répond à la question », « répond à la relance » sur les réponses), la réplique qui évoque une lecture selon le détecteur de l'orchestrateur, les faux silences régénérés, la durée de chaque appel. Un clic sur une scène y mène la caméra. Masqué par défaut, il n'est jamais ouvert sur l'écran kiosque ni dans les vidéos (l'outil d'enregistrement part d'un profil neuf).
+
+Trois sources, choisies seules par la page :
+
+| Source | Quand | Ce que l'on voit |
+|---|---|---|
+| Répliques entières | Simulation lancée avec le réglage `"en_direct": true` de l'orchestrateur (version 1.2) : il écrit `en-direct.jsonl` dans son dossier de sortie au fil des répliques | Le texte entier de chaque réplique et la description du narrateur, au moment où ils sont produits. Le relais ne les donne qu'au panneau (`/conversations`), et seulement panneau ouvert : partout ailleurs, il n'en transmet qu'un extrait de 80 caractères. C'est l'amendement d'ENF5 décidé par le chercheur le 4 décembre 2026, pour la station seulement (socle technique, section 3) |
+| Extraits | Simulation sans fichier en direct, comme les deux passes de l'étape −1 (code 1.1) | Les extraits de 80 caractères du passe-plat, rangés par scène grâce au planning de la simulation (`plannings.jsonl`, écrit à la fin de chaque journée ; pendant une passe, celui d'une autre simulation au réglage O-ALÉ de même graine, mêmes habitants et même ordonnanceur, signalé). Les prénoms viennent du fichier des habitants de la copie du dépôt, retenu seulement si son empreinte est celle de `meta.json`. La question standardisée et la relance, qui ne passent pas par le passe-plat, sont déduites du planning et marquées « déduite du planning » |
+| Démonstration | `?mode=demo` | Les scènes et répliques fictives de la démonstration |
+
+*Déduire la question et la relance.* L'orchestrateur insère lui-même ces deux lignes : elles ne sont pas des appels de modèle. Le panneau les replace d'après trois règles du protocole et de l'ordonnanceur : le porteur pose la question à chaque interrogé dans l'ordre du planning, et l'interrogé répond aussitôt ; la relance suit sa réponse dès qu'une réplique de la scène évoque une lecture, et il répond encore ; dans les tours de parole, personne ne parle deux fois de suite. Deux réponses de suite du même interrogé signalent donc la relance. Vérifié sur une journée factice (27 scènes) : les questions, les relances et l'ordre des locuteurs déduits sont ceux des traces, scène par scène. *Biais attendu* : si une réponse manque (appel en erreur), la déduction s'arrête pour la scène, et le reste est montré sans marque plutôt qu'avec une marque fausse.
+
+*Pourquoi ce choix (décision du chercheur, 4 décembre 2026).* Trois voies étaient possibles : les répliques entières en direct, par un ajout à l'orchestrateur (retenue) ; les mêmes, mais seulement à la fin de chaque journée, lues dans `repliques.jsonl` ; ou les extraits seuls. Lire une conversation en extraits de 80 caractères ne permet pas de la suivre. *Risques et biais* : (1) lire en direct pousse à arrêter ou à refaire une simulation selon ce que disent les habitants, ce qui serait un degré de liberté du chercheur ; règle fixée avec cette voie : on n'arrête une simulation que pour une panne ou un coût, jamais pour son contenu (protocole de l'orchestrateur, section 10) ; (2) les répliques du lecteur peuvent citer le livre : le panneau reste sur la station, masqué par défaut, et les textes entiers ne sont jamais demandés panneau fermé ou sans paroles ; (3) c'est du code de plus dans l'outil de mesure : l'ajout n'écrit qu'un fichier, ne change ni les consignes ni les appels, et un test vérifie que les traces sont identiques avec ou sans lui.
+
+## Sans paroles, et rediffusion par essai
+
+Le bouton « Sans paroles » des deux pages (ou `&paroles=0`) masque toutes les paroles : questions, réponses, raisonnements, descriptions du narrateur. Les bulles montrent qui parle (le bureau : à quel modèle), où, et combien de temps a duré l'appel ; une mention le rappelle à l'écran et dans l'indicateur de mode. Avec cette option, la page ne demande aucun texte entier au relais. Le sélecteur « Essai » de la rediffusion (ou `&essai=DT-M1-001`) ne rejoue qu'une simulation : le fichier d'un jour mêle les simulations, la sonde et les appels de test ; il donne le nombre d'événements de chacun.
+
+Filmer une passe de l'étape −1 sans paroles, sur l'ordinateur du pilote, une fois les passes finies et le bureau redéployé : ouvrir le tunnel (`ssh -L 8080:localhost:8080 pilote@station`), puis
+
+```
+node bureau/outils/enregistrer.mjs "http://127.0.0.1:8080/village?mode=rediffusion&date=2026-12-04&essai=DT-M1-001&vitesse=60&paroles=0" dossier durée_ms
+```
+
+et ffmpeg, comme indiqué en tête de l'outil (même chose avec `/bureau?…`). Les répliques de l'étape −1 ne sont pas publiées (protocole de l'orchestrateur, section 12) : aucune parole dans une vidéo publique.
+
+Essayer en local, sans la station : `PYTHONDONTWRITEBYTECODE=1 BUREAU_EVENEMENTS=un-dossier BUREAU_SORTIES=un-dossier-de-sorties BUREAU_PORT=8097 python3 relais.py` dans `bureau/app` ; une simulation à blanc de l'orchestrateur (client factice) avec `"en_direct": true` dans un sous-dossier de `un-dossier-de-sorties` fournit des événements sans aucun appel.

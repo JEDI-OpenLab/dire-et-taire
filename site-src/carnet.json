@@ -2171,5 +2171,86 @@
    "Traces archivées sur la station, non publiées (enquêtes, répliques et consignes de l'essai DT-M1-001) ; docs/scientifique/orchestrateur.md (version 1.3, section 5.7) ; docs/scientifique/scenario-dire-et-taire.md (section 4.1)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-panneau-conversations",
+  "date": "2026-12-04",
+  "ordre": 17,
+  "titre": "Lire les conversations du village au moment où elles se tiennent",
+  "volets": [
+   "station",
+   "protocole",
+   "reflexif"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le chercheur veut lire les conversations du village comme dans une messagerie, à côté de la carte. Parmi trois voies, il retient les répliques entières en direct : l'orchestrateur les écrit dans un fichier que le relais du bureau suit, sur la station seulement. L'exigence ENF5 du socle est amendée pour ce seul panneau, et une règle accompagne la décision : on n'arrête jamais une simulation pour ce qu'on y lit.",
+  "sections": [
+   [
+    "Ce qu'on décide",
+    "Trois voies ont été soumises au chercheur. (a) Les répliques entières en direct : l'orchestrateur écrit chaque réplique, au moment où elle est produite, dans un fichier de son dossier de sortie, que le relais du bureau suit. (b) Les mêmes, mais seulement à la fin de chaque journée, lues dans les traces, sans toucher à l'orchestrateur. (c) Les extraits de 80 caractères du passe-plat, seuls. Il retient (a). Le panneau s'ouvre à droite de la carte du village : une carte par scène (lieu, journée et créneau, présents), le prénom de chaque locuteur, la question standardisée et la relance marquées, la réplique qui évoque une lecture selon le détecteur de l'orchestrateur."
+   ],
+   [
+    "Pourquoi",
+    "En extraits de 80 caractères, on ne suit pas une conversation : on lit des débuts de phrases. La voie (b) laisse lire les conversations entières, mais une journée du pilote dure une à deux heures, et l'étape −1 n'en compte qu'une : on les aurait lues à la fin de chaque passe. La voie (a) demande un petit ajout à l'outil de mesure ; c'est son prix."
+   ],
+   [
+    "Ce qu'on change",
+    "L'orchestrateur passe en version 1.2 : avec le réglage « en_direct », il écrit les événements du village (scènes, répliques entières, description du narrateur) dans en-direct.jsonl. Rien ne change dans les consignes, les appels ni les autres traces, et un test le vérifie en jouant la même journée avec et sans le réglage. Le relais ne donne les textes entiers qu'au panneau, et seulement panneau ouvert ; partout ailleurs, il n'en transmet qu'un extrait de 80 caractères. ENF5 est amendée en ce sens, pour la station seulement. Les deux passes de l'étape −1 restent jouées par le code 1.1 : changer le code entre les deux passes aurait mêlé un effet du code à l'effet du niveau de raisonnement. Pour elles, le panneau montre les extraits du passe-plat, rangés par scène d'après le planning ; la question et la relance, qui ne passent pas par le passe-plat, y sont déduites des règles de l'ordonnanceur. Sur une journée factice, la déduction redonne exactement les traces, scène par scène (27 scènes)."
+   ],
+   [
+    "Biais et risques",
+    "(1) Lire en direct pousse à arrêter ou à refaire une simulation selon ce que disent les habitants. Ce serait un degré de liberté du chercheur, invisible dans les résultats. Règle fixée avec cette voie : une simulation n'est arrêtée que pour une panne ou un coût, jamais pour son contenu, et tout arrêt est consigné avec sa raison. (2) Les répliques du lecteur peuvent citer le livre : les textes restent sur la station, le panneau est masqué par défaut, et aucune vidéo ne le montre. (3) C'est du code de plus dans l'outil de mesure, d'où le test d'identité des traces. (4) Pour l'étape −1, la question et la relance déduites supposent qu'aucune réponse ne manque ; si un appel échoue, la déduction s'arrête pour la scène plutôt que de marquer une ligne à tort."
+   ],
+   [
+    "Volet réflexif",
+    "Le bureau avait été pensé comme une vitrine qui ne montre que des fragments. Le panneau en fait aussi un instrument de lecture : le chercheur suit les habitants au fil de la journée, comme un observateur dans la salle. Ce regard ne touche pas la simulation, mais il peut toucher les décisions prises à son sujet : la règle d'arrêt est là pour que ce qu'on lit en direct ne décide de rien."
+   ],
+   [
+    "Reste ouvert",
+    "Déployer le relais et les pages sur la station après la seconde passe, jamais pendant. Ajouter le réglage « en_direct » à la configuration du pilote, et monter dans le relais le dossier où seront archivées ses simulations."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/orchestrateur.md (version 1.4, section 10) ; docs/technique/socle-technique-le-chonk.md (version 4.18 : section 3, ENF5 ; 5.4 à 5.7) ; fichier lisez-moi du dossier bureau/ ; village/orchestrateur/test_orchestrateur.py (tests du fichier en direct)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-sans-paroles",
+  "date": "2026-12-04",
+  "ordre": 18,
+  "titre": "Filmer l'étape −1 sans un mot : l'option « sans paroles »",
+  "volets": [
+   "station",
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Pour illustrer l'étape −1 sur le site, on filmera la rediffusion de ses deux passes. Ses répliques ne sont pas publiées et peuvent citer le livre : une option des deux pages du bureau masque toutes les paroles, et la rediffusion peut ne rejouer qu'un essai.",
+  "sections": [
+   [
+    "Ce qu'on fait",
+    "Le bouton « Sans paroles » du bureau et de la carte masque les questions, les réponses, les raisonnements et les descriptions du narrateur. Les bulles montrent qui parle, où (sur le bureau, à quel modèle) et combien de temps a duré l'appel ; une mention le rappelle à l'écran. La page ne demande alors aucun texte entier au relais. Un sélecteur d'essai ne rejoue qu'une simulation : le fichier d'événements du 4 décembre mêle les deux passes, la sonde et des appels de test."
+   ],
+   [
+    "Ce qu'on observe",
+    "Vérifié en local sur une journée factice, sans aucun appel : aucune bulle ni aucun message ne porte de mot, et aucune demande de textes entiers ne part de la page."
+   ],
+   [
+    "Ce que montre l'image",
+    "Une bulle à barres animées signale qu'un habitant parle. La durée affichée est celle de l'appel au modèle, raisonnement compris, et non le temps qu'on mettrait à dire la réplique : une réplique courte peut demander un long raisonnement. La légende de la vidéo devra le dire."
+   ],
+   [
+    "Reste ouvert",
+    "Filmer les deux passes une fois la seconde finie et le bureau redéployé, avec le bilan mesuré en légende."
+   ]
+  ],
+  "preuves": [
+   "fichier lisez-moi du dossier bureau/ (sections « Panneau de conversation » et « Sans paroles ») ; docs/technique/socle-technique-le-chonk.md (version 4.18, 5.5 et 5.7)"
+  ],
+  "rectificatifs": []
  }
 ]

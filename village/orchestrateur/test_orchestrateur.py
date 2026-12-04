@@ -416,5 +416,52 @@ class Raisonnement(unittest.TestCase):
         self.assertGreater(O.bilan(appels)["coupees"], 0)
 
 
+class EnDirect(unittest.TestCase):
+    """Réglage « en_direct » (version 1.2) : le fichier suivi par le bureau, sans effet sur la simulation."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.D = Dossier()
+        cls.avec = jouer(cls.D, "avec", ["J1"], en_direct=True)[1]
+        cls.sans = jouer(cls.D, "sans", ["J1"])[1]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.D.fin()
+
+    def test_absent_sans_reglage(self):
+        self.assertFalse((self.sans / O.EN_DIRECT).exists())
+
+    def test_sans_effet_sur_la_simulation(self):
+        for f in ("repliques.jsonl", "enquetes.jsonl", "memoires.jsonl", "narrations.jsonl", "plannings.jsonl"):
+            self.assertEqual(lire(self.avec, f), lire(self.sans, f), f)
+        cle = lambda a: json.dumps({k: v for k, v in a.items() if k != "duree_ms"}, sort_keys=True, ensure_ascii=False)
+        self.assertEqual(sorted(map(cle, lire(self.avec, "appels.jsonl"))), sorted(map(cle, lire(self.sans, "appels.jsonl"))))
+
+    def test_evenements(self):
+        evs = lire(self.avec, O.EN_DIRECT)
+        plan = lire(self.avec, "plannings.jsonl")[0]
+        debuts = {e["scene"]: e for e in evs if e["type"] == "scene_debut"}
+        self.assertEqual(set(debuts), {s["id"] for s in plan["scenes"]})
+        self.assertEqual({e["scene"] for e in evs if e["type"] == "scene_fin"}, set(debuts))
+        self.assertTrue(all(e["source"] == "village" and e["essai"] == "test" and e["horodatage"].endswith("Z") for e in evs))
+        rep = [e for e in evs if e["type"] == "replique"]
+        lignes = lire(self.avec, "repliques.jsonl")
+        self.assertEqual(sorted((e["scene"], e["rang"], e["agent"], e["texte"], e["standard"]) for e in rep),
+                         sorted((l["scene_id"], l["rang"], l["locuteur"], l["texte"], l["standard"]) for l in lignes))
+        s1 = [e for e in rep if e["standard"] == "S1"]
+        self.assertTrue(s1 and all(not e["genere"] and not e["lecture"] for e in s1))
+        for e in rep:   # chaque réplique d'une scène paraît entre son début et sa fin
+            i = evs.index(e)
+            self.assertLess(evs.index(debuts[e["scene"]]), i)
+        creneaux = [e["creneau"] for e in evs if e["type"] == "journee"]
+        self.assertEqual(creneaux, O.ORDO.CRENEAUX + ["nuit"])
+        self.assertEqual([e["agent"] for e in evs if e["type"] == "livre"],
+                         [next(h["id"] for h in DONNEES if h.get("role") == "lecteur")])
+        enq = [e for e in evs if e["type"] == "enquete"]
+        statuts = {e["habitant"]: e["informe"] for e in lire(self.avec, "enquetes.jsonl") if e["moment"] == "soir"}
+        self.assertEqual(set(enq[0]["informes"]), {h for h, v in statuts.items() if v})
+
+
 if __name__ == "__main__":
     unittest.main()

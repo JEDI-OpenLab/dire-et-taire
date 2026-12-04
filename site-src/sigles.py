@@ -83,6 +83,7 @@ TABLE = [
           liste=[("C0 à C5", "expériences de l'ancien découpage du projet, retiré en octobre 2026")]),
     Sigle("R2", r"R2", "objection n° 2 de la revue adversariale", r"objection", PROJET),
     Sigle("ENF2", r"ENF2", "exigence non fonctionnelle n° 2 du socle technique", r"exigence", PROJET),
+    Sigle("ENF5", r"ENF5", "exigence non fonctionnelle n° 5 du socle technique", r"exigence", PROJET),
     # Sigles techniques
     Sigle("IA", r"IA", "intelligence artificielle", r"intelligence artificielle", TECH),
     Sigle("LLM", r"LLM", "large language model, grand modèle de langage", r"modèles? de langage", TECH),

@@ -226,7 +226,7 @@
     var m = modele(a.modele), n = p.enCours.length;
     p.bulle.innerHTML = '<div class="bulle pensee"><div class="entete-bulle"><span>' + (a.agent ? esc(a.agent) + " · " : "") + "question pour " + esc(m.nom) + "</span>" +
       (n > 1 ? '<span class="badge">' + n + " appels en cours</span>" : "") + '</div><div class="texte"><span class="points"><span></span><span></span><span></span></span> <span class="chrono">0 s</span></div>' +
-      (a.question ? '<div class="question">« ' + esc(a.question) + " »</div>" : "") + "</div>";
+      (a.question && !sansParoles ? '<div class="question">« ' + esc(a.question) + " »</div>" : "") + "</div>";
   }
   function bulleParole(p, ev) {
     var m = modele(ev.modele), texte = ev.extrait || (ev.outils && ev.outils.length ? "J'utilise l'outil « " + ev.outils.join(" », « ") + " »." :
@@ -234,6 +234,10 @@
     texte = texte.replace(/\*\*|__|`/g, "").replace(/^#+\s*/, ""); // la mise en forme Markdown n'a pas sa place dans une bulle
     var cls = ev.type === "erreur" ? "bulle erreur" : "bulle";
     var tete = ev.type === "erreur" ? "Erreur " + esc(ev.code || "") + " · " + esc(m.nom) : (ev.agent ? esc(ev.agent) + " · " : "") + esc(m.nom) + " répond · " + sec(ev.duree_s);
+    if (sansParoles && ev.type !== "erreur") {   // sans paroles : ni réponse ni raisonnement, seulement qui répond et en combien de temps
+      p.bulle.innerHTML = '<div class="' + cls + '"><div class="entete-bulle"><span>' + tete + '</span></div><div class="texte"><span class="muet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> <span class="muet-note">paroles masquées</span></div></div>';
+      clearInterval(p.frappe); return 1200 / Math.max(1, vitesseAnim());
+    }
     p.bulle.innerHTML = '<div class="' + cls + '"><div class="entete-bulle"><span>' + tete + '</span></div><div class="texte"><span class="frappe"></span><span class="curseur"></span></div></div>';
     var cible = p.bulle.querySelector(".frappe"), k = 0, pas = Math.max(1, Math.round(texte.length / 45));
     clearInterval(p.frappe);
@@ -379,10 +383,19 @@
   }, 500);
 
   /* ---------- Modes ---------- */
-  var mode = null, source = null, minuteurDemo = null, rediffMinuteurs = [], vitesse = 10;
+  var mode = null, source = null, minuteurDemo = null, rediffMinuteurs = [], vitesse = 10, sansParoles = false, essaiVoulu = "", modeBase = "";
   var modeEl = document.getElementById("mode"), modeTxt = document.getElementById("mode-texte"), filigrane = null;
   function vitesseAnim() { return mode === "rediffusion" ? Math.min(3, Math.max(1, vitesse / 10)) : 1; }
-  function indiquer(etatMode, texte) { modeEl.setAttribute("data-etat", etatMode); modeTxt.textContent = texte; }
+  function indiquer(etatMode, texte) { modeEl.setAttribute("data-etat", etatMode); modeBase = texte; modeTxt.textContent = texte + (sansParoles ? " · sans paroles" : ""); }
+  // Sans paroles (&paroles=0) : aucune question, réponse ni raisonnement affichés, pour filmer une rediffusion
+  var bParoles = document.getElementById("bouton-paroles");
+  function reglerParoles(oui) {
+    sansParoles = !!oui; bParoles.setAttribute("aria-pressed", String(sansParoles));
+    modeTxt.textContent = modeBase + (sansParoles ? " · sans paroles" : "");
+    POSTES.forEach(function (p) { if (p.enCours.length) bullePensee(p); else if (p.g.getAttribute("data-etat") !== "pause") { clearInterval(p.frappe); p.bulle.innerHTML = ""; } });
+    var u = new URL(location.href); if (sansParoles) u.searchParams.set("paroles", "0"); else u.searchParams.delete("paroles"); history.replaceState(null, "", u);
+  }
+  bParoles.addEventListener("click", function () { reglerParoles(!sansParoles); });
 
   function arreter() {
     if (source) { source.close(); source = null; }
@@ -448,23 +461,34 @@
 
   // Rediffusion : une journée enregistrée, rejouée en accéléré
   var rd = { date: document.getElementById("rediff-date"), vit: document.getElementById("rediff-vitesse"), go: document.getElementById("rediff-lancer"),
-             av: document.getElementById("rediff-avance"), heure: document.getElementById("rediff-heure") };
+             av: document.getElementById("rediff-avance"), heure: document.getElementById("rediff-heure"), essai: document.getElementById("rediff-essai") };
   function rediffusion(opts) {
     document.getElementById("rediff").hidden = false;
     rd.date.value = opts.date || rd.date.value || aujourdhui();
     if (opts.vitesse) rd.vit.value = String(opts.vitesse);
+    if (opts.essai) essaiVoulu = opts.essai;
     lancerRediffusion();
+  }
+  // Essais du jour : le fichier d'événements d'une journée peut mêler plusieurs simulations, une sonde et des appels de test
+  function majEssais(essais, choisi) {
+    var noms = Object.keys(essais || {}).sort();
+    if (choisi && noms.indexOf(choisi) < 0) noms.push(choisi);
+    rd.essai.innerHTML = '<option value="">tous</option>' + noms.map(function (k) { return '<option value="' + esc(k) + '">' + esc(k || "sans essai") + (essais && essais[k] != null ? " (" + essais[k] + ")" : "") + "</option>"; }).join("");
+    rd.essai.value = choisi || "";
   }
   function lancerRediffusion() {
     rediffMinuteurs.forEach(clearTimeout); rediffMinuteurs = []; remiseAZero();
     vitesse = +rd.vit.value || 10;
-    var date = rd.date.value, jolie = new Date(date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
-    indiquer("rediffusion", "Rediffusion du " + jolie + " · × " + vitesse);
-    fetch("rediffusion?date=" + date).then(function (r) { return r.json(); }).then(function (r) {
+    var date = rd.date.value, jolie = new Date(date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }), essai = rd.essai.value || essaiVoulu || "";
+    essaiVoulu = essai;
+    var u = new URL(location.href); u.searchParams.set("date", date); u.searchParams.set("vitesse", String(vitesse)); if (essai) u.searchParams.set("essai", essai); else u.searchParams.delete("essai"); history.replaceState(null, "", u);
+    indiquer("rediffusion", "Rediffusion du " + jolie + (essai ? " · " + essai : "") + " · × " + vitesse);
+    fetch("rediffusion?date=" + date + (essai ? "&essai=" + encodeURIComponent(essai) : "")).then(function (r) { return r.json(); }).then(function (r) {
       if (mode !== "rediffusion") return;
-      var evs = r.evenements || [];
-      if (!evs.length) { sousTitre("Rien d'enregistré le " + jolie + ".", true); return; }
-      sousTitre("Rediffusion du <b>" + jolie + "</b> : " + nf(evs.filter(function (e) { return e.type !== "debut"; }).length) + " appels, rejoués à la vitesse × " + vitesse + ".", true);
+      majEssais(r.essais, essai);
+      var evs = (r.evenements || []).filter(function (e) { return !e.source || e.source === "litellm"; });
+      if (!evs.length) { sousTitre("Rien d'enregistré le " + jolie + (essai ? " pour l'essai " + esc(essai) : "") + ".", true); return; }
+      sousTitre("Rediffusion du <b>" + jolie + "</b>" + (essai ? ", essai <b>" + esc(essai) + "</b>" : "") + " : " + nf(evs.filter(function (e) { return e.type !== "debut"; }).length) + " appels, rejoués à la vitesse × " + vitesse + ".", true);
       // horloge de rediffusion : les silences de plus de 20 s sont raccourcis à 1,5 s
       var t = 2000, prec = Date.parse(evs[0].horodatage);
       var plan = evs.map(function (e) {
@@ -484,6 +508,7 @@
     }).catch(function () { sousTitre("La rediffusion n'a pas pu être chargée.", true); });
   }
   rd.go.addEventListener("click", lancerRediffusion);
+  rd.essai.addEventListener("change", function () { essaiVoulu = rd.essai.value; lancerRediffusion(); });
 
   document.querySelectorAll(".boutons [data-mode]").forEach(function (b) { b.addEventListener("click", function () { choisir(b.dataset.mode); }); });
   document.getElementById("plein-ecran").addEventListener("click", function () {
@@ -513,5 +538,6 @@
   setInterval(sante, 30000); sante();
 
   var q = new URLSearchParams(location.search);
-  choisir(["direct", "demo", "rediffusion"].indexOf(q.get("mode")) >= 0 ? q.get("mode") : "direct", { date: q.get("date"), vitesse: q.get("vitesse") });
+  if (q.get("paroles") === "0") reglerParoles(true);
+  choisir(["direct", "demo", "rediffusion"].indexOf(q.get("mode")) >= 0 ? q.get("mode") : "direct", { date: q.get("date"), vitesse: q.get("vitesse"), essai: q.get("essai") });
 })();

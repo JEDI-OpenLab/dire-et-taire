@@ -7,10 +7,10 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--fond); color: var(--texte); overflow: hidden; }
-body { display: grid; grid-template-rows: auto auto 1fr auto; }
+body { display: grid; grid-template-rows: auto auto 1fr auto; grid-template-columns: minmax(0, 1fr); }   /* la page ne dépasse jamais la fenêtre */
 .entete { grid-row: 1; } .rediff { grid-row: 2; } .cadre { grid-row: 3; } .sous-titres { grid-row: 4; }
 
-.entete { display: flex; align-items: center; gap: 1.2rem; padding: .55rem 1.1rem; background: #10131a; border-bottom: 1px solid #2a2f3c; }
+.entete { display: flex; flex-wrap: wrap; row-gap: .4rem; align-items: center; gap: 1.2rem; padding: .55rem 1.1rem; background: #10131a; border-bottom: 1px solid #2a2f3c; }
 .titre { display: flex; flex-direction: column; line-height: 1.15; }
 .titre b { font-size: 1.15rem; letter-spacing: .01em; white-space: nowrap; }
 .titre span { font-size: .78rem; color: var(--doux); }
@@ -129,3 +129,10 @@ body { display: grid; grid-template-rows: auto auto 1fr auto; }
 .onglets a { color: var(--doux); text-decoration: none; font-size: .88rem; padding: .22rem .7rem; border-radius: .4rem; }
 .onglets a[aria-current="page"] { background: #f4f1ea; color: #171a22; font-weight: 600; }
 .onglets a:hover { color: #fff; }
+
+/* Sans paroles : la bulle dit qui répond et en combien de temps, sans les mots */
+.bulle .muet { display: inline-flex; gap: 4px; align-items: center; height: 16px; vertical-align: middle; }
+.bulle .muet i { display: inline-block; width: 5px; height: 14px; border-radius: 3px; background: #9aa0ae; animation: muet 1s ease-in-out infinite; }
+.bulle .muet i:nth-child(2n) { animation-delay: .2s; height: 9px; } .bulle .muet i:nth-child(3n) { animation-delay: .4s; height: 16px; }
+.bulle .muet-note { font-size: .8em; color: #7a7f8c; font-style: italic; }
+@keyframes muet { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
