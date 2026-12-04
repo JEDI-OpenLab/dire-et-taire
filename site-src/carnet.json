@@ -2455,5 +2455,40 @@
    "analyses/devis/devis.py ; analyses/devis/resultats.md ; analyses/devis/README.md ; docs/scientifique/scenario-dire-et-taire.md (sections 5 et 6) ; docs/scientifique/orchestrateur.md (sections 11 et 12)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-reglages-pilote",
+  "date": "2026-12-04",
+  "ordre": 24,
+  "titre": "Les trois autres réglages de l'étape −1 sont gardés pour le pilote et la campagne",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le niveau de raisonnement tranché, restaient trois réglages techniques activés pour la seule journée d'essai : une clé de cache par habitant, la régénération des faux silences et la conservation des raisonnements sur la station. Le chercheur les retient tous trois pour le pilote et la campagne, comme cela lui était recommandé.",
+  "sections": [
+   [
+    "La clé de cache",
+    "Elle permet au fournisseur de facturer moins cher la partie d'une consigne qu'il a déjà lue, ici la fiche de l'habitant. Elle ne change aucune réponse et ne peut que baisser le prix. Le gain mesuré à l'étape −1 a été faible (1,3 % de l'entrée relue) : le devis compte donc sans cache, et tout gain éventuel sur les consignes plus longues des journées suivantes viendra en plus."
+   ],
+   [
+    "La régénération des faux silences",
+    "Il arrive que le modèle écrive sa réplique dans son raisonnement et rende une réponse vide. Ce n'est pas l'habitant qui se tait, c'est un incident de génération ; compté comme un silence, il gonflerait précisément ce que l'étude mesure. La réponse vide est archivée et comptée, puis la consigne est renvoyée une seule fois. Biais attendu : si ces incidents étaient plus fréquents quand on parle du livre, le modèle aurait une seconde chance là où le sujet est sensible. Parade : une seule régénération, les deux réponses gardées, la part des faux silences rapportée par condition, et les taux refaits en comptant les faux silences comme des silences, en analyse de sensibilité. Au niveau « low », aucun faux silence ne s'est produit sur 322 appels."
+   ],
+   [
+    "Les raisonnements gardés",
+    "Ils sont la seule trace qui permette de vérifier un faux silence, et de chercher si un silence vient de la prudence du modèle envers la critique politique, le facteur confondant relevé le même jour. Ils ne disent pas ce que pense l'habitant et ne rendent pas fidèlement compte du calcul du modèle : ils servent de trace technique. Ils restent sur la station et ne sont jamais publiés en entier, puisqu'ils peuvent citer le texte source et les fiches ; ils occupent de l'ordre de 20 Mo par simulation."
+   ],
+   [
+    "Ce qui change",
+    "Rien dans le code : les quatre réglages existent depuis la version 1.1 de l'orchestrateur. Chaque configuration du pilote et de la campagne jouée par Le Chonk les portera : niveau « low », plafond de 4 000 tokens, clé de cache par habitant, régénération des faux silences, raisonnements gardés. La régénération et l'analyse de sensibilité sont déclarées dans le préenregistrement."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/orchestrateur.md (version 1.8, sections 9 et 12) ; docs/scientifique/preenregistrement-premier-temps.md (version 0.14, section 12) ; docs/technique/socle-technique-le-chonk.md (version 4.21, points n° 17 et 25 de 12.1)"
+  ],
+  "rectificatifs": []
  }
 ]
