@@ -1,14 +1,8 @@
-# Relecture des fiches par Gemini, ChatGPT et Claude : les messages à coller
+# Relecture des fiches par Gemini et ChatGPT : les messages à coller
 
 *Écrit par `web.py` ; ne pas modifier à la main. Mode d'emploi : « README.md », section « Relecture dans une interface web ».*
 
 Avant de commencer : une conversation neuve, temporaire si l'interface le permet, sans mémoire des conversations précédentes, sans recherche sur le web et sans autre fichier. Coller les messages dans l'ordre, en attendant chaque réponse. Joindre les fichiers seulement au message indiqué. Si l'interface refuse un fichier « .md », le renommer en « .txt ».
-
-Pour Claude seulement (revue adversariale), coller en tête du message 1, avant « Tu relis » :
-
-```text
-Relis en critique sévère : ton rôle est de trouver ce qui ne va pas, non de rassurer. Dans le doute, signale, avec la citation exacte : un signalement de trop coûte moins qu'un défaut manqué.
-```
 
 ## Message 1
 
@@ -103,4 +97,4 @@ Format de la réponse : un objet JSON dont les clés sont les titres des fiches,
 
 ## Après
 
-Copier les cinq réponses, dans l'ordre, dans « reponses-web-gemini.md », « reponses-web-chatgpt.md » ou « reponses-web-claude.md », dans ce dossier, avec le nom exact du modèle affiché par l'interface, la date, et ce qui a été réglé (conversation temporaire, recherche désactivée).
+Copier les cinq réponses, dans l'ordre, dans « reponses-web-gemini.md » ou « reponses-web-chatgpt.md », dans ce dossier, avec le nom exact du modèle affiché par l'interface, la date, et ce qui a été réglé (conversation temporaire, recherche désactivée).

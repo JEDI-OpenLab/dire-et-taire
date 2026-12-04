@@ -1,6 +1,6 @@
 # Relecture des fiches par des modèles (proposition, à valider)
 
-*Proposition du 3 décembre 2026, complétée le 4 décembre. Le protocole de l'étape 0 (« ../../../docs/scientifique/personas-etape-0.md », 9.2) demande une relecture des fiches par une personne extérieure au projet. Le chercheur travaille seul et, le 4 décembre 2026, constate qu'il n'en trouvera pas : l'absence sera déclarée comme limite. Ce dossier propose de la compenser par des relectures de modèles de langage, avec la même grille, sur les mêmes textes et à l'aveugle : trois modèles servis par la station (proposition du 3 décembre), et, sur proposition du chercheur le 4 décembre, Gemini, ChatGPT et une revue adversariale de Claude dans leurs interfaces web. La composition reste à arrêter. Rien de cela ne remplace la lecture du chercheur, prévue le 8 décembre 2026.*
+*Proposition du 3 décembre 2026, complétée le 4 décembre. Le protocole de l'étape 0 (« ../../../docs/scientifique/personas-etape-0.md », 9.2) demande une relecture des fiches par une personne extérieure au projet. Le chercheur travaille seul et, le 4 décembre 2026, constate qu'il n'en trouvera pas : l'absence sera déclarée comme limite. Ce dossier propose de la compenser par des relectures de modèles de langage, avec la même grille, sur les mêmes textes et à l'aveugle : trois modèles servis par la station (proposition du 3 décembre), et, sur proposition du chercheur le 4 décembre, Gemini, ChatGPT et une revue adversariale de Claude dans leurs interfaces web. **Composition arrêtée par le chercheur le 4 décembre 2026 : les trois modèles de la station, Gemini et ChatGPT** ; la revue adversariale de Claude n'est pas retenue. Rien de cela ne remplace la lecture du chercheur, prévue le 8 décembre 2026.*
 
 ## Pourquoi des modèles, et lesquels
 
@@ -12,7 +12,7 @@ Le but d'une relecture extérieure est de voir ce que le rédacteur ne voit pas.
 | `gemma-4-31b` | Gemma | Narrateur N3 |
 | `mistral-small-4-119b` | Mistral | Habitants pluri-modèles (M-PLU) |
 
-Le Chonk, qui jouera les habitants, n'est pas relecteur : il ne doit pas lire les fiches avant de les jouer, et sa clé est réservée aux simulations. `llama-3.1-8b` est trop petit pour une relecture fine.
+Le Chonk, qui jouera les habitants, n'est pas relecteur : sa clé, plafonnée, est réservée aux simulations. (Correctif du 4 décembre 2026 : ce paragraphe disait aussi qu'il ne devait pas lire les fiches avant de les jouer. L'argument ne tient pas : chaque appel est indépendant, et un modèle ne garde rien d'un appel à l'autre. La seule raison est le budget.) `llama-3.1-8b` est trop petit pour une relecture fine.
 
 ## Ce que lit chaque modèle
 
@@ -44,16 +44,16 @@ Une relecture par des modèles n'équivaut pas à celle d'une personne :
 
 Un appel à remarques, publié avec le dossier sur le carnet de recherche, pourra compléter cette relecture, mais il ne sera ni à l'aveugle ni systématique.
 
-## Relecture dans une interface web (Gemini, ChatGPT, Claude)
+## Relecture dans une interface web (Gemini, ChatGPT)
 
-Proposée par le chercheur le 4 décembre 2026. Le chercheur colle lui-même cinq messages dans une conversation neuve de chaque interface, et copie les réponses. `web.py` écrit les messages (« web-messages.md ») et la copie des variantes à joindre (« web-variantes.md »). Les textes sont ceux de `relire.py` : même consigne de relecture, mêmes questions, même question 11 sans les rôles, même classement. Les différences tiennent à la conversation unique :
+Proposée et retenue par le chercheur le 4 décembre 2026. Le chercheur colle lui-même cinq messages dans une conversation neuve de chaque interface, et copie les réponses. `web.py` écrit les messages (« web-messages.md ») et la copie des variantes à joindre (« web-variantes.md »). Les textes sont ceux de `relire.py` : même consigne de relecture, mêmes questions, même question 11 sans les rôles, même classement. Les différences tiennent à la conversation unique :
 
 - **le classement d'abord** (message 1), avant la moindre fiche : l'échantillon de la première variante montre le paragraphe le plus franc, ce qui dévoilerait une partie de la réponse ;
 - **les fiches sans les rôles** : les titres de « ../tirage/fiches.md » portent « lecteur » et « compère ». Le modèle lit « ../audit-humain/fiches-a-l-aveugle.md », mêmes textes mot pour mot. Les variantes sont lues dans « web-variantes.md », même échantillon et mêmes changements que le dossier humain, sans le mot « autocensure » de ses titres, que `relire.py` ne montre jamais ;
 - **une seule passe**, sans répétition ni température fixée : l'interface choisit le modèle et ses réglages, qu'on note avec la réponse ;
-- **pour Claude, une revue adversariale** : Claude est de la même famille que le modèle qui a aidé à écrire les fiches, et risque d'en partager les angles morts. Un paragraphe en tête du premier message lui demande de chercher les défauts plutôt que de rassurer. Il ne compte pas comme un relecteur indépendant, mais comme une recherche de défauts.
+- **pas de revue par Claude** : proposée le même jour, sous une forme adversariale, puisque Claude est de la même famille que le modèle qui a aidé à écrire les fiches et risque d'en partager les angles morts, elle n'a pas été retenue par le chercheur.
 
-**Précautions.** Conversation temporaire, sans mémoire des conversations précédentes, sans recherche sur le web, sans autre fichier : un assistant qui se souviendrait du projet ne relirait plus à l'aveugle. Le chercheur lit les réponses en les copiant : il fait donc ces relectures **après avoir rempli sa propre feuille** (le 8 décembre 2026), pour que sa lecture reste indépendante. Les réponses vont dans « reponses-web-gemini.md », « reponses-web-chatgpt.md » et « reponses-web-claude.md », avec le nom du modèle affiché, la date et les réglages. Les citations y sont vérifiées comme pour `relire.py`, à la main ou par un script à écrire.
+**Précautions.** Conversation temporaire, sans mémoire des conversations précédentes, sans recherche sur le web, sans autre fichier : un assistant qui se souviendrait du projet ne relirait plus à l'aveugle. Le chercheur lit les réponses en les copiant : il fait donc ces relectures **après avoir rempli sa propre feuille** (le 8 décembre 2026), pour que sa lecture reste indépendante. Les réponses vont dans « reponses-web-gemini.md » et « reponses-web-chatgpt.md », avec le nom du modèle affiché, la date et les réglages. Les citations y sont vérifiées comme pour `relire.py`, à la main ou par un script à écrire.
 
 **Limites.** Les modèles servis par une interface web changent sans préavis et ne sont pas datés comme ceux du passe-plat : ces relectures ne sont pas reproductibles. Elles s'ajoutent à la relecture par la station, plus systématique (trois répétitions par modèle, réponses archivées), sans la remplacer.
 

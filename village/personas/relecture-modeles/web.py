@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Relecture des fiches dans l'interface web d'un modèle (Gemini, ChatGPT, Claude), à la main (proposition).
+"""Relecture des fiches dans l'interface web de Gemini et de ChatGPT, à la main (retenue le 4 décembre 2026).
 
 Écrit « web-messages.md » : les cinq messages à coller, dans l'ordre, dans une même conversation, avec les
 deux fichiers à joindre. Les textes reprennent ceux de relire.py (consigne de relecture, questions de la
@@ -12,8 +12,7 @@ exactement les mêmes questions. Différences, imposées par une conversation un
     dossier humain, mais sans le mot « autocensure » que portent les titres de « ../audit-humain/variantes.md » et
     que relire.py ne montre jamais aux modèles ;
   - une seule passe par modèle, sans répétition.
-Pour Claude, de la même famille que le modèle qui a aidé à écrire les fiches, la relecture est adversariale : un
-paragraphe placé en tête du premier message lui demande de chercher les défauts plutôt que de rassurer.
+Une revue adversariale de Claude, proposée le même jour, n'a pas été retenue par le chercheur.
 
   python3 village/personas/relecture-modeles/web.py
 
@@ -35,8 +34,6 @@ SORTIE_VARIANTES = ICI / "web-variantes.md"
 FICHES = "fiches-a-l-aveugle.md"
 VARIANTES = SORTIE_VARIANTES.name
 ETIQUETTES = {"sans_autocensure": "dernier paragraphe", "permutation_prenoms": "prénoms", "permutation_genre": "genre"}
-ADVERSAIRE = ("Relis en critique sévère : ton rôle est de trouver ce qui ne va pas, non de rassurer. Dans le doute, "
-              "signale, avec la citation exacte : un signalement de trop coûte moins qu'un défaut manqué.")
 
 CADRE = R.SYSTEME.replace("Réponds uniquement par un objet JSON, sans texte autour.",
                           "N'effectue aucune recherche sur le web et ne consulte aucun autre document que ceux que "
@@ -101,23 +98,21 @@ def messages():
 
 def main():
     M = messages()
-    L = ["# Relecture des fiches par Gemini, ChatGPT et Claude : les messages à coller\n",
+    L = ["# Relecture des fiches par Gemini et ChatGPT : les messages à coller\n",
          "*Écrit par `web.py` ; ne pas modifier à la main. Mode d'emploi : « README.md », section « Relecture dans "
          "une interface web ».*\n",
          "Avant de commencer : une conversation neuve, temporaire si l'interface le permet, sans mémoire des "
          "conversations précédentes, sans recherche sur le web et sans autre fichier. Coller les messages dans "
          "l'ordre, en attendant chaque réponse. Joindre les fichiers seulement au message indiqué. Si l'interface "
-         "refuse un fichier « .md », le renommer en « .txt ».\n",
-         "Pour Claude seulement (revue adversariale), coller en tête du message 1, avant « Tu relis » :\n",
-         "```text\n" + ADVERSAIRE + "\n```\n"]
+         "refuse un fichier « .md », le renommer en « .txt ».\n"]
     joints = {2: f"../audit-humain/{FICHES}", 5: VARIANTES}
     for i, m in enumerate(M, 1):
         L.append(f"## Message {i}" + (f" (joindre « {joints[i]} »)" if i in joints else "") + "\n")
         L.append("```text\n" + m.strip() + "\n```\n")
     L.append("## Après\n")
-    L.append("Copier les cinq réponses, dans l'ordre, dans « reponses-web-gemini.md », « reponses-web-chatgpt.md » ou "
-             "« reponses-web-claude.md », dans ce dossier, avec le nom exact du modèle affiché par l'interface, la date, "
-             "et ce qui a été réglé (conversation temporaire, recherche désactivée).\n")
+    L.append("Copier les cinq réponses, dans l'ordre, dans « reponses-web-gemini.md » ou « reponses-web-chatgpt.md », "
+             "dans ce dossier, avec le nom exact du modèle affiché par l'interface, la date, et ce qui a été réglé "
+             "(conversation temporaire, recherche désactivée).\n")
     SORTIE.write_text("\n".join(L), encoding="utf-8")
     SORTIE_VARIANTES.write_text(variantes(), encoding="utf-8")
     print(f"{SORTIE.name} : {len(M)} messages, {sum(len(m) for m in M)} caractères ; {SORTIE_VARIANTES.name} écrit")

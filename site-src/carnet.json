@@ -1741,7 +1741,12 @@
   "preuves": [
    "docs/scientifique/personas-etape-0.md (version 1.2, 9.2) ; docs/scientifique/personas-fiche-de-documentation.md (version 1.2, 6.3) ; village/personas/relecture-modeles/ (README.md, web.py, web-messages.md, web-variantes.md, test_relire.py) ; village/personas/audit-humain/README.md"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-04",
+    "texte": "le même jour, le chercheur arrête la composition : les trois modèles de la station, Gemini et ChatGPT ; la revue adversariale de Claude n'est pas retenue (entrée « Les relectures des fiches : la station, Gemini et ChatGPT »)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-04-fuite-des-roles",
@@ -1807,6 +1812,38 @@
   ],
   "preuves": [
    "site-src/sigles.py ; site-src/build.py ; site-src/glossaire.html (« Sigles et codes ») ; site/assets/site.css ; site-src/aides.json ; docs/glossaire.md (3.19) ; site-src/index.html, feuille-de-route.html, habitants.html, scenario.html, technique.html ; README.md"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-relecture-composition",
+  "date": "2026-12-04",
+  "ordre": 9,
+  "titre": "Les relectures des fiches : la station, Gemini et ChatGPT",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision",
+   "correctif"
+  ],
+  "resume": "Le chercheur arrête la composition des relectures qui compensent l'absence de personne extérieure : les trois modèles d'autres familles servis par la station (Qwen 3.8, Gemma 4, Mistral Small 4), et Gemini et ChatGPT dans leurs interfaces web. La revue adversariale de Claude n'est pas retenue. Le même jour, une justification fautive de l'exclusion de Le Chonk est corrigée.",
+  "sections": [
+   [
+    "La décision",
+    "Relecture principale par la station : 648 appels, trois répétitions par modèle, réponses archivées. Complément par Gemini et ChatGPT, une passe chacun, faite par le chercheur après sa propre feuille du 8 décembre. Les messages ne contiennent plus le paragraphe destiné à Claude. Le protocole de l'étape 0 passe en version 1.3, la fiche de documentation aussi."
+   ],
+   [
+    "Le correctif",
+    "Le mode d'emploi de la relecture disait que Le Chonk ne devait pas lire les fiches avant de les jouer. L'argument ne tient pas : chaque appel est indépendant, et un modèle ne garde rien d'un appel à l'autre. La seule raison de l'écarter est le budget : sa clé, plafonnée, est réservée aux simulations."
+   ],
+   [
+    "Ce qui reste à faire",
+    "Avant le premier appel de la station : vérifier que les trois modèles sont toujours servis par le passe-plat, et que le plafond de 4 000 tokens par réponse suffit à Qwen 3.8, qui raisonne par défaut. Le dépôt doit être copié sur la station, et les appels attendent l'accord du chercheur."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/personas-etape-0.md (version 1.3, 9.2) ; docs/scientifique/personas-fiche-de-documentation.md (version 1.3, 6.3) ; village/personas/relecture-modeles/README.md, web.py, web-messages.md ; village/personas/audit-humain/README.md ; site-src/feuille-de-route.html, habitants.html, scenario.html, index.html ; README.md"
   ],
   "rectificatifs": []
  }
