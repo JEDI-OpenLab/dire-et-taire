@@ -2538,6 +2538,12 @@
   ],
   "preuves": [
    "docs/scientifique/scenario-dire-et-taire.md (version 11.21 ; 3.0, 3.2, 3.3, étape 2 et section 9) ; docs/scientifique/preenregistrement-premier-temps.md (version 0.15, sections 7 et 11) ; docs/scientifique/orchestrateur.md (version 1.9, 5.4 et 12) ; docs/glossaire.md (version 3.23, « Cours de T1 ») ; docs/technique/socle-technique-le-chonk.md (version 4.22, journal 12.2)"
+  ],
+  "rectificatifs": [
+   {
+    "date": "2026-12-04",
+    "texte": "le même jour, tout le site est relu à la lumière du cours : l'accueil, le déroulé, la carte du village, la page technique, le cadre, le scénario, la feuille de route et le glossaire disent désormais que le lecteur de T1 lit un livre de cours, tiré de l'essai, et que ce cours n'est pas publié."
+   }
   ]
  },
  {
