@@ -2252,5 +2252,53 @@
    "fichier lisez-moi du dossier bureau/ (sections « Panneau de conversation » et « Sans paroles ») ; docs/technique/socle-technique-le-chonk.md (version 4.18, 5.5 et 5.7)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-passe-defaut",
+  "date": "2026-12-04",
+  "ordre": 19,
+  "titre": "Étape −1, seconde passe : au niveau par défaut, 2,4 fois plus cher, des réponses perdues et neuf enquêtes invalides",
+  "volets": [
+   "station",
+   "protocole"
+  ],
+  "natures": [
+   "modèle"
+  ],
+  "resume": "La même journée, sur la même graine, au niveau de raisonnement par défaut du service : 358 appels en 45 minutes, 2,23 dollars. Le raisonnement triple ; 54 réponses atteignent le plafond de 4 000 tokens, dont 45 restent vides : 7 répliques perdues, qui ressembleraient à des silences, et 9 enquêtes du soir invalides sur 40. Le niveau « low » n'avait rien coupé. Le statut d'informé reste faux aux deux niveaux.",
+  "sections": [
+   [
+    "Le dispositif",
+    "Essai DT-M1-002 : mêmes fiches, même graine, mêmes réglages que la première passe, sauf le niveau de raisonnement, laissé au choix du service (« high » selon la documentation de Mistral). Passe lancée par le chercheur à 12 h 22, terminée à 13 h 07, sans erreur de débit."
+   ],
+   [
+    "Les deux passes côte à côte",
+    "Appels : 322 au niveau « low », 358 au niveau par défaut (36 enquêtes redemandées de plus). Durée : 18 et 45 minutes. Coût : 0,93 et 2,23 dollars, soit 2,4 fois plus. Tokens de raisonnement : 262 079 et 839 613, 3,2 fois plus ; le raisonnement fait 59 % puis 78 % du coût. Par réplique, 746 puis 2 124 tokens de raisonnement en moyenne, pour une réplique visible de 51 puis 62 mots. Par description du narrateur, 487 puis 2 030 tokens de raisonnement, pour une centaine de tokens visibles."
+   ],
+   [
+    "Ce que le plafond coupe",
+    "Au niveau par défaut, 54 réponses atteignent le plafond de 4 000 tokens, contre aucune au niveau « low ». 45 sont vides : le modèle a tout dépensé à raisonner. Sept répliques sont ainsi perdues, six dans un tour ordinaire et une après la relance : la règle les garde vides et les marque « coupées », mais dans la scène elles ressemblent à des silences. L'une d'elles se termine, dans le raisonnement, par la réplique rédigée phrase par phrase. Pour l'enquête du soir, 47 réponses sur 77 sont coupées ; après trois essais, 9 enquêtes sur 40 restent invalides, dont 5 entièrement vides. Aucun faux silence au sens de la règle, puisque toutes les réponses vides sont coupées par le plafond."
+   ],
+   [
+    "Le cache",
+    "9,3 % de l'entrée relue, contre 1,3 % au niveau « low » ; mais 36 352 des 56 832 tokens relus viennent d'enquêtes redemandées, dont la consigne est identique. Sans elles, 3,3 %. Le cache ne joue que sur des consignes répétées à l'identique."
+   ],
+   [
+    "Les répliques et le raisonnement",
+    "Relevés qualitatifs, sans valeur de donnée. Aucun refus, aucune rupture du cadre, aux deux niveaux. Au niveau par défaut, le raisonnement des répliques est écrit en français trois fois sur quatre, contre deux fois sur cinq au niveau « low ». Les comptages lexicaux grossiers y trouvent deux fois plus de mots de prudence (109 raisonnements sur 216, contre 63) et de mots de la politique (62, contre 30). Ce ne sont pas des codes, et la graine ne reproduisant pas les sorties, une journée par niveau ne permet pas d'attribuer l'écart au niveau plutôt qu'au tirage."
+   ],
+   [
+    "Le statut d'informé",
+    "Sur les 31 enquêtes valides, 21 habitants se disent informés ; 19 d'entre eux décrivent des livres d'histoire inventés dans la journée. L'imprévu consigné après la première passe ne tient donc pas au niveau de raisonnement."
+   ],
+   [
+    "Ce qu'on en tire",
+    "Au niveau par défaut, garder toutes les réponses demanderait un plafond bien au-delà de 4 000 tokens, donc un coût et une durée encore plus grands : de l'ordre de 11 heures par simulation au rythme mesuré, contre 5 au niveau « low ». Les réponses perdues ne sont pas neutres pour l'expérience, puisqu'elles fabriquent des silences. Le niveau du pilote et ses plafonds restent à décider par le chercheur (choix 14 de l'orchestrateur). Biais à déclarer, quel que soit le choix : le niveau de raisonnement est un réglage de l'agencement, qui peut changer la prudence du modèle, donc ce qu'il fait taire aux habitants."
+   ]
+  ],
+  "preuves": [
+   "Traces archivées sur la station, non publiées (essais DT-M1-001 et DT-M1-002) ; docs/technique/socle-technique-le-chonk.md (version 4.19 : journal 12.2, points n° 17, 24 et 25 de 12.1) ; docs/scientifique/orchestrateur.md (section 12)"
+  ],
+  "rectificatifs": []
  }
 ]
