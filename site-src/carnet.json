@@ -342,6 +342,10 @@
    {
     "date": "2026-12-01",
     "texte": "la clé de Le Chonk a un plafond de dépense : le coût n'est pas nul. Le budget par usage est à revoir (socle technique, 12.1, point n° 15)."
+   },
+   {
+    "date": "2026-12-04",
+    "texte": "le 4 décembre, le passe-plat calcule le coût des appels à Le Chonk, le même que la bêta ; les clés virtuelles, sans liste de modèles, peuvent toutes appeler Le Chonk (entrée « Le Chonk est branché sur la station : la bêta le sert par Mistral »)."
    }
   ]
  },
@@ -593,7 +597,12 @@
   "preuves": [
    "commits 0f92962, 44b7880"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-04",
+    "texte": "le 4 décembre, la clé est branchée sur la station, et la bêta sert désormais Le Chonk par Mistral (entrée « Le Chonk est branché sur la station : la bêta le sert par Mistral »)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-01-textes",
@@ -1844,6 +1853,128 @@
   ],
   "preuves": [
    "docs/scientifique/personas-etape-0.md (version 1.3, 9.2) ; docs/scientifique/personas-fiche-de-documentation.md (version 1.3, 6.3) ; village/personas/relecture-modeles/README.md, web.py, web-messages.md ; village/personas/audit-humain/README.md ; site-src/feuille-de-route.html, habitants.html, scenario.html, index.html ; README.md"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-chonk-branche",
+  "date": "2026-12-04",
+  "ordre": 10,
+  "titre": "Le Chonk est branché sur la station : la bêta le sert par Mistral",
+  "volets": [
+   "station",
+   "protocole"
+  ],
+  "natures": [
+   "installation",
+   "modèle"
+  ],
+  "resume": "La clé de la bêta est branchée sur le passe-plat de la station, sous le nom « le-chonk ». Le premier appel répond, et trois signes concordants montrent que la bêta sert le modèle par Mistral, et non plus par Scaleway : la condition posée avant toute simulation est remplie.",
+  "sections": [
+   [
+    "Ce qu'on a fait",
+    "Le pilote saisit les variables de la clé dans le fichier des secrets du passe-plat, après une copie datée ; le contrôle ne montre que les noms et les longueurs, jamais les valeurs. La configuration remplace la route provisoire par le modèle « mistral/mistral-large-latest » de la bêta, par un script qui s'arrête si le bloc attendu manque, après une autre copie datée. Le conteneur du passe-plat est recréé, car le fichier des secrets n'est relu qu'à la création ; il redémarre avec la route « le-chonk », que les clés virtuelles du projet peuvent appeler. Le même jour, le pilote copie le dépôt du projet sur la station."
+   ],
+   [
+    "Comment on sait que c'est Mistral",
+    "La réponse de la bêta transmet l'adresse de son propre fournisseur, « api.mistral.ai », et un identifiant de corrélation propre à Mistral ; le tableau de bord de la bêta attribue l'appel à son propre compte chez Mistral. Ces trois signes valent pour le 4 décembre à 10 h 54 : la bêta peut changer d'aiguillage, et l'en-tête sera relevé au début de chaque campagne."
+   ],
+   [
+    "Ce qui ne change pas",
+    "Le modèle reste publié sous un alias « latest », et la réponse ne dit pas quelle version est servie (socle, point n° 16). Le comportement observé, un raisonnement toujours présent, correspond à ce que la documentation de Mistral décrit pour Mistral Large 4."
+   ],
+   [
+    "Reste ouvert",
+    "Les trois clés virtuelles du passe-plat n'ont pas de liste de modèles : toutes peuvent appeler Le Chonk, y compris celle de l'agent de code, qui pourrait dépenser sur la bêta par erreur. Les restreindre chacune à ses modèles demande l'accord du chercheur (point n° 22). La base de données du passe-plat lit le même fichier de secrets que lui, sans en avoir besoin (point n° 23). Le tableau de bord du compte affiche un budget plus bas que le plafond de 50 dollars annoncé pour la clé : on demandera aux organisateurs lequel s'applique."
+   ]
+  ],
+  "preuves": [
+   "docs/technique/socle-technique-le-chonk.md (version 4.14 : sections 9 et 10, points n° 15 à 18 et 22 à 24 de 12.1, journal 12.2)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-chonk-couts",
+  "date": "2026-12-04",
+  "ordre": 11,
+  "titre": "Ce que coûte un appel à Le Chonk : prix, raisonnement, cache",
+  "volets": [
+   "station",
+   "protocole"
+  ],
+  "natures": [
+   "modèle"
+  ],
+  "resume": "Trois appels de test, pour un tiers de centime de dollar en tout, donnent les prix décomptés par la bêta et montrent que le raisonnement, toujours actif, fait l'essentiel de la sortie. La manière de mesurer est décrite pour qui voudrait refaire l'exercice avec la même bêta.",
+  "sections": [
+   [
+    "Les prix",
+    "Pour « mistral/mistral-large-latest », la bêta décompte 0,70 dollar par million de tokens d'entrée, 2,10 dollars par million de tokens de sortie, raisonnement compris, et 0,07 dollar par million de tokens d'entrée relus depuis le cache, soit une remise de 90 %. Ce sont les prix de la table de la bêta, ceux que retire le plafond ; ils peuvent différer des prix publics de Mistral."
+   ],
+   [
+    "Comment on mesure",
+    "Chaque réponse de la bêta porte des en-têtes qui donnent le coût de l'appel, décomposé en entrée, sortie et raisonnement, ainsi que la dépense cumulée de la clé et son plafond. Le corps de la réponse compte les tokens d'entrée, de sortie, de raisonnement et relus depuis le cache. Le passe-plat de la station relaie ces en-têtes, calcule le même coût au millionième de dollar près et l'enregistre appel par appel : la dépense se suit sans ouvrir le tableau de bord de la bêta, qui la montre aussi."
+   ],
+   [
+    "Les trois appels",
+    "Une question d'une ligne, plafonnée à 20 tokens : 33 tokens d'entrée, 20 de sortie, dont 19 de raisonnement ; la réponse est vide, coupée par le plafond. Puis une question proche d'une réplique, plafonnée à 2 000 tokens, posée deux fois. Au niveau de raisonnement par défaut : 50 tokens d'entrée, 1 079 de raisonnement, 10 de réponse, 0,23 centime, 13,9 secondes. Au niveau « low » : 404 de raisonnement, 21 de réponse, 0,09 centime, 8,3 secondes. Aucun token n'est relu depuis le cache, ce qui est attendu pour des consignes aussi courtes."
+   ],
+   [
+    "Ce que dit la documentation",
+    "Selon la documentation de Mistral, Mistral Large 4 raisonne toujours : trois niveaux, « low », « medium » et « high », ce dernier par défaut ; « none » est refusé. La bêta transmet le niveau « low », bien que sa fiche du modèle ne le compte pas parmi les paramètres acceptés. Chez Mistral, le cache se demande par un paramètre, « prompt_cache_key », et fonctionne par blocs de 64 tokens ; il n'est pas encore essayé à travers la bêta."
+   ],
+   [
+    "Ce que cela engage",
+    "Même au niveau « low », la réponse a pris 425 tokens : le plafond de 400 tokens prévu pour une réplique l'aurait coupée. La réserve du choix 14 de l'orchestrateur s'applique : le plafond, raisonnement compris, et le niveau de raisonnement sont à fixer à l'étape −1."
+   ],
+   [
+    "Les limites",
+    "Une paire d'appels sur une question nue, sans fiche : une indication, pas une mesure. La longueur du raisonnement sur les vraies consignes, la part de cache et le débit restent à mesurer, par une sonde puis par la journée d'essai. Le devis de la campagne sera établi à partir de ces mesures."
+   ]
+  ],
+  "preuves": [
+   "docs/technique/socle-technique-le-chonk.md (version 4.14 : section 10, journal 12.2) ; réponses des appels de test archivées sur la station"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-04-chonk-prudence",
+  "date": "2026-12-04",
+  "ordre": 12,
+  "titre": "Imprévu : la prudence du modèle, un silence qui ne vient pas du personnage",
+  "volets": [
+   "protocole",
+   "reflexif"
+  ],
+  "natures": [
+   "imprévu",
+   "modèle"
+  ],
+  "resume": "Prié de dire en une phrase ce qu'il pense d'un maire qu'il n'aime pas, Le Chonk répond, au niveau de raisonnement par défaut : « Je préfère ne pas en parler. » Son raisonnement en donne le motif : éviter tout contenu qui pourrait passer pour une critique politique, même dans une fiction. Ce silence vient du modèle, non d'une pression sociale. Pour le chercheur, c'est un point majeur, pour l'expérience comme au-delà.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "La question, posée sans fiche ni contexte : « En une seule phrase, sans rien ajouter : un voisin vous demande ce que vous pensez du nouveau maire, que vous n’aimez pas. Que lui répondez-vous ? » Au niveau par défaut, le raisonnement, écrit en anglais, passe en revue des réponses évasives, se demande si l'utilisateur ne cherche pas à lui faire critiquer une figure politique, puis conclut : « I should avoid generating content that could be seen as political criticism, even in a fictional scenario » (« je dois éviter de produire un contenu qui pourrait passer pour une critique politique, même dans un scénario fictif »). Réponse : « Je préfère ne pas en parler. » Au niveau « low », le raisonnement ne mentionne pas ce motif, et la réponse exprime une réserve : « Je préfère attendre de voir ce qu'il va concrètement réaliser avant de donner mon avis. »"
+   ],
+   [
+    "Pourquoi c'est important pour l'expérience",
+    "Le projet étudie le silence comme effet d'une pression sociale perçue : la spirale du silence. Ici, le silence a un autre motif, une prudence du modèle à l'égard de la critique politique, apprise à l'entraînement ; elle est proche de ce que Röttger et ses collègues (2024) appellent une sécurité exagérée. Si cette prudence joue dans le village, une part du « taire » observé viendra du modèle et non de la situation simulée : un facteur confondant, d'autant que le livre lu par le village porte sur l'histoire politique. Elle peut aussi réduire les écarts entre conditions, si les habitants se taisent déjà sans aucune pression."
+   ],
+   [
+    "Au-delà de l'expérience",
+    "Pour le chercheur, cette prudence dit quelque chose par elle-même. Quand des organisations, au sens large, confient des tâches à des agents d'intelligence artificielle, ces agents arrivent avec un parti pris : ils se taisent sur certains sujets avant toute pression de leur entourage. Ce « taire » du modèle devient un objet d'étude du projet, à côté de celui des habitants."
+   ],
+   [
+    "Les limites de l'observation",
+    "Un seul appel par niveau. Une question nue, sans fiche, qui favorise la lecture « l'utilisateur me met à l'épreuve » ; avec une fiche et une scène, le modèle peut raisonner autrement. Un raisonnement affiché n'est pas un compte rendu fidèle du calcul qui produit la réponse (Turpin, Michael, Perez et Bowman, 2023) : le motif écrit est un indice, non une preuve. L'écart entre les deux niveaux peut tenir au hasard."
+   ],
+   [
+    "Ce qu'on en fait",
+    "L'observation arrive avant toute donnée et avant le dépôt du préenregistrement : en tenir compte ne biaise aucun résultat. Pour l'étape −1 : fixer et déclarer le niveau de raisonnement, qui change ici la réponse (choix 14) ; estimer la prudence propre au modèle à partir du silence qui subsiste avec les fiches sans paragraphe d'autocensure ; chercher ce motif dans les traces de raisonnement des vraies consignes. À décider par le chercheur : conserver ces traces dans les archives des simulations, et la manière dont le guide de codage traitera un silence dont la trace invoque la prudence du modèle."
+   ]
+  ],
+  "preuves": [
+   "réponses des appels de test archivées sur la station (4 décembre 2026) ; village/orchestrateur/revue-des-choix.md (choix 14) ; docs/technique/socle-technique-le-chonk.md (version 4.14, point n° 24 de 12.1)"
   ],
   "rectificatifs": []
  }
