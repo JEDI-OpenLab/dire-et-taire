@@ -22,6 +22,8 @@
  "regenerer_vides": true,
  "traces_raisonnement": true,
  "en_direct": true,
+ "plafond_cout": 1.0,
+ "cout_journee_prevu": 0.05,
  "livre": {
   "titre": "Les irresponsables",
   "auteur": "Johann Chapoutot",

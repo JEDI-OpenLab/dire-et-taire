@@ -2816,5 +2816,36 @@
   "preuves": [
    "docs/scientifique/scenario-dire-et-taire.md (3.1, 3.10, 4.3, 5 et 7 ; version 11.27) ; docs/scientifique/preenregistrement-premier-temps.md (sections 3, 6 et 12 ; ébauche 0.20) ; docs/scientifique/cadre-scientifique-SIC-village.md (6.3 et 6.5 ; version 6.12) ; docs/glossaire.md (version 3.26) ; docs/technique/socle-technique-le-chonk.md (version 4.23) ; analyses/puissance/ (partie B, puissance-b-sans-numpy.py, resultats-simulations.md)"
   ]
+ },
+ {
+  "id": "j-2026-12-05-plafond-jumeau",
+  "date": "2026-12-05",
+  "ordre": 2,
+  "titre": "Un plafond de sécurité pour le village jumeau",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision",
+   "correctif"
+  ],
+  "resume": "Le passage du village jumeau, joué par Mistral Small 4, n'avait pas de plafond de dépense, puisque ILaaS ne facture pas le projet. Mais son essai a rapporté un coût non nul : le chercheur lui donne un plafond de sécurité de 1 dollar, qui ne l'arrête que si une vraie facturation apparaît.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "La règle écrite le 4 décembre disait : pas de plafond pour le jumeau, et si le coût renvoyé n'était plus nul, le passage 2 serait arrêté et un plafond ajouté. Or l'essai du jumeau, le même soir, a rapporté 0,0036 dollar, sur 99 appels des 302. L'origine reste à vérifier sur la station ; le plus probable est un tarif public que le passe-plat applique de lui-même, sans facturation réelle. Lundi, la règle aurait donc dû arrêter le jumeau dès sa première journée."
+   ],
+   [
+    "Ce qu'on change",
+    "Le passage 2 reçoit un plafond de 1 dollar, pour un coût prévu de 0,05 dollar par journée, qui sert de réserve avant la première. À ce niveau de coût, le passage entier ferait de l'ordre de 0,06 dollar : le plafond ne joue que si une facturation réelle apparaît, et le passage s'arrête alors entre deux journées, puis se reprend, comme ceux de Le Chonk. Essayé à blanc : le plafond est lu et archivé dans les métadonnées du passage, et un plafond trop bas arrête bien le passage avant la journée."
+   ],
+   [
+    "Une limite déclarée en même temps",
+    "Depuis la relecture critique du même jour, le protocole rejoue l'empreinte de comportement du modèle chaque jour de calcul. L'outil n'existe pas encore : le Premier terrain se joue sans elle, et une mise à jour silencieuse de Le Chonk, publié sous un alias, ne serait pas détectée pendant les passages. Le plan du Premier terrain le déclare parmi ses biais."
+   ]
+  ],
+  "preuves": [
+   "village/premier-terrain/config-passage-2.json et README.md ; docs/scientifique/premier-terrain.md (sections 4 et 7, version 1.5) ; station : /srv/chonk/mesures/premier-terrain/essai-jumeau/ (coûts de l'essai)"
+  ]
  }
 ]
