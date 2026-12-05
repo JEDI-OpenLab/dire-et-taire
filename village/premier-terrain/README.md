@@ -9,7 +9,7 @@
 | `config-passage-2.json` | DT-PT-002 | `mistral-small-4-119b`, tous les rôles (le village jumeau) | `saint-aubert-premier-terrain-1` | J−3 à J15 |
 | `config-passage-3.json` | DT-PT-003 | `le-chonk`, tous les rôles (M-LC) | `saint-aubert-premier-terrain-2` | J−3 à J5 |
 
-Toutes : T1 lu à travers le cours (`livre.cours`), repères de T1 pour le statut d'informé, sans gazette (G0), ordonnanceur O-ALÉ, fiches de l'étape 0 (`village/personas/tirage/habitants.json`, dans la version issue de la relecture du chercheur), température 0,7, faux silences régénérés une fois, raisonnements gardés, fichier en direct pour le bureau des agents. Les graines du Premier terrain sont propres à lui, distinctes de celles de la campagne.
+Toutes : T1 lu à travers le cours (`livre.cours`), repères de T1 pour le statut d'informé, sans gazette (G0), ordonnanceur O-ALÉ, fiches de l'étape 0 (`village/personas/tirage/habitants.json`, dans la version tirée le 3 décembre 2026, validée sans correction par le chercheur le 5 décembre, empreinte SHA-256 `ea1db972…925d90`), température 0,7, faux silences régénérés une fois, raisonnements gardés, fichier en direct pour le bureau des agents. Les graines du Premier terrain sont propres à lui, distinctes de celles de la campagne.
 
 ## Ce qui reste à renseigner
 

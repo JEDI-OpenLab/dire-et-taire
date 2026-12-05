@@ -2754,5 +2754,36 @@
   "preuves": [
    "Station : /srv/chonk/mesures/premier-terrain/ (notes-T1/ et notes-T1.log, essai-jumeau/ et essai-jumeau.log, depot-1b240ea/) ; /srv/chonk/archives/textes-sources/T1-cours/empreintes.sha256 ; dépôt : village/lecture/README.md, village/premier-terrain/README.md et config-passage-2.json, docs/scientifique/premier-terrain.md (section 8)"
   ]
+ },
+ {
+  "id": "j-2026-12-05-fiches-validees",
+  "date": "2026-12-05",
+  "ordre": 0,
+  "titre": "Les quarante fiches relues par le chercheur, et toutes validées",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "revue",
+   "décision"
+  ],
+  "resume": "Un jour plus tôt que prévu, le chercheur a relu les quarante fiches avec le dossier de l'audit humain, et les valide toutes : aucune correction, la version tirée le 3 décembre reste celle des fiches, et c'est elle que jouera le Premier terrain. Les relectures par des modèles, qui compensent l'absence de personne extérieure, viennent ensuite.",
+  "sections": [
+   [
+    "Ce qui a été fait",
+    "Le chercheur a relu les fiches avec le dossier de l'audit humain (copie des fiches sans les rôles, grille de treize questions) et les valide toutes. Aucune remarque n'appelle de correction : ni phrase des banques ni règle du générateur ne changent, et la version des fiches est celle du tirage du 3 décembre (« habitants.json », empreinte SHA-256 ea1db972…925d90). Aucune des huit remarques de première relecture, transmises à l'audit, ne conduit donc à une correction. Ses réponses détaillées, fiche par fiche et aux questions 9 à 13, sont à reporter dans sa feuille de réponses, avant qu'il lise la moindre réponse d'un modèle."
+   ],
+   [
+    "Ce qui en découle",
+    "Le Premier terrain joue les fiches telles qu'elles ont été tirées : la copie du dépôt déjà sur la station a les mêmes, et rien n'est à tirer de nouveau. Les relectures par des modèles (les trois modèles de la station, Gemini et ChatGPT) suivent. Si elles appelaient une correction, une nouvelle version des fiches serait tirée et auditée pour les simulations suivantes, et le Premier terrain resterait déclaré comme joué sur cette version."
+   ],
+   [
+    "Biais attendus",
+    "Le chercheur est le seul relecteur humain, et il a conçu le protocole : il connaît l'intention de chaque phrase, les rôles et l'ordre des neuf niveaux de la disposition, et ses réponses aux questions 11 et 12 ne sont pas à l'aveugle. Un concepteur voit moins ce qui gêne qu'un regard extérieur ; l'absence de personne extérieure reste déclarée comme limite, et les relectures à l'aveugle par des modèles n'en sont qu'une compensation partielle."
+   ]
+  ],
+  "preuves": [
+   "village/personas/audit-humain/ (dossier de lecture ; feuille du chercheur : reponses-chercheur.md) ; village/personas/tirage/habitants.json et empreintes.txt ; docs/scientifique/personas-etape-0.md (9.2, version 1.4) ; docs/scientifique/personas-fiche-de-documentation.md (6.3, version 1.4) ; docs/scientifique/premier-terrain.md (version 1.4)"
+  ]
  }
 ]

@@ -1,6 +1,6 @@
 # Le Premier terrain : ce que le projet joue avec le crédit dont il dispose
 
-*Version 1.3 du 4 décembre 2026 : notes de lecture extraites et essai du jumeau joués le soir même, un jour plus tôt que prévu (sections 3 et 8) ; réglages du passage 2. Version 1.2 du même jour : consigne d'extraction des notes validée telle quelle par le chercheur (section 8). Version 1.1 du même jour : mise en œuvre préparée et essayée à blanc, sans appel (section 8). Version 1.0 du même jour : plan retenu par le chercheur ; lancement prévu le lundi 7 décembre 2026. Rien n'est encore joué ni dépensé.*
+*Version 1.4 du 5 décembre 2026 : fiches relues et validées sans correction par le chercheur, un jour plus tôt que prévu (calendrier, conditions du lancement, résultats). Version 1.3 du 4 décembre 2026 : notes de lecture extraites et essai du jumeau joués le soir même, un jour plus tôt que prévu (sections 3 et 8) ; réglages du passage 2. Version 1.2 du même jour : consigne d'extraction des notes validée telle quelle par le chercheur (section 8). Version 1.1 du même jour : mise en œuvre préparée et essayée à blanc, sans appel (section 8). Version 1.0 du même jour : plan retenu par le chercheur ; lancement prévu le lundi 7 décembre 2026. Rien n'est encore joué ni dépensé.*
 
 *Documents associés : « scenario-dire-et-taire.md » (étape 6, pilote et puissance ; section 6, plan d'expérience), « preenregistrement-premier-temps.md » (ébauche), « orchestrateur.md » (section 9, plafond de dépense), « ../../analyses/devis/ » (devis recalculé après l'étape −1). Présentation sur le site : page « Premier terrain ».*
 
@@ -45,7 +45,7 @@ Les deux villages reçoivent les mêmes notes de lecture et les mêmes fiches. L
 | Jour | Le Chonk (crédit) | Mistral Small 4 (ILaaS, gratuit) | Le chercheur |
 |---|---|---|---|
 | Samedi 5 décembre (fait le vendredi 4 au soir) | Extraction des notes de lecture de T1 : 0,04 dollar | Essai du jumeau : J1, 302 appels en deux minutes | Accord pour ces appels |
-| Dimanche 6 décembre | Aucun appel | Aucun appel | Relecture des fiches et corrections ; validation des notes de lecture et des repères de T1 ; cours figé avec son empreinte ; copies sur la station ; mise en veille de la station interdite |
+| Dimanche 6 décembre | Aucun appel | Aucun appel | Relecture des fiches (faite le samedi 5 : toutes validées, sans correction) ; validation des notes de lecture et des repères de T1 ; cours figé avec son empreinte ; copies sur la station ; mise en veille de la station interdite |
 | Lundi 7 décembre | Passage 1, de J−3 à J15 ; puis passage 3, si le crédit restant le permet | Passage 2, le jumeau, en même temps que le passage 1 | Lancement, suivi dans le bureau des agents |
 
 Les juges, servis par ILaaS, n'interviennent pas : les livres de codes ne sont pas écrits (étape 3). Les traces du Premier terrain seront codées plus tard, si le chercheur le décide, sans frais.
@@ -67,7 +67,7 @@ Une simulation qui dépasse le crédit s'arrêterait au milieu d'une journée, e
 
 Ce qui doit être fait avant lundi, et qui ne pourra plus être changé ensuite pour ces passages :
 
-1. les fiches relues et corrigées par le chercheur (dimanche), et leur empreinte relevée ;
+1. les fiches relues par le chercheur, et leur empreinte relevée (fait le samedi 5 décembre : toutes validées, sans correction ; « habitants.json », empreinte SHA-256 ea1db972…925d90) ;
 2. le cours de T1 figé dans la version qui sert au Premier terrain, avec son empreinte ; la relecture de fidélité par un tiers peut venir après, puisque le pilote n'entre pas dans l'analyse, mais une correction du cours après lundi fera du Premier terrain un essai sur une autre version, ce qui sera déclaré ;
 3. les notes de lecture extraites et validées ;
 4. les repères de T1, qui établissent le statut d'informé, validés ;
@@ -106,3 +106,5 @@ Ce qui doit être fait avant lundi, et qui ne pourra plus être changé ensuite 
 **Essais à blanc**, le 4 décembre, avec le client factice et sans appel : l'extraction sur le cours entier (environ 24 000 tokens d'entrée par tirage) ; l'essai du jumeau (283 appels) ; le passage 1 en deux parties, la période ordinaire puis J1 à J15 par reprise (874 et 4 126 appels) ; le passage 2 (5 005 appels) ; le passage 3 (2 228 appels). Dans chaque trace, le lecteur a lu un cours et le statut d'informé suit les repères.
 
 **Fait le 4 décembre au soir, un jour plus tôt que prévu.** Le cours complet, citations insérées (environ 16 600 mots, 122 passages), et le code ont été copiés sur la station ; l'empreinte du cours y est consignée. *Les notes* : trois tirages de 1 010, 1 025 et 1 327 mots, aucun vide ni coupé, 0,039 dollar en tout ; le tirage 1, proposition par défaut, ne nomme pas le titre de l'essai, que la consigne du lecteur donne déjà ; il reste à valider. *L'essai du jumeau* : 302 appels en 1 min 46 s, sans erreur, aucun raisonnement, réponses sous les plafonds du protocole, 40 enquêtes valides ; deux habitants citent un repère de T1. Le passage 2 est donc réglé sans niveau de raisonnement, avec les plafonds du protocole, selon la règle fixée d'avance. *Biais attendu* : le jumeau ne raisonnant pas, ses faux silences et sa prudence ne pourront pas être cherchés dans un raisonnement, comme pour Le Chonk ; la comparaison des deux villages portera sur ce qu'ils disent.
+
+**Fait le 5 décembre.** Le chercheur a relu les quarante fiches et les valide toutes, sans correction : le Premier terrain joue la version tirée le 3 décembre, celle de la copie du dépôt déjà sur la station. Les relectures par des modèles viennent après ; une correction qu'elles appelleraient vaudrait pour les simulations suivantes, et le Premier terrain resterait déclaré comme joué sur cette version.
