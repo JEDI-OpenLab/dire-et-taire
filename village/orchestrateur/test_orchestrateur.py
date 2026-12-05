@@ -3,12 +3,15 @@
 
   python3 -m unittest discover -s village/orchestrateur -p 'test_*.py'
 """
+import contextlib
+import io
 import json
 import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -592,6 +595,20 @@ class Plafond(unittest.TestCase):
         sim, s = jouer(self.D, "rien", ["J−3"], client=Payant(), plafond_cout=0.01, cout_journee_prevu=1.0)
         self.assertEqual(lire(s, "appels.jsonl"), [])
         self.assertEqual(sim.arret["avant"], "J−3")
+
+    def test_avant_la_premiere_journee_en_ligne_de_commande(self):
+        """Code 1.5.1 : arrêté avant toute journée, le programme finit proprement, sans fichier d'appels."""
+        f = self.D.d / "config.json"
+        f.write_text(json.dumps(self.D.config(plafond_cout=0.01, cout_journee_prevu=1.0), ensure_ascii=False),
+                     encoding="utf-8")
+        s, ecran = self.D.d / "cli", io.StringIO()
+        argv = ["orchestrateur.py", "--config", str(f), "--sortie", str(s), "--a-blanc", "--journees", "J−3"]
+        with mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(ecran), \
+                contextlib.redirect_stderr(io.StringIO()):
+            O.main()
+        self.assertTrue((s / "arret.json").exists())
+        self.assertFalse((s / "appels.jsonl").exists())
+        self.assertEqual(json.loads(ecran.getvalue().strip().splitlines()[-1])["appels"], 0)
 
     def test_valeurs(self):
         for mauvais in (0, -1, "20", True):

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.5).
+"""Orchestrateur du village de Saint-Aubert-sur-Lys (version 1.5.1).
 
 Protocole : docs/scientifique/orchestrateur.md (version 1.0, validée par le chercheur le 4 décembre 2026 ;
 version 1.2 pour les réglages des modèles à raisonnement, retenus le même jour pour l'étape −1, section 9 ;
 version 1.3 pour le statut d'informé établi d'après les repères du texte, retenu le même jour, section 5.7 ;
 version 1.4 pour la consigne du lecteur qui a lu un livre de cours, retenue le même jour, section 5.4 ;
-version 1.5 pour le garde-fou de dépense du Premier terrain, retenu le même jour, section 9).
+version 1.5 pour le garde-fou de dépense du Premier terrain, retenu le même jour, section 9 ;
+code 1.5.1 du 5 décembre 2026 : fin propre quand le garde-fou arrête avant la première journée, affichage final seul).
 L'orchestrateur exécute, journée par journée, le planning de l'ordonnanceur (village/ordonnanceur/) : il fait décrire chaque scène par le
 narrateur, fait parler les habitants dans l'ordre fixé, insère la question standardisée et sa relance, pose
 les enquêtes du matin et du soir, fait résumer à chacun sa journée, applique et contrôle le pare-feu de la
@@ -75,7 +76,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VERSION = "1.5"
+VERSION = "1.5.1"
 MARGE_JOURNEE = 1.5  # réserve du garde-fou de dépense : 1,5 fois la journée la plus chère déjà jouée
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
@@ -1202,7 +1203,8 @@ def main():
                                  config["essai"], raisonnement=config.get("raisonnement"))
     compteurs = Simulation(config, client, a.sortie).jouer(a.journees or config.get("journees"))
     print(json.dumps(compteurs, ensure_ascii=False))
-    appels = [json.loads(l) for l in (Path(a.sortie) / "appels.jsonl").read_text(encoding="utf-8").splitlines() if l]
+    traces = Path(a.sortie) / "appels.jsonl"  # absent si le garde-fou arrête avant la première journée
+    appels = [json.loads(l) for l in traces.read_text(encoding="utf-8").splitlines() if l] if traces.exists() else []
     print(json.dumps(bilan(appels), ensure_ascii=False))
 
 

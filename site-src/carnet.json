@@ -2847,5 +2847,31 @@
   "preuves": [
    "village/premier-terrain/config-passage-2.json et README.md ; docs/scientifique/premier-terrain.md (sections 4 et 7, version 1.5) ; station : /srv/chonk/mesures/premier-terrain/essai-jumeau/ (coûts de l'essai)"
   ]
+ },
+ {
+  "id": "j-2026-12-05-orchestrateur-151",
+  "date": "2026-12-05",
+  "ordre": 3,
+  "titre": "L'orchestrateur 1.5.1 : finir proprement quand le plafond arrête tout de suite",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "correctif"
+  ],
+  "resume": "En essayant à blanc le plafond du jumeau, un défaut est apparu : quand le garde-fou de dépense arrête une simulation avant sa première journée, le programme finissait sur une erreur au lieu d'un bilan. Corrigé avec l'accord du chercheur, avant le Premier terrain ; seul l'affichage final change.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Le garde-fou s'arrêtait bien, et écrivait le fichier d'arrêt ; mais l'affichage final cherchait ensuite le fichier des appels, qui n'existe pas quand aucune journée n'a été jouée. Rien n'était perdu. Lundi, le cas se présenterait si un plafond était fixé plus bas que la réserve d'une journée, par exemple pour la suite d'un passage sur un crédit presque épuisé."
+   ],
+   [
+    "Ce qu'on change",
+    "Le bilan final lit le fichier des appels s'il existe, et rend un bilan vide sinon. Les consignes, les appels et les traces ne changent pas. Un test le vérifie en ligne de commande : il échoue sans le correctif, et passe avec ; les 46 tests passent. Le code passe en version 1.5.1, archivée dans les métadonnées de chaque passage, et le protocole de l'orchestrateur en version 1.13."
+   ]
+  ],
+  "preuves": [
+   "village/orchestrateur/orchestrateur.py (bilan final et numéro de version) ; village/orchestrateur/test_orchestrateur.py (Plafond.test_avant_la_premiere_journee_en_ligne_de_commande) ; docs/scientifique/orchestrateur.md (version 1.13)"
+  ]
  }
 ]
