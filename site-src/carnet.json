@@ -2941,5 +2941,35 @@
   "preuves": [
    "Station : /srv/chonk/mesures/premier-terrain/depot-8e916e7/ (copie du dépôt) ; /srv/chonk/mesures/premier-terrain/essai-jumeau/appels.jsonl (coûts par appel) ; dépôt : docs/scientifique/premier-terrain.md (sections 4, 5 et 8, version 1.7), village/premier-terrain/README.md"
   ]
+ },
+ {
+  "id": "j-2026-12-05-veille-interdite",
+  "date": "2026-12-05",
+  "ordre": 6,
+  "titre": "La mise en veille de la station interdite",
+  "volets": [
+   "station"
+  ],
+  "natures": [
+   "installation"
+  ],
+  "resume": "Le chercheur interdit la mise en veille de la station au niveau du système, avec ses droits d'administrateur, un jour plus tôt que prévu. Une journée de calcul ne peut plus être coupée par une veille ; une coupure de courant le peut encore.",
+  "sections": [
+   [
+    "Ce qu'on fait",
+    "Les quatre cibles de veille du système (veille, mise en suspens, hibernation et veille hybride) sont masquées : le système refuse désormais de les atteindre, quelle que soit la demande. Jusqu'ici, seule la session du pilote ne mettait pas la station en veille sur secteur, et l'écran de connexion pouvait avoir ses propres réglages après un redémarrage."
+   ],
+   [
+    "Ce qu'on vérifie",
+    "Les quatre cibles sont bien rendues comme masquées. La veille suivie d'une hibernation, une cinquième voie, dépend de la cible de veille masquée : elle est donc bloquée aussi. La session du pilote reste sans veille sur secteur."
+   ],
+   [
+    "Ce qui reste",
+    "Une coupure de courant arrêterait encore un passage au milieu d'une journée : la journée en cours serait perdue, ses appels payés, et le passage repris à partir de la dernière journée terminée. Le redémarrage automatique après une coupure (un réglage du BIOS, le programme de démarrage de la machine), la sauvegarde de nuit rattrapée et les notifications sur le téléphone restent à faire pour la campagne ; pour le Premier terrain, qui dure quelques heures par passage, une coupure coûterait au plus une journée de calcul, que la reprise rejouerait."
+   ]
+  ],
+  "preuves": [
+   "Station : /etc/systemd/system/ (quatre liens vers /dev/null) ; dépôt : docs/technique/socle-technique-le-chonk.md (12.1, point n° 21 ; 12.2 ; version 4.24), docs/scientifique/premier-terrain.md (section 5, version 1.8)"
+  ]
  }
 ]
