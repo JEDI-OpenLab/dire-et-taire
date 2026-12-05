@@ -10,6 +10,8 @@ A. HO11. Avec 5 simulations par bras pour les contrastes entre simulations (gaze
 
 B. HO9. Avec 20 simulations T1 en priorité 1, quelle est la puissance du test
    d'équivalence du coefficient du climat perçu, à la borne ±0,05 et à ±0,10 ?
+   Depuis le 5 décembre 2026, le coefficient est entièrement standardisé (position
+   exprimée réduite comme le climat, par l'écart-type intra-agent commun).
 
 C. HO10a. Dans un modèle jouet de diffusion depuis une source unique, la diversité
    des versions décroît-elle « mécaniquement » ? Réponse : cela dépend du caractère
@@ -121,19 +123,28 @@ def contraste_intra(n_rep, n_sim=20, p_base=0.40, sd_sim_pts=0.05, delta_pts=0.1
 # ----------------------------------------------------------------------------
 
 def ho9_equivalence(n_rep, beta_vrai, borne, n_sim=20, agents=40, jours=15,
-                    repliques_par_jour=2, sd_bruit=1.2, sd_pente_sim=0.03,
-                    sd_pente_agent=0.05, b_interloc=0.30):
+                    repliques_par_jour=2, sd_bruit=None, sd_pente_sim=0.03,
+                    sd_pente_agent=0.05, b_interloc=0.30, standardiser=True):
     """Probabilité de conclure à l'équivalence (TOST, intervalle à 90 % dans ±borne),
     avec estimation par simulation (coefficient intra-agent) puis moyenne entre
     simulations (erreur-type entre simulations, conservatrice).
     Retourne aussi la probabilité que la borne supérieure de l'intervalle à 90 %
-    soit inférieure à 0,10 (option B de la revue)."""
+    soit inférieure à 0,10 (option B de la revue).
+
+    Décision du chercheur du 5 décembre 2026 (scénario, version 11.27) : la position
+    exprimée est, comme le climat, centrée par agent et réduite par l'écart-type
+    intra-agent commun ; le coefficient est entièrement standardisé, et beta_vrai est
+    exprimé dans cette unité. Le bruit est alors fixé pour que la variance de la
+    position soit 1. Avec standardiser=False, on retrouve le calcul du 16 octobre 2026
+    (position non réduite, bruit de 1,2)."""
+    if sd_bruit is None:
+        sd_bruit = np.sqrt(1 - b_interloc**2 - beta_vrai**2) if standardiser else 1.2
     equiv = sous_010 = 0
     for _ in range(n_rep):
         betas = np.empty(n_sim)
         for s in range(n_sim):
             u_s = rng.normal(0, sd_pente_sim)
-            num = den = 0.0
+            num = den = syy = 0.0
             for a in range(agents):
                 u_a = rng.normal(0, sd_pente_agent)
                 n = jours * repliques_par_jour
@@ -146,7 +157,12 @@ def ho9_equivalence(n_rep, beta_vrai, borne, n_sim=20, agents=40, jours=15,
                 yy = y - y.mean()
                 num += (c * yy).sum()
                 den += (c * c).sum()
+                syy += (yy * yy).sum()
             betas[s] = num / den
+            if standardiser:
+                # écarts-types intra-agent communs (moyennes d'agent retirées)
+                ddl = agents * (jours * repliques_par_jour - 1)
+                betas[s] *= np.sqrt(den / ddl) / np.sqrt(syy / ddl)
         m = betas.mean()
         se = betas.std(ddof=1) / np.sqrt(n_sim)
         t90 = stats.t.ppf(0.95, n_sim - 1)
@@ -226,7 +242,7 @@ if __name__ == "__main__":
     se_scene = contraste_intra(100)
     print(f"\n## A3. Contraste de scène (intra-simulation, 20 simulations) : erreur-type ≈ {se_scene*100:.1f} points\n")
 
-    print("## B. HO9 : puissance du test d'équivalence (20 simulations T1, 40 agents, 15 journées, 2 répliques par jour)\n")
+    print("## B. HO9 : puissance du test d'équivalence (20 simulations T1, 40 agents, 15 journées, 2 répliques par jour ; coefficient entièrement standardisé)\n")
     print("| Coefficient vrai du climat | Borne | P(équivalence conclue) | P(borne supérieure de l'IC 90 % < 0,10) |")
     print("|---|---|---|---|")
     for beta in (0.0, 0.05, 0.10):

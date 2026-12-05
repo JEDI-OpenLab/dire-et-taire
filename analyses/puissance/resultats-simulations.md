@@ -27,7 +27,20 @@
 
 ## A3. Contraste de scène (intra-simulation, 20 simulations) : erreur-type ≈ 1.2 points
 
-## B. HO9 : puissance du test d'équivalence (20 simulations T1, 40 agents, 15 journées, 2 répliques par jour)
+## B. HO9 : puissance du test d'équivalence (20 simulations T1, 40 agents, 15 journées, 2 répliques par jour ; coefficient entièrement standardisé)
+
+*Rejoué le 5 décembre 2026, après la décision du chercheur sur l'unité de la borne (scénario, version 11.27) : la position exprimée est, comme le climat, centrée par agent et réduite par l'écart-type intra-agent commun. Le coefficient vrai est donné dans cette unité. Les chiffres ci-dessous viennent d'un portage du même calcul en Python pur (400 répétitions par case, autre générateur aléatoire), fait sur un poste sans numpy. Le portage retrouve le calcul du 16 octobre 2026 aux fluctuations près (1,00 contre 0,98 ; 0,05 ; 0,00 ; 0,04 contre 0,07). À confirmer en rejouant le script sur la station.*
+
+| Coefficient vrai du climat (standardisé) | Borne | P(équivalence conclue) | P(borne supérieure de l'IC 90 % < 0,10) |
+|---|---|---|---|
+| 0.00 | ±0.05 | 1.00 | 1.00 |
+| 0.00 | ±0.10 | 1.00 | 1.00 |
+| 0.05 | ±0.05 | 0.04 | 1.00 |
+| 0.05 | ±0.10 | 1.00 | 1.00 |
+| 0.10 | ±0.05 | 0.00 | 0.05 |
+| 0.10 | ±0.10 | 0.03 | 0.03 |
+
+Calcul du 16 octobre 2026, position exprimée non réduite (échelle de −2 à +2, bruit de 1,2 ; 60 répétitions par case), gardé pour mémoire :
 
 | Coefficient vrai du climat | Borne | P(équivalence conclue) | P(borne supérieure de l'IC 90 % < 0,10) |
 |---|---|---|---|

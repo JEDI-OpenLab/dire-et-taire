@@ -2785,5 +2785,36 @@
   "preuves": [
    "village/personas/audit-humain/ (dossier de lecture ; feuille du chercheur : reponses-chercheur.md) ; village/personas/tirage/habitants.json et empreintes.txt ; docs/scientifique/personas-etape-0.md (9.2, version 1.4) ; docs/scientifique/personas-fiche-de-documentation.md (6.3, version 1.4) ; docs/scientifique/premier-terrain.md (version 1.4)"
   ]
+ },
+ {
+  "id": "j-2026-12-05-quatre-decisions",
+  "date": "2026-12-05",
+  "ordre": 1,
+  "titre": "Quatre corrections du protocole après une relecture critique",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "revue",
+   "décision"
+  ],
+  "resume": "Deux modèles d'autres familles, Gemini et ChatGPT, équipés d'une recherche web, ont relu le protocole en cherchant ses faiblesses. Quatre objections tiennent, et le chercheur retient les quatre corrections proposées : un seuil d'équivalence exprimé dans une unité comparable à l'effet humain, les désaccords des juges gardés dans les analyses, une empreinte du modèle rejouée chaque jour, et des chaînes de transmission qui passent par la même mémoire que le village.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Le test de la socialité sans climat compare un seuil de 0,05 à l'effet humain moyen, une corrélation de 0,10 ; or seuls les prédicteurs étaient réduits, la position exprimée gardait son échelle (de −2 à +2), et la comparaison dépendait de sa variabilité. Les analyses ne portaient que sur les codes où les deux modèles juges s'accordent : elles risquaient d'écarter les formes les plus fines du silence, l'euphémisation et la neutralisation, si c'est sur elles que les juges divergent. L'empreinte de comportement n'était rejouée qu'au début et à la fin de chaque bloc : une mise à jour silencieuse du modèle n'aurait été vue qu'à la fin. Enfin, les chaînes linéaires, modèle nul de la convergence, ne passaient pas par le résumé du soir qui transforme les versions dans le village : la comparaison aurait compté la mémoire dans ce qu'ajoute la société."
+   ],
+   [
+    "Ce qu'on change",
+    "La position exprimée est réduite comme les prédicteurs, par un écart-type intra-agent commun à tous les agents (un écart-type propre à chacun aurait écarté ceux dont la position ne varie pas) : le coefficient du climat est entièrement standardisé, et sa comparaison à 0,10 vaut en ordre de grandeur. La simulation de puissance, rejouée dans cette unité, conclut à l'équivalence dans plus de 99 % des cas si l'effet est nul, dans 4 % s'il atteint le seuil, jamais s'il vaut 0,10 ; faute de numpy sur le Mac, elle a été rejouée par un portage en Python pur. Les désaccords des juges sont arbitrés par le chercheur à l'aveugle de la condition, les codes arbitrés entrent dans les analyses, une analyse de robustesse les refait sur les seuls codes concordants, et la part des désaccords est rapportée par forme du silence. L'empreinte est aussi rejouée chaque jour de calcul : environ 10 000 tokens par jour et par modèle, moins de 0,02 dollar par jour pour Le Chonk aux prix de la bêta du 4 décembre 2026. Chaque maillon des chaînes passe par le même résumé que les habitants : 200 appels de plus pour Le Chonk, environ 0,5 million de tokens, moins de 1 dollar."
+   ],
+   [
+    "Reste ouvert",
+    "Les chaînes diffèrent encore du village par les sollicitations, la vie ordinaire et les reprises faites le jour même, avant tout résumé : la part de ces reprises sera relevée dans les traces et rapportée. La simulation de puissance est à rejouer par le script d'origine sur la station. Les objections viennent de modèles, non de relecteurs du métier : une relecture humaine reste souhaitée. Les quatre corrections précèdent le Premier terrain et le dépôt du premier temps du préenregistrement."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/scenario-dire-et-taire.md (3.1, 3.10, 4.3, 5 et 7 ; version 11.27) ; docs/scientifique/preenregistrement-premier-temps.md (sections 3, 6 et 12 ; ébauche 0.20) ; docs/scientifique/cadre-scientifique-SIC-village.md (6.3 et 6.5 ; version 6.12) ; docs/glossaire.md (version 3.26) ; docs/technique/socle-technique-le-chonk.md (version 4.23) ; analyses/puissance/ (partie B, puissance-b-sans-numpy.py, resultats-simulations.md)"
+  ]
  }
 ]
