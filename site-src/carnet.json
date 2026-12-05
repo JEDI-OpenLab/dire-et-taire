@@ -2905,5 +2905,41 @@
   "preuves": [
    "Station : /srv/chonk/archives/textes-sources/T1-cours/notes-de-lecture.txt et empreintes.sha256 ; /srv/chonk/mesures/premier-terrain/notes-T1/ (les trois tirages) ; dépôt : village/orchestrateur/reperes/T1.json, village/lecture/README.md, docs/scientifique/orchestrateur.md (5.7, version 1.14), docs/scientifique/premier-terrain.md (version 1.6)"
   ]
+ },
+ {
+  "id": "j-2026-12-05-station-prete",
+  "date": "2026-12-05",
+  "ordre": 5,
+  "titre": "La station prête pour lundi, et l'origine du coût du jumeau rectifiée",
+  "volets": [
+   "station",
+   "protocole"
+  ],
+  "natures": [
+   "revue",
+   "correctif"
+  ],
+  "resume": "Le code à jour est copié sur la station, et les trois passages du Premier terrain y sont essayés à blanc avec les fiches, les notes et les repères validés. La vérification sur la station écarte aussi l'hypothèse écrite plus tôt dans la journée sur le coût rapporté par le jumeau : ce n'est pas le passe-plat.",
+  "sections": [
+   [
+    "Ce qu'on vérifie",
+    "Le code du dépôt au commit 8e916e7 (orchestrateur 1.5.1) est copié sur la station, sans les dossiers privés ; ses tests y passent, et l'empreinte des fiches est celle que le chercheur a validée. Les trois passages y sont essayés à blanc, avec le client factice, sur leur première journée (J−3), avec les notes et le cours validés : 221, 224 et 256 appels, le passage 3 ayant, sur une autre graine, un autre agenda. Les métadonnées archivent la version du code et les empreintes des notes et du cours, qui sont bien celles consignées. Les passages 1 et 3 n'avaient, pour cet essai, qu'un plafond provisoire : tels qu'ils sont dans le dépôt, ils refusent de partir tant que leur plafond n'est pas renseigné."
+   ],
+   [
+    "La station elle-même",
+    "Après son redémarrage, ses neuf services, le passe-plat, l'observation des appels et le relais du bureau, sont revenus d'eux-mêmes. Docker, en version 29.10.1, vient de son dépôt officiel ; les mises à jour automatiques ne touchent que les paquets d'Ubuntu et ne redémarrent pas la machine : rien ne changera sous les passages. Le bureau de la station ne la met plus en veille sur secteur, mais les cibles de veille du système ne sont pas encore masquées : c'est au chercheur de le faire, avec ses droits d'administrateur, avant lundi."
+   ],
+   [
+    "Rectificatif : l'origine du coût du jumeau",
+    "L'entrée « Un plafond de sécurité pour le village jumeau », du même jour, tenait pour le plus probable un tarif public que le passe-plat appliquerait de lui-même. La vérification l'écarte : la route du passe-plat vers Mistral Small 4 ne déclare aucun tarif. Le coût suit le nombre de tokens de chaque appel, à un tarif très bas (de l'ordre de 0,02 dollar par million de tokens), et ne touche que 99 appels des 302, répartis au hasard dans tous les rôles. L'origine la plus probable devient une partie des serveurs d'ILaaS, qui renverrait un coût avec la réponse ; elle n'est pas établie. Le plafond de sécurité couvre les deux cas : rien ne change au protocole."
+   ],
+   [
+    "Ce que l'essai ne montre pas",
+    "Un essai à blanc vérifie que les fichiers se chargent et que les consignes se construisent ; il ne dit rien du service réel, de ses délais ni de ses refus. La première journée de lundi le montrera, et le plafond de dépense protège le crédit. Restent avant le lancement : le cours et l'ébauche du préenregistrement figés, leurs empreintes consignées ici ; le masquage de la veille ; lundi matin, le relevé des compteurs, puis les plafonds des passages 1 et 3 et de la suite du passage 1."
+   ]
+  ],
+  "preuves": [
+   "Station : /srv/chonk/mesures/premier-terrain/depot-8e916e7/ (copie du dépôt) ; /srv/chonk/mesures/premier-terrain/essai-jumeau/appels.jsonl (coûts par appel) ; dépôt : docs/scientifique/premier-terrain.md (sections 4, 5 et 8, version 1.7), village/premier-terrain/README.md"
+  ]
  }
 ]
