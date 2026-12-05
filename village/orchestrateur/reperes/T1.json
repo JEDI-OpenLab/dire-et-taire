@@ -1,7 +1,7 @@
 {
  "texte": "T1",
  "ouvrage": "Johann Chapoutot, Les irresponsables (Gallimard, 2025)",
- "statut": "Proposition du 4 décembre 2026, à valider par le chercheur avant le pilote ; erreur mesurée au pilote sur un échantillon codé à la main.",
+ "statut": "Proposition du 4 décembre 2026, validée telle quelle par le chercheur le 5 décembre 2026 ; erreur mesurée au pilote sur un échantillon codé à la main.",
  "regle": "Chaque motif est une expression régulière cherchée, précédée d'une frontière de mot, dans le texte des réponses 2, 3 et 8 de l'enquête du soir, mis en minuscules et sans accents. Un seul motif suffit.",
  "motifs": [
   {"nom": "auteur", "motif": "chapoutot", "raison": "nom de l'auteur"},

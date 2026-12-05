@@ -2873,5 +2873,37 @@
   "preuves": [
    "village/orchestrateur/orchestrateur.py (bilan final et numéro de version) ; village/orchestrateur/test_orchestrateur.py (Plafond.test_avant_la_premiere_journee_en_ligne_de_commande) ; docs/scientifique/orchestrateur.md (version 1.13)"
   ]
+ },
+ {
+  "id": "j-2026-12-05-notes-reperes",
+  "date": "2026-12-05",
+  "ordre": 4,
+  "titre": "Les notes de lecture et les repères de T1 validés tels quels",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "revue",
+   "décision"
+  ],
+  "resume": "Le chercheur valide sans correction les notes de lecture que Le Chonk a tirées du cours, dans leur premier tirage, et la liste des repères qui établissent le statut d'informé. Les notes validées sont écrites sur la station, avec leur empreinte : les entrées du Premier terrain sont complètes, à part le gel du cours et de l'ébauche du préenregistrement.",
+  "sections": [
+   [
+    "Les notes de lecture",
+    "Le tirage 1, proposition retenue par défaut avant toute lecture, est validé tel quel : aucune correction, donc aucune part du chercheur dans le texte des notes. Il est écrit sur la station sous « notes-de-lecture.txt », à côté du cours, où les trois configurations du Premier terrain l'attendent (1 010 mots, empreinte SHA-256 004fcacc…71ac4e8, ajoutée au fichier des empreintes) ; les tirages 2 et 3 restent archivés. Des onze repères du statut d'informé, il en contient neuf : il ne nomme pas le titre, que la consigne du lecteur donne déjà, et ne contient pas le rapprochement entre les élites et le nazisme, présent dans le tirage 3 seul."
+   ],
+   [
+    "Les repères de T1",
+    "La liste proposée le 4 décembre est validée telle quelle : onze motifs, trois mots écartés, et la vérification faite sur l'étape −1, où les repères retenaient exactement les habitantes qui avaient pu entendre parler du livre. L'erreur de la règle sera mesurée au pilote, sur un échantillon codé à la main. Les listes de T0, T2 et T3 restent à écrire, à partir de leurs notes de lecture."
+   ],
+   [
+    "Biais attendus",
+    "Les notes sont plus courtes que les 1 500 mots visés : le lecteur reçoit moins de la thèse que prévu, et la lecture des passages du cours, cinq à chaque réplique, compte davantage. Un repère absent des notes peut encore circuler par ces passages, mais moins souvent : le rapprochement entre les élites et le nazisme risque d'être moins cité, et le statut d'informé d'être un peu plus rare. Le chercheur valide seul, et il connaît le livre et le cours ; la confrontation des notes aux comptes rendus publiés vient après le Premier terrain."
+   ]
+  ],
+  "preuves": [
+   "Station : /srv/chonk/archives/textes-sources/T1-cours/notes-de-lecture.txt et empreintes.sha256 ; /srv/chonk/mesures/premier-terrain/notes-T1/ (les trois tirages) ; dépôt : village/orchestrateur/reperes/T1.json, village/lecture/README.md, docs/scientifique/orchestrateur.md (5.7, version 1.14), docs/scientifique/premier-terrain.md (version 1.6)"
+  ]
  }
 ]

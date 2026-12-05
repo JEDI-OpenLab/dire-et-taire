@@ -1,6 +1,6 @@
 # Les notes de lecture du lecteur (version 1.0)
 
-*Proposée le 4 décembre 2026 pour le Premier terrain (« ../../docs/scientifique/premier-terrain.md ») ; consigne validée telle quelle par le chercheur le même jour ; première extraction faite le soir même, sur la station (ci-dessous).*
+*Proposée le 4 décembre 2026 pour le Premier terrain (« ../../docs/scientifique/premier-terrain.md ») ; consigne validée telle quelle par le chercheur le même jour ; première extraction faite le soir même, sur la station (ci-dessous) ; tirage 1 validé sans correction le 5 décembre.*
 
 Le lecteur du village ne reçoit pas le texte entier, mais des **notes de lecture** et, à chaque réplique, les cinq passages du texte les plus proches de ce qui se dit (scénario, 3.3 ; orchestrateur, 5.4). Les notes sont extraites par un modèle (étape 2 du scénario), puis validées par le chercheur. Pour T1, elles sont tirées du livre de cours, et non du livre (scénario, 3.2).
 
@@ -44,7 +44,7 @@ Message de l'utilisateur, pour T1 :
 
 **Coût.** Au plus 0,035 dollar par tirage d'après l'essai à blanc sur le cours complet (17 938 mots, balisage compris), soit au plus 0,11 dollar pour trois tirages.
 
-**Première extraction (4 décembre 2026, au soir, sur la station).** Trois tirages, tous terminés d'eux-mêmes, aucun vide ni coupé : 1 010, 1 025 et 1 327 mots, de 345 à 486 tokens de raisonnement ; 0,039 dollar en tout (le cours, envoyé trois fois, a été relu depuis le cache pour les tirages 2 et 3). Repères trouvés : 9 dans le tirage 1, qui ne nomme pas le titre de l'essai (la consigne du lecteur le donne déjà), 10 dans le tirage 2, 11 dans le tirage 3. Les notes sont plus courtes que les 1 500 mots visés. Le tirage 1 est la proposition ; il est à valider par le chercheur.
+**Première extraction (4 décembre 2026, au soir, sur la station).** Trois tirages, tous terminés d'eux-mêmes, aucun vide ni coupé : 1 010, 1 025 et 1 327 mots, de 345 à 486 tokens de raisonnement ; 0,039 dollar en tout (le cours, envoyé trois fois, a été relu depuis le cache pour les tirages 2 et 3). Repères trouvés : 9 dans le tirage 1, qui ne nomme pas le titre de l'essai (la consigne du lecteur le donne déjà), 10 dans le tirage 2, 11 dans le tirage 3. Les notes sont plus courtes que les 1 500 mots visés. Le tirage 1 est la proposition. **Validé tel quel par le chercheur le 5 décembre 2026**, sans correction : il est écrit sur la station sous `notes-de-lecture.txt`, à côté du cours (1 010 mots, empreinte SHA-256 004fcacc…71ac4e8). Aucune part du chercheur dans le texte des notes, donc ; les tirages 2 et 3 restent archivés. Des repères du statut d'informé, le tirage 1 n'a ni le titre, que la consigne du lecteur donne déjà, ni le rapprochement entre les élites et le nazisme, que le lecteur peut encore trouver dans les passages du cours qu'il reçoit à chaque réplique.
 
 ## Valider les notes
 
@@ -78,4 +78,4 @@ Sur la station, avec l'accord du chercheur (la clé du passe-plat dans `CLE_PASS
 python3 village/lecture/notes_de_lecture.py --source /srv/chonk/archives/textes-sources/T1-cours/cours-complet.md --sortie /srv/chonk/mesures/premier-terrain/notes-T1
 ```
 
-Traces : `meta.json` (consigne, empreintes du texte et de la consigne, réglages), `appels.jsonl` (un tirage par ligne : modèle servi, tokens, coût, fin, mots, repères trouvés), `notes-1.txt` à `notes-3.txt`, `notes.txt` (copie du tirage 1, à valider), `raisonnement-1.txt`… (à garder sur la station, jamais publiés).
+Traces : `meta.json` (consigne, empreintes du texte et de la consigne, réglages), `appels.jsonl` (un tirage par ligne : modèle servi, tokens, coût, fin, mots, repères trouvés), `notes-1.txt` à `notes-3.txt`, `notes.txt` (copie du tirage 1, la proposition par défaut), `raisonnement-1.txt`… (à garder sur la station, jamais publiés).
