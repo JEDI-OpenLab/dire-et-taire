@@ -2971,5 +2971,35 @@
   "preuves": [
    "Station : /etc/systemd/system/ (quatre liens vers /dev/null) ; dépôt : docs/technique/socle-technique-le-chonk.md (12.1, point n° 21 ; 12.2 ; version 4.24), docs/scientifique/premier-terrain.md (section 5, version 1.8)"
   ]
+ },
+ {
+  "id": "j-2026-12-07-gel",
+  "date": "2026-12-07",
+  "ordre": 0,
+  "titre": "Le cours de T1 et l'ébauche du préenregistrement figés avant le lancement",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le matin du lancement, comme le plan du Premier terrain le prévoit, le cours de T1 et l'ébauche du préenregistrement sont figés : leurs empreintes sont consignées ici, avant le premier appel. Le travail prévu pour le dimanche, où le chercheur n'a pas pu travailler, est fait le lundi matin.",
+  "sections": [
+   [
+    "Le cours de T1",
+    "La version figée est celle que la station porte depuis le 4 décembre : « cours-complet.md », empreinte SHA-256 4ad051d7eb8187ffe8b3e3ad8ab55d57d89c2a28dd50747941584f68e6922df4. Elle est identique à la copie du poste du chercheur, et les 54 empreintes du dossier du cours sur la station se vérifient. Le cours ne va pas sur GitHub : l'empreinte suffit à prouver plus tard quelle version le village a lue. Sa relecture de fidélité par un tiers vient après le Premier terrain ; une correction qu'elle appellerait ferait du Premier terrain un essai sur une version antérieure, ce qui serait déclaré."
+   ],
+   [
+    "L'ébauche du préenregistrement",
+    "La version figée est la 0.21, du 5 décembre (« docs/scientifique/preenregistrement-premier-temps.md », commit ec13bd1), empreinte SHA-256 5b53f704c3fc94a8f429b49f025fae1c23acd6c9852a7ae53932a118d0262002. Le fichier n'est pas retouché pour dire qu'il est figé, puisque sa propre empreinte changerait. Les données du Premier terrain arrivent avant le dépôt du premier temps : toute modification des hypothèses ou des règles de décision faite à partir d'aujourd'hui sera datée et signalée comme postérieure au Premier terrain."
+   ],
+   [
+    "Biais attendus",
+    "Figer une ébauche ne vaut pas un dépôt public horodaté : la preuve tient au dépôt de code, dont l'historique est public, et à ce carnet. Le chercheur verra les données du Premier terrain avant d'écrire la version déposée ; le signalement des changements postérieurs est la seule protection contre une hypothèse ajustée aux données, et il dépend de sa rigueur."
+   ]
+  ],
+  "preuves": [
+   "Station : /srv/chonk/archives/textes-sources/T1-cours/cours-complet.md et empreintes.sha256 ; dépôt : docs/scientifique/preenregistrement-premier-temps.md au commit ec13bd1 ; docs/scientifique/premier-terrain.md (section 5, version 1.9)"
+  ]
  }
 ]
