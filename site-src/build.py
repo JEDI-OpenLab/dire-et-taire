@@ -2,6 +2,7 @@
 Produit site/*.html (documents complets, pour GitHub Pages), dont carte.html, copiée de docs/visualisations/. Avec --artefact, produit aussi
 site-artefact/index.html (sans doctype, pour un aperçu en artefact). Usage : python3 build.py"""
 import pathlib, sys, re, html, unicodedata, hashlib, json
+from html.parser import HTMLParser
 
 SRC = pathlib.Path(__file__).parent
 sys.path.insert(0, str(SRC))
@@ -23,6 +24,7 @@ PAGES = [
     ("technique.html", "Technique", "Technique · Dire et taire"),
     ("deroule.html", "Déroulé", "Déroulé · Dire et taire"),
     ("terrain.html", "Premier terrain", "Premier terrain · Dire et taire"),
+    ("donnees.html", "Données ouvertes", "Données ouvertes · Dire et taire"),
     ("glossaire.html", "Glossaire", "Glossaire · Dire et taire"),
     ("journal.html", "Carnet de labo", "Carnet de labo · Dire et taire"),
     ("feuille-de-route.html", "Feuille de route", "Feuille de route · Dire et taire"),
@@ -33,6 +35,43 @@ PARENT = {"traces.html": "terrain.html"}
 # Pages que les moteurs de recherche ne doivent pas indexer : la lecture des traces, dont une réplique ne doit pas
 # sortir dans des résultats de recherche sans son cadre (fiction, propos d'agents)
 NOINDEX = {"traces.html"}
+# Le menu : cinq rubriques, dans l'ordre des questions d'un lecteur (de quoi s'agit-il ; comment ça marche ; qu'est-ce
+# que ça a donné ; que puis-je lire et réutiliser ; où en est le projet), et non plus dans l'ordre où le projet a été pensé.
+# Une rubrique d'une seule page est un lien ; les autres ouvrent un volet (élément details : il marche sans script, au
+# clavier et avec un lecteur d'écran), une ligne par page avec quelques mots. L'ordre des pages fait aussi le chemin de
+# lecture : les boutons « Retour » et « Continuer » du bas des pages ({SUITE}) le suivent.
+# Chaque page : (fichier, nom dans le menu, quelques mots, nom dans les boutons du chemin de lecture).
+MENU = [
+    ("Le projet", [
+        ("index.html", "Présentation", "le projet en une page", "l'accueil"),
+        ("a-quoi-ca-sert.html", "À quoi ça sert ?", "la question, le cas étudié, ce que l'on mesure", "à quoi ça sert ?"),
+        ("cadre.html", "Cadre scientifique", "questions, concepts, grille de lecture, méthode, limites", "le cadre scientifique"),
+        ("glossaire.html", "Glossaire", "les mots du projet, les sigles et les codes", "le glossaire"),
+    ]),
+    ("Le village", [
+        ("village.html", "Voir le village", "la carte, le bureau des agents, les images", "voir le village"),
+        ("scenario.html", "Le scénario", "dix-huit journées, un livre qui circule", "le scénario"),
+        ("habitants.html", "Les habitants", "quarante fiches, et comment elles ont été tirées", "les habitants"),
+        ("rencontres.html", "Les rencontres", "qui croise qui, où et quand", "les rencontres"),
+        ("consignes.html", "Les consignes", "ce que reçoit un habitant avant de parler", "les consignes"),
+        ("technique.html", "La technique", "la station, les modèles, les traces, les écrans", "la technique"),
+        ("deroule.html", "Le déroulé", "trois horloges, et qui fait quoi", "le déroulé"),
+    ]),
+    ("Premier terrain", [("terrain.html", "Premier terrain", "", "le Premier terrain")]),
+    ("Données ouvertes", [("donnees.html", "Données ouvertes", "", "les données ouvertes")]),
+    ("Le suivi", [
+        ("feuille-de-route.html", "Feuille de route", "ce qui vient, ce qui en sortira", "la feuille de route"),
+        ("journal.html", "Carnet de labo", "chaque observation et chaque décision, datées", "le carnet de labo"),
+    ]),
+]
+# Pages du menu hors du chemin de lecture : on les consulte, on ne les lit pas à la suite
+HORS_CHEMIN = {"glossaire.html"}
+DANS_LE_MENU = {p[0]: (rub, p) for rub, pages in MENU for p in pages}
+_orphelines = [f for f, _, _ in PAGES if f not in DANS_LE_MENU and f not in PARENT]
+_inconnues = [f for f in DANS_LE_MENU if f not in {p[0] for p in PAGES}]
+if _orphelines or _inconnues:
+    sys.exit(f"menu : pages sans place dans le menu {_orphelines}, pages du menu inconnues {_inconnues}")
+CHEMIN = [p for _, pages in MENU for p in pages if p[0] not in HORS_CHEMIN]
 
 HEAD = """<title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1164,16 +1203,247 @@ def typo(h):
         i = m.end()
     return "".join(sortie) + insecables(h[i:])
 
+# La recherche du site, au bout du menu : un volet avec un champ, les résultats et ce qu'il faut savoir d'elle
+RECHERCHE_NAV = """<li class="li-cherche"><details class="cherche"><summary aria-label="Rechercher dans le site" title="Rechercher dans le site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17"/></svg><span class="cherche-mot">Rechercher</span></summary>
+<div class="volet volet-cherche" role="search"><label class="sr" for="cherche-q">Rechercher dans les pages du site et le carnet de labo</label>
+<input id="cherche-q" type="search" placeholder="Un mot, un nom, une notion…" autocomplete="off" spellcheck="false">
+<p class="cherche-etat" aria-live="polite"></p><ol class="cherche-res"></ol>
+<p class="cherche-note">La recherche se fait dans votre navigateur : rien n'est envoyé. Elle trouve les mots qui commencent par ce que vous tapez, sans tenir compte des accents ni des majuscules. Elle couvre les pages et le carnet de labo ; les traces des simulations ont leur propre recherche, dans <a href="traces.html">Lire les traces</a>.</p>
+<noscript><p class="cherche-note">La recherche a besoin de JavaScript.</p></noscript></div></details></li>"""
+
 def nav(current):
-    cur = ' aria-current="page"'
-    items = "".join(
-        f'<li><a href="{f}"{cur if f == PARENT.get(current, current) else ""}>{label}</a></li>'
-        for f, label, _ in PAGES if f not in PARENT)
+    ici = PARENT.get(current, current)
+    cur = lambda f: ' aria-current="page"' if f == ici else ""
+    items = ""
+    for rub, pages in MENU:
+        if len(pages) == 1:
+            items += f'<li><a href="{pages[0][0]}"{cur(pages[0][0])}>{html.escape(rub)}</a></li>'
+            continue
+        liens = "".join(f'<li><a href="{f}"{cur(f)}><b>{html.escape(nom)}</b><span>{html.escape(mots)}</span></a></li>'
+                        for f, nom, mots, _ in pages)
+        ouvert = ' aria-current="true"' if ici in {p[0] for p in pages} else ""
+        items += f'<li><details class="rub"><summary{ouvert}>{html.escape(rub)}</summary><div class="volet"><ul>{liens}</ul></div></details></li>'
     return f"""<nav class="site-nav" aria-label="Sections du site"><div class="in">
 <div class="marque"><a class="portail" href="https://jedi-openlab.github.io/jedi/" title="Portail JEDI-OpenLab"><img src="https://jedi-openlab.github.io/jedi/PIX/jedi-favicon-180-2026.png" alt="JEDI-OpenLab, retour au portail" width="40" height="40"></a>
 <a class="brand" href="index.html">Dire et taire <span>· village simulé</span></a></div>
-<ul>{items}</ul></div></nav>
+<ul class="menu">{items}{RECHERCHE_NAV}</ul></div></nav>
 """
+
+def chemin_lecture(current):
+    """Boutons du bas de page ({SUITE}) : la page d'avant et la page d'après dans l'ordre du menu."""
+    rang = [p[0] for p in CHEMIN]
+    if current not in rang:
+        sys.exit(f"{current} : marque {{SUITE}} sur une page hors du chemin de lecture")
+    i = rang.index(current)
+    avant = f'<a class="btn" href="{CHEMIN[i - 1][0]}">Retour : {CHEMIN[i - 1][3]}</a>' if i > 0 else "<span></span>"
+    apres = f'<a class="btn primary" href="{CHEMIN[i + 1][0]}">Continuer : {CHEMIN[i + 1][3]}</a>' if i + 1 < len(CHEMIN) else ""
+    return f'<div class="next">{avant}{apres}</div>'
+
+# Menu et recherche : un seul volet ouvert à la fois, Échap ou un clic ailleurs le ferme. L'index de la recherche
+# (recherche.json, refait à chaque construction du site) n'est chargé qu'à la première ouverture ; tout se passe dans le
+# navigateur. Un bloc est trouvé quand chaque mot tapé commence un mot du bloc, accents et majuscules ignorés ; le nom
+# de la page compte plus que le titre de la section, qui compte plus que le texte (trois occurrences au plus).
+NAV_JS = """<script>
+(function () {
+  var nav = document.querySelector(".site-nav"); if (!nav) return;
+  function navH() { document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px"); }
+  navH(); window.addEventListener("resize", navH); window.addEventListener("load", navH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(navH);
+  var volets = [].slice.call(nav.querySelectorAll("details"));
+  function fermer(sauf) { volets.forEach(function (d) { if (d !== sauf && d.open) d.open = false; }); }
+  var q = document.getElementById("cherche-q"), etat = nav.querySelector(".cherche-etat"), res = nav.querySelector(".cherche-res");
+  volets.forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      fermer(d);
+      if (q && d.classList.contains("cherche")) { charger(); setTimeout(function () { q.focus(); }, 0); }
+    });
+  });
+  document.addEventListener("click", function (e) { if (!(e.target.closest && e.target.closest(".site-nav details"))) fermer(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var d = nav.querySelector("details[open]"); if (!d) return;
+    d.open = false; d.querySelector("summary").focus();
+  });
+  if (!q) return;
+  var index = null, attente = null, minuterie = null, MAX = 30;
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/\\u2019/g, "'").replace(/\\u0153/g, "oe").replace(/\\u00e6/g, "ae"); }
+  function charger() {
+    if (index || attente) return;
+    etat.textContent = "Chargement de l'index…";
+    attente = fetch("recherche.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+      index = data.map(function (e) { e.nr = norm(e.r); e.nt = norm(e.t); e.nx = norm(e.x); return e; });
+      etat.textContent = ""; chercher();
+    }).catch(function () { attente = null; etat.textContent = "L'index de la recherche n'a pas pu être chargé."; });
+  }
+  function debut(n, i) { return i === 0 || !/[a-z0-9]/.test(n.charAt(i - 1)); }
+  function compte(n, t, max) { var c = 0, i = n.indexOf(t); while (i !== -1 && c < max) { if (debut(n, i)) c++; i = n.indexOf(t, i + 1); } return c; }
+  function premier(n, t) { var i = n.indexOf(t); while (i !== -1 && !debut(n, i)) i = n.indexOf(t, i + 1); return i; }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function surligne(s, mots) {
+    var n = "", o = [], zones = [], h = "", p = 0;
+    for (var i = 0; i < s.length; i++) { var c = norm(s.charAt(i)); for (var k = 0; k < c.length; k++) { n += c.charAt(k); o.push(i); } }
+    o.push(s.length);
+    mots.forEach(function (t) { var j = n.indexOf(t); while (j !== -1) { if (debut(n, j)) zones.push([o[j], o[j + t.length - 1] + 1]); j = n.indexOf(t, j + 1); } });
+    zones.sort(function (a, b) { return a[0] - b[0]; });
+    zones.forEach(function (z) { if (z[0] < p) return; h += esc(s.slice(p, z[0])) + "<mark>" + esc(s.slice(z[0], z[1])) + "</mark>"; p = z[1]; });
+    return h + esc(s.slice(p));
+  }
+  function extrait(e, mots) {
+    var x = e.x, i = -1;
+    for (var k = 0; k < mots.length && i < 0; k++) i = premier(e.nx, mots[k]);
+    if (i < 0) return surligne(x.slice(0, 170), mots) + (x.length > 170 ? "…" : "");
+    var d = Math.max(0, i - 70), f = Math.min(x.length, i + 150), sp;
+    if (d > 0) { sp = x.indexOf(" ", d); if (sp > -1 && sp < i) d = sp + 1; }
+    if (f < x.length) { sp = x.lastIndexOf(" ", f); if (sp > i + 20) f = sp; }
+    return (d > 0 ? "…" : "") + surligne(x.slice(d, f), mots) + (f < x.length ? "…" : "");
+  }
+  function chercher() {
+    if (!index) return;
+    var mots = norm(q.value).split(/[^a-z0-9'-]+/).map(function (m) { return m.replace(/^['-]+|['-]+$/g, ""); })
+                 .filter(function (m) { return m.length > 1 || /[0-9]/.test(m); }), trouves = [];
+    res.innerHTML = "";
+    if (!mots.length) { etat.textContent = q.value.trim() ? "Tapez au moins deux lettres." : ""; return; }
+    index.forEach(function (e, rang) {
+      var s = 0;
+      for (var k = 0; k < mots.length; k++) {
+        var t = mots[k], cr = compte(e.nr, t, 1), ct = compte(e.nt, t, 1), cx = compte(e.nx, t, 3);
+        if (!cr && !ct && !cx) return;
+        s += 10 * cr + 6 * ct + cx;
+      }
+      trouves.push({ e: e, s: s, rang: rang });
+    });
+    trouves.sort(function (a, b) { return b.s - a.s || a.rang - b.rang; });
+    var n = trouves.length;
+    etat.textContent = !n ? "Aucun résultat pour « " + q.value.trim() + " »." : n === 1 ? "1 résultat" : n <= MAX ? n + " résultats" : "Les " + MAX + " premiers résultats sur " + n;
+    res.innerHTML = trouves.slice(0, MAX).map(function (r) {
+      var e = r.e;
+      return '<li><a href="' + esc(e.p + (e.a ? "#" + e.a : "")) + '"><span class="ou">' + esc(e.r) + (e.t && e.t !== e.r ? " · " + esc(e.t) : "") +
+             '</span><span class="ex">' + extrait(e, mots) + "</span></a></li>";
+    }).join("");
+  }
+  q.addEventListener("input", function () { clearTimeout(minuterie); minuterie = setTimeout(chercher, 120); });
+  q.addEventListener("keydown", function (e) {
+    var a = res.querySelector("a");
+    if (e.key === "Enter" && a) { e.preventDefault(); location.href = a.getAttribute("href"); fermer(); }
+    if (e.key === "ArrowDown" && a) { e.preventDefault(); a.focus(); }
+  });
+  res.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var liens = [].slice.call(res.querySelectorAll("a")), i = liens.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    if (e.key === "ArrowDown") { if (i < liens.length - 1) liens[i + 1].focus(); }
+    else (i > 0 ? liens[i - 1] : q).focus();
+  });
+  res.addEventListener("click", function () { fermer(); });
+})();
+</script>
+"""
+
+class Blocs(HTMLParser):
+    """Découpe le corps d'une page pour la recherche du site : l'en-tête de la page, chaque section ou article à ancre,
+    chaque entrée du carnet, chaque terme à ancre d'une liste de définitions (le glossaire). Ne garde que le texte qu'on
+    lit sur la page : ni dessins des figures, ni scripts, ni bulles d'aide (le glossaire a les définitions), ni boutons,
+    ni listes déroulantes, ni sommaires, ni texte caché."""
+    SAUTE = {"script", "style", "svg", "button", "select", "noscript", "template", "nav", "textarea", "video", "audio"}
+    CLASSES_SAUTEES = {"aide", "sr", "vers-sommaire"}
+    BLOCS_HTML = {"p", "li", "td", "th", "h1", "h2", "h3", "h4", "div", "dt", "dd", "tr", "figcaption", "summary",
+                  "section", "details", "ul", "ol", "table", "blockquote", "figure"}
+    VIDES = {"br", "img", "input", "meta", "link", "hr", "wbr", "source", "area", "col", "embed", "param", "track"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.blocs = [{"a": "", "t": "", "d": "", "x": []}]
+        self.pile, self.saute, self.titre, self.date = [], None, None, None
+        self.terme = None       # [bloc, profondeur de la pile] : un terme défini court jusqu'au suivant ou à la fin de son conteneur
+        self.developpes = set()  # développés des sigles, retirés des titres (« MCP (Model Context Protocol…) » devient « MCP »)
+
+    def courant(self):
+        if self.terme and len(self.pile) >= self.terme[1]:
+            return self.blocs[self.terme[0]]
+        return next((self.blocs[i] for _, i in reversed(self.pile) if i is not None), self.blocs[0])
+
+    def handle_starttag(self, tag, attrs):
+        if self.saute:
+            if tag == self.saute[0]:
+                self.saute[1] += 1
+            return
+        if tag in self.VIDES:
+            if tag == "br":
+                self.courant()["x"].append(" ")
+            return
+        a = dict(attrs)
+        classes = set((a.get("class") or "").split())
+        if tag == "abbr" and a.get("title"):
+            self.developpes.add(a["title"])
+        if tag == "span" and classes & {"entree-date", "entree-titre", "entree-puces", "entree-resume", "puce"}:
+            self.courant()["x"].append(" ")   # les morceaux du titre d'une entrée du carnet, collés dans la page
+        if tag in self.SAUTE or classes & self.CLASSES_SAUTEES or "hidden" in a:
+            self.saute = [tag, 1]
+            return
+        if tag in ("section", "details", "article"):
+            ouvre = None
+            if a.get("id") and (tag != "details" or "entree" in classes):
+                self.blocs.append({"a": a["id"], "t": "", "d": "", "x": []})
+                ouvre = len(self.blocs) - 1
+            self.pile.append((tag, ouvre))
+            self.terme = None
+        if tag == "dt" and a.get("id"):
+            self.blocs.append({"a": a["id"], "t": "", "d": "", "x": []})
+            self.terme = [len(self.blocs) - 1, len(self.pile)]
+        b = self.courant()
+        if self.titre is None and not b["t"] and (tag in ("h1", "h2", "h3", "h4", "dt") or "entree-titre" in classes):
+            self.titre = [tag, []]
+        if "entree-date" in classes:
+            self.date = [tag, []]
+        if tag in self.BLOCS_HTML:
+            b["x"].append(" ")
+
+    def handle_endtag(self, tag):
+        if self.saute:
+            if tag == self.saute[0]:
+                self.saute[1] -= 1
+                if not self.saute[1]:
+                    self.saute = None
+            return
+        espaces = lambda m: re.sub(r"\s+", " ", "".join(m)).strip()
+        if self.titre and tag == self.titre[0]:
+            self.courant()["t"], self.titre = espaces(self.titre[1]), None
+        if self.date and tag == self.date[0]:
+            self.courant()["d"], self.date = espaces(self.date[1]), None
+        if tag in self.BLOCS_HTML:
+            self.courant()["x"].append(" ")
+        if tag in ("section", "details", "article"):
+            while self.pile and self.pile.pop()[0] != tag:
+                pass
+            if self.terme and len(self.pile) < self.terme[1]:
+                self.terme = None
+
+    def handle_data(self, d):
+        if self.saute:
+            return
+        for m in (self.titre, self.date):
+            if m:
+                m[1].append(d)
+        self.courant()["x"].append(d)
+
+def blocs_recherche(f, corps):
+    """Les blocs d'une page pour recherche.json : page, ancre, nom de la page dans le menu (avec la date pour une entrée
+    du carnet), titre de la section, texte."""
+    p = Blocs()
+    p.feed(corps)
+    p.close()
+    nom = DANS_LE_MENU[f][1][1]
+    sortie = []
+    for b in p.blocs:
+        for d in p.developpes:
+            b["t"] = b["t"].replace(f" ({d})", "").replace(f" [{d}]", "")
+        x = re.sub(r"\s+", " ", "".join(b["x"])).strip()
+        if len(x) < 30:
+            continue
+        sortie.append({"p": f, "a": b["a"], "r": f"{nom} · {b['d']}" if b["d"] else nom, "t": b["t"], "x": x})
+    return sortie
 
 # Sommaire d'une rubrique : ses sections, groupées, et ses pages. Posé dans l'en-tête de la page par une marque :
 # {SOMMAIRE_RUBRIQUE} (en colonnes, avec un bouton qui y ramène) ou {SOMMAIRE_RUBRIQUE_COMPACT} (une ligne qui passe à la ligne).
@@ -1184,7 +1454,7 @@ SOMMAIRES = {
         ("Le dispositif", [("terrain.html#pourquoi", "Le budget"), ("terrain.html#schema", "Qui joue quoi"), ("terrain.html#pieces", "Les pièces"),
                            ("terrain.html#plafond", "Le plafond"), ("terrain.html#avant", "Avant le lancement")]),
         ("La méthode et les données", [("terrain.html#mesure", "Portée"), ("terrain.html#lire", "Le plan d'analyse"),
-                                       ("terrain.html#donnees", "Données ouvertes"), ("terrain.html#biais", "Biais attendus")]),
+                                       ("donnees.html#traces", "Données ouvertes"), ("terrain.html#biais", "Biais attendus")]),
     ],
 }
 RUBRIQUE = {"terrain.html": "Premier terrain", "traces.html": "Premier terrain"}
@@ -1244,12 +1514,14 @@ def build():
     if art: ART.mkdir(exist_ok=True)
     # Empreinte de la feuille de style dans son adresse : un navigateur ne garde pas l'ancienne après une mise à jour
     css_v = hashlib.sha256((OUT / "assets" / "site.css").read_bytes()).hexdigest()[:10]
-    rapport = []
+    rapport, recherche = [], {}
     publies = traces()
     traces_v = hashlib.sha256((OUT / "assets" / "traces.js").read_bytes()).hexdigest()[:10]
     for f, label, title in PAGES:
         body = (SRC / f).read_text(encoding="utf-8").replace("{GH}", GITHUB)
         body = body.replace("{TRACES_V}", traces_v)
+        if "{SUITE}" in body:
+            body = body.replace("{SUITE}", chemin_lecture(f))
         body = body.replace("{SOMMAIRE_RUBRIQUE_COMPACT}", sommaire_rubrique(f, True)).replace("{SOMMAIRE_RUBRIQUE}", sommaire_rubrique(f))
         body = re.sub(r"\{V:([^}]+)\}", lambda m: version_doc(m.group(1)), body)
         if "{CARNET}" in body:
@@ -1302,17 +1574,25 @@ def build():
         body, inseres = sigles.expliciter(f, body)
         rapport.append((f, inseres))
         head = HEAD.format(title=title, css_v=css_v) + ('<meta name="robots" content="noindex">\n' if f in NOINDEX else "")
-        inner = head + nav(f) + typo(body) + FOOT + AIDE_JS
-        full = '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + inner.replace(nav(f), "</head>\n<body>\n" + nav(f), 1) + "</body>\n</html>\n"
+        corps, menu = typo(body), typo(nav(f))
+        if f in DANS_LE_MENU and f not in NOINDEX:
+            recherche[f] = blocs_recherche(f, corps)
+        inner = head + menu + corps + FOOT + AIDE_JS + NAV_JS
+        full = '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + inner.replace(menu, "</head>\n<body>\n" + menu, 1) + "</body>\n</html>\n"
         (OUT / f).write_text(full, encoding="utf-8")
         if art and f == "index.html":
             (ART / "index.html").write_text(inner, encoding="utf-8")
+    # L'index de la recherche : les blocs de chaque page, dans l'ordre du menu ; ni les traces (page non indexée, qui a sa
+    # propre recherche), ni la carte des concepts
+    blocs = [b for _, pages in MENU for p in pages for b in recherche.get(p[0], [])]
+    (OUT / "recherche.json").write_text(json.dumps(blocs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # La carte des concepts est une page autonome : copiée depuis docs/, avec un lien de retour au site
     carte = CARTE.read_text(encoding="utf-8")
     if CARTE_TITRE not in carte:
         sys.exit("carte-concepts.html : en-tête attendu introuvable, lien de retour au site non posé")
     (OUT / "carte.html").write_text(typo(carte.replace(CARTE_TITRE, CARTE_TITRE_SITE, 1)), encoding="utf-8")
     print("pages :", ", ".join(p[0] for p in PAGES), "+ carte.html")
+    print(f"recherche : {len(blocs)} blocs, {(OUT / 'recherche.json').stat().st_size / 1e3:.0f} ko")
     print("traces à lire :", ", ".join(f"{e['id']} ({e['octets'] / 1e6:.1f} Mo)" for e in publies) or "aucune")
     print("sigles explicités à leur première apparition :", ", ".join(f"{f} {len(i)}" for f, i in rapport if i))
     if "--sigles" in sys.argv:

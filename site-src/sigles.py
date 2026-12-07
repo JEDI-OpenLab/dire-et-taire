@@ -101,6 +101,8 @@ TABLE = [
     Sigle("LTS", r"LTS", "Long Term Support, version maintenue cinq ans", r"Long Term Support", TECH),
     Sigle("BIOS", r"BIOS", "logiciel de démarrage de l'ordinateur", r"logiciel de démarrage", TECH),
     Sigle("README", r"README", "fichier « lisez-moi » d'un dossier", r"lisez-moi", TECH),
+    Sigle("MIT", r"MIT", "Massachusetts Institute of Technology, dont la licence de logiciel libre porte le nom",
+          r"Massachusetts Institute of Technology", TECH),
     Sigle("BD", r"BD", "bande dessinée", r"bande dessinée", TECH),
     # Institutions, disciplines et méthodes
     Sigle("SIC", r"SIC", "sciences de l'information et de la communication", r"sciences de l'information et de la communication", INST),

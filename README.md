@@ -32,7 +32,7 @@ Voir le guide de lecture : `docs/README.md`, et le glossaire : `docs/glossaire.m
 | `docs/revues/` | Revues adversariales successives des documents de conception |
 | `docs/technique/` | Socle technique : station Ubuntu, passe-plat LiteLLM, traces Langfuse, agents, bureau des agents |
 | `docs/visualisations/` | Carte des concepts du scénario : traçabilité des concepts jusqu'aux mesures et aux règles de décision |
-| `site/` | Mini-site de présentation du projet (publié par GitHub Pages), dont le carnet de labo (`journal.html`) et la lecture des traces publiées (`traces.html`, qui charge `site/donnees/traces/`) ; `site-src/` contient ses fragments, les entrées du carnet (`carnet.json`) et le script qui assemble le tout (`python3 site-src/build.py`) |
+| `site/` | Mini-site de présentation du projet (publié par GitHub Pages), dont le carnet de labo (`journal.html`), la page des données ouvertes (`donnees.html`), la lecture des traces publiées (`traces.html`, qui charge `site/donnees/traces/`) et une recherche dans tout le site (`recherche.json`, refait à chaque construction) ; `site-src/` contient ses fragments, les entrées du carnet (`carnet.json`) et le script qui assemble le tout (`python3 site-src/build.py`) |
 | `village/personas/` | Générateur des quarante habitants (banques de phrases, tirage, audit automatique, grille d'audit humain), bibliothèque standard de Python seulement ; `tirage/` contient le tirage de l'étape 0 (fiches, tableau, réseau, audit, empreintes), `provisoire/` les fiches provisoires de l'étape −1, `audit-humain/` le dossier de lecture de l'audit humain |
 | `village/ordonnanceur/` | Ordonnanceur : le programme qui compose les rencontres et planifie les sollicitations, son audit et ses tests, bibliothèque standard de Python seulement ; `exemple/` contient le planning d'exemple, son empreinte et le rapport d'audit |
 | `village/orchestrateur/` | Orchestrateur (version 1.5) : le programme qui exécute le planning, appelle les modèles par le passe-plat, applique le pare-feu et écrit les traces ; tests avec un client factice, essai à blanc de la charge, configuration de l'étape −1 |
@@ -41,7 +41,7 @@ Voir le guide de lecture : `docs/README.md`, et le glossaire : `docs/glossaire.m
 | `donnees/premier-terrain/` | Traces du Premier terrain publiées en données ouvertes (licence Creative Commons Attribution 4.0), filtrées : mode d'emploi, filtre, un dossier par passage ; le jumeau publié le 7 décembre 2026 |
 | `bureau/` | Code du bureau des agents : relais d'événements, page animée, module de rappel du passe-plat (copiés sur la station, socle technique, section 5) |
 | `analyses/puissance/` | Simulations de puissance des règles de décision (issues de la revue n° 2), à rejouer avec les variances du pilote |
-| `analyses/devis/` | Devis de la campagne jouée par Le Chonk, recalculé sur les mesures de l'étape −1, sans appel de modèle |
+| `analyses/devis/` | Devis de la campagne jouée par Le Chonk, sans appel de modèle : tous les essais mesurés mis en commun (étape −1 et passage 1, puis le passage 3 quand il sera publié) ; le devis du passage 1 seul est gardé comme étape |
 | `analyses/premier-terrain/` | Premiers comptes du Premier terrain, sans lire : la frise du dire et du taire, soir par soir, sur les traces publiées |
 
 ## État

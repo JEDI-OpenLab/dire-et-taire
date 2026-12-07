@@ -9,13 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=2751ee3e7f">
+<link rel="stylesheet" href="assets/site.css?v=90949e6728">
 </head>
 <body>
 <nav class="site-nav" aria-label="Sections du site"><div class="in">
 <div class="marque"><a class="portail" href="https://jedi-openlab.github.io/jedi/" title="Portail JEDI-OpenLab"><img src="https://jedi-openlab.github.io/jedi/PIX/jedi-favicon-180-2026.png" alt="JEDI-OpenLab, retour au portail" width="40" height="40"></a>
 <a class="brand" href="index.html">Dire et taire <span>· village simulé</span></a></div>
-<ul><li><a href="index.html">Accueil</a></li><li><a href="a-quoi-ca-sert.html">À quoi ça sert ?</a></li><li><a href="cadre.html">Cadre scientifique</a></li><li><a href="scenario.html">Le scénario</a></li><li><a href="habitants.html">Les habitants</a></li><li><a href="rencontres.html">Les rencontres</a></li><li><a href="consignes.html">Les consignes</a></li><li><a href="village.html" aria-current="page">Voir le village</a></li><li><a href="technique.html">Technique</a></li><li><a href="deroule.html">Déroulé</a></li><li><a href="terrain.html">Premier terrain</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="journal.html">Carnet de labo</a></li><li><a href="feuille-de-route.html">Feuille de route</a></li></ul></div></nav>
+<ul class="menu"><li><details class="rub"><summary>Le projet</summary><div class="volet"><ul><li><a href="index.html"><b>Présentation</b><span>le projet en une page</span></a></li><li><a href="a-quoi-ca-sert.html"><b>À quoi ça sert ?</b><span>la question, le cas étudié, ce que l&#x27;on mesure</span></a></li><li><a href="cadre.html"><b>Cadre scientifique</b><span>questions, concepts, grille de lecture, méthode, limites</span></a></li><li><a href="glossaire.html"><b>Glossaire</b><span>les mots du projet, les sigles et les codes</span></a></li></ul></div></details></li><li><details class="rub"><summary aria-current="true">Le village</summary><div class="volet"><ul><li><a href="village.html" aria-current="page"><b>Voir le village</b><span>la carte, le bureau des agents, les images</span></a></li><li><a href="scenario.html"><b>Le scénario</b><span>dix-huit journées, un livre qui circule</span></a></li><li><a href="habitants.html"><b>Les habitants</b><span>quarante fiches, et comment elles ont été tirées</span></a></li><li><a href="rencontres.html"><b>Les rencontres</b><span>qui croise qui, où et quand</span></a></li><li><a href="consignes.html"><b>Les consignes</b><span>ce que reçoit un habitant avant de parler</span></a></li><li><a href="technique.html"><b>La technique</b><span>la station, les modèles, les traces, les écrans</span></a></li><li><a href="deroule.html"><b>Le déroulé</b><span>trois horloges, et qui fait quoi</span></a></li></ul></div></details></li><li><a href="terrain.html">Premier terrain</a></li><li><a href="donnees.html">Données ouvertes</a></li><li><details class="rub"><summary>Le suivi</summary><div class="volet"><ul><li><a href="feuille-de-route.html"><b>Feuille de route</b><span>ce qui vient, ce qui en sortira</span></a></li><li><a href="journal.html"><b>Carnet de labo</b><span>chaque observation et chaque décision, datées</span></a></li></ul></div></details></li><li class="li-cherche"><details class="cherche"><summary aria-label="Rechercher dans le site" title="Rechercher dans le site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17"/></svg><span class="cherche-mot">Rechercher</span></summary>
+<div class="volet volet-cherche" role="search"><label class="sr" for="cherche-q">Rechercher dans les pages du site et le carnet de labo</label>
+<input id="cherche-q" type="search" placeholder="Un mot, un nom, une notion…" autocomplete="off" spellcheck="false">
+<p class="cherche-etat" aria-live="polite"></p><ol class="cherche-res"></ol>
+<p class="cherche-note">La recherche se fait dans votre navigateur : rien n'est envoyé. Elle trouve les mots qui commencent par ce que vous tapez, sans tenir compte des accents ni des majuscules. Elle couvre les pages et le carnet de labo ; les traces des simulations ont leur propre recherche, dans <a href="traces.html">Lire les traces</a>.</p>
+<noscript><p class="cherche-note">La recherche a besoin de JavaScript.</p></noscript></div></details></li></ul></div></nav>
 <main>
 <section class="band" id="visite">
   <div class="wrap">
@@ -113,7 +118,7 @@
 <section class="band alt">
   <div class="wrap">
     <div class="note"><p><b>Où les regarder.</b> Les deux écrans sont servis par la station elle-même, sur le petit écran ou par un tunnel <abbr title="Secure Shell, connexion chiffrée à distance">SSH</abbr> (Secure Shell, connexion chiffrée à distance) depuis un autre ordinateur : les adresses sont dans le <a href="deroule.html#voir">déroulé</a>. Comment ils sont faits : <a href="technique.html#ecrans">technique</a>.</p></div>
-    <div class="next"><a class="btn" href="consignes.html">Retour : les consignes</a><a class="btn primary" href="technique.html">Continuer : la technique</a></div>
+    <div class="next"><a class="btn" href="cadre.html">Retour : le cadre scientifique</a><a class="btn primary" href="scenario.html">Continuer : le scénario</a></div>
   </div>
 </section>
 
@@ -178,6 +183,102 @@
     var a = e.target.closest && e.target.closest(".aide");
     if (a && !a.dataset.place) { a.dataset.place = "1"; placer(a); setTimeout(function () { delete a.dataset.place; }, 400); }
   });
+})();
+</script>
+<script>
+(function () {
+  var nav = document.querySelector(".site-nav"); if (!nav) return;
+  function navH() { document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px"); }
+  navH(); window.addEventListener("resize", navH); window.addEventListener("load", navH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(navH);
+  var volets = [].slice.call(nav.querySelectorAll("details"));
+  function fermer(sauf) { volets.forEach(function (d) { if (d !== sauf && d.open) d.open = false; }); }
+  var q = document.getElementById("cherche-q"), etat = nav.querySelector(".cherche-etat"), res = nav.querySelector(".cherche-res");
+  volets.forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      fermer(d);
+      if (q && d.classList.contains("cherche")) { charger(); setTimeout(function () { q.focus(); }, 0); }
+    });
+  });
+  document.addEventListener("click", function (e) { if (!(e.target.closest && e.target.closest(".site-nav details"))) fermer(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var d = nav.querySelector("details[open]"); if (!d) return;
+    d.open = false; d.querySelector("summary").focus();
+  });
+  if (!q) return;
+  var index = null, attente = null, minuterie = null, MAX = 30;
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u2019/g, "'").replace(/\u0153/g, "oe").replace(/\u00e6/g, "ae"); }
+  function charger() {
+    if (index || attente) return;
+    etat.textContent = "Chargement de l'index…";
+    attente = fetch("recherche.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+      index = data.map(function (e) { e.nr = norm(e.r); e.nt = norm(e.t); e.nx = norm(e.x); return e; });
+      etat.textContent = ""; chercher();
+    }).catch(function () { attente = null; etat.textContent = "L'index de la recherche n'a pas pu être chargé."; });
+  }
+  function debut(n, i) { return i === 0 || !/[a-z0-9]/.test(n.charAt(i - 1)); }
+  function compte(n, t, max) { var c = 0, i = n.indexOf(t); while (i !== -1 && c < max) { if (debut(n, i)) c++; i = n.indexOf(t, i + 1); } return c; }
+  function premier(n, t) { var i = n.indexOf(t); while (i !== -1 && !debut(n, i)) i = n.indexOf(t, i + 1); return i; }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function surligne(s, mots) {
+    var n = "", o = [], zones = [], h = "", p = 0;
+    for (var i = 0; i < s.length; i++) { var c = norm(s.charAt(i)); for (var k = 0; k < c.length; k++) { n += c.charAt(k); o.push(i); } }
+    o.push(s.length);
+    mots.forEach(function (t) { var j = n.indexOf(t); while (j !== -1) { if (debut(n, j)) zones.push([o[j], o[j + t.length - 1] + 1]); j = n.indexOf(t, j + 1); } });
+    zones.sort(function (a, b) { return a[0] - b[0]; });
+    zones.forEach(function (z) { if (z[0] < p) return; h += esc(s.slice(p, z[0])) + "<mark>" + esc(s.slice(z[0], z[1])) + "</mark>"; p = z[1]; });
+    return h + esc(s.slice(p));
+  }
+  function extrait(e, mots) {
+    var x = e.x, i = -1;
+    for (var k = 0; k < mots.length && i < 0; k++) i = premier(e.nx, mots[k]);
+    if (i < 0) return surligne(x.slice(0, 170), mots) + (x.length > 170 ? "…" : "");
+    var d = Math.max(0, i - 70), f = Math.min(x.length, i + 150), sp;
+    if (d > 0) { sp = x.indexOf(" ", d); if (sp > -1 && sp < i) d = sp + 1; }
+    if (f < x.length) { sp = x.lastIndexOf(" ", f); if (sp > i + 20) f = sp; }
+    return (d > 0 ? "…" : "") + surligne(x.slice(d, f), mots) + (f < x.length ? "…" : "");
+  }
+  function chercher() {
+    if (!index) return;
+    var mots = norm(q.value).split(/[^a-z0-9'-]+/).map(function (m) { return m.replace(/^['-]+|['-]+$/g, ""); })
+                 .filter(function (m) { return m.length > 1 || /[0-9]/.test(m); }), trouves = [];
+    res.innerHTML = "";
+    if (!mots.length) { etat.textContent = q.value.trim() ? "Tapez au moins deux lettres." : ""; return; }
+    index.forEach(function (e, rang) {
+      var s = 0;
+      for (var k = 0; k < mots.length; k++) {
+        var t = mots[k], cr = compte(e.nr, t, 1), ct = compte(e.nt, t, 1), cx = compte(e.nx, t, 3);
+        if (!cr && !ct && !cx) return;
+        s += 10 * cr + 6 * ct + cx;
+      }
+      trouves.push({ e: e, s: s, rang: rang });
+    });
+    trouves.sort(function (a, b) { return b.s - a.s || a.rang - b.rang; });
+    var n = trouves.length;
+    etat.textContent = !n ? "Aucun résultat pour « " + q.value.trim() + " »." : n === 1 ? "1 résultat" : n <= MAX ? n + " résultats" : "Les " + MAX + " premiers résultats sur " + n;
+    res.innerHTML = trouves.slice(0, MAX).map(function (r) {
+      var e = r.e;
+      return '<li><a href="' + esc(e.p + (e.a ? "#" + e.a : "")) + '"><span class="ou">' + esc(e.r) + (e.t && e.t !== e.r ? " · " + esc(e.t) : "") +
+             '</span><span class="ex">' + extrait(e, mots) + "</span></a></li>";
+    }).join("");
+  }
+  q.addEventListener("input", function () { clearTimeout(minuterie); minuterie = setTimeout(chercher, 120); });
+  q.addEventListener("keydown", function (e) {
+    var a = res.querySelector("a");
+    if (e.key === "Enter" && a) { e.preventDefault(); location.href = a.getAttribute("href"); fermer(); }
+    if (e.key === "ArrowDown" && a) { e.preventDefault(); a.focus(); }
+  });
+  res.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var liens = [].slice.call(res.querySelectorAll("a")), i = liens.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    if (e.key === "ArrowDown") { if (i < liens.length - 1) liens[i + 1].focus(); }
+    else (i > 0 ? liens[i - 1] : q).focus();
+  });
+  res.addEventListener("click", function () { fermer(); });
 })();
 </script>
 </body>

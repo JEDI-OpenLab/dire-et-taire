@@ -3641,5 +3641,49 @@
    "Dépôt : site-src/a-quoi-ca-sert.html ; site-src/aides.json (aide « Lire le schéma »)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-menu-donnees-recherche",
+  "date": "2026-12-07",
+  "ordre": 19,
+  "titre": "Un menu en cinq rubriques, une page Données ouvertes et une recherche",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le menu du site suivait l'ordre dans lequel le projet a été pensé : quatorze entrées. À la demande du chercheur, il suit désormais les questions d'un lecteur, en cinq rubriques : le projet, le village, le Premier terrain, les données ouvertes, le suivi. Une page réunit ce que le projet publie, et une recherche couvre tout le site. Aucune page n'a disparu, aucune adresse n'a changé.",
+  "sections": [
+   [
+    "Le constat, mesuré",
+    "Le menu, fixé en haut de l'écran, occupait 17 % de la hauteur d'un écran d'ordinateur de 1024 × 768 points (deux lignes) et 29 % de celle d'un téléphone de 375 × 812 (cinq lignes d'entrées). Il en occupe 8 % (une ligne) et 16 % (deux lignes d'entrées). Ce qui touchait aux données ouvertes était dispersé en cinq endroits."
+   ],
+   [
+    "Les rubriques",
+    "Le projet : présentation, à quoi ça sert, cadre scientifique, glossaire. Le village : le voir, le scénario, les habitants, les rencontres, les consignes, la technique, le déroulé. Le Premier terrain. Les données ouvertes. Le suivi : feuille de route, carnet de labo. Une rubrique de plusieurs pages ouvre un volet, une ligne par page avec quelques mots ; c'est un élément natif des pages web, qui marche sans script, au clavier et avec un lecteur d'écran. Toute page reste à deux clics. Le programme qui assemble le site refuse désormais une page qui n'aurait pas de place dans le menu."
+   ],
+   [
+    "Le chemin de lecture",
+    "Les boutons « Retour » et « Continuer » du bas des pages suivaient eux aussi l'ancien ordre ; ils sont maintenant tirés du menu. La phrase de l'accueil selon laquelle le site suivait l'ordre de lecture des documents du projet, devenue fausse, est retirée."
+   ],
+   [
+    "Les données ouvertes",
+    "Une page réunit ce que le projet publie (traces, comptes, devis, simulations de puissance, habitants, code, documents, carnet) et où le trouver dans le dépôt ; ce qui n'est jamais publié, et pourquoi ; les licences, Creative Commons Attribution 4.0 pour les contenus et les données, licence MIT pour le code, et les citations suggérées ; ce que ces données permettent, et ce qu'elles ne permettent pas. Deux sections y passent, un renvoi restant à leur place sous la même ancre : celle des traces, au Premier terrain, et le tableau des documents, à la feuille de route."
+   ],
+   [
+    "La recherche",
+    "Une loupe au bout du menu ouvre un champ. La recherche se fait dans le navigateur, rien n'est envoyé. Son index, refait à chaque construction du site, découpe les pages en sections, en termes du glossaire, en fiches d'habitants et en entrées du carnet (plus de 460 à sa création). Un bloc est trouvé quand chaque mot tapé commence un mot du bloc, sans tenir compte des accents ni des majuscules ; le nom de la page compte plus que le titre de la section, qui compte plus que le texte."
+   ],
+   [
+    "Biais et limites",
+    "La recherche est littérale : ni synonymes, ni formes reconnues au-delà du début du mot, si bien que « dire » trouve aussi « direction » ; « coagentivité », écrit sans trait d'union, ne trouve pas « co-agentivité ». Elle ne couvre ni les traces des simulations, qui ont leur propre recherche dans leur cadre, sur une page que les moteurs n'indexent pas, ni le texte des bulles d'aide, ni les dessins des figures. Son index pèse un peu moins de 800 ko et n'est chargé qu'à la première ouverture de la recherche."
+   ]
+  ],
+  "preuves": [
+   "Site : le menu de toutes les pages ; donnees.html (nouvelle page) ; recherche.json ; renvois dans terrain.html#donnees et feuille-de-route.html#documents",
+   "Dépôt : site-src/build.py (menu, chemin de lecture, index et script de la recherche) ; site/assets/site.css ; site-src/donnees.html ; site-src/sigles.py ; le lisez-moi du dépôt (README.md)"
+  ],
+  "rectificatifs": []
  }
 ]
