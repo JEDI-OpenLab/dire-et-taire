@@ -6,7 +6,7 @@ Ce dossier publie les traces des simulations du Premier terrain de « Dire et ta
 |---|---|---|
 | `passage-2/` | Le village jumeau (DT-PT-002) : T1 lu à travers un cours, sans gazette, ordonnanceur O-ALÉ, de J−3 à J15, tous les rôles joués par Mistral Small 4 (servi par ILaaS) | Publié le 7 décembre 2026 |
 | `passage-1/` | Une vie entière (DT-PT-001) : la même graine, donc le même planning, jouée par Le Chonk ; deux parties réunies (voir plus bas) | Publié le 7 décembre 2026 |
-| `passage-3/` | Une seconde vie entière (DT-PT-003) : une autre graine, par Le Chonk ; prévu de J−3 à J5, prolongé jusqu'à J15 le 7 décembre 2026, autant que le crédit le permet | À publier quand il aura fini |
+| `passage-3/` | Une seconde vie entière (DT-PT-003) : une autre graine, par Le Chonk ; prévu de J−3 à J5, prolongé jusqu'à J15 le 7 décembre 2026 et joué en entier ; quatre parties réunies (voir plus bas) | Publié le 7 décembre 2026 |
 
 **Pour les lire sans rien installer** : la page « Lire les traces » du site du projet (<https://jedi-openlab.github.io/dire-et-taire/traces.html>) donne les scènes, les enquêtes et les résumés de mémoire, avec une recherche et des filtres. Elle lit une copie allégée de ces fichiers (textes nettoyés, qui parle, où, quand), que la construction du site vérifie contre les empreintes de chaque `manifeste.json`.
 
@@ -58,11 +58,15 @@ Le programme `filtrer.py`, lancé sur la station sur les fichiers bruts, appliqu
 
 **Pour le passage 1** : aucun extrait retiré, aucun texte retiré. La plus longue suite de mots commune avec le cours ou les notes fait 8 mots (une réponse d'enquête) ; les répliques du lecteur n'en partagent pas plus de 5. Les comptes et les empreintes sont dans `passage-1/manifeste.json`.
 
+**Pour le passage 3** : aucun extrait retiré, aucun texte retiré. La plus longue suite de mots commune avec le cours ou les notes fait 7 mots (une réplique du lecteur et une réponse d'enquête) ; les autres répliques n'en partagent pas plus de 5. Les comptes et les empreintes sont dans `passage-3/manifeste.json`.
+
 **Limites du filtre.** La liste des termes injurieux écarte les mots qui ont un sens courant : elle vise peu de faux positifs, au prix d'oublis. La lecture des échantillons prévue par le plan d'analyse peut en révéler ; un texte découvert ensuite serait retiré et le retrait consigné.
 
 ## Un passage joué en plusieurs parties
 
 Un passage arrêté entre deux journées, par son plafond de dépense ou par choix, reprend plus tard de la dernière journée terminée, dans un autre dossier brut. Le passage 1 a été joué ainsi, sans interruption : la période ordinaire (J−3 à J−1) sous son propre plafond, puis la suite (J1 à J15), reprise aussitôt sur l'autre crédit, par une autre route du passe-plat vers le même modèle.
+
+Le passage 3 a été joué en quatre parties. Le garde-fou l'a arrêté trois fois, chaque fois entre deux journées, avant une journée que le crédit ne couvrait plus à coup sûr : avant J10, avant J14 et avant J15. Chaque partie a repris de la dernière journée terminée : J−3 à J9, J10 à J13, J14, puis J15. Les quatre plafonds sont masqués ; les noms internes des routes sont remplacés comme pour le passage 1.
 
 `filtrer.py` réunit les parties en un seul jeu de fichiers (`--suite`, une fois par partie reprise, dans l'ordre) : les lignes sont mises bout à bout, `meta.json` est celui de la première partie et `meta-suites.json` garde ceux des suivantes. Deux remplacements, consignés dans `manifeste.json` :
 
@@ -74,6 +78,10 @@ Le manifeste donne aussi les parties (`parties`), les empreintes de leurs fichie
 ```
 python3 filtrer.py --passage BRUTS/passage-1 --suite BRUTS/passage-1-suite --alias ROUTE=le-chonk --masquer-plafond 2 \
   --cours COURS --notes NOTES --sortie passage-1
+
+python3 filtrer.py --passage BRUTS/passage-3 --suite BRUTS/passage-3-suite --suite BRUTS/passage-3-suite-2 \
+  --suite BRUTS/passage-3-suite-3 --alias ROUTE=le-chonk --masquer-plafond 1 --masquer-plafond 2 --masquer-plafond 3 \
+  --masquer-plafond 4 --cours COURS --notes NOTES --sortie passage-3
 ```
 
 ## Licence et citation

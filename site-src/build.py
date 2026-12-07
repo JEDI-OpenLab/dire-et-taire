@@ -1021,7 +1021,8 @@ ETATS_FRISE = {"non": ("f-non", "n'en a pas entendu parler"), "oui": ("f-oui", "
                "informe": ("f-inf", "reconnu informé"), "illisible": ("f-ill", "enquête illisible"), "absent": ("f-ill", "pas d'enquête")}
 
 FRISES_PASSAGES = [("passage-1", "P1", "le passage 1, joué par Le Chonk", "Passage 1, Le Chonk"),
-                   ("passage-2", "P2", "le village jumeau, joué par Mistral Small 4", "Jumeau, Mistral Small 4")]
+                   ("passage-2", "P2", "le village jumeau, joué par Mistral Small 4", "Jumeau, Mistral Small 4"),
+                   ("passage-3", "P3", "le passage 3, joué par Le Chonk sur une autre graine", "Passage 3, Le Chonk, autre graine")]
 
 def frise_passage(passage, village):
     F = json.loads((FRISES / f"frise-{passage}.json").read_text(encoding="utf-8"))
@@ -1133,7 +1134,9 @@ def frise():
 NOMS_ROLES = {"replique": "Répliques", "enquete_soir": "Enquêtes du soir", "enquete_matin": "Enquêtes du matin",
               "resume": "Résumés de mémoire", "narrateur": "Narrateur"}
 
-def cout_passage(passage="passage-1"):
+def cout_passage(passage="passage-1", suffixe="", nom="Le passage 1"):
+    """Tableaux du coût d'un passage (par rôle, journée par journée) ; la figure, pour le passage 1 seulement.
+    Les marques du passage 3 portent un suffixe ({COUT_ROLES_P3}, {COUT_JOURNEES_P3})."""
     C = json.loads((FRISES / f"comptes-{passage}.json").read_text(encoding="utf-8"))
     if C["programme_sha256"] != hashlib.sha256((FRISES / "comptes_passage.py").read_bytes()).hexdigest():
         sys.exit(f"comptes-{passage}.json : produit par une autre version du programme ; relancer comptes_passage.py")
@@ -1188,12 +1191,227 @@ def cout_passage(passage="passage-1"):
         f"<tr><td>{j['journee']}</td><td>{fr(j['appels'])}</td><td>{fr(j['tokens_entree'])}</td><td>{fr(j['tokens_cache'])}</td>"
         f"<td>{fr(j['tokens_sortie'])}</td><td>{fr(j['tokens_raisonnement'])}</td><td>{fr(j['consigne_replique_moyenne'])}</td>"
         f"<td>{fr(j['raisonnement_replique_moyen'])}</td><td>{dol(j['dollars'])}</td></tr>" for j in J)
-    table_j = ('<details class="msg"><summary>Le passage 1, journée par journée</summary><div class="table"><table><thead><tr>'
+    table_j = (f'<details class="msg"><summary>{nom}, journée par journée</summary><div class="table"><table><thead><tr>'
                "<th>Journée</th><th>Appels</th><th>Entrée, tokens</th><th>dont relus du cache</th><th>Sortie, tokens</th><th>dont raisonnement</th>"
                "<th>Consigne moyenne d'une réplique</th><th>Raisonnement moyen d'une réplique</th><th>Dollars</th>"
                f"</tr></thead><tbody>{lignes_j}</tbody></table></div></details>")
+    if suffixe:
+        return {f"COUT_ROLES{suffixe}": table_roles, f"COUT_JOURNEES{suffixe}": table_j}
     return {"COUT_FIGURE": "\n".join(o), "COUT_ROLES": table_roles, "COUT_JOURNEES": table_j,
             "COUT_PROGRAMME": C["programme_sha256"][:12]}
+
+# Les trois passages côte à côte (7 décembre 2026, au soir) : trois figures et un tableau, à partir des sorties de
+# comptes_passage.py, vérifiées comme plus haut ; rien n'est recompté ici, sauf des sommes de ces comptes. Les parties
+# de chaque passage : leur début est celui de meta.json et de meta-suites.json, publiés (le site le vérifie) ; leur
+# fin est la dernière écriture de l'état de la partie, relevée sur la station et consignée au carnet (l'état n'est
+# pas publié ; pour le jumeau, l'heure de fin à la minute). Les plafonds et les montants du garde-fou ne sont pas
+# publiés : ils diraient le montant des crédits.
+PARTIES = {  # dossier : (début, fin, journées jouées, comment la partie finit)
+    "passage-2": [("08:42:46", "09:12:00", "J−3 à J15", "")],
+    "passage-1": [("08:41:30", "09:09:45", "J−3 à J−1", "la période ordinaire finit sous son plafond, et la suite s'enchaîne seule, sur l'autre crédit"),
+                  ("09:09:45", "12:40:25", "J1 à J15", "le passage finit")],
+    "passage-3": [("12:58:44", "15:56:18", "J−3 à J9", "le garde-fou arrête le passage avant J10 ; la suite reprend aussitôt, seule, sur l'autre crédit"),
+                  ("15:56:19", "16:56:12", "J10 à J13", "le garde-fou l'arrête avant J14 ; 44 minutes de pause, le temps que le chercheur décide de finir sur la marge du premier crédit"),
+                  ("17:40:04", "17:51:27", "J14", "le garde-fou l'arrête avant J15 ; la dernière partie reprend aussitôt, seule"),
+                  ("17:51:27", "18:03:54", "J15", "le passage finit")],
+}
+COMPARES = [("passage-1", "Passage 1", "Le Chonk", "lc", "rond"), ("passage-2", "Jumeau", "Mistral Small 4", "ms", "rond"),
+            ("passage-3", "Passage 3", "Le Chonk, autre graine", "lc3", "carre")]
+
+def minutes(h):
+    return int(h[:2]) * 60 + int(h[3:5]) + int(h[6:8]) / 60
+
+def heure(h):
+    """« 12 h 58 min 44 s » ; « 9 h 12 » quand l'heure n'est connue qu'à la minute (secondes à 00)."""
+    return f"{int(h[:2])} h {h[3:5]}" + (f" min {int(h[6:8])} s" if h[6:8] != "00" else "")
+
+def duree(m):
+    m = round(m)
+    return f"{m // 60} h {m % 60:02d}" if m >= 60 else f"{m} minutes"
+
+def courbes_comp(ident, titre, desc, xs, series, ymax, ystep, yfmt, unite, bulle, livre=None, X1=624):
+    """Courbes sur un seul axe ; une série : (classe, nom, valeurs, forme du point, étiquette en bout de ligne)."""
+    X0, Y0, Y1 = 64, 26, 222
+    px = lambda k: X0 + k * (X1 - X0) / (len(xs) - 1)
+    py = lambda v: Y1 - v * (Y1 - Y0) / ymax
+    o = [f'<svg class="wide comp" viewBox="0 0 760 256" role="img" aria-labelledby="{ident}-titre {ident}-desc">',
+         f'<title id="{ident}-titre">{html.escape(titre)}</title>', f'<desc id="{ident}-desc">{html.escape(desc)}</desc>']
+    for i in range(round(ymax / ystep) + 1):
+        v = i * ystep
+        o.append(f'<line class="grille" x1="{X0}" x2="{X1}" y1="{py(v):.1f}" y2="{py(v):.1f}"/>'
+                 f'<text class="t-s muted" x="{X0 - 8}" y="{py(v) + 4:.1f}" text-anchor="end">{yfmt(v)}</text>')
+    o.append(f'<text class="t-s muted" x="{X0 - 8}" y="{Y0 - 12}" text-anchor="end">{unite}</text>')
+    if livre is not None:
+        xl = (px(livre - 1) + px(livre)) / 2
+        o.append(f'<line class="livre" x1="{xl:.1f}" x2="{xl:.1f}" y1="{Y0}" y2="{Y1}"/><text class="t-s muted" x="{xl + 6:.1f}" y="{Y0 + 10}">le livre arrive</text>')
+    for k, x in enumerate(xs):
+        o.append(f'<text class="t-s mono muted" x="{px(k):.1f}" y="{Y1 + 18}" text-anchor="middle">{x}</text>')
+    for cl, nom, vals, forme, fin in series:
+        o.append(f'<polyline class="s-{cl}" points="{" ".join(f"{px(k):.1f},{py(v):.1f}" for k, v in enumerate(vals))}"/>')
+    for i, (cl, nom, vals, forme, fin) in enumerate(series):
+        for k, v in enumerate(vals):
+            cx, cy = px(k), py(v)
+            marque = (f'<rect class="m-{cl}" x="{cx - 4:.1f}" y="{cy - 4:.1f}" width="8" height="8" rx="1.5"/>' if forme == "carre"
+                      else f'<circle class="m-{cl}" cx="{cx:.1f}" cy="{cy:.1f}" r="4"/>')
+            o.append(f'<g class="pt"><title>{html.escape(bulle(i, k))}</title><circle class="cible" cx="{cx:.1f}" cy="{cy:.1f}" r="10"/>{marque}</g>')
+    # Étiquettes en bout de ligne, écartées d'au moins 14 points pour ne pas se chevaucher.
+    fins, ys = sorted((py(vals[-1]), fin) for _, _, vals, _, fin in series), []
+    for y, _ in fins:
+        ys.append(max(y, ys[-1] + 14) if ys else y)
+    for (_, fin), y in zip(fins, ys):
+        o.append(f'<text class="t-m" x="{X1 + 12}" y="{y + 4:.1f}">{html.escape(fin)}</text>')
+    o.append("</svg>")
+    return "\n".join(o)
+
+def comparaison():
+    fr = lambda n: f"{n:,}".replace(",", " ")
+    dol = lambda x: f"{x:.2f}".replace(".", ",")
+    C = {}
+    for dossier, *_ in COMPARES:
+        c = json.loads((FRISES / f"comptes-{dossier}.json").read_text(encoding="utf-8"))
+        if c["programme_sha256"] != hashlib.sha256((FRISES / "comptes_passage.py").read_bytes()).hexdigest():
+            sys.exit(f"comptes-{dossier}.json : produit par une autre version du programme ; relancer comptes_passage.py")
+        if c["manifeste_sha256"] != hashlib.sha256((DONNEES_PT / dossier / "manifeste.json").read_bytes()).hexdigest():
+            sys.exit(f"comptes-{dossier}.json : les traces publiées ont changé depuis ; relancer comptes_passage.py")
+        C[dossier] = c
+        d = DONNEES_PT / dossier
+        debuts = [json.loads((d / "meta.json").read_text(encoding="utf-8"))["debut"]]
+        if (d / "meta-suites.json").exists():
+            debuts += [m["debut"] for m in json.loads((d / "meta-suites.json").read_text(encoding="utf-8"))]
+        if [x[11:19] for x in debuts] != [p[0] for p in PARTIES[dossier]]:
+            sys.exit(f"comparaison : les débuts des parties de {dossier} ne sont pas ceux de ses meta.json")
+    sortie = {}
+
+    # 1. La journée du 7 décembre : les parties de chaque passage, heure par heure, et les arrêts du garde-fou.
+    T0, T1, X0, X1, BH = 8 * 60 + 30, 18 * 60 + 15, 150, 740, 18
+    tx = lambda m: X0 + (m - T0) * (X1 - X0) / (T1 - T0)
+    lignes, H = [("passage-2", 30), ("passage-1", 82), ("passage-3", 134)], 222
+    noms = {d: (n, m, cl) for d, n, m, cl, _ in COMPARES}
+    o = [f'<svg class="wide comp" viewBox="0 0 760 {H}" role="img" aria-labelledby="journee-titre journee-desc">',
+         '<title id="journee-titre">Le 7 décembre 2026, heure par heure : les parties des trois passages et les arrêts du garde-fou</title>',
+         '<desc id="journee-desc">Une ligne par passage, l\'heure en abscisse, de 8 h 30 à 18 h 15. Le jumeau joue de 8 h 42 à 9 h 12, d\'une traite. '
+         'Le passage 1 joue de 8 h 41 à 12 h 40, en deux parties enchaînées : la période ordinaire, puis la suite. Le passage 3 joue de 12 h 58 à 18 h 04, '
+         'en quatre parties : le garde-fou l\'arrête avant J10, avant J14 et avant J15, chaque fois entre deux journées ; la suite reprend aussitôt, '
+         'sauf après le deuxième arrêt, suivi de 44 minutes de pause. Les mêmes données sont dans le tableau des parties.</desc>']
+    for h in range(9, 19):
+        o.append(f'<line class="grille" x1="{tx(h * 60):.1f}" x2="{tx(h * 60):.1f}" y1="18" y2="{H - 34}"/>'
+                 f'<text class="t-s muted mono" x="{tx(h * 60):.1f}" y="{H - 16}" text-anchor="middle">{h} h</text>')
+    arrets = 0
+    for dossier, y in lignes:
+        nom, modele, cl = noms[dossier]
+        parts = PARTIES[dossier]
+        o.append(f'<text class="t-m" x="0" y="{y + 9}">{nom}</text><text class="t-s muted" x="0" y="{y + 24}">{modele}</text>')
+        petits = []
+        for k, (a, b, jours, fin) in enumerate(parts):
+            xa, xb = tx(minutes(a)), tx(minutes(b))
+            if k and minutes(a) - minutes(parts[k - 1][1]) < 1:
+                xa += 1
+            if k < len(parts) - 1 and minutes(parts[k + 1][0]) - minutes(b) < 1:
+                xb -= 1
+            quoi = (f"{nom}, partie {k + 1} sur {len(parts)} : de {heure(a)} à {heure(b)}, {jours} ; {fin}." if len(parts) > 1
+                    else f"{nom} : de {heure(a)} à {heure(b)}, {jours}, d'une traite.")
+            o.append(f'<g class="pt"><title>{html.escape(quoi)}</title><rect class="b-{"ms" if cl == "ms" else "lc"}" x="{xa:.1f}" y="{y}" '
+                     f'width="{max(xb - xa, 2):.1f}" height="{BH}" rx="3"/></g>')
+            if 6.4 * len(jours) + 10 <= xb - xa:
+                o.append(f'<text class="t-s lab-in" x="{(xa + xb) / 2:.1f}" y="{y + 13}" text-anchor="middle">{jours}</text>')
+            else:
+                petits.append((xa, xb, jours))
+            if "garde-fou" in fin:
+                arrets += 1
+                o.append(f'<line class="arret-l" x1="{xb:.1f}" x2="{xb:.1f}" y1="{y + BH}" y2="{y + BH + 6}"/>'
+                         f'<circle class="arret" cx="{xb:.1f}" cy="{y + BH + 14}" r="8"/>'
+                         f'<text class="t-s arret-n" x="{xb:.1f}" y="{y + BH + 18}" text-anchor="middle">{arrets}</text>')
+            if k < len(parts) - 1 and minutes(parts[k + 1][0]) - minutes(b) >= 1:
+                xn = tx(minutes(parts[k + 1][0]))
+                o.append(f'<line class="pause" x1="{xb + 2:.1f}" x2="{xn - 2:.1f}" y1="{y + BH / 2}" y2="{y + BH / 2}"/>'
+                         f'<text class="t-s muted" x="{(xb + xn) / 2:.1f}" y="{y - 5}" text-anchor="middle">{round(minutes(parts[k + 1][0]) - minutes(b))} min</text>')
+        # Les parties trop courtes pour leur étiquette : au-dessus de la barre, les voisines réunies.
+        groupes = []
+        for xa, xb, jours in petits:
+            if groupes and xa - groupes[-1][1] < 4:
+                groupes[-1] = (groupes[-1][0], xb, groupes[-1][2] + ", " + jours)
+            else:
+                groupes.append((xa, xb, jours))
+        for xa, xb, jours in groupes:
+            o.append(f'<text class="t-s" x="{xa:.1f}" y="{y - 5}">{jours}</text>')
+    o.append("</svg>")
+    sortie["COMP_JOURNEE"] = "\n".join(o)
+    lignes_p = []
+    for dossier, *_ in COMPARES:
+        nom = noms[dossier][0]
+        for k, (a, b, jours, fin) in enumerate(PARTIES[dossier]):
+            lignes_p.append(f"<tr><td>{nom}</td><td>{k + 1}</td><td>{heure(a)}</td><td>{heure(b)}</td><td>{duree(minutes(b) - minutes(a))}</td>"
+                            f"<td>{jours}</td><td>{html.escape(fin[0].upper() + fin[1:]) if fin else 'Joué d’une traite'}</td></tr>")
+    sortie["COMP_PARTIES"] = ('<details class="msg"><summary>Les parties des trois passages, heure par heure</summary><div class="table"><table><thead><tr>'
+                              "<th>Passage</th><th>Partie</th><th>Début</th><th>Fin</th><th>Durée</th><th>Journées jouées</th><th>Comment elle finit</th>"
+                              f"</tr></thead><tbody>{''.join(lignes_p)}</tbody></table></div></details>")
+
+    # 2. Les informés, soir après soir, dans les trois villages.
+    soirs = [f"J{k}" for k in range(1, 16)]
+    series = [(cl, nom, [C[d]["circulation"]["informes_par_soir"][j] for j in soirs], forme,
+               f"{nom.lower() if d != 'passage-2' else 'jumeau'} · {C[d]['circulation']['informes_par_soir']['J15']}")
+              for d, nom, _, cl, forme in COMPARES]
+    sortie["COMP_INFORMES"] = courbes_comp(
+        "informes", "Habitants reconnus informés, soir après soir, dans les trois villages",
+        "Trois courbes sur un même axe, en nombre d'habitants, du soir de J1 au soir de J15, le lecteur compris. "
+        + " ".join(f"{nom} : de {min(v)} à {max(v)} par soir, {C[d]['circulation']['reconnus_informes_lecteur_compris']} habitants au moins un soir."
+                   for (d, nom, *_), (_, _, v, _, _) in zip(COMPARES, series))
+        + " Les mêmes données sont dans le tableau qui compare les trois passages.",
+        soirs, series, 16, 4, lambda v: fr(round(v)), "habitants",
+        lambda i, k: f"{series[i][1]}, soir de {soirs[k]} : {series[i][2][k]} habitant{'s' if series[i][2][k] > 1 else ''} reconnu{'s' if series[i][2][k] > 1 else ''} informé{'s' if series[i][2][k] > 1 else ''}, le lecteur compris.")
+
+    # 3. Ce que coûte une journée, dans les deux passages de Le Chonk.
+    J1, J3 = C["passage-1"]["journees"], C["passage-3"]["journees"]
+    if [j["journee"] for j in J1] != [j["journee"] for j in J3]:
+        sys.exit("comparaison : les passages 1 et 3 n'ont pas les mêmes journées")
+    jours = [j["journee"] for j in J1]
+    JJ = {"passage-1": J1, "passage-3": J3}
+    series_c = [(cl, nom, [j["dollars"] for j in JJ[d]], forme, f"{nom.lower()} · {dol(C[d]['cout']['dollars'])} $ en tout")
+                for d, nom, _, cl, forme in COMPARES if d in JJ]
+    cles_c = [d for d, *_ in COMPARES if d in JJ]
+    def bulle_c(i, k):
+        j = JJ[cles_c[i]][k]
+        return (f"{series_c[i][1]}, {j['journee']} : {dol(j['dollars'])} dollar, {fr(j['appels'])} appels, "
+                f"{fr(j['tokens_entree'])} tokens d'entrée, dont {fr(j['tokens_cache'])} relus du cache, et {fr(j['tokens_sortie'])} de sortie.")
+    sortie["COMP_DEPENSE"] = courbes_comp(
+        "depense", "Ce que coûte une journée, dans les deux passages de Le Chonk, aux prix relevés le 4 décembre 2026",
+        "Deux courbes sur un même axe, en dollars, de J−3 à J15. Les journées chères sont les mêmes dans les deux graines : les samedis J−2, J6 et J13, "
+        "jours de marché, autour de 1,30 à 1,72 dollar ; les autres journées coûtent de 0,56 à 1,08 dollar. Les mêmes données sont dans les tableaux journée par journée.",
+        jours, series_c, 2.0, 0.5, lambda v: dol(v).replace(",00", "").replace(",50", ",5"), "dollars", bulle_c,
+        livre=jours.index("J1"), X1=566)
+
+    # 4. Le tableau des trois passages.
+    def dur(d):
+        return sum(minutes(b) - minutes(a) for a, b, _, _ in PARTIES[d])
+    def cel(d, f):
+        return f"<td>{f(C[d])}</td>"
+    P3 = PARTIES["passage-3"]
+    rangs = [
+        ("Modèle, pour tous les rôles", lambda c: {"passage-1": "Le Chonk", "passage-2": "Mistral Small 4, servi par ILaaS", "passage-3": "Le Chonk"}[c["passage"]]),
+        ("Graine, qui fixe le planning", lambda c: {"passage-1": "la première", "passage-2": "celle du passage 1", "passage-3": "une autre"}[c["passage"]]),
+        ("Joué", lambda c: {"passage-1": "J−3 à J15, en deux parties enchaînées", "passage-2": "J−3 à J15, d'une traite",
+                            "passage-3": "J−3 à J15, en quatre parties : trois arrêts du garde-fou"}[c["passage"]]),
+        ("Durée de calcul", lambda c: duree(dur(c["passage"])) + (f" ({duree(minutes(P3[-1][1]) - minutes(P3[0][0]))} d'horloge, pause comprise)" if c["passage"] == "passage-3" else "")),
+        ("Appels", lambda c: fr(c["chaine"]["appels"])),
+        ("Réponses coupées ; réponses vides", lambda c: f"{c['chaine']['coupees']} ; {c['chaine']['vides']}"),
+        ("Durée médiane d'un appel", lambda c: f"{c['chaine']['duree_mediane_s']:.2f} s".replace(".", ",")),
+        ("Entrée, tokens", lambda c: fr(c["cout"]["tokens_entree"])),
+        ("dont relus du cache", lambda c: fr(c["cout"]["tokens_cache"])),
+        ("Sortie, tokens", lambda c: fr(c["cout"]["tokens_sortie"])),
+        ("dont raisonnement", lambda c: fr(c["cout"]["tokens_raisonnement"])),
+        ("Dollars, aux prix relevés le 4 décembre", lambda c: dol(c["cout"]["dollars"]) + (", que le projet ne paie pas" if c["passage"] == "passage-2" else "")),
+        ("Ouvertures de scène refaites", lambda c: f"{c['narrateur']['refaites']} sur {fr(c['narrateur']['ouvertures'])}"),
+        ("Enquêtes du soir valides", lambda c: f"{c['circulation']['enquetes_soir_valides']} sur {c['circulation']['enquetes_soir']}"
+                                               + (f", dont {c['circulation']['enquetes_soir_au_second_essai']} au second essai" if c['circulation']['enquetes_soir_au_second_essai'] else "")),
+        ("Habitants qui disent « oui », par soir", lambda c: f"de {c['circulation']['declarent_min_max'][0]} à {c['circulation']['declarent_min_max'][1]} sur 40"),
+        ("Habitants reconnus informés au moins un soir, le lecteur compris", lambda c: str(c["circulation"]["reconnus_informes_lecteur_compris"])),
+        ("Répliques du lecteur, de J1 à J15", lambda c: f"{c['lecteur']['repliques_J1_J15']}, {str(round(100 * c['lecteur']['part'], 1)).replace('.', ',')} % de celles du village"),
+        ("Habitants que le lecteur croise", lambda c: f"{c['lecteur']['habitants_croises_J1_J15']} sur {c['lecteur']['autres_habitants']}"),
+    ]
+    corps = "".join(f"<tr><td>{q}</td>{''.join(cel(d, f) for d, *_ in COMPARES)}</tr>" for q, f in rangs)
+    entetes = "".join(f"<th>{nom}, {modele}</th>" for _, nom, modele, _, _ in COMPARES)
+    sortie["COMP_TABLE"] = f'<div class="table"><table><thead><tr><th></th>{entetes}</tr></thead><tbody>{corps}</tbody></table></div>'
+    return sortie
 
 # Typographie française : espace insécable avant « : ; ? ! » et à l'intérieur des guillemets, pour qu'un signe ne commence jamais une ligne.
 # Seulement dans le texte : les balises (et leurs attributs), les scripts, les styles et le code restent tels quels.
@@ -1473,8 +1691,9 @@ def blocs_recherche(f, corps):
 # {SOMMAIRE_RUBRIQUE} (en colonnes, avec un bouton qui y ramène) ou {SOMMAIRE_RUBRIQUE_COMPACT} (une ligne qui passe à la ligne).
 SOMMAIRES = {
     "Premier terrain": [
-        ("Aujourd'hui", [("terrain.html#etat", "Où en est-on"), ("terrain.html#passage1", "Le passage 1"), ("terrain.html#jumeau", "Le jumeau"),
-                         ("terrain.html#frise", "Dire et taire, soir par soir"), ("traces.html", "Lire les traces")]),
+        ("Aujourd'hui", [("terrain.html#etat", "Où en est-on"), ("terrain.html#comparaison", "Les trois passages"), ("terrain.html#garde-fou", "Le garde-fou"),
+                         ("terrain.html#devis-final", "Le devis final"), ("terrain.html#passage3", "Le passage 3"), ("terrain.html#passage1", "Le passage 1"),
+                         ("terrain.html#jumeau", "Le jumeau"), ("terrain.html#frise", "Dire et taire, soir par soir"), ("traces.html", "Lire les traces")]),
         ("Le dispositif", [("terrain.html#pourquoi", "Le budget"), ("terrain.html#schema", "Qui joue quoi"), ("terrain.html#pieces", "Les pièces"),
                            ("terrain.html#plafond", "Le plafond"), ("terrain.html#avant", "Avant le lancement")]),
         ("La méthode et les données", [("terrain.html#mesure", "Portée"), ("terrain.html#lire", "Le plan d'analyse"),
@@ -1565,8 +1784,13 @@ def build():
                 body = body.replace("{" + k + "}", v)
             if "{FRISE_" in body:
                 sys.exit(f"{f} : marque FRISE_ non remplacée")
+        if "{COMP_" in body:
+            for k, v in comparaison().items():
+                body = body.replace("{" + k + "}", v)
+            if "{COMP_" in body:
+                sys.exit(f"{f} : marque COMP_ non remplacée")
         if "{COUT_" in body:
-            for k, v in cout_passage().items():
+            for k, v in {**cout_passage(), **cout_passage("passage-3", "_P3", "Le passage 3")}.items():
                 body = body.replace("{" + k + "}", v)
             if "{COUT_" in body:
                 sys.exit(f"{f} : marque COUT_ non remplacée")

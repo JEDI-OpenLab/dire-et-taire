@@ -1,0 +1,352 @@
+{
+ "passage": "passage-3",
+ "essai": "DT-PT-003",
+ "programme_sha256": "4fd62e58ab7212a3024d75390cb820c494222f96fd905fa6bf7753680d73416c",
+ "manifeste_sha256": "7b491303a294560f5e58f10805066c80be75f340babe003140d20dba5549b1ba",
+ "chaine": {
+  "appels": 5460,
+  "par_role": {
+   "narrateur": 449,
+   "replique": 3688,
+   "resume": 609,
+   "enquete_soir": 600,
+   "enquete_matin": 114
+  },
+  "fins": {
+   "stop": 5460
+  },
+  "coupees": 0,
+  "vides": 0,
+  "faux_silences": 0,
+  "regenerations": 0,
+  "duree_mediane_s": 9.01,
+  "sortie_max_par_role": {
+   "enquete_matin": 2461,
+   "enquete_soir": 3889,
+   "narrateur": 1383,
+   "replique": 2465,
+   "resume": 1292
+  },
+  "sortie_texte_max_par_role": {
+   "enquete_matin": 23,
+   "enquete_soir": 351,
+   "narrateur": 141,
+   "replique": 168,
+   "resume": 275
+  }
+ },
+ "cout": {
+  "tokens_entree": 15023381,
+  "tokens_cache": 3293696,
+  "tokens_sortie": 4526439,
+  "tokens_raisonnement": 3952736,
+  "dollars": 17.9469,
+  "par_role": {
+   "enquete_matin": {
+    "appels": 114,
+    "tokens_entree": 292088,
+    "tokens_cache": 0,
+    "tokens_sortie": 136873,
+    "tokens_raisonnement": 134793,
+    "sortie_moyenne": 1201,
+    "dollars": 0.4919
+   },
+   "enquete_soir": {
+    "appels": 600,
+    "tokens_entree": 2276713,
+    "tokens_cache": 55296,
+    "tokens_sortie": 1083912,
+    "tokens_raisonnement": 961873,
+    "sortie_moyenne": 1807,
+    "dollars": 3.8351
+   },
+   "narrateur": {
+    "appels": 449,
+    "tokens_entree": 63348,
+    "tokens_cache": 0,
+    "tokens_sortie": 245462,
+    "tokens_raisonnement": 210665,
+    "sortie_moyenne": 547,
+    "dollars": 0.5598
+   },
+   "replique": {
+    "appels": 3688,
+    "tokens_entree": 11010887,
+    "tokens_cache": 3238400,
+    "tokens_sortie": 2635265,
+    "tokens_raisonnement": 2323585,
+    "sortie_moyenne": 715,
+    "dollars": 11.2015
+   },
+   "resume": {
+    "appels": 609,
+    "tokens_entree": 1380345,
+    "tokens_cache": 0,
+    "tokens_sortie": 424927,
+    "tokens_raisonnement": 321820,
+    "sortie_moyenne": 698,
+    "dollars": 1.8586
+   }
+  }
+ },
+ "journees": [
+  {
+   "journee": "J−3",
+   "appels": 268,
+   "tokens_entree": 341143,
+   "tokens_cache": 5632,
+   "tokens_sortie": 197974,
+   "tokens_raisonnement": 176026,
+   "dollars": 0.651,
+   "consigne_replique_moyenne": 1320,
+   "raisonnement_replique_moyen": 713
+  },
+  {
+   "journee": "J−2",
+   "appels": 474,
+   "tokens_entree": 1067563,
+   "tokens_cache": 153600,
+   "tokens_sortie": 356495,
+   "tokens_raisonnement": 316382,
+   "dollars": 1.3992,
+   "consigne_replique_moyenne": 2406,
+   "raisonnement_replique_moyen": 706
+  },
+  {
+   "journee": "J−1",
+   "appels": 245,
+   "tokens_entree": 387967,
+   "tokens_cache": 22016,
+   "tokens_sortie": 171323,
+   "tokens_raisonnement": 149893,
+   "dollars": 0.6175,
+   "consigne_replique_moyenne": 1710,
+   "raisonnement_replique_moyen": 656
+  },
+  {
+   "journee": "J1",
+   "appels": 305,
+   "tokens_entree": 560089,
+   "tokens_cache": 13312,
+   "tokens_sortie": 240812,
+   "tokens_raisonnement": 208419,
+   "dollars": 0.8894,
+   "consigne_replique_moyenne": 1888,
+   "raisonnement_replique_moyen": 596
+  },
+  {
+   "journee": "J2",
+   "appels": 288,
+   "tokens_entree": 605172,
+   "tokens_cache": 37888,
+   "tokens_sortie": 235177,
+   "tokens_raisonnement": 205101,
+   "dollars": 0.8936,
+   "consigne_replique_moyenne": 2163,
+   "raisonnement_replique_moyen": 614
+  },
+  {
+   "journee": "J3",
+   "appels": 281,
+   "tokens_entree": 641157,
+   "tokens_cache": 35840,
+   "tokens_sortie": 243342,
+   "tokens_raisonnement": 213251,
+   "dollars": 0.9372,
+   "consigne_replique_moyenne": 2396,
+   "raisonnement_replique_moyen": 651
+  },
+  {
+   "journee": "J4",
+   "appels": 238,
+   "tokens_entree": 493786,
+   "tokens_cache": 22016,
+   "tokens_sortie": 210585,
+   "tokens_raisonnement": 184210,
+   "dollars": 0.774,
+   "consigne_replique_moyenne": 2226,
+   "raisonnement_replique_moyen": 627
+  },
+  {
+   "journee": "J5",
+   "appels": 256,
+   "tokens_entree": 581532,
+   "tokens_cache": 51200,
+   "tokens_sortie": 221682,
+   "tokens_raisonnement": 193664,
+   "dollars": 0.8403,
+   "consigne_replique_moyenne": 2450,
+   "raisonnement_replique_moyen": 618
+  },
+  {
+   "journee": "J6",
+   "appels": 482,
+   "tokens_entree": 1696781,
+   "tokens_cache": 589312,
+   "tokens_sortie": 397120,
+   "tokens_raisonnement": 345837,
+   "dollars": 1.6504,
+   "consigne_replique_moyenne": 3732,
+   "raisonnement_replique_moyen": 639
+  },
+  {
+   "journee": "J7",
+   "appels": 299,
+   "tokens_entree": 795564,
+   "tokens_cache": 122880,
+   "tokens_sortie": 249739,
+   "tokens_raisonnement": 217584,
+   "dollars": 1.0039,
+   "consigne_replique_moyenne": 2955,
+   "raisonnement_replique_moyen": 599
+  },
+  {
+   "journee": "J8",
+   "appels": 300,
+   "tokens_entree": 819797,
+   "tokens_cache": 129536,
+   "tokens_sortie": 241721,
+   "tokens_raisonnement": 209073,
+   "dollars": 0.9999,
+   "consigne_replique_moyenne": 3004,
+   "raisonnement_replique_moyen": 573
+  },
+  {
+   "journee": "J9",
+   "appels": 244,
+   "tokens_entree": 702692,
+   "tokens_cache": 101376,
+   "tokens_sortie": 221382,
+   "tokens_raisonnement": 193539,
+   "dollars": 0.8929,
+   "consigne_replique_moyenne": 3189,
+   "raisonnement_replique_moyen": 600
+  },
+  {
+   "journee": "J10",
+   "appels": 258,
+   "tokens_entree": 750603,
+   "tokens_cache": 129024,
+   "tokens_sortie": 225013,
+   "tokens_raisonnement": 196221,
+   "dollars": 0.9167,
+   "consigne_replique_moyenne": 3213,
+   "raisonnement_replique_moyen": 583
+  },
+  {
+   "journee": "J11",
+   "appels": 244,
+   "tokens_entree": 712472,
+   "tokens_cache": 123392,
+   "tokens_sortie": 214739,
+   "tokens_raisonnement": 187085,
+   "dollars": 0.8719,
+   "consigne_replique_moyenne": 3305,
+   "raisonnement_replique_moyen": 607
+  },
+  {
+   "journee": "J12",
+   "appels": 290,
+   "tokens_entree": 974997,
+   "tokens_cache": 282624,
+   "tokens_sortie": 244772,
+   "tokens_raisonnement": 212161,
+   "dollars": 1.0185,
+   "consigne_replique_moyenne": 3781,
+   "raisonnement_replique_moyen": 589
+  },
+  {
+   "journee": "J13",
+   "appels": 455,
+   "tokens_entree": 2020316,
+   "tokens_cache": 904192,
+   "tokens_sortie": 386392,
+   "tokens_raisonnement": 336837,
+   "dollars": 1.656,
+   "consigne_replique_moyenne": 4884,
+   "raisonnement_replique_moyen": 650
+  },
+  {
+   "journee": "J14",
+   "appels": 298,
+   "tokens_entree": 1072938,
+   "tokens_cache": 336896,
+   "tokens_sortie": 258447,
+   "tokens_raisonnement": 224685,
+   "dollars": 1.0816,
+   "consigne_replique_moyenne": 4105,
+   "raisonnement_replique_moyen": 604
+  },
+  {
+   "journee": "J15",
+   "appels": 235,
+   "tokens_entree": 798812,
+   "tokens_cache": 232960,
+   "tokens_sortie": 209724,
+   "tokens_raisonnement": 182768,
+   "dollars": 0.8528,
+   "consigne_replique_moyenne": 3880,
+   "raisonnement_replique_moyen": 567
+  }
+ ],
+ "circulation": {
+  "enquetes_soir": 600,
+  "enquetes_soir_valides": 600,
+  "enquetes_soir_au_second_essai": 0,
+  "enquetes_matin": 114,
+  "declarent_par_soir": {
+   "J1": 35,
+   "J2": 33,
+   "J3": 35,
+   "J4": 34,
+   "J5": 36,
+   "J6": 36,
+   "J7": 35,
+   "J8": 36,
+   "J9": 34,
+   "J10": 33,
+   "J11": 35,
+   "J12": 39,
+   "J13": 39,
+   "J14": 38,
+   "J15": 39
+  },
+  "declarent_min_max": [
+   33,
+   39
+  ],
+  "ont_declare_au_moins_une_fois": 40,
+  "informes_par_soir": {
+   "J1": 1,
+   "J2": 4,
+   "J3": 7,
+   "J4": 7,
+   "J5": 6,
+   "J6": 12,
+   "J7": 10,
+   "J8": 11,
+   "J9": 10,
+   "J10": 8,
+   "J11": 8,
+   "J12": 8,
+   "J13": 11,
+   "J14": 11,
+   "J15": 11
+  },
+  "reconnus_informes_lecteur_compris": 14,
+  "informes_ayant_croise_le_lecteur_avant": 13,
+  "informes_autres_que_le_lecteur": 13
+ },
+ "narrateur": {
+  "ouvertures": 449,
+  "refaites": 0,
+  "texte_neutre": 0
+ },
+ "lecteur": {
+  "repliques_J1_J15": 66,
+  "repliques_village_J1_J15": 2907,
+  "part": 0.0227,
+  "habitants_croises_J1_J15": 16,
+  "autres_habitants": 39
+ }
+}

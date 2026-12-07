@@ -1,6 +1,6 @@
 # Analyse exploratoire des traces du Premier terrain
 
-*Version 1.2 du 7 décembre 2026 : publication passage par passage, le jumeau d'abord (section 7, décision du chercheur) ; avant toute lecture ; les sections 1 à 6 et l'annexe ne changent pas ; empreinte au carnet. Version 1.1 du même jour : section 7 complétée après le gel, et avant toute lecture, par les décisions du chercheur (licence, textes sources nommés et référencés mais jamais publiés, seuil des extraits validé) ; les sections 1 à 6 et l'annexe ne changent pas ; empreinte au carnet. Version 1.0 du même jour : validée par le chercheur et figée avant toute lecture des textes ; son empreinte est au carnet. Version 0.1 du même jour : ébauche.*
+*Version 1.3 du 7 décembre 2026, au soir : un ajout daté à la section 3 (H), écrit après le gel et après les premiers comptes, avant toute lecture des textes : le passage 3 ayant été prolongé jusqu'à J15, le contraste entre les passages 1 et 3 porte aussi sur J6 à J15, la fenêtre prévue restant rapportée d'abord ; notes datées aux sections 2, 7 et 8 (passages joués, publiés et comptés ; calendrier). Le texte d'origine est gardé ; le reste et l'annexe ne changent pas ; empreinte au carnet. Version 1.2 du même jour : publication passage par passage, le jumeau d'abord (section 7, décision du chercheur) ; avant toute lecture ; les sections 1 à 6 et l'annexe ne changent pas ; empreinte au carnet. Version 1.1 du même jour : section 7 complétée après le gel, et avant toute lecture, par les décisions du chercheur (licence, textes sources nommés et référencés mais jamais publiés, seuil des extraits validé) ; les sections 1 à 6 et l'annexe ne changent pas ; empreinte au carnet. Version 1.0 du même jour : validée par le chercheur et figée avant toute lecture des textes ; son empreinte est au carnet. Version 0.1 du même jour : ébauche.*
 
 Ce document dit ce que le projet cherchera dans les textes produits par le Premier terrain, comment, et avec quelles précautions. Il complète le document du Premier terrain (« premier-terrain.md », section 6) et s'appuie sur la grille de lecture et le livre de codes du cadre (« cadre-scientifique-SIC-village.md », section 5).
 
@@ -28,7 +28,7 @@ Tout est gardé sur la station, un dossier par passage.
 | `raisonnements.jsonl` | Raisonnements | Vides : le modèle ne raisonne pas |
 | `plannings.jsonl`, `appels.jsonl`, `en-direct.jsonl` | Planning, mesures de chaque appel, événements en direct | 18 journées, 5 325 appels |
 
-Le passage 1 et le passage 3, s'il est joué, ont les mêmes fichiers ; leurs comptes seront ajoutés quand ils finiront.
+Le passage 1 et le passage 3, s'il est joué, ont les mêmes fichiers ; leurs comptes seront ajoutés quand ils finiront. *(7 décembre au soir : les deux ont été joués en entier, publiés et comptés ; leurs comptes sont dans `analyses/premier-terrain/`.)*
 
 **Unités d'analyse.** La réplique générée : les questions et relances insérées par le protocole sont du contexte, pas des énoncés d'habitants. Puis la scène, la narration, le résumé, la réponse d'enquête (questions ouvertes 2, 3 et 8 ; questions fermées 1, 4 à 7 et 9) et l'habitant-journée.
 
@@ -74,6 +74,8 @@ Elles sont rangées selon les niveaux de la grille. Chacune dit ce qui la rend l
 - *G3.* Le livre survit-il dans les résumés des informés ?
 
 **H. Contrastes.** Toutes ces questions, du passage 1 au passage 2 (même planning : l'écart vient du modèle), et du passage 1 au passage 3 sur J−3 à J5 (autre graine : un ordre d'idée de la variation entre graines).
+
+*Ajouté après le gel, le 7 décembre au soir, après les premiers comptes des trois passages et avant toute lecture des textes.* Le passage 3 ayant été prolongé jusqu'à J15 (« premier-terrain.md », section 8), le contraste du passage 1 au passage 3 porte aussi sur J6 à J15. L'intention était déclarée avant que le passage 3 soit joué : en le prolongeant, avant son départ à 12 h 59, le chercheur a écrit que la comparaison entre les deux graines porterait « au mieux, sur les journées jouées par les deux » (« premier-terrain.md », version 1.15 ; carnet du 7 décembre). Elle n'entre dans ce plan qu'après les premiers comptes ; c'est pourquoi l'ajout est daté et marqué. La fenêtre prévue, J−3 à J5, est rapportée d'abord et à part, telle quelle ; l'extension est rapportée comme telle. Deux graines donnent un premier écart entre graines, pas une variance.
 
 ## 4. Les méthodes, dans l'ordre
 
@@ -131,11 +133,11 @@ Le chercheur lit avec deux grilles : les codes du livre de codes (B, C), et une 
 
 **Forme retenue.** Un dossier `donnees/premier-terrain/`, un sous-dossier par passage : répliques, narrations, enquêtes, résumés, plannings, mesures des appels, une ligne par enregistrement, en UTF-8. Dans chaque sous-dossier, un mode d'emploi : les champs, les comptes, les exclusions et leur nombre, les empreintes des fichiers bruts gardés sur la station, la référence exacte de chaque texte source, et la licence : Creative Commons Attribution 4.0 (CC BY 4.0), choisie par le chercheur le 7 décembre, qui permet de tout réutiliser à condition de citer la source. Le jumeau ainsi filtré pèse environ 13 Mo.
 
-**Quand.** Chaque passage, une fois fini et filtré : le jumeau le 7 décembre, le passage 1 et le passage 3 ensuite. Le chercheur l'a décidé le 7 décembre, plutôt que d'attendre la fin des trois passages, comme le prévoyait la version 1.1. Le chercheur pousse sur GitHub. Le dossier publié et son mode d'emploi : `donnees/premier-terrain/`.
+**Quand.** Chaque passage, une fois fini et filtré : le jumeau le 7 décembre, le passage 1 et le passage 3 ensuite *(tous deux publiés le 7 décembre, chacun ses parties réunies)*. Le chercheur l'a décidé le 7 décembre, plutôt que d'attendre la fin des trois passages, comme le prévoyait la version 1.1. Le chercheur pousse sur GitHub. Le dossier publié et son mode d'emploi : `donnees/premier-terrain/`.
 
 ## 8. Calendrier
 
-- *8 décembre* : premier temps (comptes) sur les passages 1 et 2, et leur contraste. Les comptes ne demandent aucune lecture.
+- *8 décembre* : premier temps (comptes) sur les passages 1 et 2, et leur contraste. Les comptes ne demandent aucune lecture. *(7 décembre au soir : les premiers comptes des trois passages et les deux contrastes sont faits par programme : chaîne, coût, statut d'informé, répliques qui citent un repère du livre, dans `analyses/premier-terrain/`. Le recouvrement avec le cours n'est mesuré que pour le filtre de publication. Le reste du premier temps, réseau des rencontres, marqueurs de l'annexe, mots qui distinguent deux groupes, diversité lexicale, puis la lecture, n'ont pas encore de date.)*
 - *Ensuite* : tirage des échantillons, lecture, essai du livre de codes ; une note exploratoire, déclarée comme telle, au carnet.
 
 ## Annexe : listes de marqueurs (figées avec le plan ; tout ajout ultérieur est daté)

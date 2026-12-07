@@ -161,7 +161,7 @@
   "texte": [
    "<b>Une ligne par acteur</b> : Le Chonk, payé sur le crédit ; Mistral Small 4 et les juges, servis gratuitement par ILaaS ; le chercheur.",
    "<b>Une colonne par jour</b> : le vendredi 4 décembre 2026 au soir (ce qui était prévu le samedi, fait un jour plus tôt), le dimanche 6 et le lundi 7. Deux cases dans la même colonne tournent le même jour ; les passages 1 et 2 tournent en même temps.",
-   "<b>Couleur</b> : l'acteur. Violet, Le Chonk ; sarcelle, Mistral Small 4 ; ambre, le chercheur ; gris, les juges. <b>Cadre en pointillés</b> : ce qui est conditionnel (le passage 3) ou à venir (le codage).",
+   "<b>Couleur</b> : l'acteur. Violet, Le Chonk ; sarcelle, Mistral Small 4 ; ambre, le chercheur ; gris, les juges. <b>Cadre en pointillés</b> : ce qui est à venir (le codage par les juges). Le passage 3, conditionnel dans le plan du 4 décembre, a été joué.",
    "<b>Les flèches</b> disent ce qui doit être fini avant : les notes de lecture et l'essai du jumeau passent par le chercheur le dimanche, avant les passages du lundi.",
    "<b>Les coûts</b> sont ceux du devis recalculé après l'étape −1, et, pour ce qui est fait, ceux qui ont été dépensés ; les durées, celles du débit mesuré (322 appels en 18 minutes pour Le Chonk, 302 en moins de deux minutes pour Mistral Small 4)."
   ]
@@ -228,6 +228,48 @@
   "lien": [
    "glossaire.html#formes-du-silence",
    "Les formes du silence"
+  ]
+ },
+ "comp-journee": {
+  "titre": "Lire la journée",
+  "texte": [
+   "<b>Une ligne</b> par passage, <b>l'heure</b> en abscisse, le 7 décembre 2026, de 8 h 30 à 18 h 15.",
+   "<b>Une barre</b> : une partie du passage, c'est-à-dire une suite de journées jouées d'un seul lancement. Violet : Le Chonk ; sarcelle : Mistral Small 4. Son étiquette donne les journées jouées ; au-dessus de la barre quand elle est trop courte pour l'écrire.",
+   "<b>Deux barres qui se touchent</b> : la partie suivante a repris aussitôt, seule. <b>Un trait pointillé</b> entre deux barres : une pause, avec sa durée.",
+   "<b>Un cercle ambre numéroté</b> : un arrêt du garde-fou de dépense, avant une journée que le crédit ne couvrait plus à coup sûr. Il tombe toujours entre deux journées, jamais au milieu.",
+   "Les débuts viennent des métadonnées publiées de chaque partie, et le site les vérifie ; les fins, de la dernière écriture de l'état de chaque partie, relevée sur la station. Survoler une barre en donne le détail ; le tableau des parties donne les mêmes données."
+  ],
+  "lien": [
+   "{GH}donnees/premier-terrain/",
+   "Les traces et leurs métadonnées"
+  ]
+ },
+ "comp-informes": {
+  "titre": "Lire les courbes",
+  "texte": [
+   "<b>Une position</b> sur l'axe horizontal : un soir, de J1, jour où le lecteur reçoit le livre, à J15.",
+   "<b>La hauteur</b> : le nombre d'habitants reconnus informés ce soir-là, le lecteur compris, selon le statut du protocole : on le devient le soir où l'on répond « oui » en citant un repère du livre à l'enquête, on le reste tant qu'on répond « oui ».",
+   "<b>Les séries</b> : le passage 1 en violet, trait plein et ronds ; le passage 3 en violet, tirets et carrés creux, parce que c'est le même modèle, Le Chonk, sur une autre graine ; le jumeau en sarcelle, joué par Mistral Small 4 au planning du passage 1. Chaque courbe est nommée en bout de ligne.",
+   "<b>Un seul axe</b>, en habitants, sur quarante : les hauteurs se comparent directement. Ce sont des comptes d'une graine par série : ils décrivent, ils ne prouvent rien.",
+   "Les valeurs viennent du programme comptes_passage.py ; le site refuse de dessiner la figure si le programme ou les traces ont changé depuis."
+  ],
+  "lien": [
+   "{GH}analyses/premier-terrain/comptes_passage.py",
+   "Le programme"
+  ]
+ },
+ "comp-depense": {
+  "titre": "Lire les courbes",
+  "texte": [
+   "<b>Une position</b> sur l'axe horizontal : une journée, de J−3 à J15 ; le trait pointillé marque l'arrivée du livre, à J1.",
+   "<b>La hauteur</b> : ce qu'a coûté la journée, en dollars, aux prix relevés le 4 décembre 2026 (0,70 dollar par million de tokens d'entrée, 0,07 relu du cache, 2,10 en sortie, raisonnement compris). Survoler un point donne aussi les appels et les tokens.",
+   "<b>Les séries</b> : le passage 1 en violet, trait plein et ronds ; le passage 3, même modèle sur une autre graine, en tirets et carrés creux. Le jumeau n'y est pas : il n'est pas facturé au projet.",
+   "<b>Un seul axe</b>, en dollars : les hauteurs se comparent directement. Les pics sont les samedis, jours de marché, où le planning réunit presque deux fois plus de scènes et de présents.",
+   "Les valeurs viennent du programme comptes_passage.py, qui lit les mesures publiées de chaque appel."
+  ],
+  "lien": [
+   "{GH}analyses/premier-terrain/comptes_passage.py",
+   "Le programme"
   ]
  }
 }

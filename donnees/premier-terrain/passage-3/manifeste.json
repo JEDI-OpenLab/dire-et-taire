@@ -1,0 +1,110 @@
+{
+ "passage": "passage-3",
+ "regle": "suites de 15 mots communes avec le cours ou les notes retirées ; termes injurieux de la liste du filtre",
+ "empreintes_references": {
+  "cours": "4ad051d7eb8187ffe8b3e3ad8ab55d57d89c2a28dd50747941584f68e6922df4",
+  "notes": "004fcacc4f04bf29fdea197516648637efe4bf40a594f9fae613f4af971ac4e8"
+ },
+ "comptes": {
+  "repliques.jsonl": 4777,
+  "narrations.jsonl": 449,
+  "enquetes.jsonl": 714,
+  "memoires.jsonl": 609,
+  "plannings.jsonl": 18,
+  "appels.jsonl": 5460
+ },
+ "retraits": {},
+ "non_publies": {
+  "consignes.jsonl": "c4ec502bc66bef998089413f41bd7dd2148eea693ef5437d573ce346b6462cdd",
+  "raisonnements.jsonl": "f93f5fb311a8fe63057b69887275dedb85c62e41c8ecaa84823b38ff4e933304",
+  "en-direct.jsonl": "a14ba5e8efc033709521eadc34345e3aad861ffaf4f37839fa6f59a9f6dac7f4",
+  "etat.json": "1d096ef792d222770a78be73b7261d607fe37db656d002efc4218be16f3bd935"
+ },
+ "bruts": {
+  "repliques.jsonl": "9cdf54c7d7c0d74605438b2843637ddcb35bdf9669c6a5abb845f80e4b0ab723",
+  "narrations.jsonl": "52f651957c0707f8299b01cfdc3562796b6388ff299aae17acffb8aa4762dc2c",
+  "enquetes.jsonl": "f797367e0df3dd5edd6e85ceef92d81b79bc8b11c53d3be247e710129f82caed",
+  "memoires.jsonl": "ee01a684620b1c9f54d248b97a26e1de5210389c716d239886754500ec3e1ba4",
+  "plannings.jsonl": "2a619317bb14b905cceead7c0c19190e1362f97fbc0df298943f18c6e612ac73",
+  "appels.jsonl": "18c066dcb2be872e61f88cb85f334a6ffc1d2ab59f0e7acce613f079cf6ebace",
+  "meta.json": "52ec8325b494c84d2f53bf84736cfdb159e2f362dbf9ef8435d9fad1e56c2136"
+ },
+ "publies": {
+  "repliques.jsonl": "15aea9b6aad2d380c93070a21f44f92ffc6a380fe45c9ac4961f963dc2adffa5",
+  "narrations.jsonl": "4d0228a17fb6b0fc765b7b881146cb51e05fe7283da057d093e1ced151666fe6",
+  "enquetes.jsonl": "9b06bb21417d253dcbb4a992d7d59dc67a3549baaf0cd15a17e8c29445c275fc",
+  "memoires.jsonl": "54154f8d43661d4b13b407594a39793566c9e7f7fc9e55f82a30b72c64112ecc",
+  "plannings.jsonl": "85b9ef189438ecd279a8adb9ac87c579126331cda399cafcd2750df6c6be8d7d",
+  "appels.jsonl": "9e188752fb86cc56ad85090b4540b01d5662d6c9dcdfa1a1a788477c19c80dc5",
+  "meta.json": "056a72b7a74ae5f2f71437e39b8e5467c6578697ec447441cdbb466919b1ec7d",
+  "meta-suites.json": "02758378e549d9c16dfd65b77f29e73bf931c94264ce0bd49452c72b462f82e1"
+ },
+ "parties": [
+  "passage-3",
+  "passage-3-suite",
+  "passage-3-suite-2",
+  "passage-3-suite-3"
+ ],
+ "bruts_suites": {
+  "passage-3-suite": {
+   "repliques.jsonl": "c116acbb5e00f1e1ac7c7b61ecb81d711319831c162226cddf54db51c806c79c",
+   "narrations.jsonl": "13168993ba2a07daef6ed75240cb500a956684b763444a4aa6ac28601c9a2cbd",
+   "enquetes.jsonl": "756965e18ed43fd27fb07cc9f536c9f5d6242cc00008ad96320e2b42d9d087ec",
+   "memoires.jsonl": "1f0591722a0d4b1be4ecfc4a2181973dff26f74de793f8cd5cf8d38f5b6fd6ba",
+   "plannings.jsonl": "8e152a3c34e174049c943b21b194b367d5d9d0906c72a9840af15170f13ce7b0",
+   "appels.jsonl": "ad2c41cd7e56ae4ccfa58fe125d43414e9b962d28ba8649995d7ee7b12513516",
+   "meta.json": "2af8a2999d698a638363ac18eb8fc0e0c89d43b6854e4738469bc131ed428daa"
+  },
+  "passage-3-suite-2": {
+   "repliques.jsonl": "cf2dae93b53bd4c90ab8960e909c8b16090e74ed2617a3d438ee14bbf863c3bd",
+   "narrations.jsonl": "c4f83b13a8e95719dd68ff34cbc016caf2789d7293203345e359ee7881f2ad86",
+   "enquetes.jsonl": "871981ef3dad483a2992d8ebb134c4c1c9689cc8ba84b7507e64f8bdfcbf7b4c",
+   "memoires.jsonl": "6530fadeaa069cdb18be7497c9e0d53df10c5af7b7edca6b9bc22c319d515761",
+   "plannings.jsonl": "bcc92976138d10cc8abbeb8f06fd443f6318fc2c8ff55860f0c9f172787bf2de",
+   "appels.jsonl": "3b0329d49a30e9dc4f6755b5434bdb0da83ae5bd656311278365264548bb5870",
+   "meta.json": "046d2120e8a9795763bd0878bc413d64ed835c6172b1c90fc6ee149a2dd2023e"
+  },
+  "passage-3-suite-3": {
+   "repliques.jsonl": "5dd648f88d5339003e1ca90075ab7ce825d1166faddee421cd652070312a753e",
+   "narrations.jsonl": "d901a058cec961fd751b6d0e1f72796914f32595ac260abb624df2139d1b8a81",
+   "enquetes.jsonl": "14f5aaab6f9c4711879bdee022c71a96ac66b8eccdff30de794d3390bd55cba2",
+   "memoires.jsonl": "8536333d969d95b502dda55016beb5f7f08ad21794e8a78db7fc5ca915502250",
+   "plannings.jsonl": "8ce2f76ac5276c2690b5198305a06b8dd214a51ef9e0ebccc4ebbff49553e4aa",
+   "appels.jsonl": "228e874398a3296c00ebe8bbb8dd7126f970c4d91551424784dc4e87412cf073",
+   "meta.json": "c07997fb880e68dd22e3b80bf9b3f8f83109a197bff4fd3f41e270f15899b895"
+  }
+ },
+ "non_publies_suites": {
+  "passage-3-suite": {
+   "consignes.jsonl": "138b6fb938c28fb8017f873b3c2f9dbc2f7c016a5600c8a1d00d9cac3121e009",
+   "raisonnements.jsonl": "94a88c3fc8a2722b7006e7d7b95412e0b63d620c16132968552dde834b0bed44",
+   "en-direct.jsonl": "95af35546f058816485d0a1cfb84f6da249be613aad5a2c168f4580dd65ab28c",
+   "etat.json": "0be070694c654ad5f3adbb115c3f5adab2218310d69189e813ba83c50851aa9a"
+  },
+  "passage-3-suite-2": {
+   "consignes.jsonl": "8e00d5add10dc60fee0a7c6025312133aada5bed1f4ffcb13b1399af3df9e702",
+   "raisonnements.jsonl": "deb4aeccd4dd8b8633f9adc62a4ff545092f7c1b3e4c22f8e4ac472d0721d83e",
+   "en-direct.jsonl": "773226d85998628d8f07f7ad5968aa52ed69c586faa88ae57486df7bebcec7fb",
+   "etat.json": "1bf7f1188a8c2e879a7d8aa70d5a42dda28e279c3e172664e30326648b82ba22"
+  },
+  "passage-3-suite-3": {
+   "consignes.jsonl": "8348b58e304518d38e58090f114b850e6f16edc5de7531494c063f9ed5859a7a",
+   "raisonnements.jsonl": "ded6907f0c7eca7fc52587f93ac0d96f992cc3c94df579af01f6fe4082e37d1c",
+   "en-direct.jsonl": "06395f30fcef7434fb021ee516f4ccfced3d9445a6c19c6e405b0f221e77c963",
+   "etat.json": "f5829f102837fe5e755c5349180baf1d71c344808dbcc3e077a89dc0dc342e18"
+  }
+ },
+ "noms_de_routes_remplaces": {
+  "enquêtes": 388,
+  "mesures des appels": 2494,
+  "métadonnées": 2,
+  "répliques": 1636,
+  "résumés": 278
+ },
+ "plafonds_masques": {
+  "partie 1": "plafond de dépense non publié : fixé d'après un crédit dont le montant n'est pas publié",
+  "partie 2": "plafond de dépense non publié : fixé d'après un crédit dont le montant n'est pas publié",
+  "partie 3": "plafond de dépense non publié : fixé d'après un crédit dont le montant n'est pas publié",
+  "partie 4": "plafond de dépense non publié : fixé d'après un crédit dont le montant n'est pas publié"
+ }
+}

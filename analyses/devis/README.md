@@ -1,6 +1,6 @@
 # Devis de la campagne jouée par Le Chonk
 
-Décision du chercheur, le 7 décembre 2026 : tous les essais mesurés contribuent au devis final, et les versions intermédiaires sont gardées. Le devis met donc en commun l'étape −1, les passages 1 et 3 du Premier terrain, l'extraction des notes de lecture, et, pour le volume d'un village joué par un autre modèle, l'essai du jumeau et le passage 2. Tant que le passage 3 n'est pas publié, `resultats.md` est **provisoire** et le dit en tête ; le devis final sera écrit quand il le sera.
+Décision du chercheur, le 7 décembre 2026 : tous les essais mesurés contribuent au devis final, et les versions intermédiaires sont gardées. Le devis met donc en commun l'étape −1, les passages 1 et 3 du Premier terrain, l'extraction des notes de lecture, et, pour le volume d'un village joué par un autre modèle, l'essai du jumeau et le passage 2. Tant que le passage 3 n'était pas publié, `resultats.md` était provisoire et le disait en tête. Depuis sa publication, le 7 décembre 2026 au soir, c'est le **devis final** du Premier terrain : 17,70 dollars par simulation complète en hypothèse centrale (15,85 à 23,86), environ 1 110 dollars pour la priorité 1.
 
 | Fichier | Contenu |
 |---|---|
@@ -27,20 +27,20 @@ Chaque essai apporte ce qu'il mesure, et rien de plus.
 
 La sonde du 4 décembre (trois appels isolés) n'entre pas : elle ne joue pas le village. Les essais à blanc, sans appel de modèle, ne servent qu'à ajouter la gazette.
 
-**Le débit**, pour les heures de calcul, est celui des essais réunis : appels joués divisés par heures mesurées (18 minutes pour l'étape −1, 3 heures 59 minutes pour le passage 1 ; celle du passage 3 sera ajoutée dans `devis.py` quand il aura fini).
+**Le débit**, pour les heures de calcul, est celui des essais réunis : appels joués divisés par heures mesurées (18 minutes pour l'étape −1, 3 heures 59 minutes pour le passage 1 ; 4 heures 21 minutes pour le passage 3, la somme de ses quatre parties, sans les pauses entre elles), soit 1 283 appels par heure.
 
 Les prix sont ceux que décompte la bêta, relevés le 4 décembre 2026 : 0,70 dollar par million de tokens d'entrée, 0,07 par million de tokens relus du cache, 2,10 par million de tokens de sortie, raisonnement compris. Les dollars que le passe-plat a rapportés pour le passage 1, appel par appel, se retrouvent exactement avec ces trois prix : 17,41 dollars.
 
 ## Hypothèses déclarées, faute de mesure
 
 - **Le maintien du cache** : gardé tel que mesuré, sauf dans l'hypothèse haute, qui le suppose perdu (autre service, autre réglage).
-- **La gazette**, qu'aucun essai n'a jouée : ajoutée d'après le profil à blanc, par rôle, rapport des appels et des caractères envoyés sur les journées du livre (20 appels et 0,80 million de tokens d'entrée de plus par simulation).
+- **La gazette**, qu'aucun essai n'a jouée : ajoutée d'après le profil à blanc, par rôle, rapport des appels et des caractères envoyés sur les journées du livre (22 appels et 0,81 million de tokens d'entrée de plus par simulation).
 - **Les coefficients des blocs particuliers**, inchangés : lecture intégrale × 2, mémoire sans résumé × 2,5, durée longue × 2,2.
 - **Les étapes préalables** jouées par Le Chonk (dyades, profil des modèles, cohérence des personas, notes de lecture, chaînes) : de 4 900 à 7 900 appels d'une réplique courte, 1 400 tokens d'entrée sans cache et la sortie moyenne d'une réplique mise en commun.
 - **Le pilote** : deux simulations de Le Chonk, comptées à payer. Le Premier terrain en fait partie, joué en avance ; s'il en tient lieu, en tout ou en partie, c'est au chercheur de le décider.
 - **Une marge de 10 %** sur les simulations, pour celles qu'il faudrait rejouer.
 
-**Ce qui reste à financer.** Les totaux ne comprennent pas ce qui est déjà dépensé : 3,19 dollars jusqu'à l'étape −1, 0,04 pour les notes de lecture, 17,41 pour le passage 1, soit 20,64 dollars, plus le passage 3, en cours le 7 décembre. Le devis du 4 décembre comprenait les 3,19 dollars déjà dépensés.
+**Ce qui reste à financer.** Les totaux ne comprennent pas ce qui est déjà dépensé : 3,19 dollars jusqu'à l'étape −1, 0,04 pour les notes de lecture, 17,41 pour le passage 1 et 17,95 pour le passage 3, soit 38,59 dollars. Le devis du 4 décembre comprenait les 3,19 dollars déjà dépensés.
 
 Le village joué par un autre modèle (M-AUT, M-PLU) et les juges passent par ILaaS et ne sont pas facturés au projet à ce jour : ils ne figurent pas dans les totaux.
 
@@ -52,10 +52,11 @@ Le devis donne aussi, par simulation et par scénario, les appels, les caractèr
 
 - **Peu de simulations** : deux graines au plus, jouées le même jour de service. Une autre graine, un autre jour, ou un autre modèle derrière l'alias « latest » de la bêta donneraient des longueurs un peu différentes, d'où la fourchette ; mais deux simulations ne disent pas l'étendue des graines, seulement un premier écart.
 - **Des essais qui ne se ressemblent pas tout à fait** : l'étape −1 a joué une journée isolée, le 4 décembre, sous une version antérieure de l'orchestrateur et une autre graine ; on n'en prend que la sortie d'un appel, et son écart au passage 1 (environ 10 % de raisonnement de plus) élargit la fourchette haute plutôt que de déplacer le centre, où elle pèse peu (322 appels contre plus de 5 000).
-- **Une moyenne par journée** quand une simulation s'arrête avant J15 : ses dernières journées viennent alors des seules simulations qui les ont jouées, ce qui donne plus de poids à la graine du passage 1 à la fin du livre.
+- **Une moyenne par journée** quand une simulation s'arrête avant J15 : ses dernières journées viennent alors des seules simulations qui les ont jouées, ce qui donne plus de poids à la graine du passage 1 à la fin du livre. Les deux simulations sont allées jusqu'à J15 : ce biais ne joue pas pour le devis final.
 - La gazette et les blocs particuliers restent estimés. Le devis ne tient pas compte d'un changement de prix.
 
 ## Les versions
 
+- `resultats.md` : le devis final du Premier terrain, tous les essais réunis, écrit le 7 décembre 2026 au soir, le passage 3 publié (17,70 dollars par simulation ; 1 110 dollars pour la priorité 1).
 - `resultats-passage-1.md` : recalculé le 7 décembre 2026 sur le seul passage 1 (17,41 dollars par simulation ; 1 094 dollars pour la priorité 1). Gardé à la demande du chercheur.
 - Le devis du 4 décembre 2026, recalculé après l'étape −1 à partir du profil à blanc et d'une seule journée mesurée : rappelé à la fin de `resultats.md` ; sa méthode reste lisible dans l'historique du dépôt.

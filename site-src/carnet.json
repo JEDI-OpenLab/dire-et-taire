@@ -3741,5 +3741,167 @@
    "Dépôt : site-src/build.py (« À propos », icône de GitHub) ; site/assets/site.css (barre sur une ou deux rangées)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-garde-fou",
+  "date": "2026-12-07",
+  "ordre": 22,
+  "titre": "Le garde-fou à l'épreuve : trois arrêts entre deux journées, aucune perte",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "imprévu",
+   "décision"
+  ],
+  "resume": "Le passage 3, prolongé jusqu'à J15 sur ce qui restait des crédits, a mis le garde-fou de la dépense à l'épreuve trois fois, en conditions réelles : avant J10, avant J14 et avant J15, chaque fois entre deux journées, jamais au milieu. Deux reprises sont parties seules ; pour la troisième, le chercheur a décidé de finir J14 et J15 sur ce qui restait du premier crédit, et lancé lui-même la reprise. Aucune journée perdue ni rejouée, aucun crédit dépassé.",
+  "sections": [
+   [
+    "La règle",
+    "Avant chaque journée, l'orchestrateur additionne ce que le passage a dépensé et une réserve, le plus grand de deux montants : le coût prévu d'une journée, et une fois et demie la journée la plus chère déjà jouée. Si le total dépasse le plafond, le passage s'arrête avant la journée et le dit ; il reprend plus tard de la dernière journée finie, dans une autre partie, sous son propre plafond. La règle était écrite depuis le 4 décembre (protocole, section 9) ; elle n'avait encore jamais arrêté un passage."
+   ],
+   [
+    "Trois arrêts",
+    "À 15 h 56, avant J10 : la deuxième partie, préparée d'avance sur l'autre crédit, a repris aussitôt, seule, à partir de J9. À 16 h 56, avant J14 : la dépense de la deuxième partie, plus la réserve, dépassait son plafond ; le passage s'est arrêté, treize journées du livre jouées. À 17 h 51, avant J15 : la réserve ne tenait plus sous le plafond de la troisième partie ; la quatrième, préparée pour ce cas, a repris aussitôt, seule, et fini J15 à 18 h 04."
+   ],
+   [
+    "La décision du chercheur, avant J14",
+    "Après l'arrêt de 16 h 56, le chercheur a vérifié sur les tableaux de bord du service que les treize journées étaient finies, et ce qui restait sur chaque crédit. La première partie, arrêtée avec sa réserve, avait laissé de quoi jouer J14 et J15 sur le premier crédit. Il a décidé de finir le passage, sous la même règle, avec un plafond fixé d'après les compteurs, et lancé lui-même la reprise, d'une seule commande, à 17 h 40, 44 minutes après l'arrêt."
+   ],
+   [
+    "Ce que cela montre",
+    "Chaque arrêt est tombé entre deux journées, et chaque reprise est repartie de l'état laissé par la dernière journée finie : les traces des quatre parties se raccordent sans trou ni doublon, dix-huit journées, 449 scènes ouvertes et jouées, 600 enquêtes du soir. La règle est prudente : sa réserve laisse un reste sur chaque crédit, qu'une courte reprise peut finir ; c'est le prix de la sécurité. Pour une demande de crédits, c'est un argument : une campagne de 60 ou de 100 simulations ne dépassera pas le montant accordé et ne perdra aucune journée payée."
+   ],
+   [
+    "Ce qui n'est pas publié",
+    "Les plafonds des quatre parties, la dépense et la réserve au moment des arrêts : ils diraient le montant des crédits. Les heures, les journées jouées et les décisions sont publiées."
+   ]
+  ],
+  "preuves": [
+   "Station : /srv/chonk/mesures/premier-terrain/passage-3/, passage-3-suite/, passage-3-suite-2/ et passage-3-suite-3/ (meta.json et fichiers de chaque partie, lus sans écriture) ; tableaux de bord du service, consultés par le chercheur",
+   "Dépôt : donnees/premier-terrain/passage-3/ (meta.json, meta-suites.json ; manifeste.json : parties et plafonds masqués)",
+   "Site : terrain.html (le garde-fou à l'épreuve ; la journée du 7 décembre, partie par partie)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-passage-3-fini",
+  "date": "2026-12-07",
+  "ordre": 23,
+  "titre": "Le passage 3 joué en entier, ses traces publiées, ses comptes et sa frise",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "revue",
+   "décision"
+  ],
+  "resume": "Le passage 3, joué par Le Chonk sur une autre graine, termine ses dix-huit journées à 18 h 04, en quatre parties : 5 460 appels, sans réponse vide ni coupée ; 15,02 millions de tokens d'entrée et 4,53 millions de tokens de sortie, soit 17,95 dollars. Ses traces sont publiées le soir même, ses quatre parties réunies, et le site en donne les comptes et la frise, comme pour les deux premiers passages.",
+  "sections": [
+   [
+    "Le passage",
+    "De 12 h 59 à 18 h 04, en 4 h 21 de calcul, sans compter les pauses entre les parties : dix-huit journées, 5 460 appels, tous finis normalement ; aucune réponse vide, coupée ni faux silence, aucune régénération ; 9,01 secondes par appel en médiane. En tokens : 15 023 381 en entrée, dont 3 293 696 relus du cache, et 4 526 439 en sortie, dont 3 952 736 de raisonnement, soit 87 %. En dollars, aux prix relevés le 4 décembre : 17,95. Les 600 enquêtes du soir sont valides, aucune au second essai ; le narrateur n'a refait aucune de ses 449 ouvertures de scène."
+   ],
+   [
+    "Les traces publiées",
+    "Le programme de publication réunit les quatre parties : les lignes sont mises bout à bout, les noms internes des routes du passe-plat remplacés par celui du modèle (4 798 remplacements, comptés dans le manifeste), et les quatre plafonds par une valeur nulle. Publiés : 4 777 répliques, 449 ouvertures de scène, 714 enquêtes, 609 résumés de mémoire, 18 plannings et les mesures des 5 460 appels. Rien n'a été retiré : la plus longue suite de mots commune avec le cours ou les notes fait 7 mots, dans une réplique du lecteur et dans une réponse d'enquête."
+   ],
+   [
+    "Les comptes et la frise",
+    "Les programmes du passage 1, inchangés, font ses comptes et sa frise à partir des seules traces publiées. Chaque soir, de 33 à 39 habitants disent avoir entendu parler d'un livre d'histoire, tous au moins une fois ; 14 deviennent informés, le lecteur compris, contre 6 au passage 1, et jusqu'à 12 le même soir. Le lecteur prend la parole 66 fois de J1 à J15, comme au passage 1, croise 16 habitants, et cite un repère du livre dans 58 de ses répliques, contre 15. Les autres informés n'en citent aucun dans leurs 463 répliques ; un seul habitant non informé en cite un, le jour même où il devient informé."
+   ],
+   [
+    "Sur le site",
+    "Une section de la page du Premier terrain lui est consacrée, avec son coût par rôle et par journée ; sa frise est dessinée à côté des deux autres, et ses traces se lisent en ligne. Le recoupement avec les exports d'usage du service reste à achever pour ses deux dernières journées."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : donnees/premier-terrain/passage-3/ (manifeste.json) et README.md ; analyses/premier-terrain/comptes-passage-3.json, frise-passage-3.json et README.md",
+   "Site : terrain.html (sections passage3, frise, donnees, pièces) ; donnees.html ; traces.html ; site-src/build.py (frises et coût du passage 3)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-trois-passages",
+  "date": "2026-12-07",
+  "ordre": 24,
+  "titre": "Les trois passages côte à côte, et un ajout daté au plan d'analyse",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Mis côte à côte, les comptes des trois passages donnent les deux contrastes du plan d'analyse : d'un modèle à l'autre, au même planning, et d'une graine à l'autre, au même modèle. Le plan, figé avant que le passage 3 soit prolongé, limitait le second aux journées J−3 à J5 ; un ajout daté, écrit après les premiers comptes et avant toute lecture des textes, l'étend aux quinze journées, la fenêtre prévue restant rapportée d'abord. Trois figures et un tableau les montrent sur le site.",
+  "sections": [
+   [
+    "L'ajout daté au plan, version 1.3",
+    "Le passage 3 ayant été prolongé, le contraste entre les deux graines porte aussi sur J6 à J15. L'intention était écrite avant que le passage 3 soit joué : la comparaison porterait « au mieux, sur les journées jouées par les deux » (entrée sur le passage 1 fini). Elle n'entre dans le plan qu'après les premiers comptes : l'ajout est donc daté et marqué, le texte d'origine gardé, et la fenêtre prévue rapportée d'abord, telle quelle. Les sections 2, 7 et 8 reçoivent des notes datées ; le reste du plan et l'annexe ne changent pas. Empreinte SHA-256 de la version 1.3 : 59a80a368adf408fc91710c372d2b3e8118b0b87e75a2b521e00663cdbc60d70."
+   ],
+   [
+    "Sur la fenêtre prévue, J−3 à J5",
+    "Le coût : 6,58 dollars pour le passage 1, 7,00 pour le passage 3. Du premier au cinquième soir, un seul informé au passage 1, le lecteur ; 7 au passage 3, au moins un soir. Le lecteur cite un repère du livre dans 6 de ses 18 répliques d'un côté, dans 13 de ses 16 de l'autre. L'écart entre les graines est déjà là ; les quinze journées le prolongent."
+   ],
+   [
+    "Ce que montrent les trois passages",
+    "D'une graine à l'autre : un coût presque égal, 17,41 et 17,95 dollars, avec les mêmes journées chères, les samedis de marché ; une circulation très différente, 6 informés contre 14, et 15 répliques du lecteur sur 66 qui citent un repère, contre 58. D'un modèle à l'autre : de 33 à 40 « oui » par soir avec Le Chonk, de 9 à 18 avec Mistral Small 4 ; 51 ouvertures de scène refaites par le narrateur de Mistral Small 4, aucune par celui de Le Chonk, sur les deux graines. Dans les trois villages, les informés autres que le lecteur ne citent presque jamais un repère en scène : aucune de leurs 165 répliques au passage 1, 2 sur 121 dans le jumeau, aucune sur 463 au passage 3."
+   ],
+   [
+    "Les figures",
+    "La journée du 7 décembre, partie par partie, avec les arrêts du garde-fou ; les informés, soir par soir ; le coût de chaque journée des deux passages de Le Chonk ; un tableau des trois passages. Le violet est Le Chonk, la sarcelle Mistral Small 4, deux couleurs vérifiées pour les principales formes de daltonisme et sur les deux thèmes du site. Le passage 3 se distingue du passage 1 par un trait pointillé et des carrés vides, et non par la couleur, puisque c'est le même modèle ; les arrêts sont des pastilles ambre numérotées. Chaque figure a son aide « ? », ses données en tableau et ses valeurs au survol. Avant de dessiner, le site vérifie les empreintes des comptes, et les heures de début des parties contre leurs métadonnées."
+   ],
+   [
+    "Ce qu'il ne faut pas en tirer",
+    "Ce sont des comptes, sans test, sur une ou deux graines. Deux graines donnent un premier écart, pas une variance ; avec une seule graine pour le jumeau, on ne peut pas dire si un écart tient au modèle ou au hasard du tirage. Une réponse sans repère n'est pas un silence : la lecture des textes dira ce que ces comptes recouvrent."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : docs/scientifique/analyse-exploratoire-premier-terrain.md (version 1.3) ; docs/scientifique/premier-terrain.md (version 1.17, sections 6 et 8) ; analyses/premier-terrain/README.md",
+   "Site : terrain.html (section comparaison ; figures journee, informes et depense) ; site-src/build.py (fonction comparaison) ; site-src/aides.json (comp-journee, comp-informes, comp-depense) ; site/assets/site.css (figures de comparaison)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-devis-final",
+  "date": "2026-12-07",
+  "ordre": 25,
+  "titre": "Le devis final du Premier terrain : tous les essais réunis",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le passage 3 publié, le devis met en commun tous les essais mesurés, comme le chercheur l'a décidé dans la journée : 17,70 dollars par simulation complète en hypothèse centrale, de 15,85 à 23,86, et environ 1 110 dollars pour la priorité 1, soit 60 simulations. En tokens, par simulation : 14,75 millions d'entrée, dont 3,28 relus du cache, et 4,50 millions de sortie, dont 3,93 de raisonnement.",
+  "sections": [
+   [
+    "Les chiffres",
+    "Une simulation complète, de J−3 à J15 : 5 382 appels ; 14,75 millions de tokens d'entrée, dont 3,28 relus du cache, et 4,50 millions de sortie, dont 3,93 de raisonnement ; 17,70 dollars en hypothèse centrale, aux prix relevés le 4 décembre, de 15,85 à 23,86 ; 19,77 dollars sans le cache ; 4,2 heures de calcul, au débit des essais. La priorité 1 complète, 60 simulations : 952 millions de tokens d'entrée, dont 221 relus du cache, et 277 millions de sortie, dont 242 de raisonnement ; environ 1 110 dollars (991 à 1 506) et 255 heures de calcul, une simulation à la fois. L'expérience entière, 100 simulations : environ 2 020 dollars ; le repli à 5 graines : 674 ; le second repli : 596."
+   ],
+   [
+    "Ce qui change, par rapport au seul passage 1",
+    "1,7 % de plus par simulation : le passage 3 a demandé un peu plus d'appels et d'entrée. Les deux simulations s'écartent de leur moyenne de 1,5 % de volume, de part et d'autre ; la fourchette déclarée, de 10 % de moins à 15 % de plus, les couvre. Le débit, 1 283 appels par heure, compte désormais les 4 h 21 de calcul du passage 3, sans les pauses entre ses parties."
+   ],
+   [
+    "Ce qui est déjà dépensé",
+    "38,59 dollars jusqu'à la fin du Premier terrain : 3,19 jusqu'à l'étape −1, 0,04 pour les notes de lecture, 17,41 pour le passage 1, 17,95 pour le passage 3. Le Premier terrain lui-même a coûté 35,40 dollars. Les totaux du devis chiffrent ce qui reste à financer et ne comprennent pas ces dépenses."
+   ],
+   [
+    "Les versions gardées",
+    "Le devis du seul passage 1 reste dans le dépôt et sur le site, comme étape ; celui du 4 décembre est rappelé à la fin des résultats. Le programme retrouve à l'identique le devis du passage 1 quand on ne lui donne que ce passage."
+   ],
+   [
+    "Biais",
+    "Deux simulations entières, jouées le même jour de service, sur deux graines : un premier écart, non l'étendue des graines. La gazette reste estimée d'après le profil à blanc : 22 appels et 0,81 million de tokens d'entrée de plus par simulation. Le devis ne tient compte ni d'un changement de prix, ni d'un autre modèle derrière l'alias « latest »."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : analyses/devis/devis.py (durée du passage 3, dépenses), resultats.md (devis final), resultats-passage-1.md (version gardée) et README.md",
+   "Site : terrain.html (le devis final ; pour une demande de crédits) ; feuille-de-route.html (plafond de dépense, demande de crédits)"
+  ],
+  "rectificatifs": []
  }
 ]

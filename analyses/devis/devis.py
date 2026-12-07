@@ -75,9 +75,14 @@ ESSAIS = {
     "passage-1": {"titre": "Premier terrain, passage 1 (DT-PT-001)", "court": "passage 1", "date": "7 décembre 2026",
                   "joue": "J−3 à J15, une graine", "source": ("publie", "passage-1"), "simulation": True,
                   "heures": 3 + 58 / 60 + 55 / 3600},
+    # Joué en quatre parties, chacune arrêtée avant une journée par le garde-fou de dépense, puis reprise : on
+    # additionne leurs durées (début de la partie, dans son meta.json, jusqu'à la dernière écriture de son état),
+    # sans l'attente de 44 minutes entre la deuxième et la troisième, qui n'est pas du calcul.
     "passage-3": {"titre": "Premier terrain, passage 3 (DT-PT-003)", "court": "passage 3", "date": "7 décembre 2026",
-                  "joue": "une autre graine, jusqu'à J15 si le crédit le permet", "source": ("publie", "passage-3"),
-                  "simulation": True, "heures": None},
+                  "joue": "J−3 à J15, une autre graine, en quatre parties", "source": ("publie", "passage-3"),
+                  "simulation": True,
+                  "heures": (2 * 3600 + 57 * 60 + 34) / 3600 + (59 * 60 + 53) / 3600 + (11 * 60 + 23) / 3600
+                  + (12 * 60 + 27) / 3600},
 }
 # Hypothèse déclarée sur le volume, plancher de la fourchette : une graine change le planning, donc le nombre de
 # scènes et d'appels. L'écart mesuré entre simulations l'élargit, jamais ne la resserre.
@@ -142,9 +147,11 @@ SCENARIOS = {
 # des livres de codes (3) : environ 1 200 appels équivalents.
 APPELS_PREALABLES = {"bas": 3000 + 700 + 1200, "central": 4500 + 700 + 1200, "haut": 6000 + 700 + 1200}
 # Déjà dépensé, d'après les compteurs du passe-plat : sonde, étape −1 et appels d'essai (3,19 dollars, devis du
-# 4 décembre), notes de lecture (0,04), passage 1 (17,41). Le passage 3, en cours le 7 décembre, s'y ajoute. Ces
-# dépenses ne sont pas dans les totaux : le devis chiffre ce qui reste à financer.
-DEJA_DEPENSE = {"sonde, étape −1 et appels d'essai": 3.19, "notes de lecture": 0.04, "passage 1": 17.41}
+# 4 décembre), notes de lecture (0,04), passage 1 (17,41), passage 3 (17,95, fini le 7 décembre au soir). Ces
+# dépenses ne sont pas dans les totaux : le devis chiffre ce qui reste à financer. Le devis du passage 1 seul, gardé
+# comme étape, s'arrêtait au passage 1 : sans le passage 3 dans les essais, la phrase le redit telle quelle.
+DEJA_DEPENSE = {"sonde, étape −1 et appels d'essai": 3.19, "notes de lecture": 0.04, "passage 1": 17.41,
+                "passage 3": 17.95}
 MARGE = 0.10  # simulations rejouées après une interruption, régénérations, enquêtes redemandées
 
 # Les versions précédentes, pour comparaison. Le devis du 4 décembre (recalculé après l'étape −1) comprenait 3,19
@@ -449,8 +456,12 @@ def main():
     L += ["", "## Les scénarios\n",
           f"Ce qui reste à financer. Chaque total comprend le pilote, les étapes préalables jouées par Le Chonk "
           f"({fr(pre['bas']['cout'])} à {fr(pre['haut']['cout'])} $) et une marge de {fr(MARGE * 100)} % sur les simulations ; "
-          f"il ne comprend pas ce qui est déjà dépensé ({fr(sum(DEJA_DEPENSE.values()), 2)} $ jusqu'à la fin du passage 1, "
-          "plus le passage 3). Les heures de calcul supposent une simulation à la fois, au débit des essais.\n",
+          + (f"il ne comprend pas ce qui est déjà dépensé ({fr(sum(DEJA_DEPENSE.values()), 2)} $ jusqu'à la fin du Premier "
+             f"terrain, dont {fr(DEJA_DEPENSE['passage 3'], 2)} $ pour le passage 3). "
+             if "passage-3" in noms and "passage-3" not in C["absents"] else
+             f"il ne comprend pas ce qui est déjà dépensé ({fr(sum(v for k, v in DEJA_DEPENSE.items() if k != 'passage 3'), 2)} $ "
+             "jusqu'à la fin du passage 1, plus le passage 3). ")
+          + "Les heures de calcul supposent une simulation à la fois, au débit des essais.\n",
           f"| Scénario | Simulations jouées par Le Chonk | Bas | Central | Haut | Heures de calcul{titre_seul} | Le 4 décembre, central |",
           "|---|---|---|---|---|---|" + ("---|" if seul else "") + "---|"]
     for nom, (lignes, _) in SCENARIOS.items():
