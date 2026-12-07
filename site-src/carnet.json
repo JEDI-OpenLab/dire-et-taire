@@ -3097,5 +3097,35 @@
   "preuves": [
    "Dépôt : bureau/app/page/village.js (collecteEnquete) et le mode d'emploi du dossier bureau/ ; docs/technique/socle-technique-le-chonk.md (12.2)"
   ]
+ },
+ {
+  "id": "j-2026-12-07-jumeau-fini",
+  "date": "2026-12-07",
+  "ordre": 4,
+  "titre": "Le jumeau joué en entier, et la vie ordinaire du passage 1 finie",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "revue"
+  ],
+  "resume": "Le village jumeau, joué par Mistral Small 4, termine ses dix-huit journées en trente minutes, sans une erreur. La période ordinaire du passage 1 finit sous son plafond, et la suite part seule sur l'autre crédit. Contrôle des traces sur la station, sans en sortir les paroles.",
+  "sections": [
+   [
+    "Le jumeau",
+    "De 8 h 42 à 9 h 12 : les dix-huit journées, 5 325 appels (3 576 répliques, 500 narrations, 609 résumés de mémoire, 640 appels d'enquête), tous finis normalement ; aucune réponse vide ni coupée, aucun faux silence, aucune régénération, aucun raisonnement. Réponses les plus longues : 198 tokens pour une réplique, 288 pour le narrateur, 548 pour une enquête du soir, toutes sous les plafonds du protocole. Médiane de 1,35 seconde par appel. Les 600 enquêtes du soir, quarante par soir de J1 à J15, sont toutes valides : 596 au premier essai, quatre au second, la première réponse étant illisible, comme le prévoit l'orchestrateur (trois essais au plus). Les 36 enquêtes du matin, posées aux informés de la veille, sont valides au premier essai. Le passe-plat rapporte 0,10 dollar, sur un appel sur trois, comme à l'essai : le plafond de sécurité de 1 dollar n'a pas joué."
+   ],
+   [
+    "Le passage 1",
+    "Sa période ordinaire, de J−3 à J−1, finit à 9 h 10 sans arrêt du garde-fou : 927 appels, 2,47 dollars pour 2,70 prévus, une réponse vide, régénérée comme le prévoit le protocole. La suite part aussitôt, dans la même session : reprise après J−1, quinze journées du livre, sur l'autre crédit, avec son propre plafond. Cinq minutes plus tard, elle en est à l'après-midi de J1."
+   ],
+   [
+    "Ce qu'on ne lit pas encore",
+    "Les enquêtes donnent, chaque soir, le nombre d'habitants qui disent avoir entendu parler d'un livre et celui des informés selon les repères. Ces chiffres, et ce qu'ils disent de la circulation du livre, sont lus avec l'analyse du 8 décembre, avec ceux du passage 1, et non au fil de l'eau : on n'arrête ni ne refait une simulation pour son contenu (protocole de l'orchestrateur, section 10)."
+   ]
+  ],
+  "preuves": [
+   "Station : /srv/chonk/mesures/premier-terrain/passage-2/ (appels, enquêtes, plannings, résumés) et passage-2.log ; passage-1/ et passage-1.log ; passage-1-suite/meta.json. Dépôt : docs/scientifique/premier-terrain.md (section 8, version 1.12), village/premier-terrain/README.md"
+  ]
  }
 ]

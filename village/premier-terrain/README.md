@@ -40,6 +40,8 @@ Depuis la copie du dépôt au commit af97111 (`/srv/chonk/mesures/premier-terrai
 
 Le passage 3 attend la fin du passage 1 et le compteur.
 
+**Le jumeau a fini à 9 h 12** : 18 journées, 5 325 appels, aucune erreur, réponse vide ni coupée, 600 enquêtes du soir valides, 0,10 dollar rapporté par le passe-plat. **La période ordinaire du passage 1 a fini à 9 h 10** sans arrêt du garde-fou (927 appels, 2,47 dollars) ; la suite est partie aussitôt, seule.
+
 ## Lancer
 
 Sur la station, depuis la copie du dépôt, la clé du passe-plat dans `CLE_PASSE_PLAT`, chaque passage dans son propre dossier de `/srv/chonk/mesures/premier-terrain/` :
