@@ -192,5 +192,16 @@
    "journal.html#j-2026-12-07-frise",
    "Au carnet"
   ]
+ },
+ "bureau-avancement": {
+  "titre": "Lire la page d'avancement",
+  "texte": [
+   "<b>Une carte</b> par simulation active depuis moins de 36 heures : son code d'essai, sa condition et son état (en cours, terminé, en pause entre deux parties, arrêté par le garde-fou, ou silencieux).",
+   "<b>La barre</b> : la part des journées jouées ; son texte donne la journée et le moment en cours. Son dégradé est décoratif : seule sa longueur compte.",
+   "<b>Les pastilles</b> : une par journée, de J−3 à J15. Pleine : jouée ; cerclée de vert : en cours ; sombre : à venir.",
+   "<b>Les chiffres</b> : début, temps écoulé, fin estimée, appels, dépense du passage, dernier signe. La fin estimée prolonge le rythme moyen depuis le début du passage ; les journées du livre, plus chargées que celles de la vie ordinaire, la repoussent souvent. Sans appel ni événement pendant cinq minutes, une simulation qui devrait tourner passe à « silencieux ».",
+   "<b>Les parties</b> : un passage peut se jouer en plusieurs parties, chacune avec son plafond de dépense. La jauge violette montre la dépense de la partie sur son plafond ; elle passe à l'ambre au-delà de 75 %, au rouge au-delà de 90 %. Avant chaque journée, le garde-fou compare cette dépense, plus une réserve, au plafond, et arrête la partie entre deux journées s'il risque d'être dépassé.",
+   "<b>La dépense</b> est celle que le passe-plat rapporte, appel par appel. Elle est recoupée avec le compteur du service, comme le matin du lancement."
+  ]
  }
 }

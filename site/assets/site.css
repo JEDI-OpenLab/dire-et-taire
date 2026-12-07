@@ -571,4 +571,7 @@ svg.frise g.c:hover rect{stroke:var(--ink);stroke-width:1.5}
 .vers-sommaire{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:7;font-size:.88rem;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .vers-sommaire:hover{border-color:var(--violet)}
 .vers-sommaire[hidden]{display:none}
-main:has(.sommaire-rubrique) section[id]{scroll-margin-top:calc(var(--nav-h,56px) + 12px)}
+main:has(.sommaire-rubrique) :is(section,figure)[id]{scroll-margin-top:calc(var(--nav-h,56px) + 12px)}
+/* Copie d'écran dans une figure */
+.capture-bureau{margin-top:22px;overflow:visible}
+.capture{display:block;width:100%;height:auto;border-radius:6px}

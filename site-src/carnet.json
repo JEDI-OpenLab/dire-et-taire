@@ -3384,5 +3384,38 @@
    "Site : site-src/build.py (table des sommaires, fonction sommaire_rubrique) ; site/assets/site.css (sommaire d'une rubrique, cartes et étiquettes des traces) ; site-src/terrain.html, site-src/traces.html"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-capture-avancement",
+  "date": "2026-12-07",
+  "ordre": 12,
+  "titre": "Comment on suit les passages : la page d'avancement du bureau, sur le site",
+  "volets": [
+   "site",
+   "station"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "À la demande du chercheur, une copie d'écran de la page « Avancement » du bureau des agents, prise à 12 h 12 pendant le passage 1, montre sur la page Premier terrain comment l'activité des simulations est suivie. Un seul chiffre est masqué : le plafond de la suite du passage 1.",
+  "sections": [
+   [
+    "Ce que montre la capture",
+    "Le jumeau a fini ; le passage 1 joue le matin de J14, seize journées sur dix-huit, avec une fin estimée vers 12 h 38. Pour chaque simulation : la journée en cours, les journées jouées, le début, le temps écoulé, la fin estimée, les appels, la dépense rapportée par le passe-plat et le dernier signe d'activité ; pour chaque partie, la dépense face à son plafond. La page ne montre aucune parole des habitants : le chercheur suit le calcul sans lire le village, et une simulation ne s'arrête que pour une panne ou pour le coût. Une bulle d'aide explique chaque encodage de l'écran."
+   ],
+   [
+    "Comment elle a été prise",
+    "Le bureau n'écoute que sur la station ; il a été consulté depuis le poste du chercheur par un tunnel SSH, en lecture seule, fermé aussitôt après. La capture a été faite par Chrome sans écran, à une largeur fixe de 1280 points en double densité, puis convertie en WebP. Une première capture, tombée entre deux journées, ne montrait aucune journée en cours : elle a été refaite une minute plus tard. L'image n'est pas retouchée, hormis le cache décrit ci-dessous."
+   ],
+   [
+    "Ce qui est masqué, et pourquoi",
+    "Le plafond de la suite du passage 1, son pourcentage et sa jauge sont recouverts d'un cache hachuré marqué « plafond masqué » : ils diraient le montant de l'autre crédit, qui n'est pas publié. Tout le reste est montré. La dépense et le plafond de la période ordinaire, et le plafond du jumeau, sont déjà publiés ; la dépense de la suite se déduit de celle du passage."
+   ]
+  ],
+  "preuves": [
+   "Site : site/assets/bureau-avancement.webp ; terrain.html#suivi ; site-src/aides.json (bureau-avancement) ; site/assets/site.css (copie d'écran dans une figure)",
+   "Dépôt : bureau/app/page/avancement.html (la page capturée)"
+  ],
+  "rectificatifs": []
  }
 ]
