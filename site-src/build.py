@@ -13,6 +13,7 @@ GITHUB = "https://github.com/JEDI-OpenLab/dire-et-taire/blob/main/"
 
 PAGES = [
     ("index.html", "Accueil", "Dire et taire"),
+    ("a-quoi-ca-sert.html", "À quoi ça sert ?", "À quoi ça sert ? · Dire et taire"),
     ("cadre.html", "Cadre scientifique", "Cadre scientifique · Dire et taire"),
     ("scenario.html", "Le scénario", "Le scénario · Dire et taire"),
     ("habitants.html", "Les habitants", "Les habitants · Dire et taire"),

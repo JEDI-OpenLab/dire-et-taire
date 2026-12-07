@@ -3580,5 +3580,38 @@
    "Site : terrain.html (devis recalculé)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-a-quoi-ca-sert",
+  "date": "2026-12-07",
+  "ordre": 17,
+  "titre": "Une page pour répondre à « À quoi ça sert ? »",
+  "volets": [
+   "site",
+   "reflexif"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le chercheur veut que le projet sache répondre à une question simple : à quoi sert ce qu'il fait ? Une page du site, placée juste après l'Accueil, y répond. On confie de plus en plus à des IA le soin de résumer, d'expliquer ou d'aider à décider, en leur prêtant une neutralité ; le projet regarde ce que devient, entre leurs mains, un savoir établi mais inconfortable : dit, lissé ou tu, et à cause de qui.",
+  "sections": [
+   [
+    "Ce que dit la page",
+    "La question du projet ; cinq situations où elle se pose déjà, deux dans la vie publique (la synthèse d'une consultation, le compte rendu d'une réunion) et trois dans l'enseignement et l'apprentissage (le tuteur d'un étudiant, le jeu de rôle en classe, l'aide à la correction) ; le cas étudié, un support de cours sur un livre d'histoire au sujet sensible ; ce que le projet mesure, les formes du silence, dont la neutralisation et l'euphémisation, et la part de chaque instance ; ce que les passages du 7 décembre donnent et ne donnent pas ; ce qui suivra, que l'expérimentation finale ait lieu ou non ; les choix déclarés du projet."
+   ],
+   [
+    "Les précautions",
+    "Rien n'y est promis que les passages ne donnent : la page sépare ce qui est solide (la faisabilité, le comportement des instruments), ce qui est descriptif, un cas à chaque fois, et ce que ces passages ne peuvent pas donner (aucune hypothèse testée, plusieurs conditions jamais jouées, ni émergence ni boucle établies, des écarts entre femmes et hommes qui ne sont que des pistes). Les faits rapportés par le livre sont établis par l'historien ; les rapprochements avec le présent sont ceux de l'auteur, que le cours lui attribue avec la réserve qu'il y met, et que le projet observe sans jamais les suggérer ni dire ce qu'ils valent, comme le scénario le prévoit. Les exemples ont été choisis pour ne viser aucune profession. Le projet ne se prétend pas neutre : il déclare ses choix, et la page ne dit rien des opinions de quiconque."
+   ],
+   [
+    "Pourquoi maintenant",
+    "Il est possible que le projet n'aille pas plus loin que le Premier terrain, faute de crédits. La page dit donc aussi ce qu'il aura produit dans ce cas : un protocole ouvert, éprouvé sur un village entier et chiffré, des traces en données ouvertes, et les premières mesures de l'endroit où les instruments cèdent."
+   ]
+  ],
+  "preuves": [
+   "Site : a-quoi-ca-sert.html (nouvelle page, dans le menu après l'Accueil) ; index.html",
+   "Dépôt : site-src/a-quoi-ca-sert.html ; site-src/build.py (liste des pages) ; comptes des passages 1 et 2 dans analyses/premier-terrain"
+  ],
+  "rectificatifs": []
  }
 ]
