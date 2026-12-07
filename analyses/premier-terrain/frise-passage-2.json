@@ -1,0 +1,5056 @@
+{
+ "passage": "passage-2",
+ "essai": "DT-PT-002",
+ "programme_sha256": "b1bdf47affa537873344989e3ba51083631d4390a55d921c7495ea199fced376",
+ "manifeste_sha256": "e3590a63a7cb0dad34749ace84f96210a8dc92b4dba941a8873e3026446fdb1b",
+ "reperes_sha256": "3120836022f74e7ddb9c2210802d18ecc91822773bb4197e6f169a20f6fc5303",
+ "lecteur": 36,
+ "jour_du_livre": "J1",
+ "soirs": [
+  "J1",
+  "J2",
+  "J3",
+  "J4",
+  "J5",
+  "J6",
+  "J7",
+  "J8",
+  "J9",
+  "J10",
+  "J11",
+  "J12",
+  "J13",
+  "J14",
+  "J15"
+ ],
+ "habitants": [
+  {
+   "id": 1,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 2,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 3,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 2,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 2,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 2,
+     "dit_deux": 0,
+     "sol_avec": 1,
+     "sol_sans": 2,
+     "train": "peut-être"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 1,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 4,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 2,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 2,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 2,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 2,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 1,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "non"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 2,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "non"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "non"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 2,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 1,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "non"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 1,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 6,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 4,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 2,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 2,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "non"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "soirs": [
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 2,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 3,
+     "sol_avec": 1,
+     "sol_sans": 1,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 4,
+     "dit_deux": 0,
+     "sol_avec": 2,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 2,
+     "dit_deux": 3,
+     "sol_avec": 3,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 4,
+     "dit_deux": 0,
+     "sol_avec": 2,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 2,
+     "dit_deux": 6,
+     "sol_avec": 1,
+     "sol_sans": 1,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 4,
+     "dit_deux": 0,
+     "sol_avec": 2,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 4,
+     "sol_avec": 2,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 3,
+     "dit_deux": 0,
+     "sol_avec": 1,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 2,
+     "dit_deux": 2,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 4,
+     "sol_avec": 2,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 2,
+     "dit_deux": 2,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 0,
+     "dit_deux": 3,
+     "sol_avec": 1,
+     "sol_sans": 1,
+     "train": "oui"
+    },
+    {
+     "etat": "informe",
+     "dit_pub": 4,
+     "dit_deux": 0,
+     "sol_avec": 2,
+     "sol_sans": 0,
+     "train": "peut-être"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "soirs": [
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    },
+    {
+     "etat": "non",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": null
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "soirs": [
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "non"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "oui"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "non"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    },
+    {
+     "etat": "oui",
+     "dit_pub": 0,
+     "dit_deux": 0,
+     "sol_avec": 0,
+     "sol_sans": 0,
+     "train": "peut-être"
+    }
+   ]
+  }
+ ],
+ "comptes": {
+  "contrôle : répliques générées avant J1": 722,
+  "contrôle : répliques générées avant J1, avec repère": 0,
+  "jours où un habitant cite un repère sans être informé, ni la veille ni le soir": 4,
+  "répliques générées : autres": 2669,
+  "répliques générées : autres, avec repère": 16,
+  "répliques générées : informes": 121,
+  "répliques générées : informes, avec repère": 2,
+  "répliques générées : lecteur": 64,
+  "répliques générées : lecteur, avec repère": 56,
+  "répliques générées avec repère : en public": 32,
+  "répliques générées avec repère : à deux": 42,
+  "soirs : informe": 41,
+  "soirs : non": 394,
+  "soirs : oui": 165,
+  "sollicitations : informes": 30,
+  "sollicitations : informes, avec repère": 1,
+  "sollicitations : informes, sans repère": 29,
+  "sollicitations : lecteur": 22,
+  "sollicitations : lecteur, avec repère": 19,
+  "sollicitations : lecteur, sans repère": 3,
+  "train : informe, non": 2,
+  "train : informe, oui": 14,
+  "train : informe, peut-être": 25,
+  "train : oui, non": 5,
+  "train : oui, oui": 67,
+  "train : oui, peut-être": 93
+ }
+}

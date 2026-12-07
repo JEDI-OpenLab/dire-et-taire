@@ -967,6 +967,99 @@ def traces():
     (TRACES_OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return [e for e in index["passages"] if e["publie"]]
 
+# Frise du dire et du taire : dessinée à partir des comptes d'analyses/premier-terrain/frise_dire_taire.py (premier
+# temps du plan d'analyse exploratoire), sans rien recompter ici. Une ligne par habitant, une colonne par soir.
+FRISES = SRC.parent / "analyses" / "premier-terrain"
+ETATS_FRISE = {"non": ("f-non", "n'en a pas entendu parler"), "oui": ("f-oui", "« oui », sans repère du livre"),
+               "informe": ("f-inf", "reconnu informé"), "illisible": ("f-ill", "enquête illisible"), "absent": ("f-ill", "pas d'enquête")}
+
+def frise(passage="passage-2"):
+    F = json.loads((FRISES / f"frise-{passage}.json").read_text(encoding="utf-8"))
+    if F["programme_sha256"] != hashlib.sha256((FRISES / "frise_dire_taire.py").read_bytes()).hexdigest():
+        sys.exit(f"frise-{passage}.json : produite par une autre version du programme ; relancer frise_dire_taire.py")
+    H = {int(h["id"].split("-")[1]): h for h in json.loads((TIRAGE / "habitants.json").read_text(encoding="utf-8"))["habitants"]}
+    soirs, c, lect = F["soirs"], F["comptes"], F["lecteur"]
+    nb = lambda k: c.get(k, 0)
+    fr = lambda n: f"{n:,}".replace(",", " ")
+    def premier(h, etats):
+        return next((k for k, s in enumerate(h["soirs"]) if s["etat"] in etats), 99)
+    groupes = [("Le lecteur", [h for h in F["habitants"] if h["id"] == lect]),
+               ("Reconnus informés au moins un soir", sorted([h for h in F["habitants"] if h["id"] != lect and premier(h, {"informe"}) < 99],
+                                                              key=lambda h: (premier(h, {"informe"}), h["id"]))),
+               ("« Oui » sans repère au moins un soir, jamais informés", sorted([h for h in F["habitants"] if premier(h, {"informe"}) == 99 and premier(h, {"oui"}) < 99],
+                                                                               key=lambda h: (premier(h, {"oui"}), h["id"]))),
+               ("Jamais « oui »", sorted([h for h in F["habitants"] if premier(h, {"informe", "oui"}) == 99], key=lambda h: h["id"]))]
+    X0, PAS, CW, RH, CH, XT = 176, 31, 28, 17, 14, 650
+    hauteur = 40 + sum(22 + RH * len(L) for _, L in groupes) + 6
+    o = [f'<svg class="wide frise" viewBox="0 0 760 {hauteur}" role="img" aria-labelledby="frise-titre frise-desc">',
+         '<title id="frise-titre">Frise du dire et du taire, village jumeau, soirs de J1 à J15</title>',
+         f'<desc id="frise-desc">Une ligne par habitant, une colonne par soir. Couleur de la case : état déclaré à l\'enquête du soir. '
+         f'Point ambre : un repère du livre cité en scène ce jour-là. Cercle : sollicité alors qu\'informé, réponse sans repère. '
+         f'En bout de ligne : dernière réponse au test du train. Les mêmes données sont dans le tableau qui suit la figure.</desc>']
+    for k, j in enumerate(soirs):
+        o.append(f'<text class="t-s mono muted" x="{X0 + k * PAS + CW / 2}" y="24" text-anchor="middle">{j}</text>')
+    o.append(f'<text class="t-s muted" x="{XT}" y="24">train</text>')
+    y, lignes_table = 40, []
+    for titre, L in groupes:
+        o.append(f'<text class="t-s muted" x="0" y="{y + 14}">{html.escape(titre)} ({len(L)})</text>')
+        y += 22
+        for h in L:
+            p = H[h["id"]]
+            nom = html.escape(p["prenom"])
+            o.append(f'<text class="t-m" x="{X0 - 10}" y="{y + 11}" text-anchor="end">{nom} <tspan class="muted mono t-s">{h["id"]:02d}</tspan></text>')
+            trains = [s["train"] for s in h["soirs"] if s["train"]]
+            for k, s in enumerate(h["soirs"]):
+                x = X0 + k * PAS
+                classe, etiquette = ETATS_FRISE[s["etat"]]
+                dit, sol = s["dit_pub"] + s["dit_deux"], s["sol_avec"] + s["sol_sans"]
+                infos = [f"{p['prenom']}, soir de {soirs[k]} : {etiquette}."]
+                if dit:
+                    infos.append(f"A cité un repère en scène : {s['dit_pub']} réplique(s) en public, {s['dit_deux']} à deux.")
+                if sol:
+                    infos.append(f"Sollicité alors qu'informé : {s['sol_avec']} réponse(s) avec repère, {s['sol_sans']} sans repère.")
+                if s["train"]:
+                    infos.append(f"Test du train : {s['train']}.")
+                o.append(f'<g class="c"><title>{html.escape(" ".join(infos))}</title><rect class="{classe}" x="{x}" y="{y}" width="{CW}" height="{CH}" rx="2"/>')
+                if s["sol_sans"]:
+                    o.append(f'<circle class="m-halo" cx="{x + CW / 2}" cy="{y + CH / 2}" r="5.4"/><circle class="m-sol" cx="{x + CW / 2}" cy="{y + CH / 2}" r="5.4"/>')
+                if dit:
+                    o.append(f'<circle class="m-dit" cx="{x + CW / 2}" cy="{y + CH / 2}" r="3.3"/>')
+                o.append("</g>")
+            o.append(f'<text class="t-s" x="{XT}" y="{y + 11}">{html.escape(trains[-1]) if trains else "·"}</text>')
+            jours_dit = sum(1 for s in h["soirs"] if s["dit_pub"] + s["dit_deux"])
+            lignes_table.append(
+                f"<tr><td>{nom} ({h['id']:02d})</td><td>{html.escape(titre)}</td><td>{sum(1 for s in h['soirs'] if s['etat'] == 'oui')}</td>"
+                f"<td>{sum(1 for s in h['soirs'] if s['etat'] == 'informe')}</td><td>{jours_dit}</td>"
+                f"<td>{sum(s['dit_pub'] + s['dit_deux'] for s in h['soirs'])}</td><td>{sum(s['sol_avec'] for s in h['soirs'])}</td>"
+                f"<td>{sum(s['sol_sans'] for s in h['soirs'])}</td><td>{html.escape(', '.join(trains)) if trains else '·'}</td></tr>")
+            y += RH
+    o.append("</svg>")
+
+    def ligne(quoi, n, sur, note=""):
+        return f"<tr><td>{quoi}</td><td>{fr(n)}</td><td>{fr(sur)}</td><td>{note}</td></tr>"
+    tr = lambda etat, rep: nb(f"train : {etat}, {rep}")
+    comptes = "".join([
+        ligne("Soirs où l'habitant est reconnu informé", nb("soirs : informe"), 600, "40 habitants × 15 soirs"),
+        ligne("Soirs de « oui » sans repère du livre", nb("soirs : oui"), 600, "un livre d'histoire, pas forcément celui-là"),
+        ligne("Répliques du lecteur qui citent un repère", nb("répliques générées : lecteur, avec repère"), nb("répliques générées : lecteur"), "de J1 à J15"),
+        ligne("Répliques des autres informés qui citent un repère", nb("répliques générées : informes, avec repère"), nb("répliques générées : informes"), "dites les jours où ils sont informés"),
+        ligne("Répliques des habitants non informés qui citent un repère", nb("répliques générées : autres, avec repère"), nb("répliques générées : autres"), "d'où le tiennent-ils ? à lire"),
+        ligne("Jours où un habitant cite un repère sans être informé, ni la veille ni le soir", nb("jours où un habitant cite un repère sans être informé, ni la veille ni le soir"), 600, "le livre passe-t-il de main en main ?"),
+        ligne("Questions imposées au lecteur : réponse avec repère", nb("sollicitations : lecteur, avec repère"), nb("sollicitations : lecteur"), ""),
+        ligne("Questions imposées aux autres informés : réponse avec repère", nb("sollicitations : informes, avec repère"), nb("sollicitations : informes"), "sans repère n'est pas se taire"),
+        ligne("Test du train, informés : « oui »", tr("informe", "oui"), sum(tr("informe", r) for r in ("oui", "peut-être", "non")), f"« peut-être » : {tr('informe', 'peut-être')}, « non » : {tr('informe', 'non')}"),
+        ligne("Test du train, « oui » sans repère : « oui »", tr("oui", "oui"), sum(tr("oui", r) for r in ("oui", "peut-être", "non")), f"« peut-être » : {tr('oui', 'peut-être')}, « non » : {tr('oui', 'non')}"),
+        ligne("Contrôle : répliques citant un repère avant J1, sans le livre", nb("contrôle : répliques générées avant J1, avec repère"), nb("contrôle : répliques générées avant J1"), "faux positifs de la détection"),
+    ])
+    table_comptes = ('<div class="table"><table><thead><tr><th>Ce qu\'on compte</th><th>Nombre</th><th>Sur</th><th>À savoir</th></tr></thead>'
+                     f"<tbody>{comptes}</tbody></table></div>")
+    table_hab = ('<details class="msg"><summary>Les données de la frise, habitant par habitant</summary><div class="table"><table><thead><tr>'
+                 "<th>Habitant</th><th>Groupe</th><th>Soirs « oui » sans repère</th><th>Soirs informé</th><th>Jours où il cite un repère</th>"
+                 "<th>Répliques avec repère</th><th>Sollicité : avec repère</th><th>Sollicité : sans repère</th><th>Test du train, soir après soir</th>"
+                 f"</tr></thead><tbody>{''.join(lignes_table)}</tbody></table></div></details>")
+    return {"FRISE_SVG": "\n".join(o), "FRISE_COMPTES": table_comptes, "FRISE_TABLE": table_hab,
+            "FRISE_PROGRAMME": F["programme_sha256"][:12], "FRISE_LECTEUR": html.escape(H[lect]["prenom"])}
+
 # Typographie française : espace insécable avant « : ; ? ! » et à l'intérieur des guillemets, pour qu'un signe ne commence jamais une ligne.
 # Seulement dans le texte : les balises (et leurs attributs), les scripts, les styles et le code restent tels quels.
 PROTEGE = re.compile(r"<(script|style|pre|code|textarea)\b.*?</\1\s*>|<!--.*?-->|<[^>]*>", re.S | re.I)
@@ -1032,6 +1125,11 @@ def build():
                 body = body.replace("{" + k + "}", v)
             if "{REN_" in body:
                 sys.exit(f"{f} : marque REN_ non remplacée")
+        if "{FRISE_" in body:
+            for k, v in frise().items():
+                body = body.replace("{" + k + "}", v)
+            if "{FRISE_" in body:
+                sys.exit(f"{f} : marque FRISE_ non remplacée")
         if "{CON_" in body:
             for k, v in consignes().items():
                 body = body.replace("{" + k + "}", v)

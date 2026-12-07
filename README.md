@@ -42,6 +42,7 @@ Voir le guide de lecture : `docs/README.md`, et le glossaire : `docs/glossaire.m
 | `bureau/` | Code du bureau des agents : relais d'événements, page animée, module de rappel du passe-plat (copiés sur la station, socle technique, section 5) |
 | `analyses/puissance/` | Simulations de puissance des règles de décision (issues de la revue n° 2), à rejouer avec les variances du pilote |
 | `analyses/devis/` | Devis de la campagne jouée par Le Chonk, recalculé sur les mesures de l'étape −1, sans appel de modèle |
+| `analyses/premier-terrain/` | Premiers comptes du Premier terrain, sans lire : la frise du dire et du taire, soir par soir, sur les traces publiées |
 
 ## État
 

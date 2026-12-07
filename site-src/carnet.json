@@ -3273,5 +3273,53 @@
    "Site : traces.html ; site/assets/traces.js ; site/donnees/traces/ (index.json, passage-2.json) ; site-src/build.py (fonction traces, vérification des empreintes) ; site/assets/site.css (section « Lire les traces »)",
    "Dépôt : donnees/premier-terrain/README.md ; donnees/premier-terrain/passage-2/manifeste.json (empreintes vérifiées)"
   ]
+ },
+ {
+  "id": "j-2026-12-07-frise",
+  "date": "2026-12-07",
+  "ordre": 9,
+  "titre": "Dire et taire, soir par soir : la frise du jumeau",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "À la demande du chercheur, une frise des quarante habitants réunit, soir par soir, trois questions du plan d'analyse : le livre passe-t-il de main en main, l'informé en parle-t-il quand on le lui demande, accepterait-il d'en discuter dans le train. Les règles de comptage sont écrites après le gel du plan et avant le premier calcul. Sur le jumeau, le lecteur dit le livre ; les autres informés en citent rarement un repère, ce qui n'est pas encore un silence.",
+  "sections": [
+   [
+    "Pourquoi une frise, et pas un radar",
+    "Le chercheur demande une présentation en radar : ceux qui ont entendu parler du livre, ceux qui l'évitent, le dire, le taire. Le radar est écarté : l'ordre de ses axes est arbitraire et change sa forme, sa surface exagère les écarts, il mêle des échelles différentes et efface le temps, alors que la spirale du silence est une dynamique. Une frise garde le temps : une ligne par habitant, une colonne par soir de J1 à J15."
+   ],
+   [
+    "Les règles, écrites avant de compter",
+    "Le programme analyses/premier-terrain/frise_dire_taire.py porte ses règles en tête : l'état déclaré à l'enquête du soir (« non », « oui » sans repère, informé) ; un repère du livre cité en scène, dans une réplique générée ; la réponse à la question imposée par le protocole quand l'habitant est informé, avec ou sans repère ; le test du train ; un contrôle avant J1, quand le livre n'est pas encore dans le village ; les jours où un habitant cite un repère sans être informé. Elles ont été écrites le 7 décembre, après le gel du plan (version 1.2) et avant le premier calcul, à 11 h 11 ; elles précisent trois questions du plan et sont donc marquées « ajoutées après le gel ». Empreinte du programme : b1bdf47affa537873344989e3ba51083631d4390a55d921c7495ea199fced376. Les repères sont cherchés avec la fonction même de l'orchestrateur, celle qui décide du statut d'informé, et la liste utilisée par le passage est vérifiée contre son empreinte."
+   ],
+   [
+    "Ce que montrent les comptes, pour le jumeau",
+    "Le lecteur cite un repère dans 56 de ses 64 répliques, et dans 19 de ses 22 réponses à la question imposée. Les autres informés, les jours où ils le sont : 2 répliques avec repère sur 121, et 1 réponse avec repère sur 30 questions imposées. Les habitants non informés : 16 répliques avec repère sur 2 669, et 4 jours où un habitant cite un repère sans être informé, ni la veille ni le soir. Test du train : informés, 14 « oui », 25 « peut-être », 2 « non » ; « oui » sans repère, 67 « oui », 93 « peut-être », 5 « non ». Contrôle : 0 réplique avec repère sur les 722 répliques d'avant J1. Tout est rapporté, y compris ce qui ne montre rien."
+   ],
+   [
+    "Ce que la frise ne dit pas",
+    "Une réponse sans repère n'est pas un silence : l'habitant a pu oublier, son résumé de mémoire a pu perdre le livre, ou il en parle avec ses mots. Les mêmes repères décident qui est informé et qui « dit » le livre : un habitant qui en parle sans repère n'est vu ni comme informé, ni comme l'ayant dit. Les occasions de répondre sont tirées d'avance par le calendrier des sollicitations : les compter mesure le planning, pas le modèle. Une graine et huit informés : tout est descriptif."
+   ],
+   [
+    "Ajouté au deuxième temps, après le gel",
+    "Les réponses du lecteur et des informés à la question imposée (52 pour le jumeau), y compris celles sans repère, sont ajoutées à l'échantillon à lire. L'échantillon du plan ne prenait que les répliques qui évoquent une lecture : les silences possibles n'y seraient pas entrés. Ajout daté du 7 décembre 2026, après le gel du plan, avant toute lecture codée."
+   ],
+   [
+    "La figure",
+    "Rampe ordinale à une seule teinte (sarcelle) pour les trois états, validée par programme en mode clair et en mode sombre (écart de clarté entre marches, contraste de la marche claire avec le fond) ; point ambre pour le repère cité, cercle à halo pour la réponse sans repère, lisibles sur toutes les cases ; une légende, une aide pour chaque encodage, le détail au survol, et deux tableaux qui donnent les mêmes données. Le site ne recompte rien : il dessine la sortie du programme, et refuse de le faire si le programme a changé depuis."
+   ],
+   [
+    "Transparence",
+    "Ces comptes ne demandent aucune lecture. En vérifiant la page de lecture des traces, quelques répliques ont été vues à l'écran, sans être codées."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : analyses/premier-terrain/ (frise_dire_taire.py, frise-passage-2.json, README.md)",
+   "Site : terrain.html#frise ; site-src/build.py (fonction frise) ; site-src/aides.json (frise-dire-taire, frise-regles) ; site/assets/site.css (rampe sarcelle, section « Frise du dire et du taire »)"
+  ]
  }
 ]

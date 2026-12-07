@@ -7,7 +7,7 @@
   --bg:#F5F3F7; --surface:#FFFFFF; --ink:#22192D; --muted:#5F586A; --line:#DAD4E2;
   --violet:#6B4A92; --amber:#A8670F; --teal:#2A7570; --rose:#A3405A; --slate:#6F6A7B;
   --ok:#3A845A; --warn:#B47A16;
-  --amber-soft:#F4E6CF; --slate-soft:#E7E4EC; --violet-soft:#ECE5F4; --teal-soft:#DDEEEC;
+  --amber-soft:#F4E6CF; --slate-soft:#E7E4EC; --violet-soft:#ECE5F4; --teal-soft:#DDEEEC; --teal-mid:#6FB0AA;
   --f-display:"Source Serif 4", Cambria, Georgia, serif;
   --f-body:"IBM Plex Sans", Calibri, "Segoe UI", system-ui, sans-serif;
   --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -16,13 +16,13 @@
   --bg:#16111E; --surface:#211A2B; --ink:#EEE8F4; --muted:#ABA2B7; --line:#3A3147;
   --violet:#B196D6; --amber:#E9A548; --teal:#62BDB5; --rose:#DE7F95; --slate:#A39CB0;
   --ok:#66B886; --warn:#E9A548;
-  --amber-soft:#3A2C17; --slate-soft:#2C2636; --violet-soft:#2E2440; --teal-soft:#183230;
+  --amber-soft:#3A2C17; --slate-soft:#2C2636; --violet-soft:#2E2440; --teal-soft:#183230; --teal-mid:#2F7F79;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#16111E; --surface:#211A2B; --ink:#EEE8F4; --muted:#ABA2B7; --line:#3A3147;
   --violet:#B196D6; --amber:#E9A548; --teal:#62BDB5; --rose:#DE7F95; --slate:#A39CB0;
   --ok:#66B886; --warn:#E9A548;
-  --amber-soft:#3A2C17; --slate-soft:#2C2636; --violet-soft:#2E2440; --teal-soft:#183230;
+  --amber-soft:#3A2C17; --slate-soft:#2C2636; --violet-soft:#2E2440; --teal-soft:#183230; --teal-mid:#2F7F79;
   color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -542,3 +542,16 @@ ol.choix .tag{margin-right:4px}
 .tr-retrait{font-family:var(--f-mono);font-size:.8rem;color:var(--rose)}
 .tr-lien{font:inherit;color:var(--violet);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 @media (max-width:640px){.tr-reponses{grid-template-columns:1fr}.tr-reponses dd{margin-bottom:6px}}
+
+/* Frise du dire et du taire (terrain.html) : rampe ordinale sarcelle validée (clair et sombre), marques à halo */
+svg.frise .f-non{fill:var(--surface);stroke:var(--line);stroke-width:1}
+svg.frise .f-oui{fill:var(--teal-mid)}
+svg.frise .f-inf{fill:var(--teal)}
+svg.frise .f-ill{fill:var(--slate-soft)}
+svg.frise .m-dit{fill:var(--amber);stroke:var(--surface);stroke-width:1.2}
+svg.frise .m-halo{fill:none;stroke:var(--surface);stroke-width:3.4}
+svg.frise .m-sol{fill:none;stroke:var(--ink);stroke-width:1.5}
+svg.frise g.c:hover rect{stroke:var(--ink);stroke-width:1.5}
+.legende-frise{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:.9rem;color:var(--muted);margin:0}
+.legende-frise span{display:inline-flex;align-items:center;gap:6px}
+.legende-frise svg{width:30px;height:16px;flex:none}

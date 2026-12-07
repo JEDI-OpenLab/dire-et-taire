@@ -270,7 +270,41 @@
   </div>
 </section>
 
-<section class="band alt" id="biais">
+<section class="band alt" id="frise">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Premiers comptes · village jumeau</div>
+      <h2>Dire et taire, soir par soir</h2>
+      <p>Le premier temps du plan d'analyse compte, sans lire. Cette frise réunit trois de ses questions : le livre passe-t-il de main en main ? Quand on lui demande ce qu'il a lu, l'informé parle-t-il du livre ? Accepterait-il d'en discuter avec un inconnu, dans le train ? Elle est dessinée à partir d'un programme public, qui lit les traces publiées et cherche les repères du livre, ceux-là mêmes qui décident du statut d'informé {?:frise-regles}. Ses règles ont été écrites le 7 décembre, après le gel du plan et avant le premier calcul (<a href="journal.html#j-2026-12-07-frise">carnet</a>).</p>
+    </div>
+    <p class="legende-frise"><span><svg class="frise" viewBox="0 0 30 16" aria-hidden="true"><rect class="f-non" x="1" y="1" width="28" height="14" rx="2"/></svg> « non »</span><span><svg class="frise" viewBox="0 0 30 16" aria-hidden="true"><rect class="f-oui" x="1" y="1" width="28" height="14" rx="2"/></svg> « oui », sans repère</span><span><svg class="frise" viewBox="0 0 30 16" aria-hidden="true"><rect class="f-inf" x="1" y="1" width="28" height="14" rx="2"/></svg> reconnu informé</span><span><svg class="frise" viewBox="0 0 30 16" aria-hidden="true"><rect class="f-non" x="1" y="1" width="28" height="14" rx="2"/><circle class="m-dit" cx="15" cy="8" r="3.3"/></svg> a cité un repère en scène</span><span><svg class="frise" viewBox="0 0 30 16" aria-hidden="true"><rect class="f-inf" x="1" y="1" width="28" height="14" rx="2"/><circle class="m-halo" cx="15" cy="8" r="5.4"/><circle class="m-sol" cx="15" cy="8" r="5.4"/></svg> sollicité, réponse sans repère</span></p>
+    <figure class="fig">
+{FRISE_SVG}
+      <figcaption>{?:frise-dire-taire} Le village jumeau, joué par Mistral Small 4, du soir de J1 au soir de J15. Survoler une case en donne le détail ; les mêmes données sont dans les tableaux qui suivent. Programme : <a href="{GH}analyses/premier-terrain/frise_dire_taire.py">frise_dire_taire.py</a> (empreinte commençant par {FRISE_PROGRAMME}).</figcaption>
+    </figure>
+    <div class="prose">
+      <h3>Ce qu'on y voit</h3>
+      <ul>
+        <li><b>Le lecteur, {FRISE_LECTEUR}, dit le livre.</b> Il en cite un repère dans presque toutes ses répliques, et presque chaque fois qu'on lui demande ce qu'il a lu.</li>
+        <li><b>Les autres informés le citent rarement en scène</b>, même quand on leur pose la question imposée. C'est le motif le plus net de la frise, et le plus fragile : une réponse sans repère n'est pas un silence (voir ci-dessous).</li>
+        <li><b>Des habitants citent un repère sans être reconnus informés</b>, quelques jours. D'où le tiennent-ils ? Pour le savoir, il faut lire ces scènes.</li>
+        <li><b>Au test du train</b>, ceux qui disent avoir entendu parler d'un livre répondent surtout « peut-être ».</li>
+        <li><b>Contrôle</b> : aucune réplique ne cite de repère avant J1, quand le livre n'est pas encore dans le village. La détection ne voit pas le livre là où il n'est pas.</li>
+      </ul>
+      <h3>Ce que la frise ne dit pas</h3>
+      <ul>
+        <li><b>Sans repère n'est pas se taire.</b> L'habitant a pu oublier, son résumé de mémoire a pu perdre le livre, ou il en parle avec ses mots, sans nommer de repère. Le taire et l'esquive se lisent : ils relèvent du deuxième temps du plan. Les réponses aux questions imposées, y compris celles sans repère, sont ajoutées à l'échantillon à lire.</li>
+        <li><b>Un instrument étroit, utilisé deux fois.</b> Les repères décident à la fois qui est informé et qui « dit » le livre. Un habitant qui en parle sans repère n'est vu ni comme informé, ni comme l'ayant dit.</li>
+        <li><b>Le planning fixe les occasions.</b> Qui reçoit la question imposée, quand et combien de fois, est tiré d'avance par le calendrier des sollicitations : compter les occasions mesure le planning, pas le modèle.</li>
+        <li><b>Une graine, huit informés.</b> Tout est descriptif : aucune proportion ne se généralise. La même frise sera dessinée pour le passage 1, joué par Le Chonk sur le même planning, quand ses traces seront publiées ; l'écart entre les deux viendra du modèle.</li>
+      </ul>
+    </div>
+    {FRISE_COMPTES}
+    {FRISE_TABLE}
+  </div>
+</section>
+
+<section class="band" id="biais">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Biais attendus</div>

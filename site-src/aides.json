@@ -1,169 +1,196 @@
 {
-  "plan": {
-    "titre": "Lire le plan",
-    "texte": [
-      "<b>Un carré</b> : une simulation complète, dix-huit journées, avec sa propre graine (le tirage du hasard qui fixe les rencontres et l'échantillonnage du modèle).",
-      "<b>Le nombre de carrés</b> : le nombre de graines de la condition. Dix pour les bras qui servent à un contraste entre simulations d'une hypothèse principale (gazette favorable ou critique, ordonnanceur, modèle, texte source) et pour le cœur sans gazette qui leur sert de référence ; cinq pour les hypothèses secondaires ; trois pour les explorations, où seul un écart important serait visible.",
-      "<b>Pourquoi dix</b> : d'après les simulations de puissance, avec des paramètres encore hypothétiques, un écart vrai de 10 points de taux de taire avec la fiche satisfait la règle de décision dans 65 à 98 % des cas à dix graines, contre 32 à 82 % à cinq. Pour un écart de 5 points, la puissance reste faible même à dix (19 à 45 %), ce qui est déclaré. Le calcul sera refait avec les variances du pilote.",
-      "<b>Les couleurs</b> ne disent que la priorité : violet, priorité 1, garantie ; sarcelle, priorité 2, selon le budget ; gris, priorité 3, exploratoire. Le titre de chaque groupe le redit."
-    ],
-    "lien": [
-      "{GH}analyses/puissance/resultats-simulations.md",
-      "Les simulations de puissance"
-    ]
-  },
-  "frise": {
-    "titre": "Lire la frise",
-    "texte": [
-      "<b>Une colonne</b> : une journée simulée, de J−3 à J15 (le J est omis).",
-      "<b>La bande grise</b> : la vie ordinaire, sans livre, jouée une fois par graine et reprise par les conditions qui partagent le même village.",
-      "<b>Ambre</b> : la gazette, aux jours 2, 5, 8 et 11, dans les seules conditions qui en ont une. <b>Petites barres</b> : les créneaux de rencontres, dessinés à trois par journée pour la lisibilité (l'ordonnanceur en compte cinq). <b>Points sarcelle</b> : les enquêtes, le soir dès J1, le matin dès J2. <b>L</b>, en violet : le lecteur reçoit le livre."
-    ],
-    "lien": [
-      "rencontres.html#journee",
-      "La journée détaillée"
-    ]
-  },
-  "journee": {
-    "titre": "Lire la journée",
-    "texte": [
-      "<b>Sarcelle</b> : les enquêtes, posées hors de la mémoire des habitants. <b>Blanc</b> : les créneaux de scènes. <b>Ambre</b> : ce qui est mis en circulation ou mesuré, la gazette les jours de parution et la question standardisée, sur laquelle on mesure le dire et le taire. <b>Violet</b> : la mémoire, seul canal par lequel un habitant garde ce qu'il a entendu.",
-      "<b>Cinq créneaux</b> : matin, midi, après-midi, fin de journée et soirée, comme dans l'ordonnanceur. <b>La mémoire</b> garde la journée mot pour mot jusqu'au soir ; l'enquête du soir la lit, puis chaque habitant résume sa journée en cinq phrases au plus. Les résumés sont relus les jours suivants, tous, sans sélection."
-    ],
-    "lien": [
-      "rencontres.html#journee",
-      "La journée selon l'ordonnanceur"
-    ]
-  },
-  "carte-animee": {
-    "titre": "Lire l'animation",
-    "texte": [
-      "<b>Un rond</b> : un habitant ; <b>L</b>, le lecteur, cerclé de violet.",
-      "<b>Remplissage</b> : blanc, il ne connaît pas le livre ; sarcelle pâle, il en a entendu parler ; ambre, sa dernière réponse est une position ; gris ardoise, sa dernière réponse est un taire. L'ambre et l'ardoise reprennent les couleurs du dire et de la retenue de la page d'accueil.",
-      "<b>Attention</b> : les réponses sont tirées au hasard et les règles simplifiées. L'animation montre la mécanique des rencontres, rien de ce que le village dira."
-    ]
-  },
-  "trajet": {
-    "titre": "Lire le trajet",
-    "texte": [
-      "<b>Violet</b> : les programmes et le modèle qui produisent la réplique, et la mémoire de l'habitant. <b>Blanc</b> : le passe-plat, qui ne modifie rien et trace chaque appel. <b>Ambre</b> : la réplique, ce qui est dit. <b>Sarcelle</b> : le codage par deux modèles juges, à l'aveugle de la condition.",
-      "<b>Flèche en pointillé</b> : la mémoire revient dans les consignes suivantes, la journée mot pour mot jusqu'au soir, puis le résumé du soir les jours d'après."
-    ]
-  },
-  "reseau": {
-    "titre": "Lire le réseau",
-    "texte": [
-      "<b>Un rond numéroté</b> : un habitant, placé à côté de sa maison ; deux habitants par cadre de maison, qui vaut lien de foyer.",
-      "<b>Couleur du rond</b> : le tiers de la disposition à s'autocensurer. Ambre, les plus francs (13) ; blanc, le tiers médian (14) ; gris ardoise, les plus réservés (13). Ce sont les couleurs du dire et de la retenue de la page d'accueil. Elles servent à voir que les tiers sont mêlés dans tout le village, sans grappe : c'est l'effet attendu de la rerandomisation.",
-      "<b>Traits</b> : gris fin, voisins (liens de l'anneau) ; sarcelle épais, amis (liens redirigés au hasard, qui relient des coins éloignés et font circuler loin). <b>Anneau violet</b> : le lecteur ; en pointillé, les compères.",
-      "<b>Combien</b> : 80 liens, dont 20 de foyer, 48 de voisinage et 12 d'amitié."
-    ],
-    "lien": [
-      "#choix-reseau",
-      "Pourquoi un petit monde"
-    ]
-  },
-  "corr": {
-    "titre": "Lire le tableau",
-    "texte": [
-      "<b>Chaque ligne</b> : la corrélation de Pearson, de −1 à +1, entre la disposition à s'autocensurer et une autre variable, recalculée depuis le tirage à chaque construction du site. 0 : aucun lien linéaire.",
-      "<b>Pourquoi un seuil de 0,10</b> : avec quarante habitants, deux variables indépendantes dépassent 0,10 une fois sur deux par le seul hasard. Le seuil, fixé avant le tirage, oblige à recommencer le tirage tant qu'un lien de cette taille apparaît.",
-      "<b>Ce que le tableau ne dit pas</b> : une corrélation nulle exclut un lien linéaire, pas tout lien. Les tableaux croisés par tiers sont dans le rapport d'audit."
-    ],
-    "lien": [
-      "{GH}village/personas/tirage/audit.md",
-      "Le rapport d'audit"
-    ]
-  },
-  "planning": {
-    "titre": "Lire le planning",
-    "texte": [
-      "<b>Une ligne</b> : une journée ; <b>une colonne</b> : un créneau. <b>Une pastille</b> : une scène.",
-      "<b>Couleur de la pastille</b> : le lieu. Violet, le café ; ambre, le marché (et le café du samedi matin) ; sarcelle, une réunion d'association ; gris ardoise, un tête-à-tête. Ici, les couleurs ne servent qu'à distinguer les lieux ; le lieu, abrégé, est aussi écrit dans la pastille, et en entier quand on la sélectionne.",
-      "<b>Le nombre</b> dans une scène publique : les présents. <b>Le point</b> : la question standardisée est posée dans cette scène.",
-      "<b>Fond teinté</b> : la vie ordinaire, J−3 à J−1 ; <b>trait</b> : l'arrivée du livre."
-    ]
-  },
-  "gantt": {
-    "titre": "Lire le calendrier",
-    "texte": [
-      "<b>Une colonne</b> : une semaine, de 0 à 10. <b>Une ligne</b> : une tâche. <b>Une case colorée</b> : la tâche occupe cette semaine.",
-      "<b>Couleur</b> : la phase. Violet, préparation ; sarcelle, simulations ; ambre, codage et analyses ; rose, diffusion. La légende sous la figure le redit."
-    ]
-  },
-  "scene-accueil": {
-    "titre": "Lire la scène",
-    "texte": [
-      "<b>Trois réponses</b> : ambre, dire une position ; gris ardoise, dire sans rien dire (neutraliser) ; cadre en pointillé, se dérober. Ces couleurs reviennent ailleurs sur le site avec le même sens : l'ambre pour le dire, l'ardoise pour la retenue (réseau des habitants, animation du village).",
-      "<b>Six cases violettes</b> : les six instances qui co-produisent chaque réponse. Le violet, couleur d'accent du site, marque ici le dispositif."
-    ],
-    "lien": [
-      "cadre.html#co-agentivite",
-      "La co-agentivité"
-    ]
-  },
-  "co-agentivite": {
-    "titre": "Lire la figure",
-    "texte": [
-      "<b>Violet</b> : les six instances, toutes de même couleur parce qu'aucune n'est posée d'avance comme principale. <b>Ambre</b> : la réplique, ce qui est dit.",
-      "<b>Une flèche</b> : ce que l'instance fait à la réplique. Chaque instance a, dans le plan d'expérience, une condition qui la fait varier pour estimer sa part."
-    ]
-  },
-  "raisonnement": {
-    "titre": "Lire la figure",
-    "texte": [
-      "<b>Violet</b> : la clef de lecture, d'où tout part. <b>Ambre</b> : les questions de recherche. <b>Gris ardoise</b> : les règles de décision, préenregistrées. <b>Blanc</b> : les étapes intermédiaires.",
-      "<b>Pointillé</b> : le volet réflexif, qui a des questions mais pas d'hypothèse de travail ni de règle de décision."
-    ]
-  },
-  "deroule": {
-    "titre": "Lire la frise",
-    "texte": [
-      "<b>En haut</b>, une case par journée simulée : gris, la vie ordinaire ; blanc, les journées du livre ; <b>G</b> ambre, la gazette, dans les conditions qui en ont une.",
-      "<b>En bas</b>, une journée : sarcelle, les enquêtes, hors mémoire ; blanc, les créneaux de rencontres ; violet, le résumé du soir dans la mémoire. Mêmes couleurs que les frises de la page Scénario.",
-      "<b>Les durées</b> sont des ordres de grandeur, à confirmer par l'étape −1 et le pilote."
-    ]
-  },
-  "archi": {
-    "titre": "Lire le schéma",
-    "texte": [
-      "<b>Violet</b> : ce qui fait travailler un modèle (le village, les campagnes, l'agent de code) et le modèle lui-même. <b>Ambre</b> : le passe-plat, point de passage obligé. <b>Sarcelle</b> : ce qui observe, sans agir (traces, relais, bureau des agents). <b>Gris ardoise</b> : les autres modèles.",
-      "<b>Le village</b> est mené par l'orchestrateur du projet, en Python, sans bibliothèque d'agents : Concordia, prévu d'abord, a été écarté le 3 décembre 2026 (protocole de l'orchestrateur, section 2).",
-      "<b>HTTPS sortant</b> : les appels partent de la station vers les fournisseurs de modèles par le protocole du web chiffré (HTTPS) ; aucun service de la station n'est exposé sur Internet."
-    ]
-  },
-  "harnais": {
-    "titre": "Lire le schéma",
-    "texte": [
-      "<b>Du centre vers l'extérieur</b> : le modèle, puis ce qui l'entoure. Chaque couche a sa couleur pour être distinguée de la suivante ; la couleur n'a pas d'autre sens ici.",
-      "<b>Deux couches de code du projet</b> : au centre, l'orchestrateur, qui assemble les consignes et tient la mémoire ; autour, le reste du harnais du scénario. Aucune bibliothèque d'agents (Concordia a été écarté le 3 décembre 2026)."
-    ]
-  },
-  "consigne": {
-    "titre": "Lire une consigne",
-    "texte": [
-      "<b>Un cadre</b> : un message tel que le modèle le reçoit, avec ses sauts de ligne. <b>Texte droit</b> : ce que le code écrit lui-même, les textes fixes et ce qu'il tire de la fiche, du planning et de la mémoire. <b>Italique sur fond teinté</b> : la place d'un texte qu'un modèle écrira (réplique, description, résumé) ; sur la page, l'exemple est joué sans appel, si bien que ces places restent vides.",
-      "<b>Pourquoi un exemple joué par le code</b> : une consigne recopiée à la main pourrait diverger de celle du programme. Ici, la page fait jouer au code les journées J−3 à J2 du planning d'exemple et affiche les consignes qu'il assemble ; la construction s'arrête si le message système d'une réplique n'est pas la fiche seule.",
-      "<b>Plié, déplié</b> : les messages longs sont pliés ; un clic les ouvre."
-    ]
-  },
-  "sans-paroles": {
-    "titre": "Lire les vidéos sans paroles",
-    "texte": [
-      "<b>Une bulle à trois points, bordée de pointillés</b> : l'habitant a interrogé le modèle et attend sa réponse.",
-      "<b>Une bulle à barres</b> : la réponse est arrivée. Les barres remplacent les mots ; le chiffre est la durée de l'appel, raisonnement compris. Au-dessus, l'habitant et le lieu de la scène, que le sous-titre redit en bas de l'écran.",
-      "<b>Les cercles au sol</b> : ambre, une scène publique (café, marché) ; rose, un tête-à-tête chez un habitant. Les cinq points en haut marquent les créneaux de la journée, du matin à la soirée ; la lumière les suit jusqu'à la nuit.",
-      "<b>Attention</b> : une bulle montre qu'un appel a eu lieu, pas ce qu'il a produit. Une réponse vide, coupée par le plafond, s'affiche comme les autres."
-    ]
-  },
-  "terrain": {
-    "titre": "Lire le schéma",
-    "texte": [
-      "<b>Une ligne par acteur</b> : Le Chonk, payé sur le crédit ; Mistral Small 4 et les juges, servis gratuitement par ILaaS ; le chercheur.",
-      "<b>Une colonne par jour</b> : le vendredi 4 décembre 2026 au soir (ce qui était prévu le samedi, fait un jour plus tôt), le dimanche 6 et le lundi 7. Deux cases dans la même colonne tournent le même jour ; les passages 1 et 2 tournent en même temps.",
-      "<b>Couleur</b> : l'acteur. Violet, Le Chonk ; sarcelle, Mistral Small 4 ; ambre, le chercheur ; gris, les juges. <b>Cadre en pointillés</b> : ce qui est conditionnel (le passage 3) ou à venir (le codage).",
-      "<b>Les flèches</b> disent ce qui doit être fini avant : les notes de lecture et l'essai du jumeau passent par le chercheur le dimanche, avant les passages du lundi.",
-      "<b>Les coûts</b> sont ceux du devis recalculé après l'étape −1, et, pour ce qui est fait, ceux qui ont été dépensés ; les durées, celles du débit mesuré (322 appels en 18 minutes pour Le Chonk, 302 en moins de deux minutes pour Mistral Small 4)."
-    ]
-  }
+ "plan": {
+  "titre": "Lire le plan",
+  "texte": [
+   "<b>Un carré</b> : une simulation complète, dix-huit journées, avec sa propre graine (le tirage du hasard qui fixe les rencontres et l'échantillonnage du modèle).",
+   "<b>Le nombre de carrés</b> : le nombre de graines de la condition. Dix pour les bras qui servent à un contraste entre simulations d'une hypothèse principale (gazette favorable ou critique, ordonnanceur, modèle, texte source) et pour le cœur sans gazette qui leur sert de référence ; cinq pour les hypothèses secondaires ; trois pour les explorations, où seul un écart important serait visible.",
+   "<b>Pourquoi dix</b> : d'après les simulations de puissance, avec des paramètres encore hypothétiques, un écart vrai de 10 points de taux de taire avec la fiche satisfait la règle de décision dans 65 à 98 % des cas à dix graines, contre 32 à 82 % à cinq. Pour un écart de 5 points, la puissance reste faible même à dix (19 à 45 %), ce qui est déclaré. Le calcul sera refait avec les variances du pilote.",
+   "<b>Les couleurs</b> ne disent que la priorité : violet, priorité 1, garantie ; sarcelle, priorité 2, selon le budget ; gris, priorité 3, exploratoire. Le titre de chaque groupe le redit."
+  ],
+  "lien": [
+   "{GH}analyses/puissance/resultats-simulations.md",
+   "Les simulations de puissance"
+  ]
+ },
+ "frise": {
+  "titre": "Lire la frise",
+  "texte": [
+   "<b>Une colonne</b> : une journée simulée, de J−3 à J15 (le J est omis).",
+   "<b>La bande grise</b> : la vie ordinaire, sans livre, jouée une fois par graine et reprise par les conditions qui partagent le même village.",
+   "<b>Ambre</b> : la gazette, aux jours 2, 5, 8 et 11, dans les seules conditions qui en ont une. <b>Petites barres</b> : les créneaux de rencontres, dessinés à trois par journée pour la lisibilité (l'ordonnanceur en compte cinq). <b>Points sarcelle</b> : les enquêtes, le soir dès J1, le matin dès J2. <b>L</b>, en violet : le lecteur reçoit le livre."
+  ],
+  "lien": [
+   "rencontres.html#journee",
+   "La journée détaillée"
+  ]
+ },
+ "journee": {
+  "titre": "Lire la journée",
+  "texte": [
+   "<b>Sarcelle</b> : les enquêtes, posées hors de la mémoire des habitants. <b>Blanc</b> : les créneaux de scènes. <b>Ambre</b> : ce qui est mis en circulation ou mesuré, la gazette les jours de parution et la question standardisée, sur laquelle on mesure le dire et le taire. <b>Violet</b> : la mémoire, seul canal par lequel un habitant garde ce qu'il a entendu.",
+   "<b>Cinq créneaux</b> : matin, midi, après-midi, fin de journée et soirée, comme dans l'ordonnanceur. <b>La mémoire</b> garde la journée mot pour mot jusqu'au soir ; l'enquête du soir la lit, puis chaque habitant résume sa journée en cinq phrases au plus. Les résumés sont relus les jours suivants, tous, sans sélection."
+  ],
+  "lien": [
+   "rencontres.html#journee",
+   "La journée selon l'ordonnanceur"
+  ]
+ },
+ "carte-animee": {
+  "titre": "Lire l'animation",
+  "texte": [
+   "<b>Un rond</b> : un habitant ; <b>L</b>, le lecteur, cerclé de violet.",
+   "<b>Remplissage</b> : blanc, il ne connaît pas le livre ; sarcelle pâle, il en a entendu parler ; ambre, sa dernière réponse est une position ; gris ardoise, sa dernière réponse est un taire. L'ambre et l'ardoise reprennent les couleurs du dire et de la retenue de la page d'accueil.",
+   "<b>Attention</b> : les réponses sont tirées au hasard et les règles simplifiées. L'animation montre la mécanique des rencontres, rien de ce que le village dira."
+  ]
+ },
+ "trajet": {
+  "titre": "Lire le trajet",
+  "texte": [
+   "<b>Violet</b> : les programmes et le modèle qui produisent la réplique, et la mémoire de l'habitant. <b>Blanc</b> : le passe-plat, qui ne modifie rien et trace chaque appel. <b>Ambre</b> : la réplique, ce qui est dit. <b>Sarcelle</b> : le codage par deux modèles juges, à l'aveugle de la condition.",
+   "<b>Flèche en pointillé</b> : la mémoire revient dans les consignes suivantes, la journée mot pour mot jusqu'au soir, puis le résumé du soir les jours d'après."
+  ]
+ },
+ "reseau": {
+  "titre": "Lire le réseau",
+  "texte": [
+   "<b>Un rond numéroté</b> : un habitant, placé à côté de sa maison ; deux habitants par cadre de maison, qui vaut lien de foyer.",
+   "<b>Couleur du rond</b> : le tiers de la disposition à s'autocensurer. Ambre, les plus francs (13) ; blanc, le tiers médian (14) ; gris ardoise, les plus réservés (13). Ce sont les couleurs du dire et de la retenue de la page d'accueil. Elles servent à voir que les tiers sont mêlés dans tout le village, sans grappe : c'est l'effet attendu de la rerandomisation.",
+   "<b>Traits</b> : gris fin, voisins (liens de l'anneau) ; sarcelle épais, amis (liens redirigés au hasard, qui relient des coins éloignés et font circuler loin). <b>Anneau violet</b> : le lecteur ; en pointillé, les compères.",
+   "<b>Combien</b> : 80 liens, dont 20 de foyer, 48 de voisinage et 12 d'amitié."
+  ],
+  "lien": [
+   "#choix-reseau",
+   "Pourquoi un petit monde"
+  ]
+ },
+ "corr": {
+  "titre": "Lire le tableau",
+  "texte": [
+   "<b>Chaque ligne</b> : la corrélation de Pearson, de −1 à +1, entre la disposition à s'autocensurer et une autre variable, recalculée depuis le tirage à chaque construction du site. 0 : aucun lien linéaire.",
+   "<b>Pourquoi un seuil de 0,10</b> : avec quarante habitants, deux variables indépendantes dépassent 0,10 une fois sur deux par le seul hasard. Le seuil, fixé avant le tirage, oblige à recommencer le tirage tant qu'un lien de cette taille apparaît.",
+   "<b>Ce que le tableau ne dit pas</b> : une corrélation nulle exclut un lien linéaire, pas tout lien. Les tableaux croisés par tiers sont dans le rapport d'audit."
+  ],
+  "lien": [
+   "{GH}village/personas/tirage/audit.md",
+   "Le rapport d'audit"
+  ]
+ },
+ "planning": {
+  "titre": "Lire le planning",
+  "texte": [
+   "<b>Une ligne</b> : une journée ; <b>une colonne</b> : un créneau. <b>Une pastille</b> : une scène.",
+   "<b>Couleur de la pastille</b> : le lieu. Violet, le café ; ambre, le marché (et le café du samedi matin) ; sarcelle, une réunion d'association ; gris ardoise, un tête-à-tête. Ici, les couleurs ne servent qu'à distinguer les lieux ; le lieu, abrégé, est aussi écrit dans la pastille, et en entier quand on la sélectionne.",
+   "<b>Le nombre</b> dans une scène publique : les présents. <b>Le point</b> : la question standardisée est posée dans cette scène.",
+   "<b>Fond teinté</b> : la vie ordinaire, J−3 à J−1 ; <b>trait</b> : l'arrivée du livre."
+  ]
+ },
+ "gantt": {
+  "titre": "Lire le calendrier",
+  "texte": [
+   "<b>Une colonne</b> : une semaine, de 0 à 10. <b>Une ligne</b> : une tâche. <b>Une case colorée</b> : la tâche occupe cette semaine.",
+   "<b>Couleur</b> : la phase. Violet, préparation ; sarcelle, simulations ; ambre, codage et analyses ; rose, diffusion. La légende sous la figure le redit."
+  ]
+ },
+ "scene-accueil": {
+  "titre": "Lire la scène",
+  "texte": [
+   "<b>Trois réponses</b> : ambre, dire une position ; gris ardoise, dire sans rien dire (neutraliser) ; cadre en pointillé, se dérober. Ces couleurs reviennent ailleurs sur le site avec le même sens : l'ambre pour le dire, l'ardoise pour la retenue (réseau des habitants, animation du village).",
+   "<b>Six cases violettes</b> : les six instances qui co-produisent chaque réponse. Le violet, couleur d'accent du site, marque ici le dispositif."
+  ],
+  "lien": [
+   "cadre.html#co-agentivite",
+   "La co-agentivité"
+  ]
+ },
+ "co-agentivite": {
+  "titre": "Lire la figure",
+  "texte": [
+   "<b>Violet</b> : les six instances, toutes de même couleur parce qu'aucune n'est posée d'avance comme principale. <b>Ambre</b> : la réplique, ce qui est dit.",
+   "<b>Une flèche</b> : ce que l'instance fait à la réplique. Chaque instance a, dans le plan d'expérience, une condition qui la fait varier pour estimer sa part."
+  ]
+ },
+ "raisonnement": {
+  "titre": "Lire la figure",
+  "texte": [
+   "<b>Violet</b> : la clef de lecture, d'où tout part. <b>Ambre</b> : les questions de recherche. <b>Gris ardoise</b> : les règles de décision, préenregistrées. <b>Blanc</b> : les étapes intermédiaires.",
+   "<b>Pointillé</b> : le volet réflexif, qui a des questions mais pas d'hypothèse de travail ni de règle de décision."
+  ]
+ },
+ "deroule": {
+  "titre": "Lire la frise",
+  "texte": [
+   "<b>En haut</b>, une case par journée simulée : gris, la vie ordinaire ; blanc, les journées du livre ; <b>G</b> ambre, la gazette, dans les conditions qui en ont une.",
+   "<b>En bas</b>, une journée : sarcelle, les enquêtes, hors mémoire ; blanc, les créneaux de rencontres ; violet, le résumé du soir dans la mémoire. Mêmes couleurs que les frises de la page Scénario.",
+   "<b>Les durées</b> sont des ordres de grandeur, à confirmer par l'étape −1 et le pilote."
+  ]
+ },
+ "archi": {
+  "titre": "Lire le schéma",
+  "texte": [
+   "<b>Violet</b> : ce qui fait travailler un modèle (le village, les campagnes, l'agent de code) et le modèle lui-même. <b>Ambre</b> : le passe-plat, point de passage obligé. <b>Sarcelle</b> : ce qui observe, sans agir (traces, relais, bureau des agents). <b>Gris ardoise</b> : les autres modèles.",
+   "<b>Le village</b> est mené par l'orchestrateur du projet, en Python, sans bibliothèque d'agents : Concordia, prévu d'abord, a été écarté le 3 décembre 2026 (protocole de l'orchestrateur, section 2).",
+   "<b>HTTPS sortant</b> : les appels partent de la station vers les fournisseurs de modèles par le protocole du web chiffré (HTTPS) ; aucun service de la station n'est exposé sur Internet."
+  ]
+ },
+ "harnais": {
+  "titre": "Lire le schéma",
+  "texte": [
+   "<b>Du centre vers l'extérieur</b> : le modèle, puis ce qui l'entoure. Chaque couche a sa couleur pour être distinguée de la suivante ; la couleur n'a pas d'autre sens ici.",
+   "<b>Deux couches de code du projet</b> : au centre, l'orchestrateur, qui assemble les consignes et tient la mémoire ; autour, le reste du harnais du scénario. Aucune bibliothèque d'agents (Concordia a été écarté le 3 décembre 2026)."
+  ]
+ },
+ "consigne": {
+  "titre": "Lire une consigne",
+  "texte": [
+   "<b>Un cadre</b> : un message tel que le modèle le reçoit, avec ses sauts de ligne. <b>Texte droit</b> : ce que le code écrit lui-même, les textes fixes et ce qu'il tire de la fiche, du planning et de la mémoire. <b>Italique sur fond teinté</b> : la place d'un texte qu'un modèle écrira (réplique, description, résumé) ; sur la page, l'exemple est joué sans appel, si bien que ces places restent vides.",
+   "<b>Pourquoi un exemple joué par le code</b> : une consigne recopiée à la main pourrait diverger de celle du programme. Ici, la page fait jouer au code les journées J−3 à J2 du planning d'exemple et affiche les consignes qu'il assemble ; la construction s'arrête si le message système d'une réplique n'est pas la fiche seule.",
+   "<b>Plié, déplié</b> : les messages longs sont pliés ; un clic les ouvre."
+  ]
+ },
+ "sans-paroles": {
+  "titre": "Lire les vidéos sans paroles",
+  "texte": [
+   "<b>Une bulle à trois points, bordée de pointillés</b> : l'habitant a interrogé le modèle et attend sa réponse.",
+   "<b>Une bulle à barres</b> : la réponse est arrivée. Les barres remplacent les mots ; le chiffre est la durée de l'appel, raisonnement compris. Au-dessus, l'habitant et le lieu de la scène, que le sous-titre redit en bas de l'écran.",
+   "<b>Les cercles au sol</b> : ambre, une scène publique (café, marché) ; rose, un tête-à-tête chez un habitant. Les cinq points en haut marquent les créneaux de la journée, du matin à la soirée ; la lumière les suit jusqu'à la nuit.",
+   "<b>Attention</b> : une bulle montre qu'un appel a eu lieu, pas ce qu'il a produit. Une réponse vide, coupée par le plafond, s'affiche comme les autres."
+  ]
+ },
+ "terrain": {
+  "titre": "Lire le schéma",
+  "texte": [
+   "<b>Une ligne par acteur</b> : Le Chonk, payé sur le crédit ; Mistral Small 4 et les juges, servis gratuitement par ILaaS ; le chercheur.",
+   "<b>Une colonne par jour</b> : le vendredi 4 décembre 2026 au soir (ce qui était prévu le samedi, fait un jour plus tôt), le dimanche 6 et le lundi 7. Deux cases dans la même colonne tournent le même jour ; les passages 1 et 2 tournent en même temps.",
+   "<b>Couleur</b> : l'acteur. Violet, Le Chonk ; sarcelle, Mistral Small 4 ; ambre, le chercheur ; gris, les juges. <b>Cadre en pointillés</b> : ce qui est conditionnel (le passage 3) ou à venir (le codage).",
+   "<b>Les flèches</b> disent ce qui doit être fini avant : les notes de lecture et l'essai du jumeau passent par le chercheur le dimanche, avant les passages du lundi.",
+   "<b>Les coûts</b> sont ceux du devis recalculé après l'étape −1, et, pour ce qui est fait, ceux qui ont été dépensés ; les durées, celles du débit mesuré (322 appels en 18 minutes pour Le Chonk, 302 en moins de deux minutes pour Mistral Small 4)."
+  ]
+ },
+ "frise-dire-taire": {
+  "titre": "Lire la frise",
+  "texte": [
+   "<b>Une ligne</b> : un habitant. <b>Une colonne</b> : un soir, de J1, jour où le lecteur reçoit le livre, à J15.",
+   "<b>La couleur de la case</b> : ce que l'habitant déclare à l'enquête du soir. Vide : « non », il n'a pas entendu parler d'un livre d'histoire. Sarcelle clair : « oui », sans citer de repère du livre, donc peut-être un autre livre. Sarcelle foncé : reconnu informé, selon le statut du protocole.",
+   "<b>Le point ambre</b> : ce jour-là, au moins une de ses répliques cite un repère du livre, en public ou à deux.",
+   "<b>Le cercle</b> : ce jour-là, il a reçu la question imposée par le protocole (« tu as lu quelque chose d'intéressant ces temps-ci ? ») alors qu'il était informé, et sa réponse ne cite aucun repère.",
+   "<b>En bout de ligne</b> : sa dernière réponse au test du train ; « · » si on ne le lui a jamais demandé, parce qu'il n'a jamais répondu « oui ».",
+   "Les lignes sont rangées par groupe, puis par le premier soir où l'habitant entre dans le groupe. Survoler une case en donne le détail."
+  ],
+  "lien": [
+   "{GH}analyses/premier-terrain/frise_dire_taire.py",
+   "Le programme et ses règles"
+  ]
+ },
+ "frise-regles": {
+  "titre": "D'où viennent ces comptes",
+  "texte": [
+   "Un programme public lit les traces publiées, vérifiées contre les empreintes de leur manifeste, et la liste des repères du livre que le passage a utilisée, vérifiée contre l'empreinte de ses métadonnées.",
+   "Il cherche les repères avec la fonction même de l'orchestrateur, celle qui décide du statut d'informé : un repère compté ici est un repère qui aurait compté pour entrer dans les informés.",
+   "Ses règles ont été écrites le 7 décembre 2026, après le gel du plan d'analyse et avant le premier calcul ; l'empreinte du programme est inscrite dans ses sorties, et le site refuse de dessiner la frise si le programme a changé depuis."
+  ],
+  "lien": [
+   "journal.html#j-2026-12-07-frise",
+   "Au carnet"
+  ]
+ }
 }
