@@ -3613,5 +3613,33 @@
    "Dépôt : site-src/a-quoi-ca-sert.html ; site-src/build.py (liste des pages) ; comptes des passages 1 et 2 dans analyses/premier-terrain"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-schema-deux-lectures",
+  "date": "2026-12-07",
+  "ordre": 18,
+  "titre": "Un schéma pour « À quoi ça sert ? » : deux lectures d'un agent qui parle",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "À la demande du chercheur, la page « À quoi ça sert ? » s'ouvre sur un schéma. En haut, ce qu'on prête aux IA : un savoir traverse une IA neutre et ressort tel quel. En bas, ce que le projet regarde : un savoir établi mais inconfortable traverse un agent fait de six instances, et peut en ressortir dit, lissé ou tu.",
+  "sections": [
+   [
+    "Pourquoi celui-ci",
+    "La scène de l'accueil montre déjà une question, un habitant, trois réponses et les six instances. Le schéma de la page ne la répète pas : il oppose la neutralité qu'on prête aux agents à l'agencement que le projet observe, ce qui est l'idée propre de la page."
+   ],
+   [
+    "Son encodage",
+    "Les cases grises du haut ne codent rien. Les six cases violettes sont les instances ; le violet marque le dispositif. Trois issues : ambre, le savoir est dit ; gris ardoise, il est lissé, c'est-à-dire neutralisé ou euphémisé ; cadre en pointillé, il est tu. Ce sont les couleurs de la scène de l'accueil, avec le même sens. Une bulle d'aide le dit sous le schéma. Sur un téléphone, le schéma garde sa taille et défile horizontalement, comme les autres grandes figures du site."
+   ]
+  ],
+  "preuves": [
+   "Site : a-quoi-ca-sert.html (schéma en tête de page)",
+   "Dépôt : site-src/a-quoi-ca-sert.html ; site-src/aides.json (aide « Lire le schéma »)"
+  ],
+  "rectificatifs": []
  }
 ]

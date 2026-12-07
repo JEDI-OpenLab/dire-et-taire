@@ -217,5 +217,17 @@
    "<b>Les parties</b> : un passage peut se jouer en plusieurs parties, chacune avec son plafond de dépense. La jauge violette montre la dépense de la partie sur son plafond ; elle passe à l'ambre au-delà de 75 %, au rouge au-delà de 90 %. Avant chaque journée, le garde-fou compare cette dépense, plus une réserve, au plafond, et arrête la partie entre deux journées s'il risque d'être dépassé.",
    "<b>La dépense</b> est celle que le passe-plat rapporte, appel par appel. Elle est recoupée avec le compteur du service, comme le matin du lancement."
   ]
+ },
+ "deux-lectures": {
+  "titre": "Lire le schéma",
+  "texte": [
+   "<b>En haut</b>, la lecture qu'on fait souvent : une IA neutre laisse passer le savoir tel quel. Les cases grises ne codent rien.",
+   "<b>En bas</b>, ce que le projet regarde. Les six cases violettes sont les instances qui produisent ensemble la parole d'un agent ; le violet, couleur d'accent du site, marque le dispositif.",
+   "<b>Trois issues</b> : ambre, le savoir est dit ; gris ardoise, il est lissé, c'est-à-dire neutralisé ou euphémisé ; cadre en pointillé, il est tu. Ces couleurs ont le même sens ailleurs sur le site, notamment dans la scène de l'accueil."
+  ],
+  "lien": [
+   "glossaire.html#formes-du-silence",
+   "Les formes du silence"
+  ]
  }
 }
