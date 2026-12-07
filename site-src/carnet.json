@@ -3001,5 +3001,35 @@
   "preuves": [
    "Station : /srv/chonk/archives/textes-sources/T1-cours/cours-complet.md et empreintes.sha256 ; dépôt : docs/scientifique/preenregistrement-premier-temps.md au commit ec13bd1 ; docs/scientifique/premier-terrain.md (section 5, version 1.9)"
   ]
+ },
+ {
+  "id": "j-2026-12-07-plafonds",
+  "date": "2026-12-07",
+  "ordre": 1,
+  "titre": "Les plafonds de dépense du lancement",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Les compteurs de crédit relevés le matin concordent avec le passe-plat. Le chercheur fixe le plafond de la période ordinaire du passage 1 à 6 dollars, environ deux fois son coût prévu, pour arrêter tôt une dérive des coûts sans mettre en danger le passage 3.",
+  "sections": [
+   [
+    "Ce qu'on relève",
+    "Les compteurs de la bêta, relevés par le chercheur sur son tableau de bord, comptent les mêmes 693 appels de Le Chonk que le passe-plat, tous du 4 décembre (étape −1, notes de lecture, essais), pour le même coût. Rien n'a donc été dépensé depuis, et le crédit restant reste d'environ 36 dollars."
+   ],
+   [
+    "Ce qu'on décide",
+    "La période ordinaire du passage 1 (J−3 à J−1) reçoit un plafond de 6 dollars, pour un coût prévu de 2,70 dollars. La règle écrite le 4 décembre aurait permis de dépenser tout son crédit, moins 0,50 dollar de marge ; un plafond plus serré arrête le passage dès les trois premières journées si les coûts dérivent, et le crédit qui resterait couvrirait encore le passage 3 dans son hypothèse haute, plus 10 %. La suite du passage 1, de J1 à J15, jouée par reprise sur un autre crédit du même modèle, suit la règle : un plafond qui laisse 0,50 dollar de marge sur ce crédit. Le plafond du passage 3 sera fixé après le passage 1, d'après le compteur. Le jumeau garde son plafond de sécurité de 1 dollar."
+   ],
+   [
+    "Biais attendus",
+    "Le garde-fou compare la dépense à une réserve d'une journée et demie : si la période ordinaire coûte nettement plus que prévu, le passage 1 s'arrête avant J−1, et reprendra après une décision consignée, sur le même crédit ou sur l'autre. Un plafond n'empêche pas une journée chère, il empêche seulement d'en commencer une que le crédit ne couvrirait pas."
+   ]
+  ],
+  "preuves": [
+   "village/premier-terrain/config-passage-1.json (plafond_cout) et README.md ; docs/scientifique/premier-terrain.md (section 4, version 1.10)"
+  ]
  }
 ]

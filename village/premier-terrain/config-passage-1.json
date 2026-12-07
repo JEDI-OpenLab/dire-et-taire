@@ -22,7 +22,7 @@
  "regenerer_vides": true,
  "traces_raisonnement": true,
  "en_direct": true,
- "plafond_cout": "À RENSEIGNER : dollars permis à ce passage, d'après le compteur relevé le matin du lancement",
+ "plafond_cout": 6.0,
  "cout_journee_prevu": 1.2,
  "livre": {
   "titre": "Les irresponsables",

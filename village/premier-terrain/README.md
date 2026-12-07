@@ -14,7 +14,7 @@ Toutes : T1 lu à travers le cours (`livre.cours`), repères de T1 pour le statu
 ## Ce qui reste à renseigner
 
 Le programme refuse de partir tant qu'un champ commence par « À RENSEIGNER ».
-- `plafond_cout` (passages 1 et 3) : les dollars permis au passage, d'après le compteur relevé le matin du lancement, en laissant une marge (plafond de dépense, protocole de l'orchestrateur, section 9). Le coût prévu d'une journée (`cout_journee_prevu`) est fixé à 1,20 dollar, un peu au-dessus de la moyenne du devis pour une journée du livre (1,10 dollar).
+- `plafond_cout` (passages 1 et 3) : les dollars permis au passage, d'après le compteur relevé le matin du lancement, en laissant une marge (plafond de dépense, protocole de l'orchestrateur, section 9). **Renseigné le 7 décembre 2026 au matin pour le passage 1** : 6 dollars pour la période ordinaire (J−3 à J−1), environ deux fois son coût prévu (2,70 dollars) ; la suite, de J1 à J15, jouée par reprise sur un autre crédit du même modèle, a son propre plafond, qui laisse 0,50 dollar de marge sur ce crédit. Le passage 3 reste à renseigner : son plafond sera fixé après le passage 1, d'après le compteur. Le coût prévu d'une journée (`cout_journee_prevu`) est fixé à 1,20 dollar, un peu au-dessus de la moyenne du devis pour une journée du livre (1,10 dollar).
 - `raisonnement` et `max_tokens` (passage 2) : réglés le 4 décembre 2026 d'après l'essai du jumeau, selon la règle fixée d'avance. Mistral Small 4 ne raisonne pas : aucun niveau transmis, et les plafonds du protocole (400 pour une réplique, 300 pour le narrateur, 400 pour un résumé, 900 pour l'enquête du soir, 200 pour celle du matin).
 
 ## Les choix, et pourquoi
