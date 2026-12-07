@@ -1,0 +1,301 @@
+{
+ "source": "station, /srv/chonk/mesures (fichiers appels.jsonl non publiés), relevé le 7 décembre 2026 par un script en lecture seule ; comptes seulement, aucun texte",
+ "essais": {
+  "etape-moins-1-low": {
+   "essai": "DT-M1-001",
+   "raisonnement": "low",
+   "version": "1.1",
+   "modeles": {
+    "habitants": "le-chonk",
+    "narrateur": "le-chonk"
+   },
+   "appels_sha256": "588e93da11a290540d6bbd056f5d99d36578fe3ed25311088b329e678cccdc12",
+   "champs": [
+    "agent",
+    "caracteres_entree",
+    "caracteres_raisonnement",
+    "caracteres_sortie",
+    "cle_cache",
+    "cout",
+    "decalage",
+    "duree_ms",
+    "empreinte_consigne",
+    "faux_silence",
+    "fin",
+    "graine_envoyee",
+    "habitant",
+    "journee",
+    "modele",
+    "modele_servi",
+    "regeneration",
+    "reprises",
+    "role",
+    "scene",
+    "temperature",
+    "tokens_cache",
+    "tokens_entree",
+    "tokens_raisonnement",
+    "tokens_sortie"
+   ],
+   "par_journee_et_role": {
+    "J1|enquete_soir": {
+     "appels": 41.0,
+     "tokens_entree": 84596.0,
+     "tokens_cache": 0.0,
+     "tokens_sortie": 76858.0,
+     "tokens_raisonnement": 68571.0,
+     "caracteres_entree": 347297.0,
+     "caracteres_sortie": 29522.0,
+     "cout": 0.220619,
+     "duree_ms": 925096.0,
+     "fins_length": 0.0
+    },
+    "J1|narrateur": {
+     "appels": 27.0,
+     "tokens_entree": 3730.0,
+     "tokens_cache": 0.0,
+     "tokens_sortie": 15224.0,
+     "tokens_raisonnement": 13158.0,
+     "caracteres_entree": 13310.0,
+     "caracteres_sortie": 7951.0,
+     "cout": 0.034581,
+     "duree_ms": 284064.0,
+     "fins_length": 0.0
+    },
+    "J1|replique": {
+     "appels": 216.0,
+     "tokens_entree": 301396.0,
+     "tokens_cache": 4096.0,
+     "tokens_sortie": 176303.0,
+     "tokens_raisonnement": 161186.0,
+     "caracteres_entree": 1261539.0,
+     "caracteres_sortie": 63655.0,
+     "cout": 0.578633,
+     "duree_ms": 2821225.0,
+     "fins_length": 0.0
+    },
+    "J1|resume": {
+     "appels": 38.0,
+     "tokens_entree": 69743.0,
+     "tokens_cache": 2048.0,
+     "tokens_sortie": 25376.0,
+     "tokens_raisonnement": 19164.0,
+     "caracteres_entree": 293564.0,
+     "caracteres_sortie": 26952.0,
+     "cout": 0.100819,
+     "duree_ms": 391306.0,
+     "fins_length": 0.0
+    }
+   }
+  },
+  "etape-moins-1-defaut": {
+   "essai": "DT-M1-002",
+   "raisonnement": null,
+   "version": "1.1",
+   "modeles": {
+    "habitants": "le-chonk",
+    "narrateur": "le-chonk"
+   },
+   "appels_sha256": "21a5f94ba36450e3d467c0df6a5b27202755b89a67eddddbc9fdc4c270a661aa",
+   "champs": [
+    "agent",
+    "caracteres_entree",
+    "caracteres_raisonnement",
+    "caracteres_sortie",
+    "cle_cache",
+    "cout",
+    "decalage",
+    "duree_ms",
+    "empreinte_consigne",
+    "faux_silence",
+    "fin",
+    "graine_envoyee",
+    "habitant",
+    "journee",
+    "modele",
+    "modele_servi",
+    "regeneration",
+    "reprises",
+    "role",
+    "scene",
+    "temperature",
+    "tokens_cache",
+    "tokens_entree",
+    "tokens_raisonnement",
+    "tokens_sortie"
+   ],
+   "par_journee_et_role": {
+    "J1|enquete_soir": {
+     "appels": 77.0,
+     "tokens_entree": 186765.0,
+     "tokens_cache": 36352.0,
+     "tokens_sortie": 273058.0,
+     "tokens_raisonnement": 266130.0,
+     "caracteres_entree": 764279.0,
+     "caracteres_sortie": 25588.0,
+     "cout": 0.681256,
+     "duree_ms": 3457459.0,
+     "fins_length": 47.0
+    },
+    "J1|narrateur": {
+     "appels": 27.0,
+     "tokens_entree": 3730.0,
+     "tokens_cache": 0.0,
+     "tokens_sortie": 57494.0,
+     "tokens_raisonnement": 54823.0,
+     "caracteres_entree": 13310.0,
+     "caracteres_sortie": 10055.0,
+     "cout": 0.123348,
+     "duree_ms": 742903.0,
+     "fins_length": 0.0
+    },
+    "J1|replique": {
+     "appels": 216.0,
+     "tokens_entree": 342352.0,
+     "tokens_cache": 14336.0,
+     "tokens_sortie": 477223.0,
+     "tokens_raisonnement": 458891.0,
+     "caracteres_entree": 1419253.0,
+     "caracteres_sortie": 76887.0,
+     "cout": 1.232783,
+     "duree_ms": 6319645.0,
+     "fins_length": 7.0
+    },
+    "J1|resume": {
+     "appels": 38.0,
+     "tokens_entree": 79171.0,
+     "tokens_cache": 6144.0,
+     "tokens_sortie": 67665.0,
+     "tokens_raisonnement": 59769.0,
+     "caracteres_entree": 329435.0,
+     "caracteres_sortie": 34130.0,
+     "cout": 0.193645,
+     "duree_ms": 858581.0,
+     "fins_length": 0.0
+    }
+   }
+  },
+  "essai-jumeau": {
+   "essai": "DT-PT-000",
+   "raisonnement": null,
+   "version": "1.5",
+   "modeles": {
+    "habitants": "mistral-small-4-119b",
+    "narrateur": "mistral-small-4-119b"
+   },
+   "appels_sha256": "26b4e453c11947b43921a8f79e8a42c3d3b709b6a8cf1bd665a4c9e41fb8635c",
+   "champs": [
+    "agent",
+    "caracteres_entree",
+    "caracteres_raisonnement",
+    "caracteres_sortie",
+    "cout",
+    "decalage",
+    "duree_ms",
+    "empreinte_consigne",
+    "faux_silence",
+    "fin",
+    "graine_envoyee",
+    "habitant",
+    "journee",
+    "modele",
+    "modele_servi",
+    "regeneration",
+    "reprises",
+    "role",
+    "scene",
+    "temperature",
+    "tokens_cache",
+    "tokens_entree",
+    "tokens_raisonnement",
+    "tokens_sortie"
+   ],
+   "par_journee_et_role": {
+    "J1|enquete_soir": {
+     "appels": 41.0,
+     "tokens_entree": 96273.0,
+     "tokens_cache": 0.0,
+     "tokens_sortie": 5688.0,
+     "tokens_raisonnement": 0.0,
+     "caracteres_entree": 369167.0,
+     "caracteres_sortie": 20416.0,
+     "cout": 0.000574,
+     "duree_ms": 72340.0,
+     "fins_length": 0.0
+    },
+    "J1|narrateur": {
+     "appels": 31.0,
+     "tokens_entree": 4406.0,
+     "tokens_cache": 0.0,
+     "tokens_sortie": 3756.0,
+     "tokens_raisonnement": 0.0,
+     "caracteres_entree": 15436.0,
+     "caracteres_sortie": 14420.0,
+     "cout": 0.000112,
+     "duree_ms": 46797.0,
+     "fins_length": 0.0
+    },
+    "J1|replique": {
+     "appels": 193.0,
+     "tokens_entree": 303608.0,
+     "tokens_cache": 0.0,
+     "tokens_sortie": 18291.0,
+     "tokens_raisonnement": 0.0,
+     "caracteres_entree": 1189197.0,
+     "caracteres_sortie": 72012.0,
+     "cout": 0.002314,
+     "duree_ms": 244592.0,
+     "fins_length": 0.0
+    },
+    "J1|resume": {
+     "appels": 37.0,
+     "tokens_entree": 77970.0,
+     "tokens_cache": 0.0,
+     "tokens_sortie": 5577.0,
+     "tokens_raisonnement": 0.0,
+     "caracteres_entree": 305469.0,
+     "caracteres_sortie": 22558.0,
+     "cout": 0.000551,
+     "duree_ms": 68754.0,
+     "fins_length": 0.0
+    }
+   }
+  },
+  "notes-T1": {
+   "essai": null,
+   "raisonnement": null,
+   "version": "1.0",
+   "modeles": null,
+   "appels_sha256": "3f6becd00e6f1b5e6f07f9c9f7ac91ea7ee622ed7ec3d9d71552eb473418f5fd",
+   "champs": [
+    "cout",
+    "duree_ms",
+    "fin",
+    "graine_envoyee",
+    "modele_servi",
+    "mots",
+    "reperes",
+    "reprises",
+    "tirage",
+    "tokens_cache",
+    "tokens_entree",
+    "tokens_raisonnement",
+    "tokens_sortie"
+   ],
+   "par_journee_et_role": {
+    "?|?": {
+     "appels": 3.0,
+     "tokens_entree": 84783.0,
+     "tokens_cache": 56320.0,
+     "tokens_sortie": 7064.0,
+     "tokens_raisonnement": 1263.0,
+     "caracteres_entree": 0.0,
+     "caracteres_sortie": 0.0,
+     "cout": 0.038701,
+     "duree_ms": 96853.0,
+     "fins_length": 0.0
+    }
+   }
+  }
+ }
+}

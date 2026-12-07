@@ -3540,5 +3540,45 @@
    "Site : terrain.html (devis recalculé) ; feuille-de-route.html ; index.html"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-devis-tous-les-essais",
+  "date": "2026-12-07",
+  "ordre": 16,
+  "titre": "Tous les essais contribueront au devis final",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Décision du chercheur, après le devis recalculé sur le seul passage 1 : tous les essais mesurés contribuent au devis final, et les versions intermédiaires sont gardées. Le programme du devis met désormais les essais en commun, chacun pour ce qu'il mesure. Le devis final sera écrit quand le passage 3 sera publié ; d'ici là, le devis mis en commun est marqué provisoire dans le dépôt, et le site garde le devis du passage 1.",
+  "sections": [
+   [
+    "Ce que chaque essai apporte",
+    "Les simulations entières de Le Chonk, les passages 1 et 3, donnent le nombre d'appels et l'entrée de chaque appel, journée par journée et rôle par rôle, avec la part relue du cache : moyenne des simulations qui ont joué la journée. Tous les essais de Le Chonk au niveau « low », la journée de l'étape −1 comprise, donnent la sortie d'un appel, réponse et raisonnement séparés, par période et par rôle, pondérée par les appels : le raisonnement ne s'allongeant pas avec la mémoire, des journées différentes peuvent être mises en commun. La seconde passe de l'étape −1, au niveau de raisonnement par défaut sur la même journée et la même graine, dit ce que coûterait ce niveau. Le jumeau et son essai, joués par Mistral Small 4, donnent le volume d'un village joué par un autre modèle, qui n'est pas facturé au projet. L'extraction des notes de lecture vérifie la part des étapes préalables qui leur revient."
+   ],
+   [
+    "Ce qui n'entre pas, et pourquoi",
+    "L'entrée de l'étape −1 : sa journée était jouée sans les trois journées de vie ordinaire qui la précèdent dans une simulation, donc avec une mémoire vide, et sous une version antérieure de l'orchestrateur. La sonde du 4 décembre, trois appels isolés qui ne jouent pas le village."
+   ],
+   [
+    "La fourchette",
+    "Elle vient désormais de l'écart entre essais : écart de volume de chaque simulation à la moyenne, sur les journées qu'elle a jouées ; écart de raisonnement de chaque essai à la mise en commun. Elle n'est jamais plus étroite que l'hypothèse déclarée, de 10 % de volume de moins à 15 % de plus, et l'hypothèse haute suppose toujours le cache perdu. La journée de l'étape −1 a raisonné environ 10 % de plus que le passage 1 : cet écart élargit la fourchette haute, mais déplace peu le centre, où elle pèse 322 appels contre plus de 5 000."
+   ],
+   [
+    "Les versions gardées",
+    "Le devis du passage 1 seul reste dans le dépôt, tel qu'il a été écrit, et sur le site, comme étape ; le programme le retrouve à l'identique quand on ne lui donne que le passage 1. Les comptes des essais non publiés, relevés sur la station en lecture seule, entrent dans le dépôt sans aucun texte : appels, caractères et tokens par journée et par rôle, et l'empreinte de chaque fichier d'origine."
+   ],
+   [
+    "Biais",
+    "Deux simulations au plus, jouées le même jour de service : elles donnent un premier écart entre graines, non leur étendue. Si le passage 3 s'arrête avant la fin du livre, les dernières journées viendront du seul passage 1."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : analyses/devis/devis.py (option --essais), mesures-essais.json, resultats.md (provisoire), resultats-passage-1.md (version gardée) et README.md",
+   "Site : terrain.html (devis recalculé)"
+  ],
+  "rectificatifs": []
  }
 ]

@@ -1,40 +1,48 @@
 # Devis de la campagne jouée par Le Chonk
 
-Recalculé le 7 décembre 2026, à la demande du chercheur, sur une simulation complète mesurée : le passage 1 du Premier terrain. Le devis précédent, du 4 décembre 2026, partait d'une seule journée mesurée à l'étape −1 ; il est rappelé à la fin de `resultats.md`, et sa méthode reste lisible dans l'historique du dépôt.
+Décision du chercheur, le 7 décembre 2026 : tous les essais mesurés contribuent au devis final, et les versions intermédiaires sont gardées. Le devis met donc en commun l'étape −1, les passages 1 et 3 du Premier terrain, l'extraction des notes de lecture, et, pour le volume d'un village joué par un autre modèle, l'essai du jumeau et le passage 2. Tant que le passage 3 n'est pas publié, `resultats.md` est **provisoire** et le dit en tête ; le devis final sera écrit quand il le sera.
 
 | Fichier | Contenu |
 |---|---|
-| `devis.py` | Le calcul, sans aucun appel de modèle : mesures de chaque appel du passage 1, lues dans ses traces publiées ; profil à blanc de l'orchestrateur, pour la gazette seulement ; prix de la bêta ; plan d'expérience du scénario |
-| `resultats.md` | Ce qu'écrit le script : coût d'une simulation, par période et par rôle ; coût des scénarios A à D, ce qui reste à financer ; heures de calcul ; les mêmes en appels, en caractères et en tokens, la réponse rendue séparée du raisonnement et le cache compté à part ; comparaison avec le devis du 4 décembre |
+| `devis.py` | Le calcul, sans aucun appel de modèle : mesures des passages publiés, lues dans leurs traces et vérifiées contre l'empreinte de leur manifeste ; comptes des essais non publiés ; profil à blanc de l'orchestrateur, pour la gazette seulement ; prix de la bêta ; plan d'expérience du scénario |
+| `mesures-essais.json` | Les comptes des essais qui ne sont pas publiés (les deux passes de l'étape −1, l'essai du jumeau, l'extraction des notes), relevés sur la station le 7 décembre 2026 par un script en lecture seule : par journée et par rôle, les appels, les caractères et les tokens d'entrée et de sortie, les tokens relus du cache et de raisonnement, les réponses coupées, la dépense ; l'empreinte de chaque fichier d'appels d'origine ; aucun texte |
+| `resultats.md` | Ce qu'écrit le script : les essais et ce que chacun apporte ; le coût d'une simulation, par période et par rôle ; le coût des scénarios A à D, ce qui reste à financer ; les heures de calcul ; les mêmes en appels, en caractères et en tokens ; le niveau de raisonnement par défaut ; le village joué par un autre modèle ; les versions précédentes |
+| `resultats-passage-1.md` | Version gardée : le devis recalculé sur le seul passage 1 (commit 0ca642f) |
 
 ```
-python3 analyses/devis/devis.py
+python3 analyses/devis/devis.py                                   # tous les essais : resultats.md
+python3 analyses/devis/devis.py --essais passage-1 --sortie X.md  # le passage 1 seul : les chiffres de resultats-passage-1.md
 ```
 
-## Ce qui est mesuré
+## Ce que chaque essai apporte
 
-Une simulation complète, T1 sans gazette, de J−3 à J15, tout le village joué par Le Chonk au niveau de raisonnement « low » : le passage 1 du Premier terrain, joué le 7 décembre 2026 (`donnees/premier-terrain/passage-1/appels.jsonl`, vérifié contre l'empreinte de son manifeste). Pour chaque rôle et chaque période : les appels, les caractères et les tokens d'entrée, les tokens relus du cache, les tokens de sortie, raisonnement et réponse séparés, les caractères de la réponse. Soit 5 303 appels, 14,47 millions de tokens d'entrée, dont 3,26 millions relus du cache, et 4,45 millions de tokens de sortie, dont 3,88 millions de raisonnement.
+Chaque essai apporte ce qu'il mesure, et rien de plus.
 
-Le passage 1 tranche les trois inconnues du devis du 4 décembre :
-- **l'enquête du matin** produit 1 313 tokens de sortie par appel, presque tout en raisonnement (le devis supposait de 600 à 1 500) ;
-- **le raisonnement ne s'allonge pas avec la mémoire** : de 574 à 722 tokens par réplique selon les journées, alors que la consigne passe d'environ 1 300 à 4 100 tokens (le devis supposait de −5 % à +15 %) ;
-- **le cache** relit 23 % de l'entrée, presque tout sur les répliques, au dixième du prix (le devis ne le comptait pas, faute de mesure : 1,3 % à l'étape −1).
+- **Le nombre d'appels et l'entrée de chaque appel**, journée par journée et rôle par rôle, avec la part relue du cache : les simulations de Le Chonk au niveau « low » (passages 1 et 3 du Premier terrain), en moyenne sur celles qui ont joué la journée. Le nombre d'appels dépend de la graine, qui fixe le planning ; l'entrée dépend de la mémoire, qui grossit de journée en journée. Si le passage 3 s'arrête avant J15, ses journées jouées comptent, les autres viennent du seul passage 1.
+- **La sortie d'un appel**, réponse et raisonnement séparés, par période (vie ordinaire, journées du livre) et par rôle : tous les essais de Le Chonk au niveau « low » qui ont joué la période, pondérés par leurs appels, soit la première passe de l'étape −1 (une journée J1, le 4 décembre) et les passages 1 et 3. Le raisonnement ne s'allonge pas avec la mémoire (mesuré au passage 1) : on peut donc mettre en commun des journées différentes. L'entrée de l'étape −1 n'est pas prise : sa journée J1 était jouée sans les trois journées de vie ordinaire qui la précèdent dans une simulation, donc avec une mémoire vide, et sous une version antérieure de l'orchestrateur.
+- **La fourchette** : l'écart de volume de chaque simulation à la moyenne, sur les journées qu'elle a jouées, et l'écart de raisonnement de chaque essai à la mise en commun, sur son propre mélange de journées et de rôles. La fourchette de volume n'est jamais plus étroite que l'hypothèse déclarée (−10 % à +15 %) ; l'hypothèse haute suppose en outre le cache perdu.
+- **Le niveau de raisonnement par défaut** : la seconde passe de l'étape −1 a joué la même journée sur la même graine que la première ; le rapport du raisonnement d'un appel, rôle par rôle, dit ce que coûterait ce niveau. C'est un minimum, des réponses ayant atteint le plafond de longueur.
+- **Le volume d'un village joué par un autre modèle (M-AUT)** : l'essai du jumeau et le passage 2, joués par Mistral Small 4. Ce village est servi par ILaaS, non facturé au projet : il n'entre pas dans les totaux. Ses volumes valent pour l'entrée, qui se transpose par les caractères, non pour la sortie, propre au modèle.
+- **Les notes de lecture** : l'extraction des notes de T1 vérifie que la part des étapes préalables qui leur revient reste de l'ordre du dollar.
+
+La sonde du 4 décembre (trois appels isolés) n'entre pas : elle ne joue pas le village. Les essais à blanc, sans appel de modèle, ne servent qu'à ajouter la gazette.
+
+**Le débit**, pour les heures de calcul, est celui des essais réunis : appels joués divisés par heures mesurées (18 minutes pour l'étape −1, 3 heures 59 minutes pour le passage 1 ; celle du passage 3 sera ajoutée dans `devis.py` quand il aura fini).
 
 Les prix sont ceux que décompte la bêta, relevés le 4 décembre 2026 : 0,70 dollar par million de tokens d'entrée, 0,07 par million de tokens relus du cache, 2,10 par million de tokens de sortie, raisonnement compris. Les dollars que le passe-plat a rapportés pour le passage 1, appel par appel, se retrouvent exactement avec ces trois prix : 17,41 dollars.
 
 ## Hypothèses déclarées, faute de mesure
 
-- **L'écart d'une graine à l'autre** : une seule simulation complète est mesurée, et la graine fixe le planning, donc le nombre de scènes et d'appels. Hypothèse basse : 10 % de volume de moins ; haute : 15 % de plus. Les deux premières journées du passage 3, sur une autre graine, comptent 11 % d'appels de plus que celles du passage 1. À revoir quand le passage 3 aura fini.
 - **Le maintien du cache** : gardé tel que mesuré, sauf dans l'hypothèse haute, qui le suppose perdu (autre service, autre réglage).
-- **La gazette**, que le passage 1 n'a pas jouée : ajoutée d'après le profil à blanc, par rôle, rapport des appels et des caractères envoyés sur les journées du livre (20 appels et 0,80 million de tokens d'entrée de plus par simulation).
+- **La gazette**, qu'aucun essai n'a jouée : ajoutée d'après le profil à blanc, par rôle, rapport des appels et des caractères envoyés sur les journées du livre (20 appels et 0,80 million de tokens d'entrée de plus par simulation).
 - **Les coefficients des blocs particuliers**, inchangés : lecture intégrale × 2, mémoire sans résumé × 2,5, durée longue × 2,2.
-- **Les étapes préalables** jouées par Le Chonk (dyades, profil des modèles, cohérence des personas, notes de lecture, chaînes) : de 4 900 à 7 900 appels d'une réplique courte, 1 400 tokens d'entrée sans cache et la sortie moyenne d'une réplique du passage 1 (722 tokens).
+- **Les étapes préalables** jouées par Le Chonk (dyades, profil des modèles, cohérence des personas, notes de lecture, chaînes) : de 4 900 à 7 900 appels d'une réplique courte, 1 400 tokens d'entrée sans cache et la sortie moyenne d'une réplique mise en commun.
 - **Le pilote** : deux simulations de Le Chonk, comptées à payer. Le Premier terrain en fait partie, joué en avance ; s'il en tient lieu, en tout ou en partie, c'est au chercheur de le décider.
 - **Une marge de 10 %** sur les simulations, pour celles qu'il faudrait rejouer.
 
-**Ce qui reste à financer.** Les totaux ne comprennent plus ce qui est déjà dépensé : 3,19 dollars jusqu'à l'étape −1, 0,04 pour les notes de lecture, 17,41 pour le passage 1, soit 20,64 dollars, plus le passage 3, en cours le 7 décembre. Le devis du 4 décembre comprenait les 3,19 dollars déjà dépensés.
+**Ce qui reste à financer.** Les totaux ne comprennent pas ce qui est déjà dépensé : 3,19 dollars jusqu'à l'étape −1, 0,04 pour les notes de lecture, 17,41 pour le passage 1, soit 20,64 dollars, plus le passage 3, en cours le 7 décembre. Le devis du 4 décembre comprenait les 3,19 dollars déjà dépensés.
 
-Le village joué par un autre modèle (M-AUT, M-PLU) et les juges passent par ILaaS et ne sont pas facturés au projet à ce jour : ils ne figurent pas dans le devis.
+Le village joué par un autre modèle (M-AUT, M-PLU) et les juges passent par ILaaS et ne sont pas facturés au projet à ce jour : ils ne figurent pas dans les totaux.
 
 ## Pour chiffrer un autre fournisseur
 
@@ -42,4 +50,12 @@ Le devis donne aussi, par simulation et par scénario, les appels, les caractèr
 
 ## Biais attendus
 
-Une seule simulation mesurée, sur une graine et un jour de service : une autre graine, un autre jour, ou un autre modèle derrière l'alias « latest » de la bêta donneraient des longueurs un peu différentes, d'où la fourchette. La gazette et les blocs particuliers restent estimés. Le devis ne tient pas compte d'un changement de prix.
+- **Peu de simulations** : deux graines au plus, jouées le même jour de service. Une autre graine, un autre jour, ou un autre modèle derrière l'alias « latest » de la bêta donneraient des longueurs un peu différentes, d'où la fourchette ; mais deux simulations ne disent pas l'étendue des graines, seulement un premier écart.
+- **Des essais qui ne se ressemblent pas tout à fait** : l'étape −1 a joué une journée isolée, le 4 décembre, sous une version antérieure de l'orchestrateur et une autre graine ; on n'en prend que la sortie d'un appel, et son écart au passage 1 (environ 10 % de raisonnement de plus) élargit la fourchette haute plutôt que de déplacer le centre, où elle pèse peu (322 appels contre plus de 5 000).
+- **Une moyenne par journée** quand une simulation s'arrête avant J15 : ses dernières journées viennent alors des seules simulations qui les ont jouées, ce qui donne plus de poids à la graine du passage 1 à la fin du livre.
+- La gazette et les blocs particuliers restent estimés. Le devis ne tient pas compte d'un changement de prix.
+
+## Les versions
+
+- `resultats-passage-1.md` : recalculé le 7 décembre 2026 sur le seul passage 1 (17,41 dollars par simulation ; 1 094 dollars pour la priorité 1). Gardé à la demande du chercheur.
+- Le devis du 4 décembre 2026, recalculé après l'étape −1 à partir du profil à blanc et d'une seule journée mesurée : rappelé à la fin de `resultats.md` ; sa méthode reste lisible dans l'historique du dépôt.
