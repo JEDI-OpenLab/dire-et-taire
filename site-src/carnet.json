@@ -3230,5 +3230,48 @@
   "preuves": [
    "Dépôt : donnees/premier-terrain/ (README.md, filtrer.py, passage-2/manifeste.json) ; docs/scientifique/analyse-exploratoire-premier-terrain.md (version 1.2, section 7) ; docs/scientifique/premier-terrain.md (section 8, version 1.14) ; site : terrain.html, feuille-de-route.html, index.html"
   ]
+ },
+ {
+  "id": "j-2026-12-07-lire-traces",
+  "date": "2026-12-07",
+  "ordre": 8,
+  "titre": "Les traces du jumeau se lisent en ligne",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "À la demande du chercheur, une page du site, « Lire les traces », donne à lire et à fouiller les traces publiées du jumeau : scènes, enquêtes, résumés de mémoire, avec une recherche et des filtres. Elle lit une copie allégée des fichiers publiés, vérifiée par leurs empreintes, et ne sera pas indexée par les moteurs de recherche. Rectificatif sur le compte des narrations du jumeau.",
+  "sections": [
+   [
+    "Pourquoi",
+    "Les fichiers publiés le matin même ne se lisent qu'avec des outils : une ligne de données par texte. Le chercheur demande s'ils peuvent s'afficher sur le site, avec une mise en forme et une recherche. Rien de tel n'était prévu : le plan d'analyse exploratoire (section 7) parle de publier les traces, pas de les rendre lisibles en ligne."
+   ],
+   [
+    "Ce que fait la page",
+    "Trois vues : les scènes (l'ouverture du narrateur, ses versions refusées, puis les répliques dans l'ordre, les questions et relances imposées par le protocole marquées comme telles), les enquêtes (les questions mot pour mot, le statut d'informé et les repères reconnus) et les résumés de mémoire. Recherche sans accents ni majuscules, par mots (tous dans le même texte) ou par expression entre guillemets, en mots entiers si l'on veut ; filtres par journée, créneau, lieu, habitant, moment de l'enquête, informés seulement. L'état de la recherche est dans l'adresse de la page, qu'on peut donc transmettre. Le site reste statique : la recherche se fait dans le navigateur, rien n'est envoyé nulle part."
+   ],
+   [
+    "Les données de la page",
+    "Au moment de construire le site, le script compare chaque fichier publié à l'empreinte SHA-256 que son manifeste a consignée à la publication, et s'arrête au moindre écart : la page montre exactement les données publiées. Il n'en garde que les champs de lecture (textes nettoyés, qui parle, à qui, où, quand), soit 2,5 Mo pour le jumeau, au lieu de 13 Mo ; les textes bruts et les mesures des appels restent dans le dépôt. Les passages 1 et 3 s'ajouteront à la page quand leurs traces seront publiées."
+   ],
+   [
+    "Les précautions",
+    "Un bandeau, toujours visible, rappelle que les habitants et leurs propos sont fictifs, et que ce qu'ils disent du livre n'est pas ce que dit son auteur : une réplique isolée se capture et circule facilement hors de son contexte. La page demande aux moteurs de recherche de ne pas l'indexer, et ses textes ne sont chargés que par un script ; un fichier « robots.txt » a été écarté, parce qu'un site de projet sur GitHub Pages ne peut pas en poser à la racine du domaine. Les fichiers restent publics dans le dépôt. Une note dit enfin qu'un nombre de résultats n'est pas un résultat : compter les textes où paraît un mot ne dit rien de ce qu'ils disent."
+   ],
+   [
+    "Ce que la page change pour l'analyse",
+    "Le plan prévoit de lire les échantillons à l'aveugle : villages mêlés, sans nom de modèle, prénoms remplacés par des codes (section 4). La page montre le modèle et les prénoms. Comme les fichiers sont déjà publics, elle n'expose rien de plus aux autres ; mais le codeur, qui est aussi le chercheur, affaiblirait son aveugle en la parcourant avant ses lectures d'échantillons. S'il le fait, ce sera déclaré avec l'aveugle partiel que le plan reconnaît déjà."
+   ],
+   [
+    "Rectificatif : les narrations du jumeau",
+    "L'entrée « Le jumeau joué en entier » compte « 500 narrations ». Ce sont 500 appels au narrateur, pour 437 ouvertures de scène : 432 ouvertures acceptées et 68 versions refusées parce qu'elles évoquaient une lecture ; dans 5 scènes, refusées trois fois, un texte neutre a pris la place de l'ouverture. Le compte vient des fichiers publiés (narrations.jsonl : essais, rejets, remplacee)."
+   ]
+  ],
+  "preuves": [
+   "Site : traces.html ; site/assets/traces.js ; site/donnees/traces/ (index.json, passage-2.json) ; site-src/build.py (fonction traces, vérification des empreintes) ; site/assets/site.css (section « Lire les traces »)",
+   "Dépôt : donnees/premier-terrain/README.md ; donnees/premier-terrain/passage-2/manifeste.json (empreintes vérifiées)"
+  ]
  }
 ]

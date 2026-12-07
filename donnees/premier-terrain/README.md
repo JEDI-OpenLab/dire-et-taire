@@ -8,6 +8,8 @@ Ce dossier publie les traces des simulations du Premier terrain de « Dire et ta
 | `passage-1/` | Une vie entière (DT-PT-001) : la même graine, donc le même planning, jouée par Le Chonk | À publier quand il aura fini |
 | `passage-3/` | Un second début (DT-PT-003) : une autre graine, de J−3 à J5, par Le Chonk | À publier s'il est joué |
 
+**Pour les lire sans rien installer** : la page « Lire les traces » du site du projet (<https://jedi-openlab.github.io/dire-et-taire/traces.html>) donne les scènes, les enquêtes et les résumés de mémoire, avec une recherche et des filtres. Elle lit une copie allégée de ces fichiers (textes nettoyés, qui parle, où, quand), que la construction du site vérifie contre les empreintes de chaque `manifeste.json`.
+
 ## À lire avant d'utiliser ces textes
 
 - **Tout est fictif.** Les quarante habitants, leurs noms, leurs vies et leurs propos sont produits par un modèle de langage à partir de fiches tirées au hasard (`village/personas/tirage/habitants.json`). Aucune personne réelle n'est décrite.

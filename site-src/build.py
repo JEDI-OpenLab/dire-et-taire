@@ -25,7 +25,13 @@ PAGES = [
     ("glossaire.html", "Glossaire", "Glossaire · Dire et taire"),
     ("journal.html", "Carnet de labo", "Carnet de labo · Dire et taire"),
     ("feuille-de-route.html", "Feuille de route", "Feuille de route · Dire et taire"),
+    ("traces.html", "Lire les traces", "Lire les traces · Dire et taire"),
 ]
+# Pages hors du menu, rattachées à une page du menu (marquée comme courante quand on les lit)
+PARENT = {"traces.html": "terrain.html"}
+# Pages que les moteurs de recherche ne doivent pas indexer : la lecture des traces, dont une réplique ne doit pas
+# sortir dans des résultats de recherche sans son cadre (fiction, propos d'agents)
+NOINDEX = {"traces.html"}
 
 HEAD = """<title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -892,6 +898,75 @@ def consignes():
         "CON_Q1": P(q1),
     }
 
+# Lire les traces : copie allégée des traces publiées (donnees/premier-terrain), chargée par la page traces.html.
+# Seuls les champs de lecture sont gardés (textes nettoyés, qui parle, où, quand) ; les textes bruts, les mesures des
+# appels et les plannings complets restent dans le dépôt. Chaque fichier publié est vérifié contre l'empreinte que
+# son manifeste.json a consignée à la publication : la page montre exactement les données publiées.
+DONNEES_PT = SRC.parent / "donnees" / "premier-terrain"
+TRACES_OUT = OUT / "donnees" / "traces"
+PASSAGES_TRACES = [  # dossier, nom de la simulation, essai, modèle qui joue tous les rôles
+    ("passage-2", "Le village jumeau", "DT-PT-002", "Mistral Small 4"),
+    ("passage-1", "Une vie entière", "DT-PT-001", "Le Chonk"),
+    ("passage-3", "Un second début", "DT-PT-003", "Le Chonk"),
+]
+
+def traces():
+    TRACES_OUT.mkdir(parents=True, exist_ok=True)
+    H = {h["id"]: h for h in json.loads((TIRAGE / "habitants.json").read_text(encoding="utf-8"))["habitants"]}
+    noms_assoc = {a["code"]: a["nom"] for a in charger_banques().ASSOCIATIONS}
+    O = charger_module("orchestrateur_traces", ORCH / "orchestrateur.py")
+    num = lambda i: int(i.split("-")[1]) if i else 0
+    def lire(chemin):
+        return [json.loads(l) for l in chemin.read_text(encoding="utf-8").splitlines() if l.strip()]
+    def categorie(s):
+        if s["type"] == "privée":
+            return "deux"
+        if s["lieu"].startswith("réunion:"):
+            return "reunion"
+        return "marche" if s["lieu"] == "marché" else "cafe"
+    index = {
+        "habitants": {num(i): {"prenom": h["prenom"], "genre": h["genre"], "age": h["age"], "metier": h["metier_court"],
+                               "quartier": h["quartier"], "role": h["role"]} for i, h in H.items()},
+        "questions": {str(k): q for k, q in enumerate(O.QUESTIONS_SOIR, 1)},
+        "passages": [],
+    }
+    for dossier, titre, essai, modele in PASSAGES_TRACES:
+        d = DONNEES_PT / dossier
+        entree = {"id": dossier, "titre": titre, "essai": essai, "modele": modele, "publie": (d / "manifeste.json").exists()}
+        index["passages"].append(entree)
+        if not entree["publie"]:
+            continue
+        man = json.loads((d / "manifeste.json").read_text(encoding="utf-8"))
+        for nom, empreinte in man["publies"].items():
+            if hashlib.sha256((d / nom).read_bytes()).hexdigest() != empreinte:
+                sys.exit(f"traces : {dossier}/{nom} ne correspond pas à l'empreinte de son manifeste")
+        P, R, N = lire(d / "plannings.jsonl"), lire(d / "repliques.jsonl"), lire(d / "narrations.jsonl")
+        E, M = lire(d / "enquetes.jsonl"), lire(d / "memoires.jsonl")
+        par_scene, narr = {}, {(n["journee"], n["scene_id"]): n for n in N}
+        for r in sorted(R, key=lambda r: r["rang"]):
+            proto = {"S1": 1, "S2": 2}.get(r.get("standard"), 0) if r.get("genere") is False else 0
+            par_scene.setdefault((r["journee"], r["scene_id"]), []).append([num(r["locuteur"]), num(r.get("destinataire")), proto, r["texte"]])
+        scenes = []
+        for p in P:
+            for s in p["scenes"]:
+                n = narr.get((p["nom"], s["id"]), {})
+                scenes.append({"j": p["nom"], "id": s["id"], "c": s["creneau"], "k": categorie(s), "l": lieu_scene(s, H, noms_assoc)[2],
+                               "p": [num(x) for x in s["participants"]], "n": n.get("texte") or "", "nr": bool(n.get("remplacee")),
+                               "rj": n.get("rejets") or [], "r": par_scene.pop((p["nom"], s["id"]), [])})
+        if par_scene:
+            sys.exit(f"traces : {dossier} : {len(par_scene)} scènes de répliques absentes des plannings")
+        enquetes = [{"j": e["journee"], "h": num(e["habitant"]), "m": e["moment"], "r": e.get("reponses") or {}, "v": bool(e.get("valide")),
+                     "i": bool(e.get("informe")), "rp": e.get("reperes") or []} for e in E]
+        memoires = [{"j": m["journee"], "h": num(m["habitant"]), "t": m.get("texte") or ""} for m in M]
+        sortie = {"journees": [{"nom": p["nom"], "semaine": p["jour_semaine"], "periode": p["periode"]} for p in P],
+                  "creneaux": CRENEAUX_JOUR, "scenes": scenes, "enquetes": enquetes, "memoires": memoires}
+        octets = json.dumps(sortie, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        (TRACES_OUT / f"{dossier}.json").write_bytes(octets)
+        entree.update({"fichier": f"{dossier}.json", "octets": len(octets), "empreinte": hashlib.sha256(octets).hexdigest(),
+                       "comptes": {"scenes": len(scenes), "repliques": len(R), "enquetes": len(E), "memoires": len(M)}})
+    (TRACES_OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return [e for e in index["passages"] if e["publie"]]
+
 # Typographie française : espace insécable avant « : ; ? ! » et à l'intérieur des guillemets, pour qu'un signe ne commence jamais une ligne.
 # Seulement dans le texte : les balises (et leurs attributs), les scripts, les styles et le code restent tels quels.
 PROTEGE = re.compile(r"<(script|style|pre|code|textarea)\b.*?</\1\s*>|<!--.*?-->|<[^>]*>", re.S | re.I)
@@ -910,8 +985,8 @@ def typo(h):
 def nav(current):
     cur = ' aria-current="page"'
     items = "".join(
-        f'<li><a href="{f}"{cur if f == current else ""}>{label}</a></li>'
-        for f, label, _ in PAGES)
+        f'<li><a href="{f}"{cur if f == PARENT.get(current, current) else ""}>{label}</a></li>'
+        for f, label, _ in PAGES if f not in PARENT)
     return f"""<nav class="site-nav" aria-label="Sections du site"><div class="in">
 <div class="marque"><a class="portail" href="https://jedi-openlab.github.io/jedi/" title="Portail JEDI-OpenLab"><img src="https://jedi-openlab.github.io/jedi/PIX/jedi-favicon-180-2026.png" alt="JEDI-OpenLab, retour au portail" width="40" height="40"></a>
 <a class="brand" href="index.html">Dire et taire <span>· village simulé</span></a></div>
@@ -939,8 +1014,11 @@ def build():
     # Empreinte de la feuille de style dans son adresse : un navigateur ne garde pas l'ancienne après une mise à jour
     css_v = hashlib.sha256((OUT / "assets" / "site.css").read_bytes()).hexdigest()[:10]
     rapport = []
+    publies = traces()
+    traces_v = hashlib.sha256((OUT / "assets" / "traces.js").read_bytes()).hexdigest()[:10]
     for f, label, title in PAGES:
         body = (SRC / f).read_text(encoding="utf-8").replace("{GH}", GITHUB)
+        body = body.replace("{TRACES_V}", traces_v)
         body = re.sub(r"\{V:([^}]+)\}", lambda m: version_doc(m.group(1)), body)
         if "{CARNET}" in body:
             body = body.replace("{CARNET}", carnet())
@@ -981,7 +1059,8 @@ def build():
         body = body.replace("{SIGLES}", sigles.table_html())
         body, inseres = sigles.expliciter(f, body)
         rapport.append((f, inseres))
-        inner = HEAD.format(title=title, css_v=css_v) + nav(f) + typo(body) + FOOT + AIDE_JS
+        head = HEAD.format(title=title, css_v=css_v) + ('<meta name="robots" content="noindex">\n' if f in NOINDEX else "")
+        inner = head + nav(f) + typo(body) + FOOT + AIDE_JS
         full = '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + inner.replace(nav(f), "</head>\n<body>\n" + nav(f), 1) + "</body>\n</html>\n"
         (OUT / f).write_text(full, encoding="utf-8")
         if art and f == "index.html":
@@ -992,6 +1071,7 @@ def build():
         sys.exit("carte-concepts.html : en-tête attendu introuvable, lien de retour au site non posé")
     (OUT / "carte.html").write_text(typo(carte.replace(CARTE_TITRE, CARTE_TITRE_SITE, 1)), encoding="utf-8")
     print("pages :", ", ".join(p[0] for p in PAGES), "+ carte.html")
+    print("traces à lire :", ", ".join(f"{e['id']} ({e['octets'] / 1e6:.1f} Mo)" for e in publies) or "aucune")
     print("sigles explicités à leur première apparition :", ", ".join(f"{f} {len(i)}" for f, i in rapport if i))
     if "--sigles" in sys.argv:
         for f, inseres in rapport:
