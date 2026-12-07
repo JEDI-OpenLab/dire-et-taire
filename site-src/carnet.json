@@ -3165,5 +3165,31 @@
   "preuves": [
    "Dépôt : docs/scientifique/analyse-exploratoire-premier-terrain.md (version 1.0) ; docs/scientifique/premier-terrain.md (section 6, version 1.13) ; README.md"
   ]
+ },
+ {
+  "id": "j-2026-12-07-licence-textes-sources",
+  "date": "2026-12-07",
+  "ordre": 6,
+  "titre": "Les traces sous licence Creative Commons, les textes sources jamais publiés",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le chercheur tranche deux des points laissés ouverts par le plan d'analyse exploratoire : la licence des traces publiées, et le sort des textes sources. Le plan passe en version 1.1 ; seule sa section 7, sur la publication, change, et toujours avant toute lecture des textes.",
+  "sections": [
+   [
+    "Les décisions",
+    "Les traces publiées le seront sous licence Creative Commons Attribution 4.0 : chacun peut les réutiliser, à condition de citer la source. Aucun texte source n'est publié, ni le livre de T1, ni le cours qui le remplace dans le village, ni T0, T2 et T3, même en accès libre : ils sont nommés et référencés, avec leur lien exact, dans le mode d'emploi des données. Le chercheur valide aussi le reste des limites du plan, dont le seuil de 15 mots consécutifs au-delà duquel un extrait du cours est retiré d'un texte. La prise de contact avec les auteurs avant le dépôt reste à trancher."
+   ],
+   [
+    "Un plan figé, puis complété",
+    "La version 1.0 avait été figée quelques heures plus tôt, son empreinte consignée dans l'entrée précédente, qui reste telle quelle. La version 1.1 ne change que l'en-tête et la section 7, qui porte sur la publication et non sur l'analyse : les questions, les méthodes, les garde-fous et les listes de marqueurs restent ceux de la version 1.0. Aucun texte n'a été lu entre les deux. Nouvelle empreinte SHA-256 de « docs/scientifique/analyse-exploratoire-premier-terrain.md », version 1.1 : 3a8213ed8d8a6ae46b2f0a85ec5a1a3335a74af5767127fd97253c4ea876b3ef."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : docs/scientifique/analyse-exploratoire-premier-terrain.md (version 1.1, section 7 ; écart avec la version 1.0 visible dans l'historique du dépôt)"
+  ]
  }
 ]
