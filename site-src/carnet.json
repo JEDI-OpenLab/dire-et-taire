@@ -3191,5 +3191,44 @@
   "preuves": [
    "Dépôt : docs/scientifique/analyse-exploratoire-premier-terrain.md (version 1.1, section 7 ; écart avec la version 1.0 visible dans l'historique du dépôt)"
   ]
+ },
+ {
+  "id": "j-2026-12-07-traces-jumeau",
+  "date": "2026-12-07",
+  "ordre": 7,
+  "titre": "Les traces du jumeau publiées, et le site mis à jour",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le chercheur décide de publier les traces passage par passage, sans attendre la fin des trois. Celles du jumeau sont filtrées sur la station puis versées au dépôt, avec leur mode d'emploi ; le filtre n'a rien eu à retirer. Le site dit maintenant où en est le Premier terrain, ce que montrent les premiers comptes du jumeau, comment les textes seront lus, et ce qui est publié.",
+  "sections": [
+   [
+    "Ce qui est publié",
+    "Dans « donnees/premier-terrain/passage-2 », sous licence Creative Commons Attribution 4.0 : les 4 626 répliques, les 437 ouvertures de scène et leurs versions refusées, les 636 enquêtes et leurs réponses brutes, les 609 résumés de mémoire, les 18 plannings, les mesures des 5 325 appels et les métadonnées du passage, environ 13 Mo. Ni les consignes, ni les raisonnements, ni le fichier en direct, ni le champ des passages du cours retrouvés pour le lecteur. Un manifeste donne les comptes et les empreintes des fichiers bruts, gardés sur la station, et des fichiers publiés. Le mode d'emploi dit que tout est fictif, que ce que les habitants disent du livre n'est pas ce que dit son auteur, et nomme les textes sources avec leur lien exact, sans les reproduire."
+   ],
+   [
+    "Le filtre, et ce qu'il a trouvé",
+    "Le programme « filtrer.py », publié avec les données, lit les fichiers bruts sur la station et n'imprime que des comptes. Il retire toute suite d'au moins 15 mots commune avec le cours ou avec les notes de lecture, et tout texte qui contient un terme injurieux de sa liste. Pour le jumeau, rien n'est retiré. Pour s'assurer que ce n'est pas un défaut du filtre, la plus longue suite commune avec le cours ou les notes a été mesurée sur les vrais textes : 7 mots dans une réponse d'enquête, 4 au plus dans les répliques du lecteur. Le modèle a reformulé ses lectures plutôt que de les recopier. Avant le versement, les fichiers publiés ont été cherchés pour des clés, des adresses et des noms internes : rien. Le prénom d'un habitant tiré au sort revient souvent ; il figure déjà sur la page des habitants."
+   ],
+   [
+    "Le plan d'analyse, complété",
+    "La section 7 du plan d'analyse exploratoire prévoyait de publier après la fin des trois passages ; elle dit maintenant : chaque passage, une fois fini et filtré. La version 1.2 ne change que cette section et l'en-tête, toujours avant toute lecture des textes. Empreinte SHA-256 de « docs/scientifique/analyse-exploratoire-premier-terrain.md », version 1.2 : 732a3983f1a72e7df868c6b38bff3a985671d9331be9275440848607a74e8c59."
+   ],
+   [
+    "Le site",
+    "La page du Premier terrain gagne quatre parties : où en est chaque passage, les premiers comptes du jumeau, faits par programme sans lire de texte, le plan de lecture des textes, et les données ouvertes. Son schéma dit ce qui est fait et ce qui est en cours. La feuille de route passe au 7 décembre, avec deux nouveaux chantiers, l'analyse exploratoire et les données ouvertes, et trois documents de plus dans son tableau ; l'accueil suit."
+   ],
+   [
+    "Biais attendus",
+    "Les premiers comptes du jumeau sont publiés avant leur lecture avec le passage 1, prévue le 8 décembre ; ils sont présentés comme descriptifs, sur une graine et un modèle. Le filtre des termes injurieux écarte les mots qui ont un sens courant : il peut en manquer, et un texte découvert ensuite serait retiré, le retrait consigné."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : donnees/premier-terrain/ (README.md, filtrer.py, passage-2/manifeste.json) ; docs/scientifique/analyse-exploratoire-premier-terrain.md (version 1.2, section 7) ; docs/scientifique/premier-terrain.md (section 8, version 1.14) ; site : terrain.html, feuille-de-route.html, index.html"
+  ]
  }
 ]

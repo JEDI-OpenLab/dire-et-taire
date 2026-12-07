@@ -1,6 +1,6 @@
 # Analyse exploratoire des traces du Premier terrain
 
-*Version 1.1 du 7 décembre 2026 : section 7 complétée après le gel, et avant toute lecture, par les décisions du chercheur (licence, textes sources nommés et référencés mais jamais publiés, seuil des extraits validé) ; les sections 1 à 6 et l'annexe ne changent pas ; empreinte au carnet. Version 1.0 du même jour : validée par le chercheur et figée avant toute lecture des textes ; son empreinte est au carnet. Version 0.1 du même jour : ébauche.*
+*Version 1.2 du 7 décembre 2026 : publication passage par passage, le jumeau d'abord (section 7, décision du chercheur) ; avant toute lecture ; les sections 1 à 6 et l'annexe ne changent pas ; empreinte au carnet. Version 1.1 du même jour : section 7 complétée après le gel, et avant toute lecture, par les décisions du chercheur (licence, textes sources nommés et référencés mais jamais publiés, seuil des extraits validé) ; les sections 1 à 6 et l'annexe ne changent pas ; empreinte au carnet. Version 1.0 du même jour : validée par le chercheur et figée avant toute lecture des textes ; son empreinte est au carnet. Version 0.1 du même jour : ébauche.*
 
 Ce document dit ce que le projet cherchera dans les textes produits par le Premier terrain, comment, et avec quelles précautions. Il complète le document du Premier terrain (« premier-terrain.md », section 6) et s'appuie sur la grille de lecture et le livre de codes du cadre (« cadre-scientifique-SIC-village.md », section 5).
 
@@ -131,7 +131,7 @@ Le chercheur lit avec deux grilles : les codes du livre de codes (B, C), et une 
 
 **Forme retenue.** Un dossier `donnees/premier-terrain/`, un sous-dossier par passage : répliques, narrations, enquêtes, résumés, plannings, mesures des appels, une ligne par enregistrement, en UTF-8. Dans chaque sous-dossier, un mode d'emploi : les champs, les comptes, les exclusions et leur nombre, les empreintes des fichiers bruts gardés sur la station, la référence exacte de chaque texte source, et la licence : Creative Commons Attribution 4.0 (CC BY 4.0), choisie par le chercheur le 7 décembre, qui permet de tout réutiliser à condition de citer la source. Le jumeau ainsi filtré pèse environ 13 Mo.
 
-**Quand.** Après la fin des trois passages et le filtrage. Le chercheur pousse sur GitHub.
+**Quand.** Chaque passage, une fois fini et filtré : le jumeau le 7 décembre, le passage 1 et le passage 3 ensuite. Le chercheur l'a décidé le 7 décembre, plutôt que d'attendre la fin des trois passages, comme le prévoyait la version 1.1. Le chercheur pousse sur GitHub. Le dossier publié et son mode d'emploi : `donnees/premier-terrain/`.
 
 ## 8. Calendrier
 

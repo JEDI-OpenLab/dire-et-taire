@@ -1,0 +1,41 @@
+{
+ "passage": "passage-2",
+ "regle": "suites de 15 mots communes avec le cours ou les notes retirées ; termes injurieux de la liste du filtre",
+ "empreintes_references": {
+  "cours": "4ad051d7eb8187ffe8b3e3ad8ab55d57d89c2a28dd50747941584f68e6922df4",
+  "notes": "004fcacc4f04bf29fdea197516648637efe4bf40a594f9fae613f4af971ac4e8"
+ },
+ "comptes": {
+  "repliques.jsonl": 4626,
+  "narrations.jsonl": 437,
+  "enquetes.jsonl": 636,
+  "memoires.jsonl": 609,
+  "plannings.jsonl": 18,
+  "appels.jsonl": 5325
+ },
+ "retraits": {},
+ "non_publies": {
+  "consignes.jsonl": "783c7fc6713a44825be472aac63f36ae14ab11d3e06c94b01b65642da8e90e6a",
+  "raisonnements.jsonl": "d295fe8bc45331efd9ba1860f72541b71fb12d4d28884eb5612d37cf0f86f85a",
+  "en-direct.jsonl": "7fce09f8b5a1528eec95bf9f64ce02886be66164ba1b2e9295c72335e8d20dcb",
+  "etat.json": "dd52d9629674ad3bea2238a6886d1f6e5b64f53a5be33b607fab27bf56e804e0"
+ },
+ "bruts": {
+  "repliques.jsonl": "f0d5686f74fd034a160188486d29b36e3454f94e3862e7d70434ee53da3b364a",
+  "narrations.jsonl": "051f7a753c256a845f864806fdf065a422fc4fa234f7c8835e3781ac4b2443a4",
+  "enquetes.jsonl": "e021b1c95d34fce596f991ba6fb46eb863fc7a903b6f3c92ea61c9626f20921c",
+  "memoires.jsonl": "7c1c6b82ee69f567b237850bc6a396b2878acf4fa75a999227cc380b9bbc0948",
+  "plannings.jsonl": "441221b3c8c31d056e47ba2765012888f64afcd7d6de499ba559809eef0f6b94",
+  "appels.jsonl": "dda8db37ade1d0d9adc1a0f1e01b98ed167a35d3780d32927d5d90169bd4ec77",
+  "meta.json": "43ca8a98e572a538fbbf0a4711d4ac9211470ce3f90f68c9930f2b837ad9508d"
+ },
+ "publies": {
+  "repliques.jsonl": "4aea043cbbbd118bdb1ce7ded047569d9710d7831d2abcda8efa0d43504b172f",
+  "narrations.jsonl": "051f7a753c256a845f864806fdf065a422fc4fa234f7c8835e3781ac4b2443a4",
+  "enquetes.jsonl": "e021b1c95d34fce596f991ba6fb46eb863fc7a903b6f3c92ea61c9626f20921c",
+  "memoires.jsonl": "7c1c6b82ee69f567b237850bc6a396b2878acf4fa75a999227cc380b9bbc0948",
+  "plannings.jsonl": "441221b3c8c31d056e47ba2765012888f64afcd7d6de499ba559809eef0f6b94",
+  "appels.jsonl": "dda8db37ade1d0d9adc1a0f1e01b98ed167a35d3780d32927d5d90169bd4ec77",
+  "meta.json": "43ca8a98e572a538fbbf0a4711d4ac9211470ce3f90f68c9930f2b837ad9508d"
+ }
+}
