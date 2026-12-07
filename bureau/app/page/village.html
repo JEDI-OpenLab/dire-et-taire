@@ -10,7 +10,7 @@
 <body>
 <header class="entete">
   <div class="titre"><b>Saint-Aubert-sur-Lys</b><span>Dire et taire · le village · v0</span></div>
-  <nav class="onglets" aria-label="Vues"><a href="/">Bureau</a><a href="village.html" aria-current="page">Village</a></nav>
+  <nav class="onglets" aria-label="Vues"><a href="/">Bureau</a><a href="village.html" aria-current="page">Village</a><a href="avancement.html">Avancement</a></nav>
   <div class="mode" id="mode" data-etat="connexion"><span class="pastille"></span><span id="mode-texte">Connexion au relais…</span></div>
   <div class="journee" id="journee"><b id="journee-j">·</b><span id="journee-c">pas de simulation</span><span class="creneaux" id="creneaux"></span></div>
   <div class="droite">
@@ -61,7 +61,8 @@
 <aside id="panneau" class="panneau" hidden aria-label="Conversations du village">
   <header class="panneau-tete">
     <div><b>Conversations</b><span id="panneau-source">en attente de scènes</span></div>
-    <button type="button" id="panneau-fermer" title="Masquer le panneau" aria-label="Masquer le panneau">×</button>
+    <span class="panneau-actions"><button type="button" id="panneau-suivre" class="panneau-suivre" aria-pressed="true" title="Suivre les dernières répliques. Remonter dans le fil l'arrête ; revenir tout en bas ou cliquer ici le rétablit.">Défilement auto</button>
+    <button type="button" id="panneau-fermer" title="Masquer le panneau" aria-label="Masquer le panneau">×</button></span>
   </header>
   <div id="panneau-corps" class="panneau-corps" aria-live="off"></div>
   <footer class="panneau-pied">Groupées par scène · cliquer une scène pour la voir sur la carte · masqué par défaut, jamais dans les vidéos publiques</footer>

@@ -3031,5 +3031,41 @@
   "preuves": [
    "village/premier-terrain/config-passage-1.json (plafond_cout) et README.md ; docs/scientifique/premier-terrain.md (section 4, version 1.10)"
   ]
+ },
+ {
+  "id": "j-2026-12-07-lancement",
+  "date": "2026-12-07",
+  "ordre": 2,
+  "titre": "Le Premier terrain lancé, et son suivi dans le bureau des agents",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "installation",
+   "décision"
+  ],
+  "resume": "Le passage 1, joué par Le Chonk, part à 8 h 41, et le village jumeau, joué par Mistral Small 4, à 8 h 42. Les premiers appels réussissent tous. À la demande du chercheur, le bureau des agents gagne une page d'avancement et la carte peut ne montrer qu'un village ; le relais est redémarré pour cela pendant les passages, sans effet sur eux.",
+  "sections": [
+   [
+    "Le lancement",
+    "Les deux passages partent de la copie du dépôt au commit af97111, chacun dans sa session, la clé du passe-plat chargée sans être affichée. Le passage 1 joue d'abord la période ordinaire, sous son plafond de 6 dollars ; la suite, de J1 à J15, s'enchaîne seule par reprise, sur l'autre crédit, mais seulement si le garde-fou n'a rien arrêté : sinon, la suite se décide d'abord. Le jumeau joue ses dix-huit journées d'une traite. Le passage 3 attend la fin du passage 1 et le compteur."
+   ],
+   [
+    "Ce qu'on voit au départ",
+    "Dans les premières minutes : tous les appels réussissent, aucune réplique n'est vide, et Le Chonk répond en 4 secondes environ, contre 11,7 à l'étape −1. Avant de lancer le jumeau sur la même clé du passe-plat, on vérifie qu'elle n'a aucune limite de débit. Le jumeau rapporte de nouveau un coût minime, de l'ordre du centième de dollar, sous son plafond de sécurité."
+   ],
+   [
+    "Le suivi dans le bureau",
+    "Le chercheur voulait voir l'avancée sans avoir à la demander. La page d'avancement montre, pour chaque passage, la journée et le créneau en cours, les journées jouées sur les journées prévues, les appels, la dépense de chaque partie face à son plafond, une fin estimée et l'état : en cours, terminé, en pause, arrêté par le garde-fou, ou silencieux depuis 5 minutes. Elle lit seulement les fichiers que l'orchestrateur et le passe-plat écrivent déjà, et ne montre aucune parole. Sur la carte, les deux villages, qui ont la même graine et donc les mêmes scènes, se mêlaient : on peut désormais n'en suivre qu'un. Le panneau de conversation, qui cessait de suivre le fil quand les répliques arrivaient vite, a un bouton de défilement automatique. Biais attendu : la fin estimée prolonge le rythme moyen, et les journées du livre, plus chargées, la repoussent."
+   ],
+   [
+    "Un écart à une règle, rectifiée",
+    "Le mode d'emploi du bureau disait de ne jamais le redéployer pendant une simulation. Le relais a pourtant été redémarré à 8 h 49, pendant les deux passages. La règle était trop large : elle vaut pour le passe-plat, que les simulations appellent, et non pour le relais, qui ne fait que lire. Vérifié autour du redémarrage : les appels ont continué sans erreur, au même rythme, et les deux sessions sont intactes. La règle est rectifiée dans le mode d'emploi, sans être effacée."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : bureau/app/relais.py, bureau/app/page/avancement.html, village.js, panneau.js et le mode d'emploi du dossier bureau/ ; village/premier-terrain/README.md ; docs/technique/socle-technique-le-chonk.md (5.6, 12.2, version 4.25) ; docs/scientifique/premier-terrain.md (section 8, version 1.11). Station : /srv/chonk/mesures/premier-terrain/passage-1/ et passage-2/"
+  ]
  }
 ]

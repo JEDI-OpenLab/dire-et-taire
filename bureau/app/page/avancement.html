@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avancement des simulations · Dire et taire</title>
+<link rel="stylesheet" href="bureau.css">
+<style>
+  html, body { overflow: auto; height: auto; min-height: 100%; }
+  body { display: block; }
+  main.av { max-width: 1100px; margin: 0 auto; padding: 1.2rem 1.1rem 2.5rem; }
+  .av-intro { color: var(--doux); font-size: .9rem; margin: 0 0 1rem; line-height: 1.45; }
+  .carte-av { background: #1d212c; border: 1px solid #2a2f3c; border-radius: .8rem; padding: 1rem 1.2rem 1.1rem; margin-bottom: 1rem; }
+  .carte-av h2 { margin: 0; font-size: 1.15rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  .carte-av h2 small { font-weight: 400; color: var(--doux); font-size: .85rem; }
+  .cond { color: var(--doux); font-size: .82rem; margin: .25rem 0 .8rem; }
+  .etat { font-size: .8rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px; display: inline-flex; align-items: center; gap: .4rem; }
+  .etat i { width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; display: inline-block; }
+  .etat.en_cours { background: #133a24; color: #6fe39a; } .etat.en_cours i { animation: pouls 1.6s infinite; }
+  .etat.termine { background: #13304f; color: #9fd0ff; }
+  .etat.en_pause { background: #4a3710; color: #ffd27a; }
+  .etat.arrete, .etat.silencieux { background: #4a1616; color: #ffb4b4; }
+  .barre { position: relative; height: 1.6rem; background: #10131a; border: 1px solid #2a2f3c; border-radius: .5rem; overflow: hidden; }
+  .barre > div { height: 100%; background: linear-gradient(90deg, #1f8a7a, #34c759); transition: width .8s ease; }
+  .barre > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px #000; }
+  .jours { display: flex; gap: 3px; margin: .55rem 0 .2rem; }
+  .jours span { flex: 1; min-width: 0; text-align: center; font-size: .68rem; padding: .22rem 0; border-radius: .25rem; background: #10131a; color: #6c7183; border: 1px solid #2a2f3c; font-variant-numeric: tabular-nums; }
+  .jours span.fait { background: #1f6b52; color: #e6fff2; border-color: #1f6b52; }
+  .jours span.cours { border-color: #6fe39a; color: #6fe39a; animation: pouls 1.6s infinite; }
+  .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem 1rem; margin-top: .8rem; }
+  .chiffres div { font-size: .8rem; color: var(--doux); }
+  .chiffres b { display: block; font-size: 1.05rem; color: var(--texte); font-variant-numeric: tabular-nums; }
+  .parties { margin-top: .9rem; border-top: 1px solid #2a2f3c; padding-top: .7rem; }
+  .partie { display: grid; grid-template-columns: minmax(150px, 1.2fr) 2fr; gap: .4rem 1rem; align-items: center; font-size: .82rem; margin: .35rem 0; }
+  .partie .nom { color: var(--doux); }
+  .mini { height: .55rem; background: #10131a; border: 1px solid #2a2f3c; border-radius: .3rem; overflow: hidden; margin-top: .25rem; }
+  .mini > div { height: 100%; background: #6d5bd0; }
+  .mini > div.chaud { background: var(--ambre); } .mini > div.rouge { background: var(--erreur); }
+  .alerte { margin-top: .7rem; padding: .5rem .75rem; border-radius: .5rem; background: #4a1616; color: #ffd0d0; font-size: .85rem; }
+  .alerte.douce { background: #3a2f12; color: #ffe2a0; }
+  .liens { margin-top: .7rem; font-size: .85rem; }
+  .liens a, .av-intro a { color: #9fd0ff; }
+  .vide { color: var(--doux); padding: 2rem 0; text-align: center; }
+  .maj { color: var(--doux); font-size: .8rem; }
+</style>
+</head>
+<body>
+<header class="entete">
+  <div class="titre"><b>Le bureau des agents</b><span>Dire et taire · station Le Chonk · v0</span></div>
+  <nav class="onglets" aria-label="Vues"><a href="/">Bureau</a><a href="village.html">Village</a><a href="avancement.html" aria-current="page">Avancement</a></nav>
+  <div class="mode" id="mode" data-etat="connexion"><span class="pastille"></span><span id="mode-texte">Connexion au relais…</span></div>
+  <div class="droite"><span id="maj" class="maj"></span></div>
+</header>
+<main class="av">
+  <p class="av-intro">Une carte par simulation active depuis moins de 36 heures (<a href="?tout=1">toutes</a>). La page se met à jour seule toutes les 10 secondes. Elle ne montre aucune parole : des journées, des appels, des heures et des dollars. La <b>fin estimée</b> prolonge le rythme moyen depuis le début du passage ; les journées du livre, plus chargées que celles de la vie ordinaire, la repoussent souvent. La dépense est celle que rapporte le passe-plat, appel par appel ; le garde-fou compare celle de chaque partie à son plafond avant chaque journée.</p>
+  <div id="liste"><p class="vide">Chargement…</p></div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var tout = new URLSearchParams(location.search).get("tout") === "1";
+  var LIBELLES = { en_cours: "en cours", termine: "terminé", en_pause: "en pause", arrete: "arrêté par le garde-fou", silencieux: "silencieux" };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function heure(t) { return new Date(t * 1000).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+  function jourHeure(t) { var d = new Date(t * 1000), auj = new Date(); return (d.toDateString() === auj.toDateString() ? "" : d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" }) + ", ") + heure(t); }
+  function duree(s) { if (s == null) return "?"; s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? h + " h " + String(m).padStart(2, "0") : m + " min"; }
+  function dollars(x) { return (x || 0).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " $"; }
+  function nombre(x) { return (x || 0).toLocaleString("fr-FR"); }
+  function titre(cond) { var m = /passage\s*(\d+)\s*(?:,\s*([^:]+))?/i.exec(cond || ""); return m ? "Passage " + m[1] + (m[2] ? " · " + m[2].trim() : "") : ""; }
+
+  function carte(s, maintenant, silence) {
+    var pct = Math.round(s.progression * 1000) / 10;
+    var ou = s.en_cours ? s.en_cours.journee + " · " + s.en_cours.creneau : s.etat === "termine" ? "toutes les journées jouées" : "entre deux journées";
+    var jours = s.prevues.map(function (j) {
+      var cl = s.faites.indexOf(j) >= 0 ? "fait" : s.en_cours && s.en_cours.journee === j ? "cours" : "";
+      return '<span class="' + cl + '" title="' + esc(j) + (cl === "fait" ? " : jouée" : cl ? " : en cours" : " : à venir") + '">' + esc(j) + "</span>";
+    }).join("");
+    var fin = s.etat === "en_cours" ? (s.reste_s != null ? "vers " + heure(maintenant + s.reste_s) : "trop tôt pour estimer") : s.etat === "termine" ? "fini à " + jourHeure(s.activite) : "?";
+    var parties = s.parties.map(function (p) {
+      var jouer = p.a_jouer.length ? p.a_jouer[0] + (p.a_jouer.length > 1 ? " à " + p.a_jouer[p.a_jouer.length - 1] : "") : "?";
+      var plaf = p.plafond, r = plaf ? p.depense / plaf : 0;
+      var mini = plaf ? '<div class="mini" title="dépense de cette partie sur son plafond"><div class="' + (r > 0.9 ? "rouge" : r > 0.75 ? "chaud" : "") + '" style="width:' + Math.min(100, 100 * r) + '%"></div></div>' : "";
+      return '<div class="partie"><div class="nom">' + esc(p.dossier) + " · " + esc(p.modele) + "<br>" + esc(jouer) + " : " + p.faites.length + " sur " + p.a_jouer.length + " jouées</div>" +
+        "<div>" + nombre(p.appels) + " appels" + (p.erreurs ? ", " + p.erreurs + " erreurs" : "") + " · " + dollars(p.depense) + (plaf ? " sur un plafond de " + dollars(plaf) + " (" + Math.round(100 * r) + " %)" : " · pas de plafond") + mini + "</div></div>";
+    }).join("");
+    var alerte = "", d = s.parties[s.parties.length - 1];
+    if (s.etat === "arrete" && d.arret) alerte = '<div class="alerte">Le garde-fou a arrêté la partie avant ' + esc(d.arret.avant) + " : " + dollars(d.arret.depense_dollars) + " dépensés, réserve " + dollars(d.arret.reserve_dollars) + ", plafond " + dollars(d.arret.plafond_dollars) + ". La suite se décide avant de reprendre.</div>";
+    else if (s.etat === "silencieux") alerte = '<div class="alerte">Aucun appel ni événement depuis ' + duree(maintenant - s.activite) + " (seuil : " + duree(silence) + ") : regarder la session du passage sur la station.</div>";
+    else if (s.etat === "en_pause") alerte = '<div class="alerte douce">La dernière partie a joué toutes ses journées ; la suite n\'a pas encore démarré.</div>';
+    return '<section class="carte-av"><h2>' + esc(s.essai) + " <small>" + esc(titre(s.condition)) + " · " + esc(s.modele) + '</small><span class="etat ' + esc(s.etat) + '"><i></i>' + esc(LIBELLES[s.etat] || s.etat) + "</span></h2>" +
+      '<p class="cond">' + esc(s.condition) + "</p>" +
+      '<div class="barre" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><div style="width:' + pct + '%"></div><span>' + esc(ou) + " · " + s.faites.length + " journées sur " + s.prevues.length + " · " + pct.toLocaleString("fr-FR") + " %</span></div>" +
+      '<div class="jours" aria-hidden="true">' + jours + "</div>" +
+      '<div class="chiffres"><div>Début<b>' + jourHeure(s.debut) + "</b></div><div>Écoulé<b>" + duree(s.ecoule_s) + "</b></div><div>Fin estimée<b>" + fin + "</b></div>" +
+      "<div>Appels<b>" + nombre(s.appels) + (s.erreurs ? " · " + s.erreurs + " erreurs" : "") + "</b></div><div>Dépense du passage<b>" + dollars(s.depense) + "</b></div><div>Dernier signe<b>" + (maintenant - s.activite < 60 ? "à l'instant" : "il y a " + duree(maintenant - s.activite)) + "</b></div></div>" +
+      alerte + '<div class="parties">' + parties + "</div>" +
+      '<div class="liens"><a href="village.html?mode=direct&amp;essai=' + encodeURIComponent(s.essai) + '">Voir ce village sur la carte, seul</a></div></section>';
+  }
+
+  var modeEl = document.getElementById("mode"), modeTexte = document.getElementById("mode-texte");
+  function charger() {
+    fetch("avancement/etat" + (tout ? "?tout=1" : ""), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (r) {
+      var sims = r.simulations || [];
+      var actifs = sims.filter(function (s) { return s.etat === "en_cours"; }).length;
+      modeEl.dataset.etat = actifs ? "direct" : "connexion";
+      modeTexte.textContent = actifs ? actifs + (actifs > 1 ? " simulations en cours" : " simulation en cours") : "Aucune simulation en cours";
+      document.getElementById("liste").innerHTML = sims.length ? sims.map(function (s) { return carte(s, r.heure, r.silence_s); }).join("") : '<p class="vide">Aucune simulation active depuis 36 heures.</p>';
+      document.getElementById("maj").textContent = "mis à jour à " + new Date().toLocaleTimeString("fr-FR");
+    }).catch(function () { modeEl.dataset.etat = "hors-ligne"; modeTexte.textContent = "Relais injoignable · nouvel essai…"; });
+  }
+  charger();
+  setInterval(charger, 10000);
+})();
+</script>
+</body>
+</html>

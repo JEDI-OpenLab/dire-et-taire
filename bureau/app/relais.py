@@ -18,6 +18,7 @@ Adresses :
   /conversations?date=AAAA-MM-JJ[&essai=…] les événements du village d'une journée, répliques entières
   /conversations/flux    flux SSE des événements du village, répliques entières
   /planning?essai=…      scènes planifiées d'une simulation (lieu, créneau, présents) et prénoms
+  /avancement            la page d'avancement des simulations ; /avancement/etat[?tout=1], ses données
   /etat                  santé du relais et du passe-plat
 """
 import datetime
@@ -34,7 +35,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 DOSSIER = os.environ.get("BUREAU_EVENEMENTS", "/evenements")
-ALIAS = {"": "index.html", "/": "index.html", "/bureau": "index.html", "/village": "village.html"}  # adresses courtes des deux écrans
+ALIAS = {"": "index.html", "/": "index.html", "/bureau": "index.html", "/village": "village.html", "/avancement": "avancement.html"}  # adresses courtes des deux écrans
 PAGE = os.path.realpath(os.environ.get("BUREAU_PAGE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "page")))
 HOTE = os.environ.get("BUREAU_HOTE", "127.0.0.1")
 PORT = int(os.environ.get("BUREAU_PORT", "8080"))
@@ -277,6 +278,154 @@ def resume(date):
     return r
 
 
+# Avancement des simulations : lecture seule des fichiers que l'orchestrateur et le passe-plat écrivent déjà.
+# Aucun texte de réplique n'en sort : des journées, des comptes, des heures et des dollars.
+JOURNEES = ["J−3", "J−2", "J−1"] + ["J%d" % i for i in range(1, 16)]
+PART_CRENEAU = {"matin": 0.0, "midi": 0.2, "après-midi": 0.4, "fin de journée": 0.55, "soir": 0.6, "soirée": 0.7, "nuit": 0.85}
+SILENCE = 300          # secondes sans appel ni événement : un passage qui devrait tourner est signalé silencieux
+RECENT = 36 * 3600     # les simulations actives depuis moins longtemps que cela sont montrées
+_appels_lus, verrou_av = {}, threading.Lock()   # fichier d'événements -> [position lue, {essai: [(instant, coût, erreur)]}]
+
+
+def instant(horodatage):
+    try:
+        return datetime.datetime.strptime(horodatage[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=datetime.timezone.utc).timestamp()
+    except (TypeError, ValueError):
+        return None
+
+
+def appels_par_essai():
+    """Les fins et erreurs d'appel du passe-plat, par essai, lues au fil de l'eau (seules les lignes nouvelles)."""
+    with verrou_av:
+        for chemin in sorted(glob.glob(os.path.join(DOSSIER, "*.jsonl")))[-3:]:
+            pos, par = _appels_lus.get(chemin, (0, {}))
+            try:
+                with open(chemin, "rb") as f:
+                    f.seek(pos)
+                    while True:
+                        ligne = f.readline()
+                        if not ligne or not ligne.endswith(b"\n"):
+                            break
+                        pos += len(ligne)
+                        try:
+                            e = json.loads(ligne)
+                        except ValueError:
+                            continue
+                        if e.get("type") in ("fin", "erreur") and e.get("essai"):
+                            par.setdefault(e["essai"], []).append((instant(e.get("horodatage")) or 0, float(e.get("cout_estime") or 0), e["type"] == "erreur"))
+            except OSError:
+                continue
+            _appels_lus[chemin] = (pos, par)
+        tous = {}
+        for pos, par in _appels_lus.values():
+            for essai, liste in par.items():
+                tous.setdefault(essai, []).extend(liste)
+        return tous
+
+
+def derniere_journee(chemin, taille=262144):
+    """Le dernier événement « journee » d'un fichier en direct (journée et créneau), lu dans sa fin seulement."""
+    try:
+        with open(chemin, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            f.seek(max(0, f.tell() - taille))
+            lignes = f.read().splitlines()
+    except OSError:
+        return None
+    for ligne in reversed(lignes):
+        if b'"journee"' not in ligne:
+            continue
+        try:
+            e = json.loads(ligne)
+        except ValueError:
+            continue
+        if e.get("type") == "journee":
+            return {"journee": e.get("journee"), "creneau": e.get("creneau")}
+    return None
+
+
+def nom_modele(m):
+    """Le nom public du modèle, jamais celui de la route du passe-plat."""
+    m = m or ""
+    return "Le Chonk" if m.startswith("le-chonk") else "Mistral Small 4" if m.startswith("mistral-small-4") else m
+
+
+def avancement(tout=False):
+    """Pour chaque essai : ses parties (une par dossier, la reprise en ouvre un neuf), les journées faites sur les
+    journées prévues, la journée en cours, les appels et la dépense face au plafond, le début, une fin estimée et l'état."""
+    maintenant, appels, essais = time.time(), appels_par_essai(), {}
+    for dossier, meta in simulations():
+        try:
+            debut = os.path.getmtime(os.path.join(dossier, "meta.json"))
+        except OSError:
+            continue
+        essais.setdefault(meta["configuration"]["essai"], []).append((debut, dossier, meta))
+    sortie = []
+    for essai, parties in essais.items():
+        parties.sort(key=lambda p: p[0])
+        liste = sorted(appels.get(essai, []))
+        c0 = parties[0][2]["configuration"]
+        prevues = [j for j in JOURNEES if j in (c0.get("journees") or JOURNEES)]
+        faites, vues = set(), []
+        for k, (debut, dossier, meta) in enumerate(parties):
+            fin_partie = parties[k + 1][0] if k + 1 < len(parties) else float("inf")
+            a_lui = [a for a in liste if debut - 5 <= a[0] < fin_partie]
+            jours = []
+            try:
+                with open(os.path.join(dossier, "plannings.jsonl"), encoding="utf-8") as f:
+                    for ligne in f:
+                        try:
+                            jours.append(json.loads(ligne).get("nom"))
+                        except ValueError:
+                            pass
+            except OSError:
+                pass
+            a_jouer = meta.get("journees") or []
+            jours = [j for j in jours if j in a_jouer]
+            faites.update(jours)
+            activite = [debut] + [a[0] for a in a_lui]
+            for nom in ("en-direct.jsonl", "appels.jsonl", "plannings.jsonl", "arret.json"):
+                try:
+                    activite.append(os.path.getmtime(os.path.join(dossier, nom)))
+                except OSError:
+                    pass
+            c = meta["configuration"]
+            vues.append({"dossier": os.path.basename(dossier), "debut": debut, "activite": max(activite),
+                         "a_jouer": a_jouer, "faites": jours, "plafond": c.get("plafond_cout") if isinstance(c.get("plafond_cout"), (int, float)) else None,
+                         "depense": round(sum(a[1] for a in a_lui), 4), "appels": len(a_lui), "erreurs": sum(1 for a in a_lui if a[2]),
+                         "arret": lire_json(os.path.join(dossier, "arret.json")), "modele": nom_modele((c.get("modeles") or {}).get("habitants")),
+                         "en_cours": derniere_journee(os.path.join(dossier, EN_DIRECT))})
+        derniere = vues[-1]
+        activite = max(v["activite"] for v in vues)
+        if not tout and maintenant - activite > RECENT:
+            continue
+        en_cours = derniere["en_cours"] if derniere["en_cours"] and derniere["en_cours"]["journee"] not in faites else None
+        part = PART_CRENEAU.get((en_cours or {}).get("creneau"), 0.0) if en_cours else 0.0
+        n_faites = len([j for j in prevues if j in faites])
+        progression = min(1.0, (n_faites + part) / len(prevues)) if prevues else 0.0
+        if prevues and n_faites == len(prevues):
+            etat = "termine"
+        elif derniere["arret"]:
+            etat = "arrete"
+        elif derniere["a_jouer"] and all(j in faites for j in derniere["a_jouer"]):
+            etat = "en_pause"
+        elif maintenant - activite > SILENCE:
+            etat = "silencieux"
+        else:
+            etat = "en_cours"
+        debut = parties[0][0]
+        ecoule = (activite if etat in ("termine", "arrete", "en_pause") else maintenant) - debut
+        reste = ecoule * (1 - progression) / progression if etat == "en_cours" and progression >= 0.03 else None
+        sortie.append({"essai": essai, "condition": c0.get("condition"), "modele": derniere["modele"],
+                       "prevues": prevues, "faites": [j for j in JOURNEES if j in faites], "en_cours": en_cours,
+                       "progression": round(progression, 4), "etat": etat, "debut": debut, "activite": activite,
+                       "ecoule_s": round(ecoule), "reste_s": round(reste) if reste is not None else None,
+                       "appels": sum(v["appels"] for v in vues), "erreurs": sum(v["erreurs"] for v in vues),
+                       "depense": round(sum(v["depense"] for v in vues), 4), "parties": vues})
+    sortie.sort(key=lambda s: s["debut"], reverse=True)
+    return {"heure": maintenant, "silence_s": SILENCE, "simulations": sortie}
+
+
 def passe_plat_ok():
     try:
         with urllib.request.urlopen(PASSE_PLAT, timeout=2) as rep:
@@ -326,6 +475,8 @@ class Relais(BaseHTTPRequestHandler):
             if url.path == "/planning":
                 p = planning(essai) if essai else None
                 return self._json(p or {"erreur": "simulation inconnue"}, 200 if p else 404)
+            if url.path == "/avancement/etat":
+                return self._json(avancement(bool(params.get("tout"))))
             if url.path == "/etat":
                 return self._json({"relais": True, "passe_plat": passe_plat_ok(), "heure": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
                                    "fichiers": sorted(os.path.basename(c) for c in glob.glob(os.path.join(DOSSIER, "*.jsonl")))[-10:],

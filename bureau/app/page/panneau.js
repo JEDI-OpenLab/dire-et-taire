@@ -21,7 +21,7 @@
     "réunion:marche": "mairie", "réunion:jardins": "jardin", "réunion:petanque": "marche" };
 
   var aside = document.getElementById("panneau"), corps = document.getElementById("panneau-corps"), sousTitre = document.getElementById("panneau-source");
-  var bouton = document.getElementById("bouton-panneau");
+  var bouton = document.getElementById("bouton-panneau"), boutonSuivre = document.getElementById("panneau-suivre");
   var etat = { ouvert: false, sansParoles: false, scenes: {}, ordre: [], plannings: {}, complets: {}, attente: {}, dernierCr: null, suivre: true, vus: {}, nbVus: 0, nbComplets: 0 };
 
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -67,7 +67,7 @@
       etat.ordre.push(k);
       var cr = (info && info.journee || "") + "|" + (info && info.creneau || "");
       if (info && info.creneau && cr !== etat.dernierCr) { etat.dernierCr = cr; var sep = document.createElement("div"); sep.className = "conv-separateur"; sep.textContent = (info.journee ? info.journee + " · " : "") + info.creneau; corps.appendChild(sep); }
-      corps.appendChild(sc.el);
+      corps.appendChild(sc.el); defiler();
       while (etat.ordre.length > 80) { var vieux = etat.scenes[etat.ordre.shift()]; if (vieux) { vieux.el.remove(); delete etat.scenes[vieux.k]; } }
     }
     if (info) {
@@ -125,8 +125,28 @@
     if (oui) defiler();
   }
   function finir(sc) { sc.fini = true; sc.pense = {}; sc.el.querySelector(".conv-pense").innerHTML = ""; sc.el.classList.add("fini"); }
-  function defiler() { if (etat.suivre && etat.ouvert) corps.scrollTop = corps.scrollHeight; }
-  corps.addEventListener("scroll", function () { etat.suivre = corps.scrollHeight - corps.scrollTop - corps.clientHeight < 60; });
+  // Défilement automatique : le bouton le règle ; un geste du lecteur vers le haut le coupe, revenir en bas à la
+  // molette le rétablit. Les défilements du programme ne changent jamais ce réglage (avant, un flux rapide ou le
+  // défilement doux faisaient croire à un geste vers le haut, et le panneau cessait de suivre).
+  function defiler() {
+    if (!etat.suivre || !etat.ouvert || etat.raf) return;
+    etat.raf = requestAnimationFrame(function () { etat.raf = 0; if (etat.suivre && etat.ouvert) corps.scrollTop = corps.scrollHeight; });
+  }
+  function suivre(oui) {
+    etat.suivre = !!oui;
+    if (boutonSuivre) { boutonSuivre.setAttribute("aria-pressed", String(etat.suivre)); boutonSuivre.textContent = etat.suivre ? "Défilement auto" : "Défilement arrêté"; }
+    if (etat.suivre) defiler();
+  }
+  function enBas() { return corps.scrollHeight - corps.scrollTop - corps.clientHeight < 30; }
+  corps.addEventListener("wheel", function (e) {
+    if (e.deltaY < 0 && etat.suivre) suivre(false);
+    else if (e.deltaY > 0 && !etat.suivre) setTimeout(function () { if (enBas()) suivre(true); }, 400);
+  }, { passive: true });
+  var toucheY = null;
+  corps.addEventListener("touchstart", function (e) { toucheY = e.touches[0].clientY; }, { passive: true });
+  corps.addEventListener("touchmove", function (e) { if (toucheY != null && e.touches[0].clientY > toucheY + 12 && etat.suivre) suivre(false); }, { passive: true });
+  corps.addEventListener("keydown", function (e) { if (["ArrowUp", "PageUp", "Home"].indexOf(e.key) >= 0 && etat.suivre) suivre(false); });
+  if (boutonSuivre) boutonSuivre.addEventListener("click", function () { suivre(!etat.suivre); });
 
   /* Question standardisée et relance, déduites du planning pour une simulation sans fichier en direct.
      Règles de l'orchestrateur et de l'ordonnanceur : le porteur pose la question à chaque interrogé, dans l'ordre
@@ -209,7 +229,7 @@
   }
 
   /* ---------- Commandes ---------- */
-  function remise() { corps.innerHTML = ""; etat.scenes = {}; etat.ordre = []; etat.attente = {}; etat.complets = {}; etat.dernierCr = null; etat.suivre = true; etat.vus = {}; etat.nbVus = 0; etat.nbComplets = 0; }
+  function remise() { corps.innerHTML = ""; etat.scenes = {}; etat.ordre = []; etat.attente = {}; etat.complets = {}; etat.dernierCr = null; etat.vus = {}; etat.nbVus = 0; etat.nbComplets = 0; }
   function source(texte) { sousTitre.textContent = texte; }
   function oublierTextes() {   // le panneau fermé ne garde aucune réplique entière
     etat.ordre.forEach(function (k) { var sc = etat.scenes[k]; if (!sc) return; sc.narration = null; dessinerTete(sc);
@@ -219,7 +239,7 @@
   function ouvrir(oui) {
     etat.ouvert = !!oui; aside.hidden = !oui; document.body.classList.toggle("avec-panneau", !!oui);
     if (bouton) bouton.setAttribute("aria-pressed", String(!!oui));
-    if (oui) { etat.suivre = true; defiler(); } else oublierTextes();
+    if (oui) suivre(true); else oublierTextes();
     if (window.Panneau.surOuverture) window.Panneau.surOuverture(!!oui);
   }
   function sansParoles(oui) {

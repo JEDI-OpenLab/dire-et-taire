@@ -32,6 +32,14 @@ Avec des copies locales des configurations (notes factices de 1 500 mots, le cou
 
 Joué sur la station avec les notes candidates (tirage 1, non validé), hors données : 302 appels en 1 min 46 s (médiane de 1,2 seconde par appel, contre 11,7 pour Le Chonk à l'étape −1), sans erreur ni reprise. Aucun token de raisonnement. Réponses les plus longues : 187 tokens pour une réplique, 166 pour le narrateur, 204 pour un résumé, 560 pour l'enquête du soir, toutes sous les plafonds du protocole. 40 enquêtes du soir valides sur 40 ; 15 habitants disent avoir entendu parler d'un livre d'histoire, 2 citent un repère de T1 : la règle des repères tient sur un autre modèle. Le passe-plat rapporte un coût de 0,0036 dollar, sur 99 appels des 302 ; son origine reste à vérifier, ILaaS ne facturant pas le projet à ce jour. À ce débit, le passage 2 entier demanderait de l'ordre de 40 minutes.
 
+## Lancé le 7 décembre 2026
+
+Depuis la copie du dépôt au commit af97111 (`/srv/chonk/mesures/premier-terrain/depot-af97111/`), chaque passage dans sa propre session `screen`, la clé `village` du passe-plat chargée depuis le fichier des clés virtuelles sans être affichée, la sortie gardée dans un journal à côté du dossier :
+- **passage 1**, lancé à 8 h 41 : la période ordinaire (`--journees J−3 J−2 J−1`, dossier `passage-1`), puis, dans la même session et seulement si elle a fini sans arrêt du garde-fou, la suite par reprise (dossier `passage-1-suite`), sur un autre crédit du même modèle, avec une configuration gardée hors du dépôt ;
+- **passage 2**, le jumeau, lancé à 8 h 42, d'une traite (dossier `passage-2`).
+
+Le passage 3 attend la fin du passage 1 et le compteur.
+
 ## Lancer
 
 Sur la station, depuis la copie du dépôt, la clé du passe-plat dans `CLE_PASSE_PLAT`, chaque passage dans son propre dossier de `/srv/chonk/mesures/premier-terrain/` :

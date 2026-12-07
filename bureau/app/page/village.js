@@ -1035,8 +1035,9 @@
   var essaisVillage = {};   // essais dont l'orchestrateur écrit les événements (fichier en direct) : les appels du passe-plat n'y font que la bulle pensive
   var scenesCarte = {}, crCarte = {};   // scènes posées d'après le planning, pour une simulation sans fichier en direct (étape −1)
   function nomLieuCarte(lc) { return LIEUX[lc] ? LIEUX[lc].nom : hab(lc) ? "chez " + nomHab(hab(lc)) : lc || "?"; }
+  function duVillageVoulu(ev) { return mode !== "direct" || !essaiVoulu || (ev && ev.essai || "") === essaiVoulu; }   // en direct, ?essai= ne montre qu'un village
   function recevoir(ev, plein) {
-    if (!ev) return;
+    if (!ev || !duVillageVoulu(ev)) return;
     window.Panneau.recevoir(plein || ev);
     if (ev.source === "village") {
       simEnCours = true; dernierEvVillage = performance.now(); essaisVillage[ev.essai || ""] = true;
@@ -1107,17 +1108,18 @@
       indiquer("visite", "Visite guidée · démonstration"); document.body.classList.add("en-visite"); camMode = "auto"; suivi = null; choixLieu = null; ficheEl.hidden = true; majBoutonsCam();
       visiteInit(opts && opts.chapitre);
     } else if (m === "direct") {
+      if (opts && opts.essai) essaiVoulu = opts.essai;
       indiquer("connexion", "Connexion au relais…"); afficherJournee("·", "pas de simulation");
       sousTitre("Pas de simulation en cours : les habitants attendent chez eux. La <b>démonstration</b> montre à quoi ressemblera une simulation.", true);
       // L'historique du jour remplit d'abord le panneau (pas la carte) ; les événements arrivés entre-temps attendent
       var tampon = [], charge = false;
       try {
         source = new EventSource("flux");
-        source.onopen = function () { indiquer("direct", "En direct"); };
+        source.onopen = function () { indiquer("direct", "En direct" + (essaiVoulu ? " · " + essaiVoulu + " seulement" : "")); };
         source.onerror = function () { indiquer("hors-ligne", "Relais injoignable · nouvel essai…"); };
         source.onmessage = function (e) { try { var ev = JSON.parse(e.data); if (charge) recevoir(ev); else tampon.push(ev); } catch (x) {} };
       } catch (x) { indiquer("hors-ligne", "Relais injoignable"); }
-      fetch("rediffusion?date=" + aujourdhui()).then(function (r) { return r.json(); }).then(function (r) {
+      fetch("rediffusion?date=" + aujourdhui() + (essaiVoulu ? "&essai=" + encodeURIComponent(essaiVoulu) : "")).then(function (r) { return r.json(); }).then(function (r) {
         if (mode !== "direct") return;
         (r.evenements || []).forEach(function (e) { if (e.source === "village" || (e.source === "litellm" && e.usage === "village")) window.Panneau.recevoir(e); });
       }).catch(function () {}).then(function () { charge = true; tampon.forEach(function (e) { recevoir(e); }); tampon = []; if (window.Panneau.ouvert()) ouvrirConv(); });
@@ -1131,11 +1133,11 @@
     fermerConv();
     if (sansParoles || !window.Panneau.ouvert()) return;
     if (mode === "direct") {
-      fetch("conversations?date=" + aujourdhui()).then(function (r) { return r.json(); }).then(function (r) {
+      fetch("conversations?date=" + aujourdhui() + (essaiVoulu ? "&essai=" + encodeURIComponent(essaiVoulu) : "")).then(function (r) { return r.json(); }).then(function (r) {
         if (mode !== "direct" || sansParoles || !window.Panneau.ouvert()) return;
         (r.evenements || []).forEach(function (e) { window.Panneau.recevoir(e); });
         sourceConv = new EventSource("conversations/flux");
-        sourceConv.onmessage = function (e) { try { window.Panneau.recevoir(JSON.parse(e.data)); } catch (x) {} };
+        sourceConv.onmessage = function (e) { try { var ev = JSON.parse(e.data); if (duVillageVoulu(ev)) window.Panneau.recevoir(ev); } catch (x) {} };
         majSourcePanneau();
       }).catch(function () {});
     } else if (mode === "rediffusion") chargerTextesRediff(true);
