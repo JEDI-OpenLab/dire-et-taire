@@ -3903,5 +3903,137 @@
    "Site : terrain.html (le devis final ; pour une demande de crédits) ; feuille-de-route.html (plafond de dépense, demande de crédits)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-rejeu-j1",
+  "date": "2026-12-07",
+  "ordre": 26,
+  "titre": "Le rejeu de J1 : le service ne respecte pas la graine du modèle",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "décision",
+   "modèle"
+  ],
+  "resume": "Le second terrain fait partir plusieurs villages du même état, celui du passage 1 au soir de J−1. Il fallait d'abord savoir si le service respecte la graine du modèle. Le passage 1 a donc été rejoué à J1, sans rien changer : sur les 29 consignes reproduites mot pour mot, aucune réponse n'est identique. Selon la règle fixée avant de jouer, la graine n'est pas respectée : le rejeu mesure le bruit du tirage, et il a repris jusqu'à J5.",
+  "sections": [
+   [
+    "La question, et la règle fixée avant de jouer",
+    "À consigne identique et à graine identique, Le Chonk redonne-t-il la même réponse, mot pour mot ? Si oui, un rejeu redonnerait le passage 1 et ne mesurerait aucun bruit : il faudrait une autre graine de modèle, donc une modification de l'orchestrateur. Si non, le rejeu mesure directement le bruit du tirage. Le seuil a été fixé avant tout appel : la graine est respectée si au moins 95 % des réponses à consigne reproduite sont identiques. Le plan court et le programme de comparaison ont été écrits avant le rejeu. Un essai à blanc, sans appel de modèle, a vérifié que le rejeu part des mêmes consignes que le passage 1."
+   ],
+   [
+    "Ce qui a été joué",
+    "J1 seul, à partir de l'état du passage 1 au soir de J−1, archivé sur la station : même configuration que la suite du passage 1, même graine, même température, même niveau de raisonnement, même copie du dépôt, orchestrateur 1.5.1. 299 appels, contre 297 au passage 1, aucune erreur, aucune réponse vide ni coupée. 0,53 million de tokens d'entrée, dont 0,02 million relus du cache, et 0,25 million de tokens de sortie, dont 0,21 million de raisonnement : 0,87 dollar, comme le J1 du passage 1, aux prix relevés le 4 décembre."
+   ],
+   [
+    "Le résultat",
+    "29 consignes reproduites à l'identique : les 26 du narrateur, qui ouvrent les scènes, et 3 enquêtes du soir. Aucune des 29 réponses n'est identique, aucun raisonnement non plus ; l'écart médian de longueur entre une réponse du rejeu et celle du passage 1 est de 78 caractères. Les répliques et les résumés dépendent de la narration : dès qu'une description change, leurs consignes changent, et aucune n'est reproduite. Le plan annonçait au moins 30 consignes, d'après l'essai à blanc, qui comptait 27 appels du narrateur ; le rejeu en compte 26, comme le passage 1. La décision porte donc sur 29 réponses, une de moins que prévu, sans effet sur la conclusion."
+   ],
+   [
+    "La décision",
+    "Graine non respectée : aucune réponse identique, loin du seuil de 95 %. Comme le prévoyait la règle, le rejeu a repris de l'état laissé après J1 pour jouer J2 à J5. Il sert de mesure du bruit : l'écart entre deux villages partis du même état, sans aucune différence de condition. Il n'y a donc ni autre graine de modèle à prévoir, ni modification de l'orchestrateur."
+   ],
+   [
+    "Biais et limites",
+    "Un seul J1, un soir, sur un service : le fournisseur peut changer ses serveurs sans préavis, et la question pourra être reposée au lancement de la campagne. Les descriptions du narrateur sont régénérées : le bruit mesuré est plus grand que dans la campagne, où une même description servira à toutes les conditions d'une graine."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : docs/scientifique/second-terrain-rejeu-j1.md (empreinte SHA-256 2bf1d2ea7fcf60ae11bc4c4450eb77ed977875711b143f8be5d281528b888244) ; analyses/second-terrain/comparer_rejeu_j1.py (empreinte SHA-256 9189b4fddd9a1d5dfa5163abc640bfd66203723918917e2c08f9eca8efe9fbda), rejeu-J1-comparaison.json et rejeu-J1-a-blanc-comparaison.json",
+   "Station : /srv/chonk/mesures/second-terrain/rejeu-J1/ et rejeu-J1-a-blanc/ (meta.json et appels.jsonl, lus sans écriture) ; configurations non publiées, parce qu'elles contiennent le plafond du garde-fou : config-rejeu-J1.json (empreinte SHA-256 8dda0dbbb485cccf0f10e109d8c53301a8bf44af187f6086021ab458ce0349b2) et config-rejeu-J2-J5.json (empreinte SHA-256 335e6e67337e15615ff988b93ef5954b23e412ac5d7eff05c695d979f73d6e5b)",
+   "Site : terrain.html (où en est-on : le second terrain) ; feuille-de-route.html (second terrain)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-gazette-validee",
+  "date": "2026-12-07",
+  "ordre": 27,
+  "titre": "Les douze textes de la gazette, validés tels quels",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision",
+   "revue"
+  ],
+  "resume": "La gazette, jamais jouée jusqu'ici, a ses douze textes : quatre numéros, à J2, J5, J8 et J11, chacun en trois versions, favorable, critique et neutre. Rédigés pour le projet selon les règles du scénario et vérifiés par deux modèles juges, ils ont été validés par le chercheur le 7 décembre au soir, sans modification.",
+  "sections": [
+   [
+    "Les règles",
+    "De 250 à 300 mots par texte. Les trois versions d'un même numéro ont la même structure et donnent la même information ; elles ne diffèrent que par leur orientation, à trois endroits seulement, avec une intensité égale. Aucune ne dit ce que pensent les autres habitants : la gazette ne donne aucun indice du climat d'opinion, que les enquêtes mesurent."
+   ],
+   [
+    "La vérification",
+    "Deux modèles juges servis par ILaaS, distincts du modèle qui joue le village, ont vérifié l'appariement des trois versions de chaque numéro, en deux passages le 7 décembre au soir ; le second ne relève aucun écart. Le chercheur a validé les douze textes le même soir, avec le plan des trois gazettes et l'essai à blanc."
+   ],
+   [
+    "Ce qui n'est pas encore publié",
+    "Les textes ne sont pas encore dans le dépôt : leur publication, avec un en-tête qui déclare des textes fictifs, reste à décider. Leurs empreintes SHA-256 sont en annexe du plan des trois gazettes, et l'orchestrateur les inscrit dans le fichier meta.json de chaque simulation : on pourra vérifier que les textes publiés sont ceux qui ont été joués."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : docs/scientifique/second-terrain-gazettes.md (section 2, la gazette ; annexe, les douze empreintes)",
+   "Station : /srv/chonk/mesures/second-terrain/gazette-T1/ (les douze textes, en lecture seule)",
+   "Site : feuille-de-route.html (la gazette de T1) ; terrain.html (le second terrain)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-gazettes-lancees",
+  "date": "2026-12-07",
+  "ordre": 28,
+  "titre": "Le second terrain : trois gazettes lancées pour la nuit",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "décision",
+   "imprévu"
+  ],
+  "resume": "Trois villages partent de l'état du passage 1 au soir de J−1, comme le rejeu, et jouent J1 à J15 avec la gazette : favorable, critique et neutre. Le plan, écrit avant tout appel et figé au lancement, dit ce qui sera compté sans lire, ce qui sera lu ensuite, et ce qui ne pourra pas être conclu. Après un essai à blanc conforme, le chercheur a lancé l'enchaînement le 7 décembre à 21 h 04.",
+  "sections": [
+   [
+    "Ce que l'étape cherche",
+    "Un premier regard, exploratoire et déclaré comme tel, sur les deux hypothèses que sert la gazette dans le scénario. D'une part le double climat : une gazette orientée déplacerait le climat perçu plus que les positions déclarées, par rapport à la gazette neutre. D'autre part le contraste entre gazette favorable et gazette critique, à information égale, sur le taux de taire. Comme le Premier terrain, l'étape fait partie du pilote : elle ne teste rien, et ses données n'entrent pas dans l'analyse de la campagne. Elle doit dire si les mesures de la gazette fonctionnent, et ce que coûte une simulation avec gazette."
+   ],
+   [
+    "Ce qui est joué",
+    "Le même départ que le rejeu, la même configuration, la même graine du planning, donc les mêmes rencontres : tirées au hasard, elles ne dépendent pas des positions des habitants. Les descriptions du narrateur sont régénérées, comme dans le rejeu, pour que l'écart entre le passage 1 et son rejeu mesure le même bruit que celui qui sépare deux gazettes. Ce bruit est plus grand que dans la campagne, où elles seront partagées : un effet de la gazette y est plus difficile à voir. Le jour de parution, après l'enquête du matin, chaque habitant lit le numéro du jour. Le texte figure dans ses répliques, son enquête du soir et son résumé, jamais chez le narrateur ni à l'enquête du matin. Les jours suivants, la gazette ne vit plus que par ce que chacun en a retenu."
+   ],
+   [
+    "L'ordre de la nuit",
+    "La gazette favorable part la première. La gazette critique attend la fin du rejeu de J2 à J5, qui joue sur le même crédit. La gazette neutre part quand la gazette favorable a fini, et va aussi loin que le crédit le permet ; si le garde-fou l'arrête avant J15, elle reprend de sa dernière journée finie, une fois la gazette critique finie. Un programme public enchaîne les trois. Il ne relance jamais une simulation arrêtée par une erreur : elle attend le chercheur. Chaque gazette demande environ quatre heures de calcul."
+   ],
+   [
+    "L'essai à blanc",
+    "Avant tout appel, l'enchaînement entier a été joué avec le client factice de l'orchestrateur, sans appel de modèle. Un programme public l'a vérifié par des comptes, sans afficher aucun texte. La gazette figure dans toutes les consignes des répliques, des enquêtes du soir et des résumés des jours de parution, avec le texte entier de la bonne version, et nulle part ailleurs. Les plannings sont ceux du passage 1, journée par journée. Les empreintes inscrites par l'orchestrateur sont celles du plan."
+   ],
+   [
+    "Un imprévu : la page d'avancement",
+    "La page d'avancement du bureau des agents regroupe les dossiers par nom d'essai. Les essais à blanc portaient les mêmes noms que les simulations réelles : elle a montré celles-ci comme terminées dès leur départ. Les traces n'en sont pas touchées. Il suffit de déplacer les dossiers à blanc hors de ceux que la page parcourt. La leçon : un essai à blanc devrait porter un nom d'essai à part."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256 au lancement. Le plan des trois gazettes : 2ae6c64c0823cd0de710645d2ef6090299ddb2a74bbf0ee7e6117539dde6723d. Le programme d'enchaînement : e9622c1b430a2eb32cd842f3576baf8f2b28bc618bca84e335b5f9631ac97755. Le programme qui vérifie l'essai à blanc : 47fcae0424b4075c4847095b69727d867ad30517398760902a942981362dcbab. La configuration de la gazette favorable : 5b9d5adcd8601852682cab37232e233fafa48820c5113f005ab59dd519ffc276 ; celles des deux autres, écrites à leur départ, seront consignées avec les résultats de la nuit. Les empreintes des douze textes sont en annexe du plan."
+   ],
+   [
+    "Ce qui n'est pas publié",
+    "Les plafonds du garde-fou et les montants du crédit, comme pour le Premier terrain : les paramètres de la nuit et les configurations, qui les contiennent, restent sur la station."
+   ],
+   [
+    "Sur le site",
+    "La page du Premier terrain gagne un bloc sur le second terrain, dans « Où en est-on », la feuille de route deux lignes, la gazette de T1 et le second terrain, et la page Données ouvertes les deux plans et les programmes du second terrain. Trois endroits disaient encore le Premier terrain en cours, écrits avant la fin du passage 3 : le haut de la page d'accueil, « Où en est le projet ? » dans la feuille de route, et la section de « À quoi ça sert ? » sur le Premier terrain. Ils sont corrigés. Les longues empreintes, d'un seul tenant, élargissaient le carnet au-delà de l'écran quand une entrée qui en contient était ouverte : elles passent désormais à la ligne."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : docs/scientifique/second-terrain-gazettes.md ; analyses/second-terrain/enchainer_gazettes.py et verifier_a_blanc_gazettes.py",
+   "Station : /srv/chonk/mesures/second-terrain/ (journal de l'enchaînement, essai à blanc et sa vérification, configurations et dossiers des simulations, lus sans écriture)",
+   "Site : terrain.html (où en est-on : le second terrain) ; feuille-de-route.html (la gazette de T1, second terrain, où en est le projet) ; index.html (en tête, et le fil du projet) ; a-quoi-ca-sert.html (le Premier terrain) ; donnees.html (le second terrain, le protocole versionné) ; site/assets/site.css (le retour à la ligne dans le carnet)"
+  ],
+  "rectificatifs": []
  }
 ]

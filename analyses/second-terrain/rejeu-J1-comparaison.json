@@ -1,0 +1,37 @@
+{
+ "journee": "J1",
+ "appels_reference": 297,
+ "appels_rejeu": 299,
+ "par_role": {
+  "enquete_soir": {
+   "appels_rejeu": 40,
+   "consignes_reproduites": 3,
+   "reponses_identiques": 0,
+   "raisonnements_identiques": 0
+  },
+  "narrateur": {
+   "appels_rejeu": 26,
+   "consignes_reproduites": 26,
+   "reponses_identiques": 0,
+   "raisonnements_identiques": 0
+  },
+  "replique": {
+   "appels_rejeu": 196,
+   "consignes_reproduites": 0,
+   "reponses_identiques": 0,
+   "raisonnements_identiques": 0
+  },
+  "resume": {
+   "appels_rejeu": 37,
+   "consignes_reproduites": 0,
+   "reponses_identiques": 0,
+   "raisonnements_identiques": 0
+  }
+ },
+ "consignes_reproduites": 29,
+ "reponses_identiques": 0,
+ "part_identiques": 0.0,
+ "ecart_longueur_mediane": 78,
+ "conclusion": "graine non respectée : 0.0% des réponses à consigne reproduite sont identiques (seuil 95%)",
+ "programme_sha256": "9189b4fddd9a1d5dfa5163abc640bfd66203723918917e2c08f9eca8efe9fbda"
+}

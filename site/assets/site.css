@@ -328,8 +328,8 @@ td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .puce{font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--slate-soft);color:var(--ink)}
 .puce.volet{background:var(--teal-soft)}
 .entree dl{display:grid;grid-template-columns:10rem 1fr;gap:8px 18px;margin:0;padding:4px 18px 8px 44px;max-width:88ch}
-.entree dt{color:var(--muted)}.entree dd{margin:0}
-.entree-pied{padding:0 18px 14px 44px;margin:0}
+.entree dt{color:var(--muted)}.entree dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.entree-pied{padding:0 18px 14px 44px;margin:0;overflow-wrap:anywhere}
 .rectificatif{margin:0 18px 10px 44px;padding:10px 12px;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:6px;font-size:.92rem}
 .entree:target{outline:2px solid var(--violet)}
 @media (max-width:760px){.carnet-corps{grid-template-columns:1fr}.carnet-sommaire{position:static;display:flex;flex-wrap:wrap;gap:10px}.entree dl{grid-template-columns:1fr;padding-left:18px}.entree-pied,.rectificatif{margin-left:18px;padding-left:12px}.entree-pied{padding-left:18px}.carnet-outils{position:static}}
