@@ -36,36 +36,40 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 /* Navigation */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
 .site-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
-.site-nav .in{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.site-nav .in{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
 .site-nav .marque{display:flex;align-items:center;gap:10px;min-width:0}
 .portail{display:block;flex:none;border-radius:8px;line-height:0}
 .portail img{display:block;width:40px;height:40px}
 .portail:hover img{transform:scale(1.06)}
-.brand{font-family:var(--f-display);font-weight:650;font-size:1.15rem;color:var(--ink);text-decoration:none;white-space:nowrap}
-.brand span{color:var(--slate);font-weight:500}
+/* Le nom du site et, dessous, en petit, ce qu'il est : deux lignes dans la hauteur du logo, pour laisser la place au menu */
+.brand{display:inline-flex;flex-direction:column;font-family:var(--f-display);font-weight:650;font-size:1.15rem;line-height:1.2;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{font-family:var(--f-body);color:var(--slate);font-weight:500;font-size:.72rem;line-height:1.3;letter-spacing:.01em}
 /* Le menu : cinq rubriques ; une rubrique de plusieurs pages ouvre un volet (élément details), une ligne par page.
    Sur un écran étroit, le volet prend la largeur du bandeau. */
-.site-nav .menu{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
+.site-nav .menu{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px}
 .site-nav .menu > li{position:relative}
-.site-nav .menu > li > a,.site-nav summary{display:block;padding:4px 10px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:.92rem;line-height:1.6;white-space:nowrap;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
+.site-nav .menu > li > a,.site-nav summary{display:block;padding:4px 8px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:.92rem;line-height:1.6;white-space:nowrap;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
 .site-nav summary::-webkit-details-marker{display:none}
-.site-nav .rub > summary::after{content:"";display:inline-block;width:.36em;height:.36em;margin-left:.5em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-.24em) rotate(45deg);transition:transform .15s}
+.site-nav .rub > summary::after{content:"";display:inline-block;width:.36em;height:.36em;margin-left:.4em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-.24em) rotate(45deg);transition:transform .15s}
 .site-nav .rub[open] > summary::after{transform:translateY(.04em) rotate(225deg)}
 .site-nav .menu > li > a:hover,.site-nav summary:hover,.site-nav details[open] > summary{color:var(--ink);background:var(--bg)}
 .site-nav .menu > li > a[aria-current="page"],.site-nav summary[aria-current]{color:var(--ink);background:var(--violet-soft);font-weight:500}
 .site-nav summary:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .site-nav .volet{position:absolute;z-index:12;top:calc(100% + 6px);left:0;width:min(24rem,calc(100vw - 24px));padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(20,10,30,.18)}
-.site-nav .menu > li:nth-last-child(-n+2) .volet{left:auto;right:0}
+.site-nav .menu > li:nth-last-child(-n+4) .volet{left:auto;right:0}
 .site-nav .rub .volet ul{list-style:none;margin:0;padding:0;display:grid;gap:1px}
 .site-nav .rub .volet a{display:block;padding:7px 10px;border-radius:7px;color:var(--ink);text-decoration:none}
 .site-nav .rub .volet a:hover,.site-nav .rub .volet a:focus-visible{background:var(--bg)}
 .site-nav .rub .volet a[aria-current="page"]{background:var(--violet-soft)}
 .site-nav .rub .volet b{display:block;font-weight:500;font-size:.95rem;line-height:1.35}
 .site-nav .rub .volet a span{display:block;color:var(--muted);font-size:.84rem;line-height:1.35}
-/* La recherche : une loupe au bout du menu ; les mots trouvés sont soulignés d'un trait neutre, sans couleur du code
-   du site (l'ambre y dit « dire », l'ardoise « taire ») */
-.site-nav .cherche > summary{display:flex;align-items:center;gap:6px;padding:4px 9px}
-.site-nav .cherche svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* Au bout du menu : « À propos » (le portail du laboratoire), la loupe de la recherche, puis l'icône de GitHub ; les
+   deux icônes ont la hauteur des autres entrées. Les mots trouvés par la recherche sont soulignés d'un trait neutre,
+   sans couleur du code du site (l'ambre y dit « dire », l'ardoise « taire ») */
+.site-nav .cherche > summary,.site-nav .menu > li > a.gh{display:flex;align-items:center;gap:6px;padding:7px 9px}
+.site-nav .cherche svg,.site-nav .gh svg{display:block;width:17px;height:17px}
+.site-nav .cherche svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.site-nav .gh svg{fill:currentColor}
 .site-nav .volet-cherche{width:min(36rem,calc(100vw - 24px));padding:10px}
 .volet-cherche input{display:block;width:100%;font:inherit;font-size:1rem;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .volet-cherche .cherche-etat{margin:8px 2px 4px;font-size:.84rem;color:var(--muted)}
@@ -77,11 +81,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .volet-cherche .ex{display:block;margin-top:2px;color:var(--muted);font-size:.84rem;line-height:1.45;overflow-wrap:anywhere}
 .volet-cherche mark{background:none;color:var(--ink);font-weight:600;box-shadow:inset 0 -.38em 0 var(--line)}
 .volet-cherche .cherche-note{margin:8px 2px 0;font-size:.78rem;color:var(--muted);line-height:1.45;white-space:normal}
-@media (max-width:900px){.cherche-mot{display:none}}
+/* En dessous de 1 024 px (barre de défilement comprise), la barre passe sur deux rangées : « À propos », la loupe et GitHub montent à droite du nom du
+   site, les six rubriques vont dessous. Les deux icônes font 35 px de large, séparées de 2 px ; le volet de la
+   recherche s'ouvre alors sous la barre, calé à droite. */
+@media (max-width:1023px){
+  .site-nav .menu{flex-basis:100%}
+  .site-nav .menu > li.li-apropos,.site-nav .menu > li.li-cherche,.site-nav .menu > li.li-gh{position:static}
+  .site-nav .menu > li > a.apropos,.site-nav .cherche > summary,.site-nav .menu > li > a.gh{position:absolute;top:14px}
+  .site-nav .menu > li > a.gh{right:max(12px,env(safe-area-inset-right,0px))}
+  .site-nav .cherche > summary{right:calc(max(12px,env(safe-area-inset-right,0px)) + 37px)}
+  .site-nav .menu > li > a.apropos{right:calc(max(12px,env(safe-area-inset-right,0px)) + 74px)}
+  .site-nav .menu > li.li-cherche .volet-cherche{left:auto;right:max(12px,env(safe-area-inset-right,0px));top:calc(100% + 2px)}
+}
 @media (max-width:720px){
   .site-nav .menu > li{position:static}
-  .site-nav .menu > li .volet,.site-nav .menu > li:nth-last-child(-n+2) .volet{left:12px;right:12px;width:auto;top:calc(100% + 2px);max-height:calc(100vh - var(--nav-h,120px) - 16px);overflow:auto}
+  .site-nav .menu > li .volet,.site-nav .menu > li:nth-last-child(-n+4) .volet{left:12px;right:12px;width:auto;top:calc(100% + 2px);max-height:calc(100vh - var(--nav-h,120px) - 16px);overflow:auto}
 }
+/* Sur les plus petits écrans, le logo s'efface : « À propos » mène au même portail */
+@media (max-width:360px){.portail{display:none}}
 
 /* Colonnes */
 main{display:block}

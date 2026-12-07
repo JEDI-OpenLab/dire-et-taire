@@ -35,19 +35,19 @@ PARENT = {"traces.html": "terrain.html"}
 # Pages que les moteurs de recherche ne doivent pas indexer : la lecture des traces, dont une réplique ne doit pas
 # sortir dans des résultats de recherche sans son cadre (fiction, propos d'agents)
 NOINDEX = {"traces.html"}
-# Le menu : cinq rubriques, dans l'ordre des questions d'un lecteur (de quoi s'agit-il ; comment ça marche ; qu'est-ce
-# que ça a donné ; que puis-je lire et réutiliser ; où en est le projet), et non plus dans l'ordre où le projet a été pensé.
-# Une rubrique d'une seule page est un lien ; les autres ouvrent un volet (élément details : il marche sans script, au
-# clavier et avec un lecteur d'écran), une ligne par page avec quelques mots. L'ordre des pages fait aussi le chemin de
-# lecture : les boutons « Retour » et « Continuer » du bas des pages ({SUITE}) le suivent.
+# Le menu : six entrées, dans l'ordre des questions d'un lecteur (de quoi s'agit-il ; à quoi ça sert ; comment ça marche ;
+# qu'est-ce que ça a donné ; que puis-je lire et réutiliser ; où en est le projet), et non plus dans l'ordre où le projet a
+# été pensé. Une rubrique d'une seule page est un lien ; les autres ouvrent un volet (élément details : il marche sans
+# script, au clavier et avec un lecteur d'écran), une ligne par page avec quelques mots.
 # Chaque page : (fichier, nom dans le menu, quelques mots, nom dans les boutons du chemin de lecture).
 MENU = [
     ("Le projet", [
         ("index.html", "Présentation", "le projet en une page", "l'accueil"),
-        ("a-quoi-ca-sert.html", "À quoi ça sert ?", "la question, le cas étudié, ce que l'on mesure", "à quoi ça sert ?"),
         ("cadre.html", "Cadre scientifique", "questions, concepts, grille de lecture, méthode, limites", "le cadre scientifique"),
         ("glossaire.html", "Glossaire", "les mots du projet, les sigles et les codes", "le glossaire"),
     ]),
+    # Sa propre entrée, à la demande du chercheur (7 décembre 2026) : la question qu'on pose d'abord au projet
+    ("À quoi ça sert ?", [("a-quoi-ca-sert.html", "À quoi ça sert ?", "", "à quoi ça sert ?")]),
     ("Le village", [
         ("village.html", "Voir le village", "la carte, le bureau des agents, les images", "voir le village"),
         ("scenario.html", "Le scénario", "dix-huit journées, un livre qui circule", "le scénario"),
@@ -64,14 +64,21 @@ MENU = [
         ("journal.html", "Carnet de labo", "chaque observation et chaque décision, datées", "le carnet de labo"),
     ]),
 ]
-# Pages du menu hors du chemin de lecture : on les consulte, on ne les lit pas à la suite
+# Le chemin de lecture : les boutons « Retour » et « Continuer » du bas des pages ({SUITE}). Il suit le menu, sauf
+# « À quoi ça sert ? », lu juste après l'accueil et avant le cadre. Le glossaire n'en fait pas partie : on le consulte,
+# on ne le lit pas à la suite. Le build vérifie que le chemin passe par toutes les autres pages du menu, une fois chacune.
+ORDRE_CHEMIN = ["index.html", "a-quoi-ca-sert.html", "cadre.html", "village.html", "scenario.html", "habitants.html",
+                "rencontres.html", "consignes.html", "technique.html", "deroule.html", "terrain.html", "donnees.html",
+                "feuille-de-route.html", "journal.html"]
 HORS_CHEMIN = {"glossaire.html"}
 DANS_LE_MENU = {p[0]: (rub, p) for rub, pages in MENU for p in pages}
 _orphelines = [f for f, _, _ in PAGES if f not in DANS_LE_MENU and f not in PARENT]
 _inconnues = [f for f in DANS_LE_MENU if f not in {p[0] for p in PAGES}]
 if _orphelines or _inconnues:
     sys.exit(f"menu : pages sans place dans le menu {_orphelines}, pages du menu inconnues {_inconnues}")
-CHEMIN = [p for _, pages in MENU for p in pages if p[0] not in HORS_CHEMIN]
+if sorted(ORDRE_CHEMIN) != sorted(f for f in DANS_LE_MENU if f not in HORS_CHEMIN):
+    sys.exit("chemin de lecture : il doit passer une fois par chaque page du menu, glossaire excepté")
+CHEMIN = [DANS_LE_MENU[f][1] for f in ORDRE_CHEMIN]
 
 HEAD = """<title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1203,8 +1210,25 @@ def typo(h):
         i = m.end()
     return "".join(sortie) + insecables(h[i:])
 
-# La recherche du site, au bout du menu : un volet avec un champ, les résultats et ce qu'il faut savoir d'elle
-RECHERCHE_NAV = """<li class="li-cherche"><details class="cherche"><summary aria-label="Rechercher dans le site" title="Rechercher dans le site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17"/></svg><span class="cherche-mot">Rechercher</span></summary>
+# Au bout de la barre, après les rubriques, à la demande du chercheur (7 décembre 2026) : « À propos », qui mène au
+# portail du laboratoire (comme le logo, mais en toutes lettres), la loupe, puis l'icône de GitHub, qui mène à
+# l'organisation du laboratoire. Deux liens qui sortent du site, dans le même onglet.
+PORTAIL = "https://jedi-openlab.github.io/jedi/"
+ORGANISATION_GITHUB = "https://github.com/JEDI-OpenLab"
+APROPOS_NAV = f'<li class="li-apropos"><a class="apropos" href="{PORTAIL}" title="Le portail JEDI-OpenLab">À propos</a></li>'
+# La marque de GitHub (octicon « mark-github », 16 × 16), nommée pour les lecteurs d'écran
+GITHUB_NAV = (f'<li class="li-gh"><a class="gh" href="{ORGANISATION_GITHUB}" aria-label="JEDI-OpenLab sur GitHub" '
+              'title="JEDI-OpenLab sur GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" '
+              'd="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49'
+              '-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52'
+              '.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18'
+              ' 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07'
+              '-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42'
+              '-3.58-8-8-8z"/></svg></a></li>')
+
+# La recherche du site, au bout du menu (une loupe, nommée pour les lecteurs d'écran) : un volet avec un champ, les
+# résultats et ce qu'il faut savoir d'elle
+RECHERCHE_NAV = """<li class="li-cherche"><details class="cherche"><summary aria-label="Rechercher dans le site" title="Rechercher dans le site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17"/></svg></summary>
 <div class="volet volet-cherche" role="search"><label class="sr" for="cherche-q">Rechercher dans les pages du site et le carnet de labo</label>
 <input id="cherche-q" type="search" placeholder="Un mot, un nom, une notion…" autocomplete="off" spellcheck="false">
 <p class="cherche-etat" aria-live="polite"></p><ol class="cherche-res"></ol>
@@ -1224,9 +1248,9 @@ def nav(current):
         ouvert = ' aria-current="true"' if ici in {p[0] for p in pages} else ""
         items += f'<li><details class="rub"><summary{ouvert}>{html.escape(rub)}</summary><div class="volet"><ul>{liens}</ul></div></details></li>'
     return f"""<nav class="site-nav" aria-label="Sections du site"><div class="in">
-<div class="marque"><a class="portail" href="https://jedi-openlab.github.io/jedi/" title="Portail JEDI-OpenLab"><img src="https://jedi-openlab.github.io/jedi/PIX/jedi-favicon-180-2026.png" alt="JEDI-OpenLab, retour au portail" width="40" height="40"></a>
-<a class="brand" href="index.html">Dire et taire <span>· village simulé</span></a></div>
-<ul class="menu">{items}{RECHERCHE_NAV}</ul></div></nav>
+<div class="marque"><a class="portail" href="{PORTAIL}" title="Portail JEDI-OpenLab"><img src="{PORTAIL}PIX/jedi-favicon-180-2026.png" alt="JEDI-OpenLab, retour au portail" width="40" height="40"></a>
+<a class="brand" href="index.html">Dire et taire <span>village simulé</span></a></div>
+<ul class="menu">{items}{APROPOS_NAV}{RECHERCHE_NAV}{GITHUB_NAV}</ul></div></nav>
 """
 
 def chemin_lecture(current):

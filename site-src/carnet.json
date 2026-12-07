@@ -3685,5 +3685,61 @@
    "Dépôt : site-src/build.py (menu, chemin de lecture, index et script de la recherche) ; site/assets/site.css ; site-src/donnees.html ; site-src/sigles.py ; le lisez-moi du dépôt (README.md)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-a-quoi-ca-sert-dans-la-barre",
+  "date": "2026-12-07",
+  "ordre": 20,
+  "titre": "« À quoi ça sert ? » a sa propre entrée dans le menu",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "À la demande du chercheur, la page « À quoi ça sert ? » quitte le volet « Le projet » pour une entrée à elle dans la barre du menu, entre le projet et le village : c'est la question qu'on pose d'abord au projet. Le menu compte six rubriques.",
+  "sections": [
+   [
+    "Le chemin de lecture",
+    "Il suivait l'ordre du menu ; il garde « À quoi ça sert ? » juste après l'accueil et avant le cadre scientifique. Il est donc écrit à part, et le programme qui assemble le site vérifie qu'il passe une fois par chaque page du menu, glossaire excepté."
+   ],
+   [
+    "La place dans la barre",
+    "Pour que la barre tienne encore sur une ligne, la recherche n'y est plus qu'une loupe, nommée pour les lecteurs d'écran, et les entrées sont un peu plus serrées. La disposition de la barre, avec « À propos » et GitHub ajoutés le même jour, est décrite dans l'entrée « « À propos » et GitHub au bout de la barre »."
+   ]
+  ],
+  "preuves": [
+   "Site : le menu de toutes les pages",
+   "Dépôt : site-src/build.py (menu, ordre du chemin de lecture) ; site/assets/site.css ; site-src/index.html (actualité)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-a-propos-github",
+  "date": "2026-12-07",
+  "ordre": 21,
+  "titre": "« À propos » et GitHub au bout de la barre",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "À la demande du chercheur, la barre du menu se termine par « À propos », qui mène au portail du laboratoire JEDI-OpenLab, puis par l'icône de GitHub, qui mène à l'organisation du laboratoire sur GitHub. La loupe de la recherche est entre les deux.",
+  "sections": [
+   [
+    "Deux liens qui sortent du site",
+    "« À propos » mène au même portail que le logo, mais en toutes lettres : un logo ne dit pas toujours qu'il est un lien. L'icône de GitHub est nommée pour les lecteurs d'écran (« JEDI-OpenLab sur GitHub »). Les deux liens s'ouvrent dans le même onglet, comme les autres liens du site."
+   ],
+   [
+    "La place dans la barre",
+    "Avec deux entrées de plus, la barre ne tenait plus sur une ligne si le sous-titre « village simulé » restait à côté du nom du site : il passe dessous, en petit, dans la hauteur du logo. Sur un ordinateur de 1024 × 768 points, la barre tient toujours sur une ligne et occupe 8 % de la hauteur. En dessous de 1024 points de large, elle passe sur deux rangées : « À propos », la loupe et GitHub montent à droite du nom du site, les six rubriques vont dessous (13 % de la hauteur à 1023 × 768, 10 % sur une tablette de 768 × 1024). Sur un téléphone de 375 × 812, les rubriques prennent deux lignes, 16 % de la hauteur, comme avant. Sur un très petit téléphone, de 320 points de large, le logo s'efface, puisque « À propos » mène au même portail, et les rubriques prennent trois lignes (26 %)."
+   ]
+  ],
+  "preuves": [
+   "Site : la barre du menu de toutes les pages",
+   "Dépôt : site-src/build.py (« À propos », icône de GitHub) ; site/assets/site.css (barre sur une ou deux rangées)"
+  ],
+  "rectificatifs": []
  }
 ]
