@@ -3346,6 +3346,43 @@
   ],
   "preuves": [
    "Site : site-src/build.py (SOUS_MENUS, sous_menu) ; site/assets/site.css (section « Sous-menu d'une rubrique ») ; terrain.html, traces.html"
+  ],
+  "rectificatifs": [
+   {
+    "date": "2026-12-07",
+    "texte": "le même jour, le chercheur trouve peu pratique cette bande qu'il faut faire défiler en largeur ; elle est remplacée par un sommaire en trois groupes en tête de la page Premier terrain, avec un bouton qui y ramène (entrée suivante du même jour, « Un sommaire en trois groupes remplace le sous-menu du Premier terrain »)."
+   }
   ]
+ },
+ {
+  "id": "j-2026-12-07-sommaire-terrain",
+  "date": "2026-12-07",
+  "ordre": 11,
+  "titre": "Un sommaire en trois groupes remplace le sous-menu du Premier terrain",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le chercheur trouve le sous-menu peu pratique : une barre qui défile en largeur. Il est remplacé par un sommaire « Dans cette page », en tête de la page Premier terrain, qui montre d'un coup les treize liens rangés en trois groupes, et par un bouton qui y ramène.",
+  "sections": [
+   [
+    "Pourquoi",
+    "Le sous-menu de l'entrée précédente tenait dans une bande sous le menu du site : sur un petit écran, il fallait la faire défiler en largeur pour voir ses liens. Le chercheur la juge peu pratique et demande une autre proposition."
+   ],
+   [
+    "Ce qui change",
+    "En tête de la page Premier terrain, un sommaire « Dans cette page » montre les treize liens en trois groupes : Aujourd'hui (où en est-on, le jumeau, la frise du dire et du taire, la lecture des traces), Le dispositif (le budget, qui joue quoi, les pièces, le plafond, avant le lancement), La méthode et les données (portée, plan d'analyse, données ouvertes, biais attendus). Sur un petit écran, les groupes passent les uns sous les autres. Dès que le sommaire sort de l'écran, un bouton « ↑ Sommaire » permet d'y revenir ; plus rien n'est fixé sous le menu du site. La page « Lire les traces » porte une version courte de la même liste, qui revient à la ligne au lieu de défiler. Le menu du site ne change pas."
+   ],
+   [
+    "Corrigé au passage",
+    "En vérifiant les deux pages à la largeur d'un téléphone, un défaut de la page des traces est apparu, présent depuis sa publication : l'étiquette des textes neutres, trop longue pour un petit écran, ne passait pas à la ligne, et la liste des résultats s'élargissait à sa mesure, si bien que la page débordait de l'écran. L'étiquette passe désormais à la ligne, et la liste garde la largeur de l'écran."
+   ]
+  ],
+  "preuves": [
+   "Site : site-src/build.py (table des sommaires, fonction sommaire_rubrique) ; site/assets/site.css (sommaire d'une rubrique, cartes et étiquettes des traces) ; site-src/terrain.html, site-src/traces.html"
+  ],
+  "rectificatifs": []
  }
 ]
