@@ -127,7 +127,7 @@ La recherche est **lexicale** (BM25 ; Robertson et Zaragoza, 2009) : mots de plu
 >
 > {notes de lecture}
 
-Sans ce champ, ou à `false` (T0, T3), il reste celui donné plus haut. La formulation « l'essai de » garde l'auteur du livre, et non le rédacteur du cours, comme auteur de ce qui circule. Les deux textes entrent dans l'empreinte des textes fixes, qui change donc avec la version 1.4 du code ; `meta.json` dit en plus si le lecteur a lu le texte ou un cours (`livre.lecture`). Deux tests vérifient la consigne (le lecteur seul, hors de son résumé, valeur non booléenne refusée) et la trace. *Pourquoi* et biais attendu : scénario, 3.3.
+Sans ce champ, ou à `false` (T0, T3), il reste celui donné plus haut. La formulation « l'essai de » garde l'auteur du livre comme auteur de ce qui circule. Les deux textes entrent dans l'empreinte des textes fixes, qui change donc avec la version 1.4 du code ; `meta.json` dit en plus si le lecteur a lu le texte ou un cours (`livre.lecture`). Deux tests vérifient la consigne (le lecteur seul, hors de son résumé, valeur non booléenne refusée) et la trace. *Pourquoi* et biais attendu : scénario, 3.3.
 
 ### 5.5 La gazette
 
