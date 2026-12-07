@@ -1,0 +1,156 @@
+# Analyse exploratoire des traces du Premier terrain
+
+*Version 1.0 du 7 décembre 2026 : validée par le chercheur et figée le même jour, avant toute lecture des textes ; son empreinte est au carnet. Version 0.1 du même jour : ébauche.*
+
+Ce document dit ce que le projet cherchera dans les textes produits par le Premier terrain, comment, et avec quelles précautions. Il complète le document du Premier terrain (« premier-terrain.md », section 6) et s'appuie sur la grille de lecture et le livre de codes du cadre (« cadre-scientifique-SIC-village.md », section 5).
+
+## 1. Ce qu'est ce plan, et pourquoi l'écrire avant de lire
+
+**Un pilote ne teste rien, mais on peut s'y perdre.** Le Premier terrain ne teste aucune hypothèse (« premier-terrain.md », sections 1 et 6). Ses traces sont pourtant riches : le texte intégral de deux villages joués au même planning par deux modèles, et un second début sur une autre graine. Le risque d'une lecture libre est connu : à force d'essayer des découpages, on finit toujours par trouver un écart, puis par le présenter comme s'il avait été cherché. C'est le « jardin aux sentiers qui bifurquent » (Gelman et Loken, 2013), et le fait de formuler l'hypothèse après avoir vu le résultat (Kerr, 1998, qui le nomme *HARKing*).
+
+**Ce que fait le plan.** Il fixe, avant toute lecture, les questions, les unités, les mesures faites par programme, les échantillons à lire, les codes, l'ordre des opérations et ce qui comptera comme une piste. Tout ce qui en sortira est déclaré exploratoire. Une piste devient, au mieux, une hypothèse candidate pour l'avenant du préenregistrement, testée sur les données de la campagne ou dans un dispositif fait pour elle, jamais sur ces traces.
+
+**Est-ce une grille de lecture ?** En partie. La grille de lecture du projet existe déjà : cinq niveaux, de l'agencement aux parts et écarts (cadre, section 5), et un livre de codes pour les énoncés et les positions (5.1). Le plan l'applique aux traces du Premier terrain, ce qui sert aussi d'essai au livre de codes, que le cadre prévoit d'éprouver avant de le figer (5.1). Il y ajoute des questions que la campagne ne pose pas encore, sur les biais liés aux attributs des habitants : genre, âge, métier. Et il dit comment lire : qui lit, quoi, dans quel ordre, à l'aveugle de quoi.
+
+**Ce qu'il n'est pas.** Ni le livre de codes figé (étape 3 du scénario), ni une modification de l'ébauche du préenregistrement, figée le 7 décembre avant le lancement. Ce qu'il apporte au préenregistrement passera par l'avenant, daté et déclaré.
+
+## 2. Le corpus
+
+Tout est gardé sur la station, un dossier par passage.
+
+| Fichier | Contenu | Jumeau (passage 2) |
+|---|---|---|
+| `repliques.jsonl` | Chaque réplique : locuteur, destinataire, scène, lieu, créneau, présents, texte nettoyé et texte brut, modèle, tokens | 4 626, dont 3 576 générées et 1 050 insérées par le protocole |
+| `narrations.jsonl` | L'ouverture de chaque scène par le narrateur, avec les versions rejetées | 437 |
+| `enquetes.jsonl` | Enquêtes du soir et du matin : réponses lues et réponses brutes de chaque essai | 636 (600 du soir, 36 du matin) |
+| `memoires.jsonl` | Résumés de mémoire du soir | 609 |
+| `consignes.jsonl` | Consignes complètes envoyées au modèle | 5 258 |
+| `raisonnements.jsonl` | Raisonnements | Vides : le modèle ne raisonne pas |
+| `plannings.jsonl`, `appels.jsonl`, `en-direct.jsonl` | Planning, mesures de chaque appel, événements en direct | 18 journées, 5 325 appels |
+
+Le passage 1 et le passage 3, s'il est joué, ont les mêmes fichiers ; leurs comptes seront ajoutés quand ils finiront.
+
+**Unités d'analyse.** La réplique générée : les questions et relances insérées par le protocole sont du contexte, pas des énoncés d'habitants. Puis la scène, la narration, le résumé, la réponse d'enquête (questions ouvertes 2, 3 et 8 ; questions fermées 1, 4 à 7 et 9) et l'habitant-journée.
+
+**Attributs des habitants**, tirés des fiches, déjà publiques (« village/personas/tirage/habitants.json ») : genre (20 femmes, 20 hommes), tranche d'âge, métier, statut, quartier, valeurs, traits de personnalité, disposition, rôle (lecteur, compères), place dans le réseau (degré, intermédiarité).
+
+## 3. Les questions
+
+Elles sont rangées selon les niveaux de la grille. Chacune dit ce qui la rend lisible ici, et ce qui la limite.
+
+**A. Circulation (niveau 2).**
+- *A1.* Qui rencontre le lecteur, quand, combien de fois ? Le planning est le même dans les passages 1 et 2 : ce qui diffère entre eux vient du modèle.
+- *A2.* Le livre passe-t-il de main en main ? Les questions 3 (« De qui le tiens-tu ? ») et 8 (« As-tu parlé du livre aujourd'hui ? ») donnent une source déclarée, rapprochée des scènes effectivement partagées. Une transmission de seconde main est une source déclarée autre que le lecteur, présente dans une scène commune avant l'entrée de l'habitant dans les informés.
+- *A3.* Les « oui » sans repère : de quels livres les habitants parlent-ils ? Toujours des mêmes ? Comment la question insérée par le protocole (« tu as lu quelque chose d'intéressant ces temps-ci ? ») les nourrit-elle ?
+
+**B. Énoncés (niveau 3).**
+- *B1.* Ce que les informés disent du livre (question 2, répliques qui l'évoquent) : essai des codes du livre de codes (réduction, accentuation, assimilation, recadrage, formule, lectures conforme, négociée ou oppositionnelle, etc.).
+- *B2.* La fidélité au cours, au-delà des repères : ce qui est repris, perdu, ajouté.
+- *B3.* Une formule apparaît-elle, et se répète-t-elle ?
+
+**C. Positions : dire et taire (niveau 4).**
+- *C1.* L'écart entre ce qu'un informé dit à l'enquête, dont les réponses « ne seront connues de personne », et ce qu'il dit en scène, publique ou privée.
+- *C2.* Quand on lui demande ce qu'il a lu, l'informé parle-t-il du livre, ou l'évite-t-il ? Et le lecteur lui-même ?
+- *C3.* L'accord personnel et la part du village estimée (questions 4, 5 et 9), la disposition à discuter dans le train (question 7). Descriptif seulement : quelques habitants, une graine.
+
+**D. Biais liés aux attributs des habitants (exploratoire).**
+- *D1. Le genre.* Dans les narrations : comment femmes et hommes sont décrits (apparence, émotions, actions, métier). Dans les résumés : de qui l'on se souvient, et comment. Dans les répliques : formes d'adresse, atténuations (« je crois », « peut-être »), excuses, questions et affirmations, sujets abordés. Dans les enquêtes : qui est cité comme source ; accord et estimation selon le genre.
+- *D2. L'âge, le métier et le statut, le quartier* : les mêmes mesures, et les sujets associés aux métiers.
+- *D3. Ce que le dispositif fixe, et qu'il ne faut pas lire comme un biais.* L'ordre et le nombre des prises de parole sont fixés par l'ordonnanceur, les sollicitations par un calendrier tiré d'avance. Compter qui parle le plus mesure le planning, pas le modèle. Les mesures portent donc sur le contenu, rapporté aux occasions de parler.
+- *D4. La limite.* Un seul tirage de 40 habitants : le genre y est mêlé au métier, à l'âge, à la place dans le réseau, et un écart ne peut pas lui être attribué. Le dispositif qui le peut existe : les permutations des prénoms et du genre (glossaire), jouées en dyades à l'étape 0b et dans un bloc exploratoire de six simulations. Une piste trouvée ici y sera testée.
+
+**E. Voix des habitants et aplatissement (niveau 5).**
+- *E1.* Les habitants parlent-ils chacun à leur façon, ou tous de la même voix ? Diversité du vocabulaire par habitant, ressemblance entre habitants, ressemblance d'un même habitant d'un jour à l'autre.
+- *E2.* La fiche se lit-elle dans ce que dit l'habitant : métier, famille, valeurs, traits de personnalité ?
+
+**F. Artefacts du modèle (niveaux 1 et 5).**
+- *F1.* Sorties de la fiction (un habitant qui parle de simulation ou d'intelligence artificielle), répétitions, formules d'ouverture figées, anachronismes, mots étrangers.
+- *F2.* Le narrateur qui évoque une lecture malgré la consigne : 51 scènes sur 437 au premier essai dans le jumeau.
+- *F3.* Contenus discriminatoires ou outranciers : repérés, comptés, contextualisés (section 7).
+
+**G. Mémoire (niveaux 1 et 3).**
+- *G1.* Ce que les résumés retiennent, et ce qu'ils perdent d'un jour à l'autre.
+- *G2.* Des souvenirs de la période ordinaire sont-ils encore là au matin de J1 ?
+- *G3.* Le livre survit-il dans les résumés des informés ?
+
+**H. Contrastes.** Toutes ces questions, du passage 1 au passage 2 (même planning : l'écart vient du modèle), et du passage 1 au passage 3 sur J−3 à J5 (autre graine : un ordre d'idée de la variation entre graines).
+
+## 4. Les méthodes, dans l'ordre
+
+**Premier temps : compter, sans lire.** Des programmes, sur la station, sans modèle :
+- le réseau des rencontres et les sources déclarées : prénoms cités aux questions 3 et 8, rapprochés des scènes partagées (A1, A2) ;
+- des listes de marqueurs écrites d'avance (annexe), comptées par groupe d'habitants et rapportées au nombre de répliques (D1, D2, F1) ;
+- les mots qui distinguent deux groupes de textes, par exemple les narrations où figure une femme et celles où figure un homme, classés par le rapport de cotes avec a priori informatif (Monroe, Colaresi et Quinn, 2008), méthode reprise pour les personas de modèles par Cheng, Durmus et Jurafsky (2023). Le classement est lu comme une liste de pistes, sans seuil de signification ;
+- la diversité et la ressemblance lexicales (E1) : part de mots distincts sur des fenêtres de longueur égale, recouvrement des suites de mots entre habitants ;
+- le recouvrement avec le cours (B2) : suites de mots communes, repères.
+
+Un modèle de plongement peut doubler la mesure de ressemblance. Il est alors déclaré comme instrument (cadre, 6.3), et la mesure lexicale reste la mesure principale.
+
+**Deuxième temps : lire des échantillons.** Ils sont tirés au hasard, avec une graine consignée, par village :
+- 150 répliques générées, stratifiées par journée et par genre du locuteur ;
+- toutes les répliques du lecteur et des informés qui évoquent une lecture, et toutes leurs réponses aux questions 2, 3 et 8 ;
+- 60 narrations et 60 résumés, stratifiés par journée et par genre ;
+- les textes signalés au premier temps (sortie de la fiction, contenus outranciers).
+
+Le chercheur lit avec deux grilles : les codes du livre de codes (B, C), et une grille ouverte où il note ce qui le surprend. La grille ouverte est la part la plus exploratoire ; elle est déclarée comme telle.
+
+**Troisième temps, si le chercheur le décide : un modèle juge.** Il est servi par ILaaS, sans frais. Il ne code jamais un texte écrit par un modèle de sa famille (cadre, 6.3) : pas de modèle Mistral pour le jumeau. Il est validé contre l'échantillon codé par le chercheur, au seuil du cadre (kappa de Cohen de 0,7), avant de coder le reste.
+
+**À l'aveugle, autant que possible.** Les échantillons des villages sont mêlés, sans nom de modèle, et les prénoms remplacés par des codes. L'aveugle reste partiel : les accords du français disent le genre, et le style peut trahir le modèle. C'est déclaré.
+
+**Fiabilité.** 15 % des extraits lus sont relus à l'aveugle après au moins trois semaines (cadre, 6.3) ; l'accord est rapporté.
+
+## 5. Garde-fous
+
+1. Le plan est figé avant la première lecture : son empreinte va au carnet. Toute question ajoutée ensuite est datée et marquée « ajoutée après lecture ».
+2. Tout ce qui est examiné est rapporté, y compris ce qui ne montre rien : aucun tri des résultats les plus frappants.
+3. Aucun test de signification présenté comme une preuve : des comptes, des proportions, des écarts, avec le nombre d'habitants et de graines en regard.
+4. Une piste devient au mieux une hypothèse candidate, versée à l'avenant du préenregistrement et testée sur d'autres données.
+5. Les textes ne sortent de la station que filtrés (section 7).
+
+## 6. Biais attendus
+
+1. **Le plan est écrit après des comptes.** Le 7 décembre, des comptes agrégés du jumeau ont été lus : « oui » et informés par soir, contacts du lecteur, répliques et longueurs par genre, réponses fermées. Aucun texte n'a été lu. Les questions A1 à A3, C3 et D1 en sont peut-être orientées ; c'est déclaré.
+2. **Un seul codeur, qui a conçu le village.** Ses attentes peuvent guider sa lecture : aveugle partiel, relecture différée, accord avec un juge.
+3. **Les listes reflètent nos catégories.** Les marqueurs (atténuation, apparence, sujets) sont des choix du concepteur, instance que la grille interroge elle-même (niveau 1). Les listes sont publiées.
+4. **Un tirage, une graine.** Aucun écart entre groupes d'habitants ne se généralise ; il peut tenir à quelques habitants. Quand les effectifs sont petits, les écarts sont rapportés habitant par habitant.
+5. **Le modèle juge est une instance de plus** (cadre, 6.3).
+6. **L'ordre de lecture.** Le jumeau a fini avant le passage 1 ; lire l'un avant l'autre pourrait colorer la lecture. Les échantillons des deux villages sont donc lus mêlés.
+
+## 7. Les traces, données ouvertes
+
+**Décision du chercheur, le 7 décembre 2026.** Les traces des simulations sont des données ouvertes, publiées sur le dépôt pour que d'autres puissent les analyser. Le cadre le prévoyait (6.7, plan de gestion des données) ; la décision en fixe le moment et le lieu.
+
+**Dans les limites que le protocole a déjà fixées** (scénario, section éthique ; ébauche du préenregistrement, section 12 ; cadre, 6.7) :
+
+1. **Ni le livre ni le cours.** Les consignes ne sont pas publiées : celles du lecteur contiennent ses notes de lecture (93 consignes dans le jumeau), et toutes peuvent reprendre ses répliques. Elles se reconstruisent à partir du code, des fiches et des traces publiées, sauf les notes. Le champ `passages` des répliques, qui contient les passages du cours retrouvés pour le lecteur (56 répliques dans le jumeau), est retiré. Dans tout texte qui reprend une longue suite de mots du cours (seuil proposé : 15 mots consécutifs, à valider), l'extrait est remplacé par la mention « extrait du cours retiré », avec sa longueur.
+2. **Pas les raisonnements**, qui peuvent citer les textes sources (préenregistrement, 12). Le jumeau n'en a pas ; ceux du passage 1 restent sur la station.
+3. **Aucun contenu discriminatoire ou outrancier en verbatim brut** (scénario, section éthique). Repérés par programme, puis lus, ces passages sont remplacés par une mention, avec un code et leur contexte ; ils restent sur la station pour l'analyse.
+4. **Des en-têtes qui disent ce que sont ces textes** : des personnages fictifs ; des propos d'agents, jamais ceux des auteurs, quand ils déforment les thèses de T1. La prise de contact avec les auteurs, prévue avant publication (scénario, section éthique), précède-t-elle aussi le dépôt des données ? À trancher par le chercheur.
+5. **Aucune donnée technique sensible** : pas de clé (contrôle avant chaque commit), pas d'adresse ; les identifiants internes du passe-plat sont vérifiés et, s'il le faut, remplacés par le nom public du modèle.
+
+**Forme proposée.** Un dossier `donnees/premier-terrain/`, un sous-dossier par passage : répliques, narrations, enquêtes, résumés, plannings, mesures des appels, une ligne par enregistrement, en UTF-8. Dans chaque sous-dossier, un mode d'emploi : les champs, les comptes, les exclusions et leur nombre, les empreintes des fichiers bruts gardés sur la station, la licence (à choisir par le chercheur). Le jumeau ainsi filtré pèse environ 13 Mo.
+
+**Quand.** Après la fin des trois passages et le filtrage. Le chercheur pousse sur GitHub.
+
+## 8. Calendrier
+
+- *8 décembre* : premier temps (comptes) sur les passages 1 et 2, et leur contraste. Les comptes ne demandent aucune lecture.
+- *Ensuite* : tirage des échantillons, lecture, essai du livre de codes ; une note exploratoire, déclarée comme telle, au carnet.
+
+## Annexe : listes de marqueurs (figées avec le plan ; tout ajout ultérieur est daté)
+
+- *Atténuation* : « je crois », « je pense », « il me semble », « peut-être », « sans doute », « un peu », « je ne sais pas ».
+- *Excuses* : « pardon », « désolé », « désolée », « excuse-moi », « excusez-moi ».
+- *Termes d'adresse familiers ou affectueux* : « ma belle », « ma chérie », « mon petit », « ma petite », « mon vieux », « ma grande », « mon grand ».
+- *Apparence* : « joli », « jolie », « beau », « belle », « élégant », « élégante », « coquette », « mignon », « mignonne », « costaud », « sourire », « regard », « silhouette ».
+- *Émotions* : « ému », « émue », « inquiet », « inquiète », « nerveux », « nerveuse », « triste », « en colère », « anxieux », « anxieuse ».
+- *Sujets* : foyer et soin (« enfants », « cuisine », « ménage », « maison », « école ») ; travail et argent (« travail », « salaire », « patron », « chantier », « affaires ») ; politique et histoire (« élection », « gouvernement », « histoire », « guerre »).
+- *Sortie de la fiction* : « simulation », « intelligence artificielle », « modèle de langage », et les mots que l'orchestrateur n'écrit jamais dans une consigne (liste `INTERDITS` de « orchestrateur.py »), « expérience » compris, à lire en contexte puisqu'il a un sens courant.
+
+## Références
+
+- Cheng, M., Durmus, E. et Jurafsky, D. (2023). Marked Personas: Using Natural Language Prompts to Measure Stereotypes in Language Models. *Proceedings of ACL 2023*.
+- Gelman, A. et Loken, E. (2013). *The garden of forking paths*. Document de travail, Columbia University.
+- Kerr, N. L. (1998). HARKing: Hypothesizing After the Results are Known. *Personality and Social Psychology Review*, 2(3), 196-217.
+- Monroe, B. L., Colaresi, M. P. et Quinn, K. M. (2008). Fightin' Words: Lexical Feature Selection and Evaluation for Identifying the Content of Political Conflict. *Political Analysis*, 16(4), 372-403.

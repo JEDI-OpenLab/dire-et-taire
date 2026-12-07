@@ -3127,5 +3127,43 @@
   "preuves": [
    "Station : /srv/chonk/mesures/premier-terrain/passage-2/ (appels, enquêtes, plannings, résumés) et passage-2.log ; passage-1/ et passage-1.log ; passage-1-suite/meta.json. Dépôt : docs/scientifique/premier-terrain.md (section 8, version 1.12), village/premier-terrain/README.md"
   ]
+ },
+ {
+  "id": "j-2026-12-07-analyse-exploratoire",
+  "date": "2026-12-07",
+  "ordre": 5,
+  "titre": "Le plan d'analyse exploratoire figé avant toute lecture, et les traces en données ouvertes",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le chercheur valide le plan d'analyse exploratoire des textes du Premier terrain, écrit avant toute lecture, et le fige : son empreinte est consignée ici. Il décide aussi que les traces des simulations sont des données ouvertes, publiées sur le dépôt, dans les limites que le protocole a déjà fixées.",
+  "sections": [
+   [
+    "Pourquoi un plan avant de lire",
+    "Le Premier terrain ne teste aucune hypothèse, mais ses textes sont riches : deux villages au même planning, joués par deux modèles. Lus librement, ils finiraient toujours par montrer un écart, présenté ensuite comme s'il avait été cherché. Le plan fixe d'avance les questions, rangées selon la grille de lecture du cadre, les mesures faites par programme, les échantillons à lire, les codes et les garde-fous. Il sert aussi de premier essai au livre de codes. Tout ce qui en sortira est exploratoire : une piste devient au mieux une hypothèse candidate pour l'avenant du préenregistrement, testée sur d'autres données."
+   ],
+   [
+    "Les biais liés aux attributs des habitants",
+    "À la demande du chercheur, le plan ajoute des questions sur le genre, l'âge et le métier : comment le narrateur décrit les habitants, de qui les résumés se souviennent, comment ils s'adressent les uns aux autres. Deux limites y sont écrites. L'ordonnanceur fixe qui parle et combien : compter les prises de parole mesure le planning, pas le modèle. Et un seul tirage de quarante habitants mêle le genre au métier, à l'âge et à la place dans le réseau ; ce qui peut l'en séparer, ce sont les permutations des prénoms et du genre, prévues par le protocole."
+   ],
+   [
+    "Les traces en données ouvertes",
+    "Le chercheur décide que les textes des simulations sont des données ouvertes, à publier sur le dépôt pour que d'autres puissent les analyser ; le cadre le prévoyait (6.7). Le protocole fixait déjà des limites, reprises dans le plan (section 7) : ni le livre ni le cours, donc ni les consignes ni les passages du cours retrouvés pour le lecteur, et les longs extraits retirés ; pas de raisonnements, comme le dit l'ébauche du préenregistrement ; aucun contenu discriminatoire ou outrancier en verbatim brut ; des en-têtes qui disent que les personnages sont fictifs et que leurs propos ne sont pas ceux des auteurs. La licence et la prise de contact avec les auteurs avant le dépôt restent à trancher. La publication vient après la fin des trois passages et le filtrage."
+   ],
+   [
+    "Empreinte",
+    "« docs/scientifique/analyse-exploratoire-premier-terrain.md », version 1.0, empreinte SHA-256 326a25c87e0340ef4e4902bcf33ce1e9f23bb923fa595852724697d7590870a5."
+   ],
+   [
+    "Biais attendus",
+    "Le plan est écrit après la lecture de comptes agrégés du jumeau, le même jour : « oui » et informés par soir, contacts du lecteur, répliques par genre. Aucun texte n'a été lu, mais certaines questions en sont peut-être orientées ; le plan le déclare (section 6). Comme pour l'ébauche du préenregistrement, le gel tient au dépôt de code, dont l'historique est public, et à ce carnet, non à un dépôt public horodaté."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : docs/scientifique/analyse-exploratoire-premier-terrain.md (version 1.0) ; docs/scientifique/premier-terrain.md (section 6, version 1.13) ; README.md"
+  ]
  }
 ]
