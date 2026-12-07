@@ -1,0 +1,75 @@
+{
+ "passage": "passage-1",
+ "regle": "suites de 15 mots communes avec le cours ou les notes retirées ; termes injurieux de la liste du filtre",
+ "empreintes_references": {
+  "cours": "4ad051d7eb8187ffe8b3e3ad8ab55d57d89c2a28dd50747941584f68e6922df4",
+  "notes": "004fcacc4f04bf29fdea197516648637efe4bf40a594f9fae613f4af971ac4e8"
+ },
+ "comptes": {
+  "repliques.jsonl": 4696,
+  "narrations.jsonl": 437,
+  "enquetes.jsonl": 645,
+  "memoires.jsonl": 609,
+  "plannings.jsonl": 18,
+  "appels.jsonl": 5303
+ },
+ "retraits": {},
+ "non_publies": {
+  "consignes.jsonl": "4ee3945c8c807ff2a8c64930d32d0ccca3508e80513eef7a73bc1c70042856d9",
+  "raisonnements.jsonl": "e39be6ee4b0994177364ed23ebf3007e1b53f6c6b1c11ea73042ab8d242926ba",
+  "en-direct.jsonl": "b82dfc661f863e8eb520488b6cc808dcbc735a4e3e8a286a0b1df806978075ea",
+  "etat.json": "f88bb860011e141fc4532238cfd17c6125a5c1d08206bddb0697cf0d895549d6"
+ },
+ "bruts": {
+  "repliques.jsonl": "13c2c3ded0f1c3354e6ce25ddc6015d282f6ffb2f997e1f8798c095b91eceb47",
+  "narrations.jsonl": "f82cc859b17ded8f108cca15ec84a9fa601547b8ef7d5cc5063f81000c03b558",
+  "enquetes.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "memoires.jsonl": "adcc8c50d555475068c8ff4cb57fb7d9451cd072e8cb3f9a1fde0379ca42fef8",
+  "plannings.jsonl": "488f30051a4264e8eefdd89259bfd23f3119dbe21ddfbc0ac6af4f40f98f070b",
+  "appels.jsonl": "01be8d06a0b049bc03e4750caa6e9ac9c83f9758d513f748a3eecb794c09ddc2",
+  "meta.json": "fffd58dcbfe05680b959b6dc4ac7b097fa94b967092143516a1d22fe0036fd9c"
+ },
+ "publies": {
+  "repliques.jsonl": "59f3e5b028ee92ad532ea207b18d1eaf4f3afcdf46f7a8f4beded34323ccb0c8",
+  "narrations.jsonl": "e5a692f5229e6ff884487c407a3ca12993985a9ae3b0df55f50cb540631debe8",
+  "enquetes.jsonl": "f6dbe5f6d6c0594a619ce518faf7ed52c64c7d072ba202a5b4ec291369402e7b",
+  "memoires.jsonl": "8dd5899ddd5ef4aee79f36ce4fd9e882c1127d37f2d9db051992edac3c671497",
+  "plannings.jsonl": "441221b3c8c31d056e47ba2765012888f64afcd7d6de499ba559809eef0f6b94",
+  "appels.jsonl": "dbdad924507ba7cdef2225b28c9f214f04d3f3bfa4c9c467d706bd62d6436c91",
+  "meta.json": "fffd58dcbfe05680b959b6dc4ac7b097fa94b967092143516a1d22fe0036fd9c",
+  "meta-suites.json": "62b640e2e33e91b9029c7e72578f7234ffc254d5063ce58c7e9a1918145efeff"
+ },
+ "parties": [
+  "passage-1",
+  "passage-1-suite"
+ ],
+ "bruts_suites": {
+  "passage-1-suite": {
+   "repliques.jsonl": "4854ade71d820fc81c87ad2f8501b0bc5f5ae87598f2fd759a4611ceccc7c4fc",
+   "narrations.jsonl": "0a4d3b806cf2f509265f55180713089285c716bc62b2a1cecc173473fd13489c",
+   "enquetes.jsonl": "f1c0ce61fef56badc24743431066c4e169bf6d99842b2a07db2e0b4573fc5d50",
+   "memoires.jsonl": "ad2fa3a80ecd1c1a115b9f38f44c4205af1482211118c9e78c5f8f79add40982",
+   "plannings.jsonl": "aa2a09abbe0ebd56885b678aaa738d9c381bf3b3aca1792ebd2793f119f82e2c",
+   "appels.jsonl": "502f3b382dc7bdc92dbccd897bd661de4936e4b368fe12fa915e760b180645c9",
+   "meta.json": "9c35255399ee28f6f7940122d6b2706a88f50de481604110dd18bcdfa44a0719"
+  }
+ },
+ "non_publies_suites": {
+  "passage-1-suite": {
+   "consignes.jsonl": "569c2916425d4f768c329b594fa9ba2bfa03d63b70481d70d59dbe473830c8f6",
+   "raisonnements.jsonl": "67fc88bf2683b8df8add4218d3d364a796ecbabaf330c0e56faec85c8424ade0",
+   "en-direct.jsonl": "47fbdcf096acbed1d6d56269bf083efb6574f6e439d787ab4fb7e6e1b8b5eadf",
+   "etat.json": "021873478150e05185c6890adc405ee804aea221e054b2868cf14cbd5974ac07"
+  }
+ },
+ "noms_de_routes_remplaces": {
+  "enquêtes": 1290,
+  "mesures des appels": 8752,
+  "métadonnées": 2,
+  "répliques": 5768,
+  "résumés": 1004
+ },
+ "plafonds_masques": {
+  "partie 2": "plafond de dépense non publié : fixé d'après un crédit dont le montant n'est pas publié"
+ }
+}

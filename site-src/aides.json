@@ -193,6 +193,20 @@
    "Au carnet"
   ]
  },
+ "cout-replique": {
+  "titre": "Lire les courbes",
+  "texte": [
+   "<b>Une position</b> sur l'axe horizontal : une journée, de J−3 à J15 ; le trait pointillé marque l'arrivée du livre, à J1.",
+   "<b>La courbe violette</b> : la consigne moyenne d'une réplique, c'est-à-dire ce que le modèle lit avant de parler (la fiche de l'habitant, sa mémoire, la scène en cours), en tokens d'entrée.",
+   "<b>La courbe ambre</b> : le raisonnement moyen d'une réplique, en tokens de sortie, avant la réponse elle-même, qui compte en moyenne moins d'une centaine de tokens.",
+   "<b>Un seul axe</b>, en tokens, pour les deux courbes : leurs hauteurs se comparent directement. Une moyenne cache la dispersion ; le tableau par journée donne aussi les totaux.",
+   "Les valeurs viennent du programme comptes_passage.py, qui lit les mesures publiées de chaque appel ; le site refuse de dessiner la figure si le programme ou les traces ont changé depuis."
+  ],
+  "lien": [
+   "{GH}analyses/premier-terrain/comptes_passage.py",
+   "Le programme"
+  ]
+ },
  "bureau-avancement": {
   "titre": "Lire la page d'avancement",
   "texte": [

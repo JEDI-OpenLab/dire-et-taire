@@ -5,8 +5,8 @@ Ce dossier publie les traces des simulations du Premier terrain de « Dire et ta
 | Dossier | Simulation | État |
 |---|---|---|
 | `passage-2/` | Le village jumeau (DT-PT-002) : T1 lu à travers un cours, sans gazette, ordonnanceur O-ALÉ, de J−3 à J15, tous les rôles joués par Mistral Small 4 (servi par ILaaS) | Publié le 7 décembre 2026 |
-| `passage-1/` | Une vie entière (DT-PT-001) : la même graine, donc le même planning, jouée par Le Chonk | À publier quand il aura fini |
-| `passage-3/` | Un second début (DT-PT-003) : une autre graine, de J−3 à J5, par Le Chonk | À publier s'il est joué |
+| `passage-1/` | Une vie entière (DT-PT-001) : la même graine, donc le même planning, jouée par Le Chonk ; deux parties réunies (voir plus bas) | Publié le 7 décembre 2026 |
+| `passage-3/` | Une seconde vie entière (DT-PT-003) : une autre graine, par Le Chonk ; prévu de J−3 à J5, prolongé jusqu'à J15 le 7 décembre 2026, autant que le crédit le permet | À publier quand il aura fini |
 
 **Pour les lire sans rien installer** : la page « Lire les traces » du site du projet (<https://jedi-openlab.github.io/dire-et-taire/traces.html>) donne les scènes, les enquêtes et les résumés de mémoire, avec une recherche et des filtres. Elle lit une copie allégée de ces fichiers (textes nettoyés, qui parle, où, quand), que la construction du site vérifie contre les empreintes de chaque `manifeste.json`.
 
@@ -34,7 +34,8 @@ Aucun texte source n'est publié ici, même en accès libre (décision du cherch
 | `memoires.jsonl` | résumé | Le résumé de mémoire du soir, nettoyé et brut |
 | `plannings.jsonl` | journée | Le planning de l'ordonnanceur : scènes, présents, tours de parole, sollicitations |
 | `appels.jsonl` | appel au modèle | Rôle, habitant, modèle demandé et servi, tokens, coût estimé par le passe-plat, durée, fin de génération, régénérations |
-| `meta.json` | passage | Configuration, versions du programme et du protocole, empreinte des fiches |
+| `meta.json` | passage | Configuration, versions du programme et du protocole, empreinte des fiches ; pour un passage en plusieurs parties, celles de la première |
+| `meta-suites.json` | partie reprise | Seulement pour un passage en plusieurs parties : la liste des `meta.json` des parties suivantes, dans l'ordre |
 | `manifeste.json` | passage | Comptes, règle de filtrage, retraits, empreintes des fichiers bruts et publiés, et des fichiers non publiés |
 
 Les champs sont décrits dans le protocole de l'orchestrateur (`docs/scientifique/orchestrateur.md`) et dans le socle technique (`docs/technique/socle-technique-le-chonk.md`, étape 8 bis). Les questions de l'enquête sont celles du scénario (`docs/scientifique/scenario-dire-et-taire.md`, section 4.1).
@@ -55,7 +56,25 @@ Le programme `filtrer.py`, lancé sur la station sur les fichiers bruts, appliqu
 
 **Pour le jumeau** : aucun extrait retiré, aucun texte retiré. La plus longue suite de mots commune avec le cours ou les notes fait 7 mots (une réponse d'enquête) ; les répliques du lecteur n'en partagent pas plus de 4. Les comptes et les empreintes sont dans `passage-2/manifeste.json`.
 
+**Pour le passage 1** : aucun extrait retiré, aucun texte retiré. La plus longue suite de mots commune avec le cours ou les notes fait 8 mots (une réponse d'enquête) ; les répliques du lecteur n'en partagent pas plus de 5. Les comptes et les empreintes sont dans `passage-1/manifeste.json`.
+
 **Limites du filtre.** La liste des termes injurieux écarte les mots qui ont un sens courant : elle vise peu de faux positifs, au prix d'oublis. La lecture des échantillons prévue par le plan d'analyse peut en révéler ; un texte découvert ensuite serait retiré et le retrait consigné.
+
+## Un passage joué en plusieurs parties
+
+Un passage arrêté entre deux journées, par son plafond de dépense ou par choix, reprend plus tard de la dernière journée terminée, dans un autre dossier brut. Le passage 1 a été joué ainsi, sans interruption : la période ordinaire (J−3 à J−1) sous son propre plafond, puis la suite (J1 à J15), reprise aussitôt sur l'autre crédit, par une autre route du passe-plat vers le même modèle.
+
+`filtrer.py` réunit les parties en un seul jeu de fichiers (`--suite`, une fois par partie reprise, dans l'ordre) : les lignes sont mises bout à bout, `meta.json` est celui de la première partie et `meta-suites.json` garde ceux des suivantes. Deux remplacements, consignés dans `manifeste.json` :
+
+- **le nom interne de la route** (`--alias ROUTE=NOM`) est remplacé, à tout niveau d'un enregistrement, par le nom public du modèle, `le-chonk` ; le manifeste compte les remplacements par fichier (`noms_de_routes_remplaces`), et le programme refuse d'écrire le manifeste s'il en reste un ;
+- **le plafond de dépense d'une partie** (`--masquer-plafond N`, 1 pour la première) est remplacé par `null`, quand il dirait le montant d'un crédit qui n'est pas publié (`plafonds_masques`).
+
+Le manifeste donne aussi les parties (`parties`), les empreintes de leurs fichiers bruts (`bruts`, `bruts_suites`) et de leurs fichiers non publiés (`non_publies`, `non_publies_suites`). Un passage d'une seule partie, sans remplacement, est publié comme avant : ses fichiers de configuration sont copiés à l'octet près ; relancé sur le jumeau, le programme redonne exactement son manifeste.
+
+```
+python3 filtrer.py --passage BRUTS/passage-1 --suite BRUTS/passage-1-suite --alias ROUTE=le-chonk --masquer-plafond 2 \
+  --cours COURS --notes NOTES --sortie passage-1
+```
 
 ## Licence et citation
 

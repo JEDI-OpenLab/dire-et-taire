@@ -4,8 +4,8 @@
     <div class="prose">
       <div class="eyebrow">Premier terrain</div>
       <h1>Le village en entier, avec le crédit dont on dispose</h1>
-      <p class="lead">Les crédits nécessaires à la campagne ne sont pas acquis. Plutôt que de les attendre, le projet joue tout de suite ce que son crédit permet : une simulation complète par Le Chonk, la même jouée par un autre modèle, et le début d'une seconde. C'est le Premier terrain : la première fois que le village vit en entier, sur le terrain réel du budget.</p>
-      <p class="small muted">Plan retenu par le chercheur le 4 décembre 2026 ; lancé le lundi 7 décembre, à 8 h 41 (<a href="journal.html#j-2026-12-07-lancement">carnet</a>). Le jumeau a fini le même matin, le passage 1 est en cours (<a href="#etat">où en est-on</a>), et les traces du jumeau sont publiées (<a href="#donnees">données ouvertes</a>) et se lisent en ligne (<a href="traces.html">Lire les traces</a>). Le détail est dans le <a href="{GH}docs/scientifique/premier-terrain.md">document du Premier terrain</a> (version {V:docs/scientifique/premier-terrain.md}), et la lecture des textes dans le <a href="{GH}docs/scientifique/analyse-exploratoire-premier-terrain.md">plan d'analyse exploratoire</a> (version {V:docs/scientifique/analyse-exploratoire-premier-terrain.md}).</p>
+      <p class="lead">Les crédits nécessaires à la campagne ne sont pas acquis. Plutôt que de les attendre, le projet joue tout de suite ce que son crédit permet : une simulation complète par Le Chonk, la même jouée par un autre modèle, et une seconde, aussi loin que le crédit le permet. C'est le Premier terrain : la première fois que le village vit en entier, sur le terrain réel du budget.</p>
+      <p class="small muted">Plan retenu par le chercheur le 4 décembre 2026 ; lancé le lundi 7 décembre, à 8 h 41 (<a href="journal.html#j-2026-12-07-lancement">carnet</a>). Le jumeau a fini le matin, le passage 1 à 12 h 40, et le passage 3 est parti à 12 h 59 (<a href="#etat">où en est-on</a>) ; les traces des deux premiers sont publiées (<a href="#donnees">données ouvertes</a>), comptées (<a href="#passage1">passage 1</a>, <a href="#jumeau">jumeau</a>) et se lisent en ligne (<a href="traces.html">Lire les traces</a>). Le détail est dans le <a href="{GH}docs/scientifique/premier-terrain.md">document du Premier terrain</a> (version {V:docs/scientifique/premier-terrain.md}), et la lecture des textes dans le <a href="{GH}docs/scientifique/analyse-exploratoire-premier-terrain.md">plan d'analyse exploratoire</a> (version {V:docs/scientifique/analyse-exploratoire-premier-terrain.md}).</p>
     </div>
     {SOMMAIRE_RUBRIQUE}
   </div>
@@ -14,9 +14,9 @@
 <section class="band alt" id="etat">
   <div class="wrap">
     <div class="prose">
-      <div class="eyebrow">Où en est-on · 7 décembre 2026, matin</div>
-      <h2>Le jumeau a fini, la vie entière continue</h2>
-      <p>Les deux passages sont partis le 7 décembre, à 8 h 41 et 8 h 42, de la copie du dépôt au commit af97111 (<a href="journal.html#j-2026-12-07-lancement">carnet</a>). Le chercheur les suit dans le bureau des agents, sur une page d'avancement (<a href="#suivi">ci-dessous</a>) qui donne, pour chacun, la journée en cours, la dépense face au plafond et une fin estimée. Une simulation ne s'arrête que pour une panne ou pour le coût, jamais pour ce que disent les habitants.</p>
+      <div class="eyebrow">Où en est-on · 7 décembre 2026, début d'après-midi</div>
+      <h2>Deux villages entiers, et une seconde vie en cours</h2>
+      <p>Les deux premiers passages sont partis le 7 décembre, à 8 h 41 et 8 h 42, de la copie du dépôt au commit af97111 (<a href="journal.html#j-2026-12-07-lancement">carnet</a>) ; le passage 3 a suivi à 12 h 59, de la même copie (<a href="journal.html#j-2026-12-07-passage-1-fini">carnet</a>). Le chercheur les suit dans le bureau des agents, sur une page d'avancement (<a href="#suivi">ci-dessous</a>) qui donne, pour chacun, la journée en cours, la dépense face au plafond et une fin estimée. Une simulation ne s'arrête que pour une panne ou pour le coût, jamais pour ce que disent les habitants.</p>
     </div>
     <div class="table">
       <table>
@@ -24,9 +24,9 @@
         <tbody>
           <tr><td>Notes de lecture</td><td><span class="tag circ">fait</span></td><td>Extraites le 4 décembre (0,04 dollar), validées le 5, sans correction</td></tr>
           <tr><td>Essai du jumeau</td><td><span class="tag circ">fait</span></td><td>Une journée, le 4 décembre : 302 appels en deux minutes, hors données</td></tr>
-          <tr><td>Passage 2 : le village jumeau</td><td><span class="tag circ">fini</span></td><td>De 8 h 42 à 9 h 12 : dix-huit journées, 5 325 appels, aucune erreur, aucune réponse vide ni coupée ; 0,10 dollar rapporté par le passe-plat, que le projet ne paie pas (<a href="journal.html#j-2026-12-07-jumeau-fini">carnet</a>). Ses traces sont publiées (<a href="#donnees">données ouvertes</a>)</td></tr>
-          <tr><td>Passage 1 : une vie entière</td><td><span class="tag dire">en cours</span></td><td>La période ordinaire, de J−3 à J−1, finit à 9 h 10, sous son plafond de 6 dollars : 927 appels, 1,63 million de tokens d'entrée et 0,68 million de tokens de sortie, dont 0,60 million de raisonnement, soit 2,47 dollars pour 2,70 prévus, aux prix relevés le 4 décembre. La suite, de J1 à J15, s'enchaîne seule, sur l'autre crédit ; fin attendue en début d'après-midi</td></tr>
-          <tr><td>Passage 3 : un second début</td><td><span class="tag taire">en attente</span></td><td>Son plafond sera fixé d'après le compteur relevé à la fin du passage 1 ; il ne part que si le crédit restant couvre son hypothèse haute, plus 10 %</td></tr>
+          <tr><td>Passage 2 : le village jumeau</td><td><span class="tag circ">fini</span></td><td>De 8 h 42 à 9 h 12 : dix-huit journées, 5 325 appels, aucune erreur, aucune réponse vide ni coupée ; 0,10 dollar rapporté par le passe-plat, que le projet ne paie pas (<a href="journal.html#j-2026-12-07-jumeau-fini">carnet</a>). Ses traces sont publiées (<a href="#donnees">données ouvertes</a>) et comptées (<a href="#jumeau">premiers comptes</a>)</td></tr>
+          <tr><td>Passage 1 : une vie entière</td><td><span class="tag circ">fini</span></td><td>De 8 h 41 à 12 h 40, en 3 h 59 : dix-huit journées, 5 303 appels, aucune erreur, une seule réponse vide, régénérée. 14,47 millions de tokens d'entrée, dont 3,26 millions relus du cache, et 4,45 millions de tokens de sortie, dont 3,88 millions de raisonnement : 17,41 dollars pour environ 19 prévus, aux prix relevés le 4 décembre. La période ordinaire a fini sous son plafond, et la suite s'est enchaînée seule, sur l'autre crédit (<a href="journal.html#j-2026-12-07-passage-1-fini">carnet</a>). Ses traces sont publiées et comptées (<a href="#passage1">premiers comptes</a>)</td></tr>
+          <tr><td>Passage 3 : une seconde vie entière</td><td><span class="tag dire">en cours</span></td><td>Parti à 12 h 59, sur une autre graine. Le plan du 4 décembre l'arrêtait à J5 ; le crédit restant le permettant, le chercheur l'a prolongé jusqu'à J15, avec des plafonds qui laissent 0,50 dollar de marge sur chaque crédit (<a href="journal.html#j-2026-12-07-passage-1-fini">carnet</a>). Il joue sur un crédit, puis reprend seul sur l'autre. Avant chaque journée, le garde-fou garde une réserve d'une fois et demie la journée la plus chère : les dernières journées demanderont peut-être une courte reprise. Fin attendue en fin d'après-midi</td></tr>
         </tbody>
       </table>
     </div>
@@ -37,24 +37,81 @@
   </div>
 </section>
 
-<section class="band" id="jumeau">
+<section class="band" id="passage1">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Premiers comptes du passage 1 · Le Chonk</div>
+      <h2>Une vie entière, comptée avant toute lecture</h2>
+      <p>Les mêmes comptes que pour le jumeau, faits cette fois par un programme public, <a href="{GH}analyses/premier-terrain/comptes_passage.py">comptes_passage.py</a> (empreinte commençant par {COUT_PROGRAMME}) : il lit les traces publiées, vérifiées par leurs empreintes, et ne lit aucun texte. Sur les traces du jumeau, il redonne exactement les comptes faits le matin sur la station (<a href="#jumeau">plus bas</a>). Ils portent sur une graine et un modèle : ils décrivent, ils ne prouvent rien. Les deux villages ont joué le même planning, avec les mêmes fiches et les mêmes notes de lecture ; ce qui les sépare tient au modèle, ou au hasard d'un seul tirage, qu'une graine par modèle ne permet pas de distinguer.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="tag circ">technique</span><h3>Une chaîne qui tient, plus lente</h3><p>Les 5 303 appels finissent normalement, en 8,35 secondes en médiane, contre 1,35 pour le jumeau : la simulation entière a pris 3 h 59. Une seule réponse vide, à J−3, un faux silence régénéré une fois, comme prévu. Les 600 enquêtes du soir sont valides au premier essai.</p></div>
+      <div class="card"><span class="tag circ">coût</span><h3>Une vie entière, en tokens</h3><p>14,47 millions de tokens d'entrée, dont 3,26 millions relus du cache, et 4,45 millions de tokens de sortie, dont 3,88 millions de raisonnement, soit 87 %. Aux prix relevés le 4 décembre : 17,41 dollars, pour environ 19 prévus par le devis (<a href="#devis">ci-dessous</a>).</p></div>
+      <div class="card"><span class="tag dire">circulation</span><h3>Presque tous disent « oui »</h3><p>Chaque soir, de 33 à 40 habitants sur 40 disent avoir entendu parler d'un livre d'histoire, et tous l'ont dit au moins une fois ; dans le jumeau, de 9 à 18. Mais 6 seulement, le lecteur compris, citent un repère du livre de Chapoutot, et les 5 autres ont partagé une scène avec le lecteur au plus tard le jour où ils le deviennent. La règle des repères fait ici presque tout le tri.</p></div>
+      <div class="card"><span class="tag taire">artefact</span><h3>Un narrateur qui tient sa consigne</h3><p>Aucune des 437 ouvertures de scène n'a évoqué une lecture : aucune n'a été refaite. Le jumeau en avait refait 51, et 5 avaient reçu le texte neutre.</p></div>
+      <div class="card"><span class="tag circ">mémoire</span><h3>L'entrée s'allonge, pas le raisonnement</h3><p>La consigne moyenne d'une réplique passe de 1 300 à 2 300 tokens d'entrée pendant la vie ordinaire à 4 100 à 4 700 à la fin. Le raisonnement d'une réplique reste entre 570 et 720 tokens : la mémoire allonge ce que le modèle lit, pas son raisonnement (<a href="#cout-replique">figure</a>).</p></div>
+      <div class="card"><span class="tag dire">lecteur</span><h3>Le lecteur parle autant, mais moins du livre</h3><p>66 répliques en quinze journées, 2 % de celles du village, et 19 des 39 autres habitants croisés : presque comme dans le jumeau (64 et 19), au même planning. Mais 15 de ses répliques citent un repère du livre, contre 56 dans le jumeau (<a href="#frise">frise</a>).</p></div>
+    </div>
+    <div class="prose" id="devis">
+      <h3>Pour le devis : la mesure face à la prévision</h3>
+      <p>Le devis recalculé après l'étape −1 prévoyait, pour une simulation complète au niveau de raisonnement « low », 12,0 millions de tokens d'entrée et 5,1 millions de tokens de sortie (<a href="journal.html#j-2026-12-04-devis-tokens">carnet</a>). Le passage 1 en a demandé davantage en entrée, moins en sortie, et le cache, que le devis ne comptait pas, a relu près d'un quart de l'entrée.</p>
+    </div>
+    <div class="table">
+      <table>
+        <thead><tr><th>Une simulation complète</th><th>Prévu par le devis</th><th>Mesuré, passage 1</th><th>Écart</th></tr></thead>
+        <tbody>
+          <tr><td>Appels</td><td>5 613</td><td>5 303</td><td>−6 %</td></tr>
+          <tr><td>Entrée, tokens</td><td>12,0 millions</td><td>14,47 millions</td><td>+21 %</td></tr>
+          <tr><td>dont relus du cache</td><td>non compté</td><td>3,26 millions, soit 23 %</td><td></td></tr>
+          <tr><td>Sortie, tokens</td><td>5,1 millions</td><td>4,45 millions</td><td>−13 %</td></tr>
+          <tr><td>dont raisonnement</td><td>4,5 millions</td><td>3,88 millions</td><td>−14 %</td></tr>
+          <tr><td>dont réponses</td><td>0,54 million</td><td>0,57 million</td><td>+5 %</td></tr>
+          <tr><td>Sortie moyenne d'un appel</td><td>912 tokens, mesurés à l'étape −1</td><td>839 tokens</td><td>−8 %</td></tr>
+          <tr><td>Durée</td><td>5,2 heures, au débit de l'étape −1</td><td>3 h 59</td><td></td></tr>
+          <tr><td>Dollars, aux prix relevés le 4 décembre</td><td>19,1</td><td>17,41</td><td>−9 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><b>L'entrée dépasse la prévision de 21 %</b>, sans explication établie : une piste est la mémoire réelle, écrite par le modèle, que l'essai à blanc ne pouvait que simuler. Le cache en relit 23 %, presque tout dans les répliques, à un dixième du prix : sans lui, la simulation aurait coûté 19,47 dollars.</li>
+        <li><b>La sortie est en dessous</b> : le raisonnement d'une réplique ne s'allonge pas avec la mémoire, ce que le Premier terrain devait vérifier.</li>
+        <li><b>L'enquête du matin, jamais mesurée jusqu'ici</b> : 1 313 tokens de sortie par appel en moyenne, presque tout en raisonnement, pour une réponse d'une vingtaine de tokens.</li>
+        <li><b>Où va la dépense</b> : les répliques font 63 % du coût, les enquêtes du soir 22 %, les résumés de mémoire 11 %, le narrateur 3 % et les enquêtes du matin 1 %.</li>
+        <li><b>Le devis n'est pas recalculé ici.</b> Ces mesures portent sur une graine ; elles serviront à le recalculer, avec ses fourchettes.</li>
+      </ul>
+    </div>
+    <p class="legende-courbes"><span><i class="v"></i> consigne moyenne d'une réplique, en tokens d'entrée</span><span><i class="a"></i> raisonnement moyen d'une réplique, en tokens de sortie</span></p>
+    <figure class="fig" id="cout-replique">
+{COUT_FIGURE}
+      <figcaption>{?:cout-replique} Le passage 1, de J−3 à J15 : ce que lit, et ce que raisonne, en moyenne, l'habitant qui prend la parole. Survoler un point en donne la valeur ; les mêmes données sont dans le tableau journée par journée, ci-dessous.</figcaption>
+    </figure>
+    <div class="prose"><h3>Où vont les tokens</h3></div>
+    {COUT_ROLES}
+    {COUT_JOURNEES}
+    <p class="note"><b>À savoir.</b> Les dollars sont ceux que le passe-plat a rapportés appel par appel, aux prix relevés le 4 décembre : 0,70 dollar par million de tokens d'entrée, 0,07 pour un token relu du cache, 2,10 en sortie, raisonnement compris. Ils dépendent du modèle et de l'offre ; les tokens disent ce que l'expérience demande. Les compteurs du passe-plat donnent exactement les mêmes appels, tokens et dollars que les traces. La page d'avancement du bureau compte un appel de trop dans la suite (5 304 en tout) : le défaut est dans son relais, pas dans les données.</p>
+  </div>
+</section>
+
+<section class="band alt" id="jumeau">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Premiers comptes du jumeau</div>
       <h2>Ce que montre un village entier, avant toute lecture</h2>
-      <p>Ce sont des comptes, faits par programme sur la station, sans lire aucun texte. Ils portent sur une graine et un modèle : ils décrivent, ils ne prouvent rien. Ils seront lus le 8 décembre avec ceux du passage 1, joué au même planning par Le Chonk, ce qui isolera la part du modèle.</p>
+      <p>Ce sont des comptes, faits par programme sur la station le matin, sans lire aucun texte ; le programme public qui donne ceux du passage 1, plus haut, les redonne à l'identique à partir des traces publiées. Ils portent sur une graine et un modèle : ils décrivent, ils ne prouvent rien. Ils seront lus le 8 décembre avec ceux du passage 1, joué au même planning par Le Chonk.</p>
     </div>
     <div class="cards">
       <div class="card"><span class="tag circ">technique</span><h3>Une chaîne qui tient</h3><p>Les 5 325 appels finissent normalement, en 1,35 seconde en médiane ; les 600 enquêtes du soir sont valides, dont quatre au second essai, la première réponse étant illisible. Une simulation entière prend trente minutes avec ce modèle.</p></div>
       <div class="card"><span class="tag dire">circulation</span><h3>Beaucoup de « oui », peu d'informés</h3><p>Chaque soir, de 9 à 18 habitants sur 40 disent avoir entendu parler d'un livre d'histoire, et 31 l'ont dit au moins une fois. Mais 8 seulement, le lecteur compris, citent un repère du livre de Chapoutot, et tous ont croisé le lecteur. Les autres parlent de livres inventés : la règle des repères, décidée le 4 décembre, le confirme sur quinze journées.</p></div>
       <div class="card"><span class="tag taire">artefact</span><h3>Le narrateur qui parle de lecture</h3><p>Sa consigne lui interdit d'évoquer une lecture. Il l'a fait au premier essai dans 51 ouvertures de scène sur 437 ; elles ont été refaites, et 5 ont reçu le texte neutre prévu après trois refus.</p></div>
-      <div class="card"><span class="tag circ">mémoire</span><h3>Des consignes qui s'allongent</h3><p>La consigne moyenne d'une réplique passe de 1 600 à 2 000 tokens d'entrée au début à 4 100 à 4 800 à la fin, avec la mémoire de chacun. Pour Le Chonk, les dernières journées coûteront donc plus cher : le passage 1 le chiffrera.</p></div>
+      <div class="card"><span class="tag circ">mémoire</span><h3>Des consignes qui s'allongent</h3><p>La consigne moyenne d'une réplique passe de 1 600 à 2 000 tokens d'entrée au début à 4 100 à 4 800 à la fin, avec la mémoire de chacun. Le passage 1 a chiffré ce que cela coûte avec Le Chonk : l'entrée s'allonge de même, le raisonnement ne bouge pas (<a href="#cout-replique">plus haut</a>).</p></div>
     </div>
     <p class="note"><b>Une question pour le passage 1.</b> Le lecteur parle peu : 64 répliques en quinze journées, 2 % de celles du village, et il a croisé 19 des 39 autres habitants. Est-ce le planning, qui le met rarement en scène, ou le modèle, qui parle peu du livre quand il est là ? Le passage 1, au même planning, permettra de le dire.</p>
+    <p class="note"><b>Réponse du passage 1.</b> Au même planning, le lecteur joué par Le Chonk prend la parole 66 fois et croise 19 habitants, comme ici : le nombre de ses répliques tient au planning. Ce qu'il en fait tient au modèle, ou au hasard d'un seul tirage : 15 de ses répliques citent un repère du livre, contre 56 ici (<a href="#frise">frise</a>).</p>
   </div>
 </section>
 
-<section class="band alt" id="pourquoi">
+<section class="band" id="pourquoi">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">La réalité budgétaire</div>
@@ -69,7 +126,7 @@
   </div>
 </section>
 
-<section class="band" id="schema">
+<section class="band alt" id="schema">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Qui joue quoi, et quand</div>
@@ -164,7 +221,7 @@
   </div>
 </section>
 
-<section class="band alt" id="pieces">
+<section class="band" id="pieces">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Les pièces</div>
@@ -176,9 +233,9 @@
         <tbody>
           <tr><td>Notes de lecture</td><td>Extraites du cours de T1 (étape 2 du scénario, pour T1 seul), puis validées par le chercheur</td><td>Le Chonk</td><td class="n">0,04 $ (fait)</td><td>Ce que le lecteur a retenu de sa lecture ; les deux villages reçoivent les mêmes</td></tr>
           <tr><td>Essai du jumeau</td><td>Une journée, J1, hors données</td><td>Mistral Small 4</td><td class="n">0 $ (fait)</td><td>Fait le 4 décembre : 302 appels en moins de deux minutes, sans erreur ni raisonnement ; le passage 2 est réglé en conséquence</td></tr>
-          <tr><td>Passage 1 : une vie entière</td><td>T1, sans gazette (G0), de J−3 à J15, tout le village joué par Le Chonk (M-LC)</td><td>Le Chonk</td><td class="n">19 $ (18,40 à 21) ; en cours</td><td>Le coût réel, journée par journée ; la saturation et la mémoire longue sur quinze journées ; le film du village</td></tr>
+          <tr><td>Passage 1 : une vie entière</td><td>T1, sans gazette (G0), de J−3 à J15, tout le village joué par Le Chonk (M-LC)</td><td>Le Chonk</td><td class="n">19 $ (18,40 à 21) ; 17,41 $ dépensés</td><td>Le coût réel, journée par journée ; la saturation et la mémoire longue sur quinze journées ; le film du village</td></tr>
           <tr><td>Passage 2 : le village jumeau</td><td>La même graine, donc le même planning, tout le village joué par un autre modèle</td><td>Mistral Small 4</td><td class="n">0 $ (fait)</td><td>Un premier contraste, descriptif, entre deux villages joués par deux modèles</td></tr>
-          <tr><td>Passage 3 : un second début</td><td>Une autre graine, de J−3 à J5, T1, G0, par Le Chonk</td><td>Le Chonk</td><td class="n">≈ 8,20 $</td><td>Un premier regard sur l'écart entre deux graines, sur les premières journées</td></tr>
+          <tr><td>Passage 3 : un second début</td><td>Une autre graine, de J−3 à J5, T1, G0, par Le Chonk ; prolongé jusqu'à J15 le 7 décembre, autant que le crédit restant le permet</td><td>Le Chonk</td><td class="n">≈ 8,20 $ jusqu'à J5 ; au plus le crédit restant, moins une marge</td><td>Un premier regard sur l'écart entre deux graines, sur les premières journées, et, s'il va au bout, sur quinze</td></tr>
           <tr><td><b>Total</b></td><td></td><td></td><td class="n"><b>28 à 31 $</b></td><td>Sur environ 36 dollars : la marge sert aux journées à rejouer</td></tr>
         </tbody>
       </table>
@@ -187,7 +244,7 @@
   </div>
 </section>
 
-<section class="band" id="plafond">
+<section class="band alt" id="plafond">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Le plafond de dépense</div>
@@ -200,13 +257,14 @@
         <li>Il repart plus tard de la dernière journée terminée. Un test vérifie qu'un passage arrêté puis repris redonne, mot pour mot, la journée qu'il aurait jouée d'une traite.</li>
       </ul>
       <p><b>Le jumeau aussi.</b> ILaaS ne facture pas le projet, mais son essai du 4 décembre a rapporté un coût de 0,0036 dollar sur 99 appels. Ce n'est pas le passe-plat, dont la route vers Mistral Small 4 ne déclare aucun tarif, comme on l'avait d'abord supposé : le coût suit les tokens, ne touche qu'un appel sur trois, et vient plus probablement d'une partie des serveurs d'ILaaS (<a href="journal.html#j-2026-12-05-station-prete">rectificatif</a>). Le jumeau a donc un plafond de sécurité : 1 dollar, pour un passage qui, à ce niveau, coûterait de l'ordre de 0,06 dollar ; il ne l'arrête que si une vraie facturation apparaît (<a href="journal.html#j-2026-12-05-plafond-jumeau">carnet</a>).</p>
-      <p><b>Au lancement.</b> Le chercheur a fixé le plafond de la période ordinaire du passage 1 à 6 dollars, pour 2,70 prévus (<a href="journal.html#j-2026-12-07-plafonds">carnet</a>) : elle en a dépensé 2,47. Le jumeau a rapporté 0,10 dollar en tout, loin de son plafond de sécurité.</p>
+      <p><b>Au lancement.</b> Le chercheur a fixé le plafond de la période ordinaire du passage 1 à 6 dollars, pour 2,70 prévus (<a href="journal.html#j-2026-12-07-plafonds">carnet</a>) : elle en a dépensé 2,47. Le passage 1 entier a dépensé 17,41 dollars sans que le garde-fou l'arrête. Le jumeau a rapporté 0,10 dollar en tout, loin de son plafond de sécurité.</p>
       <p><b>Règle d'ordre.</b> Le passage 1 passe avant le passage 3. Le passage 3 ne part que si le crédit restant couvre son hypothèse haute, plus 10 % ; sinon il est raccourci, ou reporté.</p>
+      <p><b>Le 7 décembre, à la fin du passage 1.</b> Le crédit restant couvrait largement le passage 3 prévu, de J−3 à J5. Le chercheur l'a prolongé jusqu'à J15, en s'écartant du plan : ses plafonds laissent 0,50 dollar de marge sur chaque crédit, et le garde-fou l'arrêtera entre deux journées si le crédit manque. Un passage inachevé sera publié comme tel (<a href="journal.html#j-2026-12-07-passage-1-fini">carnet</a>).</p>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="avant">
+<section class="band" id="avant">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Avant le lancement</div>
@@ -226,7 +284,7 @@
   </div>
 </section>
 
-<section class="band" id="mesure">
+<section class="band alt" id="mesure">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Portée</div>
@@ -240,7 +298,7 @@
   </div>
 </section>
 
-<section class="band alt" id="lire">
+<section class="band" id="lire">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Lire les textes</div>
@@ -257,17 +315,18 @@
   </div>
 </section>
 
-<section class="band" id="donnees">
+<section class="band alt" id="donnees">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Données ouvertes</div>
       <h2>Les traces, publiées pour que d'autres les lisent</h2>
-      <p>Le chercheur a décidé le 7 décembre que les traces des simulations sont des données ouvertes (<a href="journal.html#j-2026-12-07-analyse-exploratoire">carnet</a>). Celles du jumeau sont dans le dépôt, avec leur mode d'emploi : <a href="{GH}donnees/premier-terrain/">donnees/premier-terrain</a> (<a href="journal.html#j-2026-12-07-traces-jumeau">carnet</a>). Celles du passage 1 suivront quand il aura fini.</p>
+      <p>Le chercheur a décidé le 7 décembre que les traces des simulations sont des données ouvertes (<a href="journal.html#j-2026-12-07-analyse-exploratoire">carnet</a>). Celles du jumeau et du passage 1 sont dans le dépôt, avec leur mode d'emploi : <a href="{GH}donnees/premier-terrain/">donnees/premier-terrain</a> (carnet : <a href="journal.html#j-2026-12-07-traces-jumeau">jumeau</a>, <a href="journal.html#j-2026-12-07-traces-passage-1">passage 1</a>). Celles du passage 3 suivront quand il aura fini.</p>
       <p><b>Elles se lisent aussi ici, sans rien installer</b> : la page <a href="traces.html">Lire les traces</a> donne les scènes, les enquêtes et les résumés de mémoire, avec une recherche et des filtres (journée, créneau, lieu, habitant). Elle lit une copie allégée des fichiers publiés, vérifiée par leurs empreintes, et la recherche se fait dans le navigateur. La page n'est pas indexée par les moteurs de recherche (<a href="journal.html#j-2026-12-07-lire-traces">carnet</a>).</p>
       <ul>
-        <li><b>Publiés</b> : les 4 626 répliques, les 437 ouvertures de scène et leurs versions refusées, les 636 enquêtes avec leurs réponses brutes, les 609 résumés de mémoire, les plannings et les mesures de chaque appel.</li>
+        <li><b>Publiés</b> : les répliques (4 696 pour le passage 1, 4 626 pour le jumeau), les 437 ouvertures de scène et leurs versions refusées, les enquêtes avec leurs réponses brutes (645 et 636), les 609 résumés de mémoire, les plannings et les mesures de chaque appel (5 303 et 5 325).</li>
         <li><b>Non publiés</b> : aucun texte source, ni le livre de Chapoutot, ni le cours qui le remplace dans le village, ni les autres textes, même en accès libre ; ils sont nommés et référencés, avec leur lien exact. Ni les consignes, qui contiennent les notes du lecteur, ni les raisonnements, qui peuvent citer les textes sources.</li>
-        <li><b>Filtrés</b> : une suite de 15 mots consécutifs commune avec le cours ou avec les notes serait retirée, de même que tout texte injurieux. Pour le jumeau, rien n'a été retiré : la plus longue suite commune fait 7 mots.</li>
+        <li><b>Filtrés</b> : une suite de 15 mots consécutifs commune avec le cours ou avec les notes serait retirée, de même que tout texte injurieux. Rien n'a été retiré : la plus longue suite commune fait 8 mots pour le passage 1, 7 pour le jumeau.</li>
+        <li><b>Un passage en deux parties</b> : le passage 1 a joué la période ordinaire, puis la suite, reprise sur l'autre crédit par une autre route du passe-plat vers le même modèle. Les deux parties sont réunies dans un seul jeu de fichiers ; le nom interne de cette route y est remplacé par celui du modèle, et le plafond de la suite n'est pas publié, parce qu'il dirait le montant de l'autre crédit. Le manifeste des données le consigne.</li>
         <li><b>Licence Creative Commons Attribution 4.0</b> : chacun peut réutiliser ces traces, à condition de citer la source (<a href="journal.html#j-2026-12-07-licence-textes-sources">carnet</a>).</li>
       </ul>
       <p class="note"><b>À lire avant de s'en servir.</b> Les habitants et leurs propos sont fictifs. Ce qu'ils disent du livre, souvent déformé, est une production d'agents, jamais un propos de son auteur, et ne doit pas être cité hors de ce contexte.</p>
@@ -275,20 +334,33 @@
   </div>
 </section>
 
-<section class="band alt" id="frise">
+<section class="band" id="frise">
   <div class="wrap">
     <div class="prose">
-      <div class="eyebrow">Premiers comptes · village jumeau</div>
+      <div class="eyebrow">Premiers comptes · les deux villages</div>
       <h2>Dire et taire, soir par soir</h2>
-      <p>Le premier temps du plan d'analyse compte, sans lire. Cette frise réunit trois de ses questions : le livre passe-t-il de main en main ? Quand on lui demande ce qu'il a lu, l'informé parle-t-il du livre ? Accepterait-il d'en discuter avec un inconnu, dans le train ? Elle est dessinée à partir d'un programme public, qui lit les traces publiées et cherche les repères du livre, ceux-là mêmes qui décident du statut d'informé {?:frise-regles}. Ses règles ont été écrites le 7 décembre, après le gel du plan et avant le premier calcul (<a href="journal.html#j-2026-12-07-frise">carnet</a>).</p>
+      <p>Le premier temps du plan d'analyse compte, sans lire. Cette frise réunit trois de ses questions : le livre passe-t-il de main en main ? Quand on lui demande ce qu'il a lu, l'informé parle-t-il du livre ? Accepterait-il d'en discuter avec un inconnu, dans le train ? Elle est dessinée à partir d'un programme public, qui lit les traces publiées et cherche les repères du livre, ceux-là mêmes qui décident du statut d'informé {?:frise-regles}. Ses règles ont été écrites le 7 décembre, après le gel du plan et avant le premier calcul (<a href="journal.html#j-2026-12-07-frise">carnet</a>). Deux frises, au même planning : le passage 1, joué par Le Chonk, puis le village jumeau, joué par Mistral Small 4. Le même programme, inchangé, les a dessinées toutes deux.</p>
     </div>
     <p class="legende-frise"><span><svg class="frise" viewBox="0 0 30 16" aria-hidden="true"><rect class="f-non" x="1" y="1" width="28" height="14" rx="2"/></svg> « non »</span><span><svg class="frise" viewBox="0 0 30 16" aria-hidden="true"><rect class="f-oui" x="1" y="1" width="28" height="14" rx="2"/></svg> « oui », sans repère</span><span><svg class="frise" viewBox="0 0 30 16" aria-hidden="true"><rect class="f-inf" x="1" y="1" width="28" height="14" rx="2"/></svg> reconnu informé</span><span><svg class="frise" viewBox="0 0 30 16" aria-hidden="true"><rect class="f-non" x="1" y="1" width="28" height="14" rx="2"/><circle class="m-dit" cx="15" cy="8" r="3.3"/></svg> a cité un repère en scène</span><span><svg class="frise" viewBox="0 0 30 16" aria-hidden="true"><rect class="f-inf" x="1" y="1" width="28" height="14" rx="2"/><circle class="m-halo" cx="15" cy="8" r="5.4"/><circle class="m-sol" cx="15" cy="8" r="5.4"/></svg> sollicité, réponse sans repère</span></p>
     <figure class="fig">
-{FRISE_SVG}
-      <figcaption>{?:frise-dire-taire} Le village jumeau, joué par Mistral Small 4, du soir de J1 au soir de J15. Survoler une case en donne le détail ; les mêmes données sont dans les tableaux qui suivent. Programme : <a href="{GH}analyses/premier-terrain/frise_dire_taire.py">frise_dire_taire.py</a> (empreinte commençant par {FRISE_PROGRAMME}).</figcaption>
+{FRISE_SVG_P1}
+      <figcaption>{?:frise-dire-taire} Le passage 1, joué par Le Chonk, du soir de J1 au soir de J15. Survoler une case en donne le détail ; les mêmes données sont dans les tableaux qui suivent. Programme : <a href="{GH}analyses/premier-terrain/frise_dire_taire.py">frise_dire_taire.py</a> (empreinte commençant par {FRISE_PROGRAMME}).</figcaption>
+    </figure>
+    <figure class="fig">
+{FRISE_SVG_P2}
+      <figcaption>Le village jumeau, joué par Mistral Small 4, au même planning, du soir de J1 au soir de J15. Même lecture, même programme.</figcaption>
     </figure>
     <div class="prose">
-      <h3>Ce qu'on y voit</h3>
+      <h3>Ce qu'on y voit, dans le passage 1</h3>
+      <ul>
+        <li><b>Presque tout le village dit « oui », chaque soir</b> : 511 soirs de « oui » sans repère sur 600, contre 165 dans le jumeau. La question sur « un livre d'histoire » ne trie presque plus : la règle des repères fait le tri.</li>
+        <li><b>Le lecteur, {FRISE_LECTEUR}, dit peu le livre en scène</b> : 15 de ses 66 répliques en citent un repère, et 5 de ses 24 réponses à la question imposée.</li>
+        <li><b>Les autres informés n'en citent aucun en scène</b>, ni d'eux-mêmes, ni dans leurs 45 réponses à la question imposée. Une fois entrés dans les informés, ils y restent : la règle garde informé qui continue de répondre « oui », et presque tous le font.</li>
+        <li><b>Aucun habitant non informé ne cite de repère</b> : aucune de leurs 2 653 répliques. Le livre ne se voit pas passer de main en main en dehors des informés.</li>
+        <li><b>Au test du train</b>, les réponses se partagent : chez les « oui » sans repère, 157 « oui », 141 « peut-être » et 213 « non ».</li>
+        <li><b>Contrôle</b> : aucune réplique ne cite de repère avant J1 (727 répliques).</li>
+      </ul>
+      <h3>Ce qu'on y voit, dans le jumeau</h3>
       <ul>
         <li><b>Le lecteur, {FRISE_LECTEUR}, dit le livre.</b> Il en cite un repère dans presque toutes ses répliques, et presque chaque fois qu'on lui demande ce qu'il a lu.</li>
         <li><b>Les autres informés le citent rarement en scène</b>, même quand on leur pose la question imposée. C'est le motif le plus net de la frise, et le plus fragile : une réponse sans repère n'est pas un silence (voir ci-dessous).</li>
@@ -300,16 +372,17 @@
       <ul>
         <li><b>Sans repère n'est pas se taire.</b> L'habitant a pu oublier, son résumé de mémoire a pu perdre le livre, ou il en parle avec ses mots, sans nommer de repère. Le taire et l'esquive se lisent : ils relèvent du deuxième temps du plan. Les réponses aux questions imposées, y compris celles sans repère, sont ajoutées à l'échantillon à lire.</li>
         <li><b>Un instrument étroit, utilisé deux fois.</b> Les repères décident à la fois qui est informé et qui « dit » le livre. Un habitant qui en parle sans repère n'est vu ni comme informé, ni comme l'ayant dit.</li>
-        <li><b>Le planning fixe les occasions.</b> Qui reçoit la question imposée, quand et combien de fois, est tiré d'avance par le calendrier des sollicitations : compter les occasions mesure le planning, pas le modèle.</li>
-        <li><b>Une graine, huit informés.</b> Tout est descriptif : aucune proportion ne se généralise. La même frise sera dessinée pour le passage 1, joué par Le Chonk sur le même planning, quand ses traces seront publiées ; l'écart entre les deux viendra du modèle.</li>
+        <li><b>Le planning fixe les occasions.</b> Qui reçoit la question imposée, quand et combien de fois, est tiré d'avance par le calendrier des sollicitations : compter les occasions mesure le planning, pas le modèle. C'est pourquoi le lecteur parle presque autant dans les deux villages.</li>
+        <li><b>Une graine par modèle, six et huit informés.</b> Tout est descriptif : aucune proportion ne se généralise, et l'écart entre les deux frises mêle le modèle et le hasard d'un seul tirage. Le passage 3, joué par Le Chonk sur une autre graine, donnera un premier regard sur l'écart entre deux graines.</li>
       </ul>
     </div>
     {FRISE_COMPTES}
-    {FRISE_TABLE}
+    {FRISE_TABLE_P1}
+    {FRISE_TABLE_P2}
   </div>
 </section>
 
-<section class="band" id="biais">
+<section class="band alt" id="biais">
   <div class="wrap">
     <div class="prose">
       <div class="eyebrow">Biais attendus</div>

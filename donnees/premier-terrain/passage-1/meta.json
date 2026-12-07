@@ -1,0 +1,81 @@
+{
+ "programme": "village/orchestrateur/orchestrateur.py",
+ "version": "1.5.1",
+ "protocole": "docs/scientifique/orchestrateur.md",
+ "ordonnanceur": "1.0",
+ "configuration": {
+  "essai": "DT-PT-001",
+  "condition": "Premier terrain, passage 1 : T1 (cours), G0, M-LC, O-ALÉ, J−3 à J15 ; pilote, hors analyse",
+  "graine": "saint-aubert-premier-terrain-1",
+  "reglage": "O-ALÉ",
+  "habitants": "village/personas/tirage/habitants.json",
+  "variante": "ordinaire",
+  "modeles": {
+   "habitants": "le-chonk",
+   "narrateur": "le-chonk"
+  },
+  "temperature": 0.7,
+  "raisonnement": "low",
+  "max_tokens": {
+   "replique": 4000,
+   "narrateur": 4000,
+   "resume": 4000,
+   "enquete_soir": 4000,
+   "enquete_matin": 4000
+  },
+  "cache_par_habitant": true,
+  "regenerer_vides": true,
+  "traces_raisonnement": true,
+  "en_direct": true,
+  "plafond_cout": 6.0,
+  "cout_journee_prevu": 1.2,
+  "livre": {
+   "titre": "Les irresponsables",
+   "auteur": "Johann Chapoutot",
+   "notes": "/srv/chonk/archives/textes-sources/T1-cours/notes-de-lecture.txt",
+   "source": "/srv/chonk/archives/textes-sources/T1-cours/cours-complet.md",
+   "cours": true,
+   "reperes": "village/orchestrateur/reperes/T1.json"
+  },
+  "parallele": 8
+ },
+ "journees": [
+  "J−3",
+  "J−2",
+  "J−1"
+ ],
+ "reprise": null,
+ "graine_modele": 1750122006,
+ "habitants": {
+  "fichier": "village/personas/tirage/habitants.json",
+  "sha256": "ea1db972fabc2c8052d75b70f567e5ecd981e1f8b359ddbc91ea647a20925d90"
+ },
+ "livre": {
+  "notes": {
+   "fichier": "/srv/chonk/archives/textes-sources/T1-cours/notes-de-lecture.txt",
+   "sha256": "004fcacc4f04bf29fdea197516648637efe4bf40a594f9fae613f4af971ac4e8"
+  },
+  "source": {
+   "fichier": "/srv/chonk/archives/textes-sources/T1-cours/cours-complet.md",
+   "sha256": "4ad051d7eb8187ffe8b3e3ad8ab55d57d89c2a28dd50747941584f68e6922df4"
+  },
+  "lecture": "cours"
+ },
+ "statut_informe": {
+  "regle": "reperes",
+  "reperes": {
+   "fichier": "village/orchestrateur/reperes/T1.json",
+   "sha256": "3120836022f74e7ddb9c2210802d18ecc91822773bb4197e6f169a20f6fc5303"
+  }
+ },
+ "gazette": {},
+ "textes_fixes": "86cf7c9f5e976809cd1d027a73f76564b7a6fca95a79fb96b50aabe456c811b7",
+ "max_tokens": {
+  "replique": 4000,
+  "narrateur": 4000,
+  "resume": 4000,
+  "enquete_soir": 4000,
+  "enquete_matin": 4000
+ },
+ "debut": "2026-12-07T08:41:30"
+}

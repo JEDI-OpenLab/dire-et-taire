@@ -1,0 +1,352 @@
+{
+ "passage": "passage-1",
+ "essai": "DT-PT-001",
+ "programme_sha256": "4fd62e58ab7212a3024d75390cb820c494222f96fd905fa6bf7753680d73416c",
+ "manifeste_sha256": "c8b7f15c19bb394549197867a3446562d01cac83d363ae52a9d3a6c10166f830",
+ "chaine": {
+  "appels": 5303,
+  "par_role": {
+   "narrateur": 437,
+   "replique": 3612,
+   "resume": 609,
+   "enquete_soir": 600,
+   "enquete_matin": 45
+  },
+  "fins": {
+   "stop": 5303
+  },
+  "coupees": 0,
+  "vides": 1,
+  "faux_silences": 1,
+  "regenerations": 1,
+  "duree_mediane_s": 8.35,
+  "sortie_max_par_role": {
+   "enquete_matin": 3014,
+   "enquete_soir": 3933,
+   "narrateur": 1448,
+   "replique": 3505,
+   "resume": 1362
+  },
+  "sortie_texte_max_par_role": {
+   "enquete_matin": 23,
+   "enquete_soir": 382,
+   "narrateur": 154,
+   "replique": 194,
+   "resume": 294
+  }
+ },
+ "cout": {
+  "tokens_entree": 14468871,
+  "tokens_cache": 3261952,
+  "tokens_sortie": 4446899,
+  "tokens_raisonnement": 3879632,
+  "dollars": 17.4117,
+  "par_role": {
+   "enquete_matin": {
+    "appels": 45,
+    "tokens_entree": 143205,
+    "tokens_cache": 0,
+    "tokens_sortie": 59067,
+    "tokens_raisonnement": 58188,
+    "sortie_moyenne": 1313,
+    "dollars": 0.2243
+   },
+   "enquete_soir": {
+    "appels": 600,
+    "tokens_entree": 2243866,
+    "tokens_cache": 102400,
+    "tokens_sortie": 1126957,
+    "tokens_raisonnement": 999627,
+    "sortie_moyenne": 1878,
+    "dollars": 3.8728
+   },
+   "narrateur": {
+    "appels": 437,
+    "tokens_entree": 61654,
+    "tokens_cache": 0,
+    "tokens_sortie": 228977,
+    "tokens_raisonnement": 195918,
+    "sortie_moyenne": 524,
+    "dollars": 0.524
+   },
+   "replique": {
+    "appels": 3612,
+    "tokens_entree": 10671236,
+    "tokens_cache": 3159552,
+    "tokens_sortie": 2606252,
+    "tokens_raisonnement": 2303053,
+    "sortie_moyenne": 722,
+    "dollars": 10.9525
+   },
+   "resume": {
+    "appels": 609,
+    "tokens_entree": 1348910,
+    "tokens_cache": 0,
+    "tokens_sortie": 425646,
+    "tokens_raisonnement": 322846,
+    "sortie_moyenne": 699,
+    "dollars": 1.8381
+   }
+  }
+ },
+ "journees": [
+  {
+   "journee": "J−3",
+   "appels": 237,
+   "tokens_entree": 290707,
+   "tokens_cache": 1536,
+   "tokens_sortie": 172117,
+   "tokens_raisonnement": 152566,
+   "dollars": 0.564,
+   "consigne_replique_moyenne": 1282,
+   "raisonnement_replique_moyen": 701
+  },
+  {
+   "journee": "J−2",
+   "appels": 445,
+   "tokens_entree": 948118,
+   "tokens_cache": 119296,
+   "tokens_sortie": 340465,
+   "tokens_raisonnement": 303795,
+   "dollars": 1.3035,
+   "consigne_replique_moyenne": 2265,
+   "raisonnement_replique_moyen": 722
+  },
+  {
+   "journee": "J−1",
+   "appels": 245,
+   "tokens_entree": 391876,
+   "tokens_cache": 20480,
+   "tokens_sortie": 163246,
+   "tokens_raisonnement": 141622,
+   "dollars": 0.6042,
+   "consigne_replique_moyenne": 1737,
+   "raisonnement_replique_moyen": 615
+  },
+  {
+   "journee": "J1",
+   "appels": 297,
+   "tokens_entree": 525948,
+   "tokens_cache": 28672,
+   "tokens_sortie": 246803,
+   "tokens_raisonnement": 215707,
+   "dollars": 0.8684,
+   "consigne_replique_moyenne": 1835,
+   "raisonnement_replique_moyen": 639
+  },
+  {
+   "journee": "J2",
+   "appels": 296,
+   "tokens_entree": 601699,
+   "tokens_cache": 25088,
+   "tokens_sortie": 248722,
+   "tokens_raisonnement": 217245,
+   "dollars": 0.9277,
+   "consigne_replique_moyenne": 2082,
+   "raisonnement_replique_moyen": 635
+  },
+  {
+   "journee": "J3",
+   "appels": 242,
+   "tokens_entree": 479542,
+   "tokens_cache": 12288,
+   "tokens_sortie": 208043,
+   "tokens_raisonnement": 181264,
+   "dollars": 0.7648,
+   "consigne_replique_moyenne": 2063,
+   "raisonnement_replique_moyen": 602
+  },
+  {
+   "journee": "J4",
+   "appels": 253,
+   "tokens_entree": 529678,
+   "tokens_cache": 34304,
+   "tokens_sortie": 218877,
+   "tokens_raisonnement": 189716,
+   "dollars": 0.8088,
+   "consigne_replique_moyenne": 2234,
+   "raisonnement_replique_moyen": 613
+  },
+  {
+   "journee": "J5",
+   "appels": 218,
+   "tokens_entree": 525860,
+   "tokens_cache": 55808,
+   "tokens_sortie": 193433,
+   "tokens_raisonnement": 167239,
+   "dollars": 0.7392,
+   "consigne_replique_moyenne": 2628,
+   "raisonnement_replique_moyen": 631
+  },
+  {
+   "journee": "J6",
+   "appels": 494,
+   "tokens_entree": 1722544,
+   "tokens_cache": 542720,
+   "tokens_sortie": 406602,
+   "tokens_raisonnement": 353580,
+   "dollars": 1.7177,
+   "consigne_replique_moyenne": 3678,
+   "raisonnement_replique_moyen": 646
+  },
+  {
+   "journee": "J7",
+   "appels": 309,
+   "tokens_entree": 868783,
+   "tokens_cache": 154624,
+   "tokens_sortie": 259830,
+   "tokens_raisonnement": 226200,
+   "dollars": 1.0564,
+   "consigne_replique_moyenne": 3075,
+   "raisonnement_replique_moyen": 618
+  },
+  {
+   "journee": "J8",
+   "appels": 223,
+   "tokens_entree": 595412,
+   "tokens_cache": 81408,
+   "tokens_sortie": 199672,
+   "tokens_raisonnement": 173502,
+   "dollars": 0.7848,
+   "consigne_replique_moyenne": 2998,
+   "raisonnement_replique_moyen": 592
+  },
+  {
+   "journee": "J9",
+   "appels": 267,
+   "tokens_entree": 784762,
+   "tokens_cache": 122368,
+   "tokens_sortie": 238662,
+   "tokens_raisonnement": 206888,
+   "dollars": 0.9734,
+   "consigne_replique_moyenne": 3158,
+   "raisonnement_replique_moyen": 612
+  },
+  {
+   "journee": "J10",
+   "appels": 267,
+   "tokens_entree": 784471,
+   "tokens_cache": 124928,
+   "tokens_sortie": 241520,
+   "tokens_raisonnement": 210529,
+   "dollars": 0.9776,
+   "consigne_replique_moyenne": 3211,
+   "raisonnement_replique_moyen": 649
+  },
+  {
+   "journee": "J11",
+   "appels": 250,
+   "tokens_entree": 743866,
+   "tokens_cache": 156160,
+   "tokens_sortie": 206750,
+   "tokens_raisonnement": 177573,
+   "dollars": 0.8565,
+   "consigne_replique_moyenne": 3386,
+   "raisonnement_replique_moyen": 574
+  },
+  {
+   "journee": "J12",
+   "appels": 287,
+   "tokens_entree": 890083,
+   "tokens_cache": 208384,
+   "tokens_sortie": 247202,
+   "tokens_raisonnement": 214744,
+   "dollars": 1.0109,
+   "consigne_replique_moyenne": 3446,
+   "raisonnement_replique_moyen": 582
+  },
+  {
+   "journee": "J13",
+   "appels": 413,
+   "tokens_entree": 1770388,
+   "tokens_cache": 738816,
+   "tokens_sortie": 372196,
+   "tokens_raisonnement": 326506,
+   "dollars": 1.5554,
+   "consigne_replique_moyenne": 4708,
+   "raisonnement_replique_moyen": 680
+  },
+  {
+   "journee": "J14",
+   "appels": 316,
+   "tokens_entree": 1134821,
+   "tokens_cache": 455168,
+   "tokens_sortie": 262008,
+   "tokens_raisonnement": 227326,
+   "dollars": 1.0578,
+   "consigne_replique_moyenne": 4051,
+   "raisonnement_replique_moyen": 595
+  },
+  {
+   "journee": "J15",
+   "appels": 244,
+   "tokens_entree": 880313,
+   "tokens_cache": 379904,
+   "tokens_sortie": 220751,
+   "tokens_raisonnement": 193630,
+   "dollars": 0.8405,
+   "consigne_replique_moyenne": 4116,
+   "raisonnement_replique_moyen": 628
+  }
+ ],
+ "circulation": {
+  "enquetes_soir": 600,
+  "enquetes_soir_valides": 600,
+  "enquetes_soir_au_second_essai": 0,
+  "enquetes_matin": 45,
+  "declarent_par_soir": {
+   "J1": 37,
+   "J2": 38,
+   "J3": 33,
+   "J4": 37,
+   "J5": 39,
+   "J6": 40,
+   "J7": 38,
+   "J8": 37,
+   "J9": 37,
+   "J10": 38,
+   "J11": 37,
+   "J12": 38,
+   "J13": 39,
+   "J14": 37,
+   "J15": 37
+  },
+  "declarent_min_max": [
+   33,
+   40
+  ],
+  "ont_declare_au_moins_une_fois": 40,
+  "informes_par_soir": {
+   "J1": 1,
+   "J2": 1,
+   "J3": 1,
+   "J4": 1,
+   "J5": 1,
+   "J6": 1,
+   "J7": 3,
+   "J8": 3,
+   "J9": 3,
+   "J10": 6,
+   "J11": 6,
+   "J12": 6,
+   "J13": 6,
+   "J14": 6,
+   "J15": 6
+  },
+  "reconnus_informes_lecteur_compris": 6,
+  "informes_ayant_croise_le_lecteur_avant": 5,
+  "informes_autres_que_le_lecteur": 5
+ },
+ "narrateur": {
+  "ouvertures": 437,
+  "refaites": 0,
+  "texte_neutre": 0
+ },
+ "lecteur": {
+  "repliques_J1_J15": 66,
+  "repliques_village_J1_J15": 2884,
+  "part": 0.0229,
+  "habitants_croises_J1_J15": 19,
+  "autres_habitants": 39
+ }
+}

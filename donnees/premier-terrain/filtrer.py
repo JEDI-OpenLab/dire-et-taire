@@ -14,9 +14,23 @@ exploratoire (docs/scientifique/analyse-exploratoire-premier-terrain.md, section
 - un texte qui contient un terme injurieux de la liste ci-dessous est remplacé en entier par une mention avec
   son code ; le texte brut reste sur la station.
 
+Un passage joué en plusieurs parties (un passage arrêté puis repris, au besoin sur un autre crédit) est publié en
+un seul dossier : `--passage` désigne la première partie, chaque `--suite` une partie reprise, dans l'ordre. Les
+fichiers des parties sont mis bout à bout ; les métadonnées de la première partie restent dans meta.json, celles des
+parties suivantes vont dans meta-suites.json. Deux précautions, consignées dans le manifeste sans rien en dévoiler :
+
+- `--alias ROUTE=NOM` remplace le nom interne d'une route du passe-plat par le nom public du modèle, dans les
+  mesures des appels et dans les métadonnées ; le programme refuse d'écrire le manifeste si un nom interne subsiste
+  dans un fichier publié ;
+- `--masquer-plafond N` ne publie pas le plafond de dépense de la partie N (1 pour la première) quand il a été
+  fixé d'après un crédit dont le montant n'est pas publié.
+
+Avec une seule partie, sans alias ni plafond masqué, les fichiers publiés tels quels sont copiés à l'octet près.
+
 Aucun texte n'est affiché : le programme n'imprime que des comptes. Bibliothèque standard seulement.
 
-    python3 filtrer.py --passage DOSSIER_BRUT --cours COURS --notes NOTES --sortie DOSSIER_PUBLIE
+    python3 filtrer.py --passage DOSSIER_BRUT [--suite DOSSIER_REPRIS ...] [--alias ROUTE=NOM ...]
+                       [--masquer-plafond N ...] --cours COURS --notes NOTES --sortie DOSSIER_PUBLIE
 """
 import argparse
 import hashlib
@@ -120,43 +134,96 @@ def ecrire(chemin, lignes):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    a.add_argument("--passage", required=True)
+    a.add_argument("--passage", required=True, help="dossier brut du passage, ou de sa première partie")
+    a.add_argument("--suite", action="append", default=[], help="dossier brut d'une partie reprise, dans l'ordre")
+    a.add_argument("--alias", action="append", default=[], help="ROUTE=NOM : nom interne d'une route, remplacé")
+    a.add_argument("--masquer-plafond", type=int, action="append", default=[], help="numéro de partie, 1 pour la première")
     a.add_argument("--cours", required=True)
     a.add_argument("--notes", required=True)
     a.add_argument("--sortie", required=True)
     o = a.parse_args()
     brut, sortie = Path(o.passage), Path(o.sortie)
+    parties = [brut] + [Path(x) for x in o.suite]
+    alias = dict(x.split("=", 1) for x in o.alias)
     sortie.mkdir(parents=True, exist_ok=True)
     f = Filtre([Path(o.cours).read_text(encoding="utf-8"), Path(o.notes).read_text(encoding="utf-8")])
+    lire_tout = lambda nom: [x for d in parties for x in lire(d / nom)]
+    remplaces = Counter()
 
-    R = lire(brut / "repliques.jsonl")
+    def renommer(x, ou):
+        """Remplace toute valeur égale au nom interne d'une route, à tout niveau d'un enregistrement."""
+        cles = x.items() if isinstance(x, dict) else enumerate(x) if isinstance(x, list) else []
+        for k, v in list(cles):
+            if isinstance(v, str) and v in alias:
+                x[k] = alias[v]
+                remplaces[ou] += 1
+            elif isinstance(v, (dict, list)):
+                renommer(v, ou)
+        return x
+
+    R = lire_tout("repliques.jsonl")
     for r in R:
         r.pop("passages", None)
         r["texte"] = f.texte(r.get("texte"), "répliques")
         r["texte_brut"] = f.texte(r.get("texte_brut"), "répliques (texte brut)")
+        renommer(r, "répliques")
     ecrire(sortie / "repliques.jsonl", R)
 
-    N = lire(brut / "narrations.jsonl")
+    N = lire_tout("narrations.jsonl")
     for n in N:
         n["texte"] = f.texte(n.get("texte"), "narrations")
         n["rejets"] = f.liste(n.get("rejets"), "narrations rejetées")
+        renommer(n, "narrations")
     ecrire(sortie / "narrations.jsonl", N)
 
-    E = lire(brut / "enquetes.jsonl")
+    E = lire_tout("enquetes.jsonl")
     for e in E:
         if isinstance(e.get("reponses"), dict):
             e["reponses"] = {k: f.texte(v, "enquêtes") for k, v in e["reponses"].items()}
         e["bruts"] = f.liste(e.get("bruts"), "enquêtes (réponses brutes)")
+        renommer(e, "enquêtes")
     ecrire(sortie / "enquetes.jsonl", E)
 
-    M = lire(brut / "memoires.jsonl")
+    M = lire_tout("memoires.jsonl")
     for m in M:
         m["texte"] = f.texte(m.get("texte"), "résumés")
         m["texte_brut"] = f.texte(m.get("texte_brut"), "résumés (texte brut)")
+        renommer(m, "résumés")
     ecrire(sortie / "memoires.jsonl", M)
 
-    for nom in TELS_QUELS:
-        (sortie / nom).write_bytes((brut / nom).read_bytes())
+    # Publiés tels quels : copiés à l'octet près, ou mis bout à bout ; seuls les noms de routes et les plafonds
+    # masqués sont touchés, et la ligne n'est réécrite que si elle change.
+    def metadonnees(i, d):
+        m = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+        renommer(m, "métadonnées")
+        c = m.get("configuration", {})
+        if i + 1 in o.masquer_plafond and c.get("plafond_cout") is not None:
+            c["plafond_cout"] = None
+        return m
+    for nom in ("plannings.jsonl", "appels.jsonl"):
+        lignes = []
+        for d in parties:
+            for l in (d / nom).read_text(encoding="utf-8").splitlines():
+                if not l.strip():
+                    continue
+                avant = sum(remplaces.values())
+                x = renommer(json.loads(l), "mesures des appels" if nom == "appels.jsonl" else "plannings")
+                lignes.append(json.dumps(x, ensure_ascii=False) if sum(remplaces.values()) != avant else l)
+        (sortie / nom).write_text("".join(l + "\n" for l in lignes), encoding="utf-8")
+    if len(parties) == 1 and not alias and not o.masquer_plafond:
+        for nom in TELS_QUELS:
+            (sortie / nom).write_bytes((brut / nom).read_bytes())
+    else:
+        metas = [metadonnees(i, d) for i, d in enumerate(parties)]
+        (sortie / "meta.json").write_text(json.dumps(metas[0], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        if len(parties) > 1:
+            (sortie / "meta-suites.json").write_text(json.dumps(metas[1:], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    publies = PUBLIES + TELS_QUELS + (["meta-suites.json"] if len(parties) > 1 else [])
+    for nom in publies:
+        texte = (sortie / nom).read_text(encoding="utf-8")
+        for route in alias:
+            if route in texte:
+                raise SystemExit(f"{nom} contient encore un nom interne de route : manifeste non écrit")
 
     manifeste = {
         "passage": brut.name,
@@ -166,8 +233,18 @@ def main():
         "retraits": dict(sorted(f.comptes.items())),
         "non_publies": {nom: empreinte(brut / nom) for nom in NON_PUBLIES if (brut / nom).exists()},
         "bruts": {nom: empreinte(brut / nom) for nom in PUBLIES + TELS_QUELS},
-        "publies": {nom: empreinte(sortie / nom) for nom in PUBLIES + TELS_QUELS},
+        "publies": {nom: empreinte(sortie / nom) for nom in publies},
     }
+    if len(parties) > 1:
+        manifeste["parties"] = [d.name for d in parties]
+        manifeste["bruts_suites"] = {d.name: {nom: empreinte(d / nom) for nom in PUBLIES + TELS_QUELS} for d in parties[1:]}
+        manifeste["non_publies_suites"] = {d.name: {nom: empreinte(d / nom) for nom in NON_PUBLIES if (d / nom).exists()}
+                                          for d in parties[1:]}
+    if remplaces:
+        manifeste["noms_de_routes_remplaces"] = dict(sorted(remplaces.items()))
+    if o.masquer_plafond:
+        manifeste["plafonds_masques"] = {f"partie {n}": "plafond de dépense non publié : fixé d'après un crédit dont le montant n'est pas publié"
+                                         for n in sorted(o.masquer_plafond)}
     (sortie / "manifeste.json").write_text(json.dumps(manifeste, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({"comptes": manifeste["comptes"], "retraits": manifeste["retraits"]}, ensure_ascii=False, indent=1))
 
