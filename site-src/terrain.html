@@ -78,7 +78,29 @@
         <li><b>La sortie est en dessous</b> : le raisonnement d'une réplique ne s'allonge pas avec la mémoire, ce que le Premier terrain devait vérifier.</li>
         <li><b>L'enquête du matin, jamais mesurée jusqu'ici</b> : 1 313 tokens de sortie par appel en moyenne, presque tout en raisonnement, pour une réponse d'une vingtaine de tokens.</li>
         <li><b>Où va la dépense</b> : les répliques font 63 % du coût, les enquêtes du soir 22 %, les résumés de mémoire 11 %, le narrateur 3 % et les enquêtes du matin 1 %.</li>
-        <li><b>Le devis n'est pas recalculé ici.</b> Ces mesures portent sur une graine ; elles serviront à le recalculer, avec ses fourchettes.</li>
+      </ul>
+      <h3 id="devis-recalcule">Le devis recalculé sur cette simulation</h3>
+      <p>À la demande du chercheur, le devis part désormais de la simulation mesurée, et non plus d'une journée (<a href="{GH}analyses/devis/">analyses/devis</a>, <a href="journal.html#j-2026-12-07-devis-passage-1">carnet</a>). Il chiffre ce qui reste à financer : le pilote, les étapes préalables et une marge de 10 % y sont comptés, mais plus ce qui est déjà dépensé, 20,64 dollars jusqu'à la fin du passage 1, plus le passage 3. La fourchette tient à deux inconnues : l'écart d'une graine à l'autre, de −10 % à +15 % de volume, et le cache, perdu dans l'hypothèse haute.</p>
+    </div>
+    <div class="table">
+      <table>
+        <thead><tr><th>Ce qui est joué par Le Chonk</th><th>Simulations</th><th>Entrée, tokens</th><th>dont relus du cache</th><th>Sortie, tokens</th><th>dont raisonnement</th><th>Dollars, hypothèse centrale (basse à haute)</th><th>Le 4 décembre, central</th></tr></thead>
+        <tbody>
+          <tr><td>Une simulation complète</td><td>1</td><td>14,47 millions</td><td>3,26 millions</td><td>4,45 millions</td><td>3,88 millions</td><td>17,41 (15,67 à 22,39)</td><td>19,12</td></tr>
+          <tr><td>Le second repli</td><td>30</td><td>504 millions</td><td>117 millions</td><td>147 millions</td><td>128 millions</td><td>588 (527 à 762)</td><td>648</td></tr>
+          <tr><td>Le repli à 5 graines</td><td>35</td><td>566 millions</td><td>132 millions</td><td>167 millions</td><td>146 millions</td><td>665 (596 à 861)</td><td>733</td></tr>
+          <tr><td>La priorité 1 complète</td><td>60</td><td>937 millions</td><td>220 millions</td><td>275 millions</td><td>239 millions</td><td>1 094 (983 à 1 419)</td><td>1 206</td></tr>
+          <tr><td>L'expérience entière, priorités 1 à 3</td><td>100</td><td>1 693 millions</td><td>397 millions</td><td>502 millions</td><td>437 millions</td><td>1 989 (1 788 à 2 577)</td><td>2 189</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><b>Environ 9 % de moins que le 4 décembre</b> en dollars, à périmètre égal (le devis du 4 décembre comptait en plus 3,19 dollars déjà dépensés) : plus d'entrée, mais moins de sortie, et un cache qui relit près d'un quart de l'entrée. L'hypothèse haute est plus haute qu'alors, parce qu'elle suppose le cache perdu.</li>
+        <li><b>En tokens d'abord</b> : la priorité 1 complète demande environ 940 millions de tokens d'entrée et 275 millions de tokens de sortie. Les dollars dépendent du modèle et de l'offre ; les tokens, à niveau de raisonnement égal, disent ce que l'expérience demande.</li>
+        <li><b>Avec 200 dollars de nouveau crédit</b>, une fois les étapes préalables et le pilote payés : de 6 à 10 simulations, 8 en hypothèse centrale. Ce serait un démonstrateur de faible puissance, et non le plan préenregistré.</li>
+        <li><b>Le pilote reste compté</b> : deux simulations de Le Chonk. Le Premier terrain en fait partie ; s'il en tient lieu, c'est au chercheur de le décider.</li>
+        <li><b>À revoir</b> quand le passage 3, sur une autre graine, aura fini : il mesurera l'écart d'une graine à l'autre, que la fourchette suppose.</li>
       </ul>
     </div>
     <p class="legende-courbes"><span><i class="v"></i> consigne moyenne d'une réplique, en tokens d'entrée</span><span><i class="a"></i> raisonnement moyen d'une réplique, en tokens de sortie</span></p>
@@ -116,7 +138,7 @@
     <div class="prose">
       <div class="eyebrow">La réalité budgétaire</div>
       <h2>Faire le mieux possible avec environ 36 dollars</h2>
-      <p>Le <a href="journal.html#j-2026-12-04-devis">devis recalculé après l'étape −1</a> chiffre une simulation complète jouée par Le Chonk à environ 19 dollars, et la seule priorité 1 à environ 1 200 dollars. Au 4 décembre 2026, le projet dispose d'un crédit d'environ 36 dollars pour Le Chonk. Les modèles servis par ILaaS ne sont pas facturés au projet à ce jour : ils travaillent sans rien prendre au crédit.</p>
+      <p>Le <a href="journal.html#j-2026-12-04-devis">devis recalculé après l'étape −1</a> chiffre une simulation complète jouée par Le Chonk à environ 19 dollars, et la seule priorité 1 à environ 1 200 dollars ; recalculé le 7 décembre sur le passage 1, 17,41 dollars et environ 1 100 dollars, hors ce qui est déjà dépensé (<a href="#devis-recalcule">plus haut</a>). Au 4 décembre 2026, le projet dispose d'un crédit d'environ 36 dollars pour Le Chonk. Les modèles servis par ILaaS ne sont pas facturés au projet à ce jour : ils travaillent sans rien prendre au crédit.</p>
     </div>
     <div class="cards">
       <div class="card"><span class="tag">utile</span><h3>Pour repartir</h3><p>Mesurer, sur une simulation entière, ce que le devis suppose encore : il en sortira plus sûr, pour une demande de crédits.</p></div>

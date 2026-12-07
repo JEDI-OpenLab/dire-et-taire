@@ -3500,5 +3500,45 @@
    "Site : terrain.html (sections passage1, jumeau, donnees, frise) ; traces.html ; site-src/build.py (fonctions frise et cout_passage) ; site-src/aides.json (cout-replique) ; site/assets/site.css (courbes du coût d'une réplique)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-devis-passage-1",
+  "date": "2026-12-07",
+  "ordre": 15,
+  "titre": "Le devis recalculé sur une simulation entière",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "À la demande du chercheur, le devis de la campagne est recalculé sur le passage 1, une simulation complète mesurée, et non plus sur une seule journée. En tokens, la priorité 1 complète demande environ 940 millions de tokens d'entrée, dont 220 relus du cache, et 275 millions de tokens de sortie ; en dollars, environ 1 100, de 983 à 1 419, hors ce qui est déjà dépensé. C'est environ 9 % de moins que le 4 décembre.",
+  "sections": [
+   [
+    "Ce qui change dans la méthode",
+    "Le devis du 4 décembre multipliait le profil d'une simulation jouée à blanc par les valeurs mesurées sur une journée, J1, à l'étape −1. Il part désormais des mesures de chaque appel du passage 1, lues dans ses traces publiées et vérifiées par leur empreinte : appels, tokens d'entrée et relus du cache, tokens de sortie, raisonnement et réponse séparés, par rôle et par période. Le profil à blanc ne sert plus qu'à ajouter la gazette, que le passage 1 n'a pas jouée. Les prix sont ceux de la bêta, relevés le 4 décembre, avec celui d'un token relu du cache, 0,07 dollar par million : les dollars rapportés par le passe-plat pour le passage 1 se retrouvent exactement avec ces trois prix."
+   ],
+   [
+    "Trois inconnues tranchées",
+    "L'enquête du matin produit 1 313 tokens de sortie par appel, presque tout en raisonnement : le devis supposait de 600 à 1 500. Le raisonnement d'une réplique ne s'allonge pas avec la mémoire, de 574 à 722 tokens selon les journées : le devis supposait de −5 % à +15 %. Le cache relit 23 % de l'entrée : le devis ne le comptait pas, faute de mesure."
+   ],
+   [
+    "Ce qui reste supposé",
+    "L'écart d'une graine à l'autre, puisqu'une seule simulation est mesurée : de 10 % de volume de moins à 15 % de plus, les deux premières journées du passage 3, sur une autre graine, comptant 11 % d'appels de plus. Le maintien du cache, perdu dans l'hypothèse haute. La gazette, les blocs particuliers et les étapes préalables, estimés comme avant. Le pilote reste compté, deux simulations de Le Chonk : le Premier terrain en fait partie, et c'est au chercheur de dire s'il en tient lieu."
+   ],
+   [
+    "Les résultats",
+    "Une simulation complète : 17,41 dollars, de 15,67 à 22,39, contre 19,12 le 4 décembre. Ce qui reste à financer, pilote, étapes préalables et marge de 10 % compris : environ 590 dollars pour le second repli, 665 pour le repli à cinq graines, 1 094 pour la priorité 1 complète et 1 989 pour l'expérience entière. Les totaux ne comprennent plus ce qui est déjà dépensé, 20,64 dollars jusqu'à la fin du passage 1, plus le passage 3 ; ceux du 4 décembre comprenaient 3,19 dollars. Avec 200 dollars de nouveau crédit : de 6 à 10 simulations, 8 en hypothèse centrale."
+   ],
+   [
+    "Biais",
+    "Une graine et un jour de service : la fourchette couvre l'écart d'une graine à l'autre par hypothèse, non par mesure. Le devis sera revu quand le passage 3 aura fini. L'hypothèse haute est plus haute que le 4 décembre, parce qu'elle suppose le cache perdu."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : analyses/devis/devis.py, resultats.md et README.md ; donnees/premier-terrain/passage-1/appels.jsonl (mesures lues) ; docs/scientifique/premier-terrain.md (version 1.16) ; docs/technique/socle-technique-le-chonk.md (version 4.26, point ouvert n° 17)",
+   "Site : terrain.html (devis recalculé) ; feuille-de-route.html ; index.html"
+  ],
+  "rectificatifs": []
  }
 ]
