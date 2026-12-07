@@ -1086,6 +1086,74 @@ def nav(current):
 <ul>{items}</ul></div></nav>
 """
 
+# Sous-menu d'une rubrique : ses sections et ses pages, sous le menu du site. Sur la page de la rubrique, le lien de la
+# section lue est marqué au fil du défilement ; sur une page de la rubrique, son lien est marqué comme courant.
+SOUS_MENUS = {
+    "Premier terrain": [("terrain.html#etat", "Où en est-on"), ("terrain.html#jumeau", "Le jumeau"), ("terrain.html#pourquoi", "Le budget"),
+                        ("terrain.html#schema", "Qui joue quoi"), ("terrain.html#pieces", "Les pièces"), ("terrain.html#plafond", "Le plafond"),
+                        ("terrain.html#avant", "Avant le lancement"), ("terrain.html#mesure", "Portée"), ("terrain.html#lire", "Le plan d'analyse"),
+                        ("terrain.html#donnees", "Données ouvertes"), ("terrain.html#frise", "Dire et taire, soir par soir"),
+                        ("terrain.html#biais", "Biais attendus"), ("traces.html", "Lire les traces")],
+}
+RUBRIQUE = {"terrain.html": "Premier terrain", "traces.html": "Premier terrain"}
+# La bande se fixe juste sous le menu du site, dont la hauteur change avec la largeur (une ou deux lignes) et les polices
+HAUTEUR_MENU_JS = """<script>
+(function () {
+  var nav = document.querySelector(".site-nav");
+  function navH() { document.documentElement.style.setProperty("--nav-h", (nav ? nav.offsetHeight : 0) + "px"); }
+  navH(); window.addEventListener("resize", navH); window.addEventListener("load", navH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(navH);
+  /* La page courante de la rubrique reste visible dans la bande, même au bout */
+  function montrer() {
+    var c = document.querySelector('.sous-nav a[aria-current="page"]');
+    if (c) { var ul = c.closest("ul"); ul.scrollLeft += c.getBoundingClientRect().left - ul.getBoundingClientRect().left - 24; }
+  }
+  montrer(); window.addEventListener("load", montrer);
+})();
+</script>
+"""
+SOUS_MENU_JS = """<script>
+/* Sous-menu : marque la dernière section dont le haut est passé sous la bande, et garde son lien visible dans la bande */
+document.addEventListener("DOMContentLoaded", function () {
+  var liens = Array.prototype.slice.call(document.querySelectorAll(".sous-nav a[data-section]"));
+  if (!liens.length) return;
+  var bande = document.querySelector(".sous-nav"), ul = bande.querySelector("ul"), attente = false, actuel = null;
+  var sections = liens.map(function (a) { return document.getElementById(a.getAttribute("data-section")); });
+  function marquer() {
+    attente = false;
+    var seuil = bande.getBoundingClientRect().bottom + 90, k = -1;
+    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= seuil) k = i; });
+    if (k === actuel) return;
+    actuel = k;
+    liens.forEach(function (a, i) {
+      if (i !== k) { a.removeAttribute("aria-current"); return; }
+      a.setAttribute("aria-current", "true");
+      var ra = a.getBoundingClientRect(), ru = ul.getBoundingClientRect();
+      if (ra.left < ru.left || ra.right > ru.right) ul.scrollLeft += ra.left - ru.left - 24;
+    });
+  }
+  window.addEventListener("scroll", function () { if (!attente) { attente = true; requestAnimationFrame(marquer); } }, { passive: true });
+  window.addEventListener("resize", marquer);
+  marquer();
+});
+</script>
+"""
+
+def sous_menu(current):
+    rubrique = RUBRIQUE.get(current)
+    if not rubrique:
+        return ""
+    items = []
+    for href, label in SOUS_MENUS[rubrique]:
+        page, _, section = href.partition("#")
+        attrs = f' data-section="{section}"' if section and page == current else ""
+        if not section and page == current:
+            attrs = ' aria-current="page"'
+        items.append(f'<li><a href="{href}"{attrs}>{html.escape(label)}</a></li>')
+    script = SOUS_MENU_JS if any(h.startswith(current + "#") for h, _ in SOUS_MENUS[rubrique]) else ""
+    return (f'<nav class="sous-nav" aria-label="Dans la rubrique {html.escape(rubrique)}"><div class="in">'
+            f'<span class="sous-titre">{html.escape(rubrique)}</span><ul>{"".join(items)}</ul></div></nav>\n' + HAUTEUR_MENU_JS + script)
+
 FOOT = """<footer class="site-foot"><div class="in">
 <span>JEDI-OpenLab, Centrale Lille. Projet de recherche en sciences de l'information et de la communication et en sciences de l'éducation et de la formation, mené par Jean Debaecker.</span>
 <span><a href="https://jediopenlab.hypotheses.org/">Carnet de recherche</a> · <a href="{gh}">Documents et code</a></span>
@@ -1158,7 +1226,7 @@ def build():
         body, inseres = sigles.expliciter(f, body)
         rapport.append((f, inseres))
         head = HEAD.format(title=title, css_v=css_v) + ('<meta name="robots" content="noindex">\n' if f in NOINDEX else "")
-        inner = head + nav(f) + typo(body) + FOOT + AIDE_JS
+        inner = head + nav(f) + sous_menu(f) + typo(body) + FOOT + AIDE_JS
         full = '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + inner.replace(nav(f), "</head>\n<body>\n" + nav(f), 1) + "</body>\n</html>\n"
         (OUT / f).write_text(full, encoding="utf-8")
         if art and f == "index.html":

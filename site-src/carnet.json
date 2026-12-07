@@ -3321,5 +3321,31 @@
    "Dépôt : analyses/premier-terrain/ (frise_dire_taire.py, frise-passage-2.json, README.md)",
    "Site : terrain.html#frise ; site-src/build.py (fonction frise) ; site-src/aides.json (frise-dire-taire, frise-regles) ; site/assets/site.css (rampe sarcelle, section « Frise du dire et du taire »)"
   ]
+ },
+ {
+  "id": "j-2026-12-07-sous-menu-terrain",
+  "date": "2026-12-07",
+  "ordre": 10,
+  "titre": "Un sous-menu pour le Premier terrain",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "À la demande du chercheur, la page Premier terrain et la page « Lire les traces » partagent un sous-menu : les sections de la page, de l'état du jour aux biais attendus, et la lecture des traces.",
+  "sections": [
+   [
+    "Pourquoi",
+    "La page Premier terrain a grandi au fil de la journée : état des passages, jumeau, budget, plafond, données ouvertes, frise du dire et du taire, et une page à part pour lire les traces. Le chercheur demande un sous-menu qui donne accès à ces parties."
+   ],
+   [
+    "Ce qui change",
+    "Une bande sous le menu du site, sur les deux pages : treize liens, de « Où en est-on » à « Lire les traces ». Sur la page Premier terrain, le lien de la section lue est marqué au fil du défilement ; sur la page des traces, son propre lien est marqué. La bande défile en largeur sur un petit écran, et reste fixée sous le menu sur un grand écran. Le menu du site ne change pas : la lecture des traces y reste rattachée au Premier terrain."
+   ]
+  ],
+  "preuves": [
+   "Site : site-src/build.py (SOUS_MENUS, sous_menu) ; site/assets/site.css (section « Sous-menu d'une rubrique ») ; terrain.html, traces.html"
+  ]
  }
 ]
