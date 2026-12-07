@@ -30,6 +30,8 @@ La page `/avancement` (onglet « Avancement ») montre une carte par simulation 
 
 Sur la carte, en direct, `&essai=DT-PT-002` ne montre qu'un village, panneau compris (l'indicateur dit « En direct · DT-PT-002 seulement ») : deux passages joués en même temps sur la même graine ont les mêmes scènes, et se mêlaient. La page d'avancement donne le lien de chaque village.
 
+L'enquête du soir se voit aussi en direct et en rediffusion, comme dans la visite guidée : l'encart « Enquête du soir » paraît, un trait violet part de chaque habitant vers lui, puis les pastilles des informés changent. Ce n'est qu'une image de la collecte : chaque habitant est interrogé seul, en confidence, et sa réponse n'entre pas dans sa mémoire (scénario, 4.1) ; il n'y a ni mémoire commune ni lecture de la mémoire des autres. Pendant la vie ordinaire (J−3 à J−1), il n'y a pas d'enquête, donc pas de trait. Copié sur la station le 7 décembre 2026 vers 9 h, sans redémarrage : le relais relit les pages à chaque chargement.
+
 Le panneau de conversation a un bouton « Défilement auto ». Remonter dans le fil (molette, doigt, touches) l'arrête ; revenir tout en bas à la molette ou cliquer le bouton le rétablit. Avant, le panneau déduisait de la position du fil que le lecteur avait remonté, et un flux rapide ou le défilement doux suffisaient à le tromper : il cessait de suivre.
 
 Les fichiers d'événements restent sur la station (`/srv/chonk/bureau/evenements/`) : ils ne sont pas versionnés.

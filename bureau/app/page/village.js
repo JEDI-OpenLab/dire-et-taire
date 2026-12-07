@@ -1036,6 +1036,16 @@
   var scenesCarte = {}, crCarte = {};   // scènes posées d'après le planning, pour une simulation sans fichier en direct (étape −1)
   function nomLieuCarte(lc) { return LIEUX[lc] ? LIEUX[lc].nom : hab(lc) ? "chez " + nomHab(hab(lc)) : lc || "?"; }
   function duVillageVoulu(ev) { return mode !== "direct" || !essaiVoulu || (ev && ev.essai || "") === essaiVoulu; }   // en direct, ?essai= ne montre qu'un village
+  // L'enquête du soir, comme dans la visite guidée : un trait part de chaque habitant vers l'enquêteur, au-dessus du
+  // village, puis les pastilles des informés changent. Ce n'est qu'une image : chaque habitant est interrogé seul,
+  // et sa réponse n'entre pas dans sa mémoire (scénario, 4.1).
+  var enqMinuteur = null;
+  function collecteEnquete(informes) {
+    elVisite(); enqEl.classList.remove("cache"); clearTimeout(enqMinuteur);
+    enqMinuteur = setTimeout(function () { enqEl.classList.add("cache"); }, 8000);
+    HAB.forEach(function (h, i) { arc(tete(h), function () { return versMonde(LW / 2, 74); }, { retard: i * 55, couleur: "#dccbff", haut: 34, large: 5, duree: 1000, tenue: 3000 }); });
+    setTimeout(function () { informes.forEach(function (a) { var hi = hab(a); if (hi) hi.informe = true; }); majInformes(); }, HAB.length * 55 + 1000);
+  }
   function recevoir(ev, plein) {
     if (!ev || !duVillageVoulu(ev)) return;
     window.Panneau.recevoir(plein || ev);
@@ -1047,7 +1057,7 @@
       else if (ev.type === "scene_fin") finScene(ev.scene);
       else if (ev.type === "livre") { var hl = hab(ev.agent); if (hl) { LECTEUR = hl; hl.livre = true; focus = { h: hl, jusqua: performance.now() + 7000, interet: 9, debut: performance.now() }; } bandeau("Le livre arrive", "Le lecteur le reçoit"); }
       else if (ev.type === "gazette") { bandeau("La gazette de Saint-Aubert paraît", ev.journee ? "Journée " + ev.journee : ""); envolGazette(); }
-      else if (ev.type === "enquete") { (ev.informes || []).forEach(function (a) { var hi = hab(a); if (hi) hi.informe = true; }); majInformes(); sousTitre("Enquête du " + esc(ev.moment || "soir") + ", hors de la mémoire des habitants."); }
+      else if (ev.type === "enquete") { collecteEnquete(ev.informes || []); sousTitre("Enquête du " + esc(ev.moment || "soir") + ", hors de la mémoire des habitants."); }
       return;
     }
     if (ev.source === "litellm" && ev.usage === "village" && /habitant/.test(ev.agent || "")) {

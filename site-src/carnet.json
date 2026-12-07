@@ -3067,5 +3067,35 @@
   "preuves": [
    "Dépôt : bureau/app/relais.py, bureau/app/page/avancement.html, village.js, panneau.js et le mode d'emploi du dossier bureau/ ; village/premier-terrain/README.md ; docs/technique/socle-technique-le-chonk.md (5.6, 12.2, version 4.25) ; docs/scientifique/premier-terrain.md (section 8, version 1.11). Station : /srv/chonk/mesures/premier-terrain/passage-1/ et passage-2/"
   ]
+ },
+ {
+  "id": "j-2026-12-07-trait-enquete",
+  "date": "2026-12-07",
+  "ordre": 3,
+  "titre": "L'enquête du soir dessinée sur la carte, en direct",
+  "volets": [
+   "station"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "À la demande du chercheur, la carte du village dessine l'enquête du soir en direct comme dans la visite guidée : un trait part de chaque habitant vers l'enquêteur. L'image risquait de faire croire à une mémoire commune : elle est expliquée.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Le chercheur s'attendait à voir, la première nuit, le trait violet de la visite guidée, qui monte de chaque habitant vers un même point au-dessus du village. Deux raisons à son absence : la vie ordinaire (J−3 à J−1) n'a pas d'enquête, seulement les résumés de mémoire de chaque habitant ; et le direct ne dessinait pas l'enquête, il mettait seulement à jour les habitants informés. Le jumeau avait pourtant déjà eu trois enquêtes, sans trait."
+   ],
+   [
+    "Ce qu'on change",
+    "En direct et en rediffusion, chaque enquête du soir fait paraître l'encart « Enquête du soir », puis un trait de chaque habitant vers lui, comme dans la visite guidée ; les pastilles des informés changent ensuite. Seule la page de la carte change ; les simulations n'en sont pas touchées."
+   ],
+   [
+    "Ce que l'image ne dit pas",
+    "Le trait figure la collecte des réponses par l'enquêteur, et rien d'autre. Chaque habitant est interrogé seul, en confidence ; il répond avec ce qu'il sait de sa journée et de ses souvenirs ; sa réponse n'entre pas dans sa mémoire, et il ne se souviendra pas d'avoir été interrogé (scénario, 4.1). Il n'y a ni mémoire commune ni lecture de la mémoire des autres. Le chercheur l'avait d'abord compris ainsi : sans explication, l'image peut induire en erreur qui la regarde."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : bureau/app/page/village.js (collecteEnquete) et le mode d'emploi du dossier bureau/ ; docs/technique/socle-technique-le-chonk.md (12.2)"
+  ]
  }
 ]
