@@ -29,6 +29,8 @@ PAGES = [
     ("journal.html", "Carnet de labo", "Carnet de labo · Dire et taire"),
     ("feuille-de-route.html", "Feuille de route", "Feuille de route · Dire et taire"),
     ("traces.html", "Lire les traces", "Lire les traces · Dire et taire"),
+    # En dernier : le plan se construit avec les blocs de toutes les autres pages
+    ("plan.html", "Plan du site", "Plan du site · Dire et taire"),
 ]
 # Pages hors du menu, rattachées à une page du menu (marquée comme courante quand on les lit)
 PARENT = {"traces.html": "terrain.html"}
@@ -46,6 +48,8 @@ MENU = [
         ("index.html", "Présentation", "le projet en une page", "l'accueil"),
         ("cadre.html", "Cadre scientifique", "questions, concepts, grille de lecture, méthode, limites", "le cadre scientifique"),
         ("glossaire.html", "Glossaire", "les mots du projet, les sigles et les codes", "le glossaire"),
+        # À la demande du chercheur (8 décembre 2026), qui ne retrouvait pas « Lire les traces »
+        ("plan.html", "Plan du site", "toutes les pages, et ce que chacune contient", "le plan du site"),
     ]),
     # Sa propre entrée, à la demande du chercheur (7 décembre 2026) : la question qu'on pose d'abord au projet
     ("À quoi ça sert ?", [("a-quoi-ca-sert.html", "À quoi ça sert ?", "", "à quoi ça sert ?")]),
@@ -71,7 +75,7 @@ MENU = [
 ORDRE_CHEMIN = ["index.html", "a-quoi-ca-sert.html", "cadre.html", "village.html", "scenario.html", "habitants.html",
                 "rencontres.html", "consignes.html", "technique.html", "deroule.html", "terrain.html", "journal.html",
                 "donnees.html", "feuille-de-route.html"]
-HORS_CHEMIN = {"glossaire.html"}
+HORS_CHEMIN = {"glossaire.html", "plan.html"}
 DANS_LE_MENU = {p[0]: (rub, p) for rub, pages in MENU for p in pages}
 _orphelines = [f for f, _, _ in PAGES if f not in DANS_LE_MENU and f not in PARENT]
 _inconnues = [f for f in DANS_LE_MENU if f not in {p[0] for p in PAGES}]
@@ -1862,7 +1866,7 @@ class Blocs(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.blocs = [{"a": "", "t": "", "d": "", "x": []}]
+        self.blocs = [{"a": "", "t": "", "d": "", "x": [], "g": "page"}]
         self.pile, self.saute, self.titre, self.date = [], None, None, None
         self.terme = None       # [bloc, profondeur de la pile] : un terme défini court jusqu'au suivant ou à la fin de son conteneur
         self.developpes = set()  # développés des sigles, retirés des titres (« MCP (Model Context Protocol…) » devient « MCP »)
@@ -1893,12 +1897,12 @@ class Blocs(HTMLParser):
         if tag in ("section", "details", "article"):
             ouvre = None
             if a.get("id") and (tag != "details" or "entree" in classes):
-                self.blocs.append({"a": a["id"], "t": "", "d": "", "x": []})
+                self.blocs.append({"a": a["id"], "t": "", "d": "", "x": [], "g": tag})
                 ouvre = len(self.blocs) - 1
             self.pile.append((tag, ouvre))
             self.terme = None
         if tag == "dt" and a.get("id"):
-            self.blocs.append({"a": a["id"], "t": "", "d": "", "x": []})
+            self.blocs.append({"a": a["id"], "t": "", "d": "", "x": [], "g": "dt"})
             self.terme = [len(self.blocs) - 1, len(self.pile)]
         b = self.courant()
         if self.titre is None and not b["t"] and (tag in ("h1", "h2", "h3", "h4", "dt") or "entree-titre" in classes):
@@ -1935,6 +1939,207 @@ class Blocs(HTMLParser):
             if m:
                 m[1].append(d)
         self.courant()["x"].append(d)
+
+# Le plan du site (plan.html), à la demande du chercheur (8 décembre 2026) : toutes les pages, rubrique par rubrique,
+# dans l'ordre du menu, avec les pages qu'il ne montre pas ; pour chaque page, ses sections et leurs premiers mots, lus
+# dans les pages construites : le plan ne se recopie jamais à la main. Le glossaire, le carnet et les fiches des
+# habitants, trop longs pour être détaillés, donnent leurs termes, leurs entrées et leurs fiches en liste. Les temps de
+# lecture comptent 250 mots par minute, comme les feuilles de codage. Un champ filtre le plan, dans le navigateur.
+# Le plan reprend les titres de toutes les pages : dans la recherche du site, il doublerait chaque résultat.
+HORS_RECHERCHE = {"plan.html"}
+# Pages hors du menu : la page à laquelle chacune est rattachée, son nom, quelques mots (repris des pages qui y mènent)
+PLAN_HORS_MENU = {
+    "traces.html": ("terrain.html", "Lire les traces", "lire et fouiller les traces publiées : scènes, enquêtes, résumés de mémoire"),
+    "carte.html": ("cadre.html", "Carte des concepts", "les filiations, nœud par nœud : concepts, instances, questions, hypothèses, indicateurs"),
+}
+# Une carte interactive : ses nœuds sont dans son script, ses mots et sa durée de lecture ne diraient rien de ce qu'elle
+# contient ; le plan n'en donne que le premier paragraphe
+PLAN_INTERACTIVES = {"carte.html": "carte interactive"}
+
+
+class BlocsPlan(Blocs):
+    """Les blocs d'une page pour le plan : comme pour la recherche, sans le code ni les exemples recopiés (règle des
+    sigles). Chaque bloc garde aussi son premier paragraphe après le titre (p1) : il résume la page ou la section, sans
+    les boutons, les mentions ni les figures qui le suivent. Une colonne de texte à ancre (div.prose, comme « Le devis
+    final » dans le Premier terrain) forme une sous-section : les sommaires des pages y mènent."""
+    SAUTE = Blocs.SAUTE | {"code", "pre"}
+
+    def __init__(self):
+        super().__init__()
+        self.para = None    # [bloc, morceaux] : le paragraphe en cours de lecture
+        self.divs = 0       # profondeur des div ouvertes, hors texte sauté
+        self.sous = []      # profondeurs des colonnes de texte à ancre ouvertes
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if self.saute:
+            return
+        a = dict(attrs)
+        if tag == "div":
+            self.divs += 1
+            if a.get("id") and "prose" in (a.get("class") or "").split():
+                self.blocs.append({"a": a["id"], "t": "", "d": "", "x": [], "g": "section"})
+                self.pile.append(("div", len(self.blocs) - 1))
+                self.sous.append(self.divs)
+                self.terme = None
+        if a.get("aria-label") and a.get("id") and self.blocs[-1]["a"] == a["id"]:
+            self.blocs[-1]["al"] = a["aria-label"]   # le nom d'une section sans titre visible
+        if tag == "h1":
+            self.courant()["h1"] = True     # l'en-tête de la page, parfois dans une section à ancre
+        if tag == "p" and not self.para:
+            b = self.courant()
+            if b["t"] and "p1" not in b:
+                self.para = [b, []]
+        elif tag == "br" and self.para:
+            self.para[1].append(" ")
+
+    def handle_endtag(self, tag):
+        saute = self.saute is not None
+        super().handle_endtag(tag)
+        if saute:
+            return
+        if tag == "div":
+            if self.sous and self.sous[-1] == self.divs:
+                self.sous.pop()
+                k = next((i for i in range(len(self.pile) - 1, -1, -1) if self.pile[i][0] == "div"), None)
+                if k is not None:
+                    del self.pile[k]
+            self.divs -= 1
+        if tag == "p" and self.para:
+            self.para[0]["p1"] = re.sub(r"\s+", " ", "".join(self.para[1])).strip()
+            self.para = None
+
+    def handle_data(self, d):
+        super().handle_data(d)
+        if self.para and not self.saute:
+            self.para[1].append(d)
+
+
+def blocs_plan(corps):
+    p = BlocsPlan()
+    p.feed(corps)
+    p.close()
+    out = []
+    for b in p.blocs:
+        t = b["t"]
+        for d in p.developpes:
+            t = t.replace(f" ({d})", "").replace(f" [{d}]", "")
+        out.append({"a": b["a"], "t": t or b.get("al", ""), "tb": b["t"], "d": b["d"], "g": b.get("g", "page"), "p1": b.get("p1", ""), "h1": b.get("h1", False),
+                    "x": re.sub(r"\s+", " ", "".join(b["x"])).strip()})
+    return out
+
+
+def plan_du_site(blocs):
+    """Le plan : un aperçu (les rubriques et leurs pages, d'un coup d'œil), puis une fiche par page."""
+    esc = html.escape
+    nb_mots = lambda x: len(re.findall(r"\w+(?:['’-]\w+)*", x))
+    nombre = lambda n: f"{n:,}".replace(",", "\u202f")
+
+    def duree(mots):
+        m = max(1, round(mots / 250))
+        return f"{m} min" if m < 60 else f"{m // 60} h {m % 60:02d}"
+
+    def coupe(b):
+        """Ce qui précède le titre (le sourcil) et ce qui le suit (les premiers mots)."""
+        k = b["x"].find(b["tb"]) if b["tb"] else -1
+        sourcil = b["x"][:k].strip() if k > 0 else ""
+        suite = b["x"][k + len(b["tb"]):].strip() if k >= 0 else b["x"]
+        return (sourcil if len(sourcil) <= 60 else ""), suite
+
+    def regrouper(L):
+        """Les suites d'au moins huit ancres numérotées (habitant-01, habitant-02…) forment un groupe."""
+        out, k = [], 0
+        while k < len(L):
+            m, j = re.fullmatch(r"(.+)-\d+", L[k]["a"]), k
+            while m and j + 1 < len(L) and re.fullmatch(re.escape(m.group(1)) + r"-\d+", L[j + 1]["a"]):
+                j += 1
+            if m and j - k >= 7:
+                out.append(("groupe", L[k:j + 1]))
+                k = j + 1
+            else:
+                out.append(("section", L[k]))
+                k += 1
+        return out
+
+    def section(f, b):
+        sourcil, suite = coupe(b)
+        titre = b["t"] or sourcil or b["a"]
+        return (f'<li data-plan-item><a href="{f}#{esc(b["a"])}">'
+                + (f'<span class="plan-sourcil">{esc(sourcil)}</span>' if sourcil and sourcil != titre else "")
+                + f'<b>{esc(titre)}</b></a><span class="plan-n">{nombre(nb_mots(b["x"]))} mots</span>'
+                + (f'<p>{esc(court(b["p1"] or suite, 190))}</p>' if b["p1"] or suite else "") + "</li>")
+
+    def puces(f, L, titre):
+        return (f'<div class="plan-groupe"><p class="plan-groupe-titre">{titre}</p><ul class="plan-puces">'
+                + "".join(f'<li data-plan-item><a href="{f}#{esc(b["a"])}">{esc(b["t"] or b["a"])}</a></li>' for b in L)
+                + "</ul></div>")
+
+    def fiche(f, nom, mots_menu, hors_menu=False):
+        B = blocs.get(f, [])
+        tete = next((b for b in B if b["h1"]), B[0]) if B else None
+        reste = [b for b in B[1:] if b["a"] and b["x"] and b is not tete]
+        if f in PLAN_INTERACTIVES:
+            reste = []
+        termes = [b for b in reste if b["g"] == "dt"]
+        entrees = [b for b in reste if b["g"] == "details"]
+        autres = regrouper([b for b in reste if b["g"] not in ("dt", "details")])
+        sections = [b for genre, b in autres if genre == "section"]
+        total = sum(nb_mots(b["x"]) for b in B)
+        chiffres = []
+        if sections:
+            chiffres.append(f"{len(sections)} section{'s' if len(sections) > 1 else ''}")
+        if termes:
+            chiffres.append(f"{len(termes)} termes")
+        if entrees:
+            chiffres.append(f"{len(entrees)} entrées")
+        if f == "plan.html":
+            chiffres.append("vous êtes ici")
+        elif f in PLAN_INTERACTIVES:
+            chiffres.append(PLAN_INTERACTIVES[f])
+        elif total:
+            chiffres += [f"environ {nombre(round(total, -2) or total)} mots", f"{duree(total)} de lecture"]
+        corps = ""
+        for genre, x in autres:
+            corps += (f'<ol class="plan-sections">{section(f, x)}</ol>' if genre == "section"
+                      else puces(f, x, f"{len(x)} fiches, une par habitant" if x[0]["a"].startswith("habitant-")
+                                 else f"{len(x)} éléments"))
+        corps = corps.replace("</ol><ol class=\"plan-sections\">", "")
+        if termes:
+            corps += puces(f, termes, f"{len(termes)} termes définis, de {esc(termes[0]['t'])} à {esc(termes[-1]['t'])}"
+                           if len(termes) > 1 else "1 terme défini")
+        if entrees:
+            corps += (f'<div class="plan-groupe"><p class="plan-groupe-titre">{len(entrees)} entrées, de la plus récente '
+                      f'({esc(entrees[0]["d"])}) à la plus ancienne ({esc(entrees[-1]["d"])})</p><ol class="plan-entrees">'
+                      + "".join(f'<li data-plan-item><a href="{f}#{esc(b["a"])}"><span class="plan-date">{esc(b["d"])}</span>'
+                                f'{esc(b["t"])}</a></li>' for b in entrees) + "</ol></div>")
+        lede = court(tete["p1"] or coupe(tete)[1], 260) if tete else ""
+        detail = (f'<details class="plan-detail"><summary>Ce qu\'on y trouve</summary>{corps}</details>' if corps else "")
+        return (f'<article class="plan-page" id="plan-{f[:-5]}"><header><h3><a href="{f}">{esc(nom)}</a></h3>'
+                + ('<span class="plan-hors">hors du menu</span>' if hors_menu else "")
+                + (f'<p class="plan-chiffres">{" · ".join(chiffres)}</p>' if chiffres else "")
+                + (f'<p class="plan-mots">{esc(mots_menu)}</p>' if mots_menu else "") + "</header>"
+                + (f'<p class="plan-lede">{esc(lede)}</p>' if lede else "") + detail + "</article>")
+
+    HORS = ' class="hors"'
+    rattachees = {}
+    for g, (parent, nom, mots_menu) in PLAN_HORS_MENU.items():
+        rattachees.setdefault(parent, []).append((g, nom, mots_menu))
+    apercu, detail = "", ""
+    for rub, pages in MENU:
+        lignes = []
+        for f, nom, mots_menu, _ in pages:
+            lignes.append((f, nom, mots_menu, False))
+            lignes += [(g, n, m, True) for g, n, m in rattachees.get(f, [])]
+        ident = "plan-r-" + slug(rub)
+        apercu += (f'<div class="plan-col"><p class="plan-col-titre"><a href="#{ident}">{esc(rub)}</a></p><ul>'
+                   + "".join(f'<li{HORS if h else ""}><a href="#plan-{f[:-5]}">{esc(n)}</a></li>'
+                             for f, n, _, h in lignes) + "</ul></div>")
+        detail += (f'<section class="plan-rubrique" id="{ident}"><h2>{esc(rub)}</h2><div class="plan-pages">'
+                   + "".join(fiche(f, n, m, h) for f, n, m, h in lignes) + "</div></section>")
+    n_pages = sum(len(p) for _, p in MENU) + len(PLAN_HORS_MENU)
+    apercu = (f'<nav class="plan-apercu" aria-label="Les {n_pages} pages du site, rubrique par rubrique">{apercu}</nav>')
+    return apercu, detail
+
 
 def blocs_recherche(f, corps):
     """Les blocs d'une page pour recherche.json : page, ancre, nom de la page dans le menu (avec la date pour une entrée
@@ -2005,7 +2210,7 @@ def sommaire_rubrique(current, compact=False):
 
 FOOT = """<footer class="site-foot"><div class="in">
 <span>JEDI-OpenLab, Centrale Lille. Projet de recherche en sciences de l'information et de la communication et en sciences de l'éducation et de la formation, mené par Jean Debaecker.</span>
-<span><a href="https://jediopenlab.hypotheses.org/">Carnet de recherche</a> · <a href="{gh}">Documents et code</a></span>
+<span><a href="plan.html">Plan du site</a> · <a href="https://jediopenlab.hypotheses.org/">Carnet de recherche</a> · <a href="{gh}">Documents et code</a></span>
 </div></footer>
 """.format(gh=GITHUB.replace("blob/main/", ""))
 
@@ -2023,7 +2228,7 @@ def build():
     if art: ART.mkdir(exist_ok=True)
     # Empreinte de la feuille de style dans son adresse : un navigateur ne garde pas l'ancienne après une mise à jour
     css_v = hashlib.sha256((OUT / "assets" / "site.css").read_bytes()).hexdigest()[:10]
-    rapport, recherche = [], {}
+    rapport, recherche, plan_blocs = [], {}, {}
     publies = traces()
     traces_v = hashlib.sha256((OUT / "assets" / "traces.js").read_bytes()).hexdigest()[:10]
     for f, label, title in PAGES:
@@ -2089,13 +2294,26 @@ def build():
         if "{GLOSSAIRE}" in body:
             toc, gl = glossaire()
             body = body.replace("{TOC}", toc).replace("{GLOSSAIRE}", gl)
+        if "{PLAN}" in body:
+            if len(plan_blocs) != len(PAGES) - 1:
+                sys.exit(f"{f} : le plan doit venir en dernier dans PAGES, après toutes les pages qu'il décrit")
+            # Une page hors du menu (PARENT) doit être déclarée au plan, rattachée à la même page : sinon il l'oublierait
+            ecarts = [g for g in PARENT if PLAN_HORS_MENU.get(g, ("",))[0] != PARENT[g]]
+            if ecarts:
+                sys.exit(f"{f} : pages hors du menu absentes du plan, ou rattachées ailleurs que dans PARENT : {ecarts}")
+            carte = typo(CARTE.read_text(encoding="utf-8"))
+            plan_blocs["carte.html"] = blocs_plan(carte[carte.find("<body"):])
+            apercu, detail = plan_du_site(plan_blocs)
+            body = body.replace("{PLAN_APERCU}", apercu).replace("{PLAN}", detail)
         body = body.replace("{SIGLES}", sigles.table_html())
         body, inseres = sigles.expliciter(f, body)
         rapport.append((f, inseres))
         head = HEAD.format(title=title, css_v=css_v) + ('<meta name="robots" content="noindex">\n' if f in NOINDEX else "")
         corps, menu = typo(body), typo(nav(f))
-        if f in DANS_LE_MENU and f not in NOINDEX:
+        if f in DANS_LE_MENU and f not in NOINDEX and f not in HORS_RECHERCHE:
             recherche[f] = blocs_recherche(f, corps)
+        if f != "plan.html":
+            plan_blocs[f] = blocs_plan(corps)
         inner = head + menu + corps + FOOT + AIDE_JS + NAV_JS
         full = '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + inner.replace(menu, "</head>\n<body>\n" + menu, 1) + "</body>\n</html>\n"
         (OUT / f).write_text(full, encoding="utf-8")

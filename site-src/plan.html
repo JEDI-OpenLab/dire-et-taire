@@ -1,0 +1,99 @@
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="prose">
+      <div class="eyebrow">Plan du site</div>
+      <h1>Toutes les pages, et ce qu'on y trouve</h1>
+      <p class="lead">Les pages du site, rubrique par rubrique, dans l'ordre du menu, avec les deux pages qu'il ne montre pas. Pour chaque page : ce qu'elle contient, ses sections et leurs premiers mots. Le plan est refait à chaque mise à jour du site, à partir des pages elles-mêmes.</p>
+    </div>
+    {PLAN_APERCU}
+  </div>
+</section>
+
+<div class="glo-bar plan-bar" id="plan-bar" hidden>
+  <div class="in">
+    <label for="plan-q" class="sr">Filtrer le plan du site</label>
+    <input id="plan-q" type="search" placeholder="Filtrer : traces, gazette, habitants, coût…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <div class="glo-view" role="group" aria-label="Déplier ou replier les pages">
+      <button type="button" id="plan-tout">Tout déplier</button>
+      <button type="button" id="plan-rien">Tout replier</button>
+    </div>
+    <p id="plan-compte" class="small muted" aria-live="polite"></p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap plan-liste">
+    {PLAN}
+    <p class="small muted plan-note">Les temps de lecture comptent 250 mots par minute. Le glossaire, le carnet de labo et les fiches des habitants donnent la liste de leurs termes, de leurs entrées et de leurs fiches. Les deux pages hors du menu sont rangées après la page qui y mène : « Lire les traces » après le Premier terrain, la carte des concepts après le cadre scientifique.</p>
+  </div>
+</section>
+</main>
+<script>
+(function () {
+  var barre = document.getElementById("plan-bar"), q = document.getElementById("plan-q");
+  if (!barre || !q) return;
+  barre.hidden = false;
+  var compte = document.getElementById("plan-compte");
+  var rubriques = [].slice.call(document.querySelectorAll(".plan-rubrique"));
+  var details = [].slice.call(document.querySelectorAll(".plan-detail"));
+  var liens = [].slice.call(document.querySelectorAll(".plan-apercu a"));
+  // Accents, majuscules et ponctuation ignorés ; un mot tapé doit commencer un mot du texte
+  function norm(s) { return " " + s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " "); }
+  function trouve(t, mots) { return mots.every(function (m) { return t.indexOf(" " + m) >= 0; }); }
+  var index = [].slice.call(document.querySelectorAll(".plan-page")).map(function (p) {
+    var lede = p.querySelector(".plan-lede");
+    return {
+      page: p, detail: p.querySelector(".plan-detail"),
+      tete: norm(p.querySelector("header").textContent + " " + (lede ? lede.textContent : "")),
+      items: [].slice.call(p.querySelectorAll("[data-plan-item]")).map(function (li) { return { li: li, t: norm(li.textContent) }; })
+    };
+  });
+  var nItems = index.reduce(function (n, x) { return n + x.items.length; }, 0);
+  function repos() { return index.length + " pages, " + nItems + " sections, termes, entrées et fiches"; }
+  function filtrer() {
+    var mots = norm(q.value).trim().split(" ").filter(Boolean), nP = 0, nI = 0;
+    index.forEach(function (x) {
+      var tete = mots.length > 0 && trouve(x.tete, mots), dans = 0;
+      x.items.forEach(function (it) {
+        var seul = mots.length > 0 && !tete && trouve(it.t, mots);
+        it.li.hidden = mots.length > 0 && !tete && !seul;
+        it.li.classList.toggle("trouve", seul);
+        if (seul) dans++;
+      });
+      [].forEach.call(x.page.querySelectorAll(".plan-groupe, .plan-sections"), function (g) {
+        g.hidden = !g.querySelector("[data-plan-item]:not([hidden])");
+      });
+      var visible = !mots.length || tete || dans > 0;
+      x.page.hidden = !visible;
+      x.page.classList.toggle("trouve", tete);
+      if (x.detail) x.detail.open = dans > 0;
+      if (visible) nP++;
+      nI += dans;
+    });
+    rubriques.forEach(function (r) { r.hidden = !r.querySelector(".plan-page:not([hidden])"); });
+    // L'aperçu reste entier : les pages et les rubriques sans résultat y pâlissent
+    liens.forEach(function (a) {
+      var c = document.getElementById(a.getAttribute("href").slice(1));
+      a.classList.toggle("eteint", !!c && c.hidden);
+    });
+    compte.textContent = !mots.length ? repos() : !nP ? "Rien ne correspond."
+      : nP + " page" + (nP > 1 ? "s" : "") + (nI ? " · " + nI + " élément" + (nI > 1 ? "s" : "") + " trouvé" + (nI > 1 ? "s" : "") : "");
+  }
+  q.addEventListener("input", filtrer);
+  document.getElementById("plan-tout").addEventListener("click", function () {
+    details.forEach(function (d) { if (!d.closest("[hidden]")) d.open = true; });
+  });
+  document.getElementById("plan-rien").addEventListener("click", function () { details.forEach(function (d) { d.open = false; }); });
+  // Dans l'aperçu, un clic sur une page mène à sa fiche, ouverte, et vide le filtre
+  liens.forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (q.value) { q.value = ""; filtrer(); }
+      var cible = document.getElementById(a.getAttribute("href").slice(1));
+      var d = cible && cible.querySelector(".plan-detail");
+      if (d) d.open = true;
+    });
+  });
+  compte.textContent = repos();
+})();
+</script>

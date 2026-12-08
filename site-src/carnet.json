@@ -4630,5 +4630,40 @@
    "Dépôt : analyses/lecture/codage/pour-le-chercheur/outil/ (coder.py, page.html, essai_coder.py) ; analyses/lecture/codage/pour-le-chercheur/mode-d-emploi.md (section 2)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-plan-du-site",
+  "date": "2026-12-08",
+  "ordre": 11,
+  "titre": "Un plan du site, refait à chaque construction",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "À la demande du chercheur, qui ne retrouvait pas facilement la page « Lire les traces » : une page « Plan du site » réunit toutes les pages, rubrique par rubrique, avec les deux que le menu ne montre pas, et dit pour chacune ce qu'on y trouve. Le plan se refait à chaque construction du site, à partir des pages elles-mêmes.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "Deux pages n'ont pas d'entrée dans le menu : « Lire les traces », où l'on arrive par le Premier terrain, et la carte des concepts, où l'on arrive par le Cadre scientifique. Aucune page ne donnait la liste de toutes les autres."
+   ],
+   [
+    "Ce qu'on change",
+    "La page « <a href=\"plan.html\">Plan du site</a> », dans « Le projet » et en bas de chaque page, s'ouvre sur un aperçu : les cinq rubriques et leurs pages, les deux pages hors du menu rattachées, en pointillés, à celle qui y mène. Suit une fiche par page : son premier paragraphe, le nombre de ses sections et de ses mots, sa durée de lecture et, en dépliant « Ce qu'on y trouve », chaque section avec son titre et ses premiers mots ; le glossaire y donne la liste de ses termes, le carnet celle de ses entrées, la page des habitants celle des quarante fiches. Un champ filtre le plan, sans qu'il faille respecter les accents ni les majuscules ; les pages sans résultat pâlissent dans l'aperçu."
+   ],
+   [
+    "Comment le plan est fait",
+    "Rien n'y est recopié à la main : le programme qui construit le site lit chaque page construite et en tire les titres, les premiers paragraphes et les nombres de mots. Une page ajoutée au menu entre d'elle-même dans le plan ; une page hors du menu doit y être déclarée, rattachée à la page qui y mène, sinon la construction s'arrête. Les durées comptent 250 mots par minute, comme les feuilles de codage, et ne comptent ni les dessins des figures, ni le code, ni les bulles d'aide : ce sont des ordres de grandeur. La carte des concepts n'a pas de durée : ses nœuds sont dans son script, et compter ses mots ne dirait rien de ce qu'elle contient. Le plan n'entre pas dans la recherche du site : il en doublerait chaque résultat."
+   ],
+   [
+    "Ce qui reste",
+    "La version anglaise du site, en cours de traduction, n'a pas encore ce plan : il faudra l'y ajouter."
+   ]
+  ],
+  "preuves": [
+   "Site : plan.html, tiré de site-src/plan.html (la page et son filtre) et de site-src/build.py (le plan, lu dans les pages construites) ; traces.html (la section de lecture reçoit un nom, que le plan reprend)"
+  ],
+  "rectificatifs": []
  }
 ]
