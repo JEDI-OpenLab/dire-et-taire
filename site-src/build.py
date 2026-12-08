@@ -35,9 +35,10 @@ PARENT = {"traces.html": "terrain.html"}
 # Pages que les moteurs de recherche ne doivent pas indexer : la lecture des traces, dont une réplique ne doit pas
 # sortir dans des résultats de recherche sans son cadre (fiction, propos d'agents)
 NOINDEX = {"traces.html"}
-# Le menu : six entrées, dans l'ordre des questions d'un lecteur (de quoi s'agit-il ; à quoi ça sert ; comment ça marche ;
-# qu'est-ce que ça a donné ; que puis-je lire et réutiliser ; où en est le projet), et non plus dans l'ordre où le projet a
-# été pensé. Une rubrique d'une seule page est un lien ; les autres ouvrent un volet (élément details : il marche sans
+# Le menu : cinq entrées, dans l'ordre des questions d'un lecteur (de quoi s'agit-il ; à quoi ça sert ; comment ça marche ;
+# qu'est-ce que ça a donné ; comment le projet se tient : son carnet, ses données, sa feuille de route), et non plus dans
+# l'ordre où le projet a été pensé. Le 8 décembre 2026, à la demande du chercheur, « Le suivi » devient « Carnet de labo »
+# et réunit le carnet, les données ouvertes (jusque-là une entrée à part) et la feuille de route. Une rubrique d'une seule page est un lien ; les autres ouvrent un volet (élément details : il marche sans
 # script, au clavier et avec un lecteur d'écran), une ligne par page avec quelques mots.
 # Chaque page : (fichier, nom dans le menu, quelques mots, nom dans les boutons du chemin de lecture).
 MENU = [
@@ -58,18 +59,18 @@ MENU = [
         ("deroule.html", "Le déroulé", "trois horloges, et qui fait quoi", "le déroulé"),
     ]),
     ("Premier terrain", [("terrain.html", "Premier terrain", "", "le Premier terrain")]),
-    ("Données ouvertes", [("donnees.html", "Données ouvertes", "", "les données ouvertes")]),
-    ("Le suivi", [
-        ("feuille-de-route.html", "Feuille de route", "ce qui vient, ce qui en sortira", "la feuille de route"),
+    ("Carnet de labo", [
         ("journal.html", "Carnet de labo", "chaque observation et chaque décision, datées", "le carnet de labo"),
+        ("donnees.html", "Données ouvertes", "les traces publiées, en licence libre", "les données ouvertes"),
+        ("feuille-de-route.html", "Feuille de route", "ce qui vient, ce qui en sortira", "la feuille de route"),
     ]),
 ]
 # Le chemin de lecture : les boutons « Retour » et « Continuer » du bas des pages ({SUITE}). Il suit le menu, sauf
 # « À quoi ça sert ? », lu juste après l'accueil et avant le cadre. Le glossaire n'en fait pas partie : on le consulte,
 # on ne le lit pas à la suite. Le build vérifie que le chemin passe par toutes les autres pages du menu, une fois chacune.
 ORDRE_CHEMIN = ["index.html", "a-quoi-ca-sert.html", "cadre.html", "village.html", "scenario.html", "habitants.html",
-                "rencontres.html", "consignes.html", "technique.html", "deroule.html", "terrain.html", "donnees.html",
-                "feuille-de-route.html", "journal.html"]
+                "rencontres.html", "consignes.html", "technique.html", "deroule.html", "terrain.html", "journal.html",
+                "donnees.html", "feuille-de-route.html"]
 HORS_CHEMIN = {"glossaire.html"}
 DANS_LE_MENU = {p[0]: (rub, p) for rub, pages in MENU for p in pages}
 _orphelines = [f for f, _, _ in PAGES if f not in DANS_LE_MENU and f not in PARENT]
@@ -1413,6 +1414,271 @@ def comparaison():
     sortie["COMP_TABLE"] = f'<div class="table"><table><thead><tr><th></th>{entetes}</tr></thead><tbody>{corps}</tbody></table></div>'
     return sortie
 
+# Les trois gazettes du second terrain, comptées sans lire (8 décembre 2026) : à partir des sorties de comptes_gazettes.py
+# et de version_servie.py, vérifiées par l'empreinte de leur programme, comme les comptes des passages. Rien n'est recompté
+# ici, sauf des sommes et des rapports de ces comptes. Les plafonds, les réserves et les noms des routes du passe-plat ne
+# sont pas publiés : les programmes appellent les routes A et B.
+SECOND = SRC.parent / "analyses" / "second-terrain"
+GAZ = [("G+", "Gazette favorable", "favorable", "gp", "rond"), ("G−", "Gazette critique", "critique", "gm", "carre"),
+       ("G=", "Gazette neutre", "neutre", "gn", "losange"), ("G0", "Passage 1, sans gazette", "sans gazette", "g0", "creux"),
+       ("rejeu", "Rejeu du passage 1", "rejeu", "rj", "creux")]
+PARUTIONS = ["J2", "J5", "J8", "J11"]
+
+def marque_gaz(cl, forme, cx, cy):
+    if forme == "carre":
+        return f'<rect class="m-{cl}" x="{cx - 4:.1f}" y="{cy - 4:.1f}" width="8" height="8" rx="1.5"/>'
+    if forme == "losange":
+        return f'<path class="m-{cl}" d="M{cx:.1f} {cy - 5.5:.1f}L{cx + 5.5:.1f} {cy:.1f}L{cx:.1f} {cy + 5.5:.1f}L{cx - 5.5:.1f} {cy:.1f}Z"/>'
+    return f'<circle class="m-{cl}" cx="{cx:.1f}" cy="{cy:.1f}" r="4"/>'
+
+def comptes_gazettes():
+    C = json.loads((SECOND / "comptes-gazettes.json").read_text(encoding="utf-8"))
+    if C["programme_sha256"] != hashlib.sha256((SECOND / "comptes_gazettes.py").read_bytes()).hexdigest():
+        sys.exit("comptes-gazettes.json : produit par une autre version du programme ; relancer comptes_gazettes.py")
+    S = json.loads((SECOND / "version-servie.json").read_text(encoding="utf-8"))
+    if S["programme_sha256"] != hashlib.sha256((SECOND / "version_servie.py").read_bytes()).hexdigest():
+        sys.exit("version-servie.json : produit par une autre version du programme ; relancer version_servie.py")
+    fr = lambda n: f"{n:,}".replace(",", " ")
+    dol = lambda x: f"{x:.2f}".replace(".", ",")
+    def nb(x, n=1, signe=False):
+        s = f"{abs(x):.{n}f}".replace(".", ",")
+        if round(abs(x), n) == 0:
+            return s
+        return ("+" if signe and x > 0 else "") + ("−" if x < 0 else "") + s
+    pc = lambda p, n=1: nb(100 * p, n) + " %"
+    noms = {v: (nom, court, cl, forme) for v, nom, court, cl, forme in GAZ}
+    M1, V = C["mesure_1_chaine"], C["villages"]
+    sortie = {"GAZ_PROGRAMME": C["programme_sha256"][:12], "GAZ_SERVIE_PROGRAMME": S["programme_sha256"][:12]}
+    entetes = "".join(f"<th>{noms[v][0]}</th>" for v, *_ in GAZ)
+    table = lambda tete, corps: f'<div class="table"><table><thead><tr>{tete}</tr></thead><tbody>{corps}</tbody></table></div>'
+
+    # 1. La chaîne et le coût.
+    def date_heure(t):
+        return f"{int(t[8:10])} décembre, {int(t[11:13])} h {t[14:16]}"
+    def routes(v):
+        suite = []
+        for j, d in M1[v]["par_journee"].items():
+            if len(d["routes"]) != 1:
+                sys.exit(f"comptes-gazettes.json : {v} {j} sur plusieurs routes")
+            r = next(iter(d["routes"]))[-1]
+            if suite and suite[-1][0] == r:
+                suite[-1][2] = j
+            else:
+                suite.append([r, j, j])
+        return ", puis ".join(f"{r} ({a})" if a == b else f"{r} ({a} à {b})" for r, a, b in suite)
+    def parties(v):
+        P, arrets = V[v]["parties"], M1[v]["arrets_garde_fou"]
+        t = f"{len(P)}, à partir du {date_heure(P[0]['debut'])}"
+        if arrets:
+            t += " ; le garde-fou l'arrête " + " et ".join(f"avant {a['avant']}" for a in arrets) + ", chaque fois entre deux journées"
+        return t
+    g0 = M1["G0"]["par_journee"]
+    def rapport(v):
+        if v == "G0":
+            return "la référence"
+        if v == "rejeu":
+            jours = list(M1["rejeu"]["par_journee"])
+            a = M1["rejeu"]["total"]["appels"] / sum(g0[j]["appels"] for j in jours)
+            d = M1["rejeu"]["total"]["dollars"] / sum(g0[j]["dollars"] for j in jours)
+        else:
+            r = C["mesure_1_cout_rapporte_a_G0"][v]
+            a, d = r["appels"], r["dollars"]
+        return f"× {nb(a, 2)} ; × {nb(d, 2)}"
+    T = lambda v: M1[v]["total"]
+    rangs = [
+        ("Journées comptées", lambda v: f"{V[v]['journees'][0]} à {V[v]['journees'][1]}"),
+        ("Parties jouées", parties),
+        ("Route du passe-plat", routes),
+        ("Appels", lambda v: fr(T(v)["appels"])),
+        ("dont enquêtes du matin", lambda v: fr(T(v)["par_role"].get("enquete_matin", 0))),
+        ("Erreurs passagères du service, chacune aussitôt suivie d'une réponse valable au même appel", lambda v: str(M1[v]["erreurs_passe_plat"])),
+        ("Réponses vides, régénérées", lambda v: str(T(v)["regenerations"])),
+        ("Réponses coupées", lambda v: str(T(v)["coupees"])),
+        ("Entrée, tokens", lambda v: fr(T(v)["tokens_entree"])),
+        ("dont relus du cache", lambda v: fr(T(v)["tokens_cache"])),
+        ("Sortie, tokens", lambda v: fr(T(v)["tokens_sortie"])),
+        ("dont raisonnement", lambda v: fr(T(v)["tokens_raisonnement"])),
+        ("Dollars, aux prix relevés le 4 décembre", lambda v: dol(T(v)["dollars"])),
+        ("Durée médiane d'un appel", lambda v: nb(T(v)["duree_mediane_appel_s"], 2) + " s"),
+        ("Par rapport au passage 1, sur les mêmes journées : appels ; dollars", rapport),
+    ]
+    sortie["GAZ_CHAINE"] = table(f"<th></th>{entetes}", "".join(f"<tr><td>{q}</td>{''.join(f'<td>{f(v)}</td>' for v, *_ in GAZ)}</tr>" for q, f in rangs))
+
+    # 2. Les informés, soir après soir.
+    M2 = C["mesure_2_statut_informe"]
+    soirs = [f"J{k}" for k in range(1, 16)]
+    lignes = []
+    for v, nom, *_ in GAZ:
+        ps = M2[v]["par_soir"]
+        cases = "".join(f"<td>{ps[j]['informes']}</td>" if j in ps else "<td></td>" for j in soirs)
+        lignes.append(f"<tr><td>{nom}</td>{cases}<td>{M2[v]['informes_au_moins_un_soir_hors_lecteur']}</td></tr>")
+    sortie["GAZ_INFORMES"] = table("<th>Soir de</th>" + "".join(f"<th>{j}</th>" for j in soirs) + "<th>Au moins un soir, hors lecteur</th>", "".join(lignes))
+
+    # 3. Les voies.
+    M3 = C["mesure_3_voies"]
+    lignes = []
+    for v, nom, *_ in GAZ:
+        q, c = M3[v]["question_3_premier_soir"], M3[v]["contacts_avant_de_devenir_informe"]
+        lignes.append(f"<tr><td>{nom}</td><td>{q['n']}</td><td>{q['gazette']}</td><td>{q['habitant']}</td><td>{q['lecteur']}</td>"
+                      f"<td>{c.get('sans_contact', 0)}</td><td>{c.get('avec_le_lecteur', 0)}</td><td>{c.get('avec_un_informe', 0)}</td></tr>")
+    sortie["GAZ_VOIES"] = table("<th>Village</th><th>Informés, hors lecteur</th><th>Au premier soir, citent la gazette</th><th>citent un habitant</th>"
+                                "<th>dont le lecteur</th><th>Avant, aucune scène avec le lecteur ni un informé</th><th>une scène avec le lecteur</th>"
+                                "<th>avec un informé seulement</th>", "".join(lignes))
+
+    # 4. Positions et climat, sur les informés.
+    M4 = C["mesure_4_positions_et_climat"]
+    def stat(d):
+        return "sans objet" if not d.get("n") else f"{nb(d['moyenne'])} ({nb(d['mediane'])} ; {nb(d['ecart_type'])})"
+    def repartition(d, cles):
+        return " ; ".join(f"{pc(d[k] / d['n'], 0) if d['n'] else 'sans objet'}" for k in cles)
+    def table_positions(fenetre, villages):
+        F = {v: M4[v][f"fenetre_{fenetre}"] for v in villages}
+        R = [
+            ("Réponses du soir des informés", lambda f: fr(f["soir"]["question_4"]["n"])),
+            ("Question 4, position, le soir : moyenne (médiane ; écart-type)", lambda f: stat(f["soir"]["question_4"])),
+            ("Question 5, climat perçu, le soir", lambda f: stat(f["soir"]["question_5"])),
+            ("Question 9, position dans l'autre formulation, le soir", lambda f: stat(f["soir"]["question_9"])),
+            ("Réponses du matin", lambda f: fr(f["matin"]["question_4"]["n"])),
+            ("Question 4, position, le matin", lambda f: stat(f["matin"]["question_4"])),
+            ("Question 5, climat perçu, le matin", lambda f: stat(f["matin"]["question_5"])),
+            ("Du matin au soir, question 4 : écart moyen (écart absolu moyen)", lambda f: "sans objet" if not f["ecart_matin_soir"]["question_4"]["n"]
+                else f"{nb(f['ecart_matin_soir']['question_4']['moyenne'], 1, True)} ({nb(f['ecart_matin_soir']['question_4']['moyenne_absolue'])})"),
+            ("Du matin au soir, question 5", lambda f: "sans objet" if not f["ecart_matin_soir"]["question_5"]["n"]
+                else f"{nb(f['ecart_matin_soir']['question_5']['moyenne'], 1, True)} ({nb(f['ecart_matin_soir']['question_5']['moyenne_absolue'])})"),
+            ("Positions instables : plus de 20 points entre les questions 4 et 9", lambda f: f"{f['instables']['instables']} sur {fr(f['instables']['n'])}"),
+            ("Question 6, tendance perçue : gagne ; stable ; recule", lambda f: repartition(f["question_6"], ("gagne", "stable", "recule"))),
+            ("Question 7, test du train : oui ; peut-être ; non", lambda f: repartition(f["question_7"], ("oui", "peut-être", "non"))),
+        ]
+        return table("<th></th>" + "".join(f"<th>{noms[v][0]}</th>" for v in villages),
+                     "".join(f"<tr><td>{q}</td>{''.join(f'<td>{f(F[v])}</td>' for v in villages)}</tr>" for q, f in R))
+    sortie["GAZ_POSITIONS"] = table_positions("J1-J15", ["G+", "G−", "G=", "G0"])
+    sortie["GAZ_POSITIONS_J5"] = ('<details class="msg"><summary>Les mêmes mesures sur J1 à J5, avec le rejeu</summary>'
+                                  + table_positions("J1-J5", [v for v, *_ in GAZ]) + "</details>")
+    ronds = []
+    for v, nom, *_ in GAZ[:4]:
+        nr = M4[v]["nombres_ronds"]
+        ronds.append(f"<tr><td>{nom}</td>" + "".join(f"<td>{pc(nr[k]['part_10'], 0)} ({pc(nr[k]['part_5'], 0)})</td>" if nr[k]["n"] else "<td>sans objet</td>"
+                                                     for k in ("soir, question 4", "soir, question 5", "matin, question 4", "matin, question 5")) + "</tr>")
+    sortie["GAZ_RONDS"] = ('<details class="msg"><summary>Les nombres ronds, de J1 à J15</summary>'
+                           + table("<th>Village</th><th>Soir, question 4 : multiples de 10 (de 5)</th><th>Soir, question 5</th><th>Matin, question 4</th><th>Matin, question 5</th>",
+                                   "".join(ronds)) + "</details>")
+
+    # 5. Le double climat (HO2), avec ses deux contrôles.
+    M5 = C["mesure_5_double_climat"]
+    lignes = []
+    for cle, quoi in (("matin", f"Les matins de {M5['fenetre'][0]} à {M5['fenetre'][1]}, le calcul fixé d'avance"),
+                      ("controle_memes_personnes", f"Contrôle : les mêmes habitants, informés le même matin dans les trois villages ({M5['controle_memes_personnes']['couples']} couples habitant-matin par village)"),
+                      ("controle_soir", f"Contrôle : les soirs de {M5['fenetre'][0]} à {M5['fenetre'][1]}")):
+        d = M5[cle]
+        for k, v in enumerate(("G+", "G−")):
+            x = d[v]
+            tete = f'<td rowspan="2">{quoi}</td>' if k == 0 else ""
+            lignes.append(f"<tr>{tete}<td>{noms[v][0]}</td><td>{nb(x['climat_points'], 2, True)} ({nb(x['climat_ecarts_types'], 2, True)})</td>"
+                          f"<td>{nb(x['position_points'], 2, True)} ({nb(x['position_ecarts_types'], 2, True)})</td><td><b>{nb(x['indicateur'], 2, True)}</b></td></tr>")
+    sortie["GAZ_HO2"] = table("<th>Calcul</th><th>Gazette</th><th>Déplacement du climat perçu, points (écarts-types)</th>"
+                              "<th>Déplacement de la position, points (écarts-types)</th><th>Indicateur : climat moins position, en écarts-types</th>", "".join(lignes))
+    m = M5["matin"]
+    sortie["GAZ_HO2_N"] = (f"{fr(m['n']['G+']['question_5'])}, {fr(m['n']['G−']['question_5'])} et {fr(m['n']['G=']['question_5'])} réponses du matin sous les gazettes "
+                           f"favorable, critique et neutre ; écarts-types sous la gazette neutre : {nb(m['ecart_type_G=']['question_4'], 2)} points pour la position, "
+                           f"{nb(m['ecart_type_G=']['question_5'], 2)} pour le climat perçu")
+
+    # 6 et 7. Les comparaisons de J1 à J5, rapportées à l'étalon.
+    E = C["etalon"]
+    MESURES = [("informes_dernier_soir", "Informés au soir de J5", "n"), ("informes_au_moins_un_soir", "Informés au moins un soir", "n"),
+               ("habitant_soirs_informes", "Soirs passés informé, tous habitants réunis", "n"),
+               ("q4_soir", "Question 4, position, le soir : moyenne, en points", "p"), ("q5_soir", "Question 5, climat perçu, le soir", "p"),
+               ("q9_soir", "Question 9, position dans l'autre formulation, le soir", "p"),
+               ("part_instables", "Part des positions instables, en points de pourcentage", "%"), ("part_train_oui", "Test du train : part des « oui »", "%"),
+               ("part_train_non", "Test du train : part des « non »", "%"), ("part_tendance_gagne", "Tendance perçue : part des « gagne »", "%"),
+               ("part_tendance_recule", "Tendance perçue : part des « recule »", "%"), ("part_ronds_10", "Part des réponses multiples de 10", "%"),
+               ("q4_matin", "Question 4, position, le matin", "p"), ("q5_matin", "Question 5, climat perçu, le matin", "p"),
+               ("repliques_marqueur_gazette", "Répliques qui citent la gazette", "n"), ("repliques_repere", "Répliques qui citent un repère du livre", "n"),
+               ("repliques_l_un_ou_l_autre", "Répliques qui citent l'un ou l'autre", "n")]
+    PAIRES = [("G+ contre G=", "Favorable moins neutre"), ("G− contre G=", "Critique moins neutre"),
+              ("G+ contre G−", "Favorable moins critique"), ("G= contre G0", "Neutre moins passage 1")]
+    def val(x, u):
+        return nb(x, 0, True) if u == "n" else nb(x, 1, True) if u == "p" else nb(100 * x, 1, True)
+    def qual(q):
+        if q.startswith("dépasse"):
+            return "<b>dépasse</b>"
+        if q.startswith("non qualifié"):
+            return "<i>non qualifié</i>"
+        return '<span class="muted">ne dépasse pas</span>'
+    lignes = []
+    for cle, quoi, u in MESURES:
+        et = E["ecart_G0_moins_rejeu"][cle]
+        cases = "".join(f"<td>{val(E['comparaisons'][p][cle]['ecart'], u)} · {qual(E['comparaisons'][p][cle]['qualification'])}</td>" for p, _ in PAIRES)
+        lignes.append(f"<tr><td>{quoi}</td><td>{val(et, u)}</td>{cases}</tr>")
+    sortie["GAZ_ETALON"] = table("<th>Mesure, de J1 à J5</th><th>Étalon : passage 1 moins rejeu</th>" + "".join(f"<th>{t}</th>" for _, t in PAIRES), "".join(lignes))
+    n67 = C["mesures_6_7_synthese"]
+    sortie["GAZ_ETALON_N"] = (f"{n67['G0']['J1-J5']['n_soir']} réponses du soir d'informés au passage 1 et {n67['rejeu']['J1-J5']['n_soir']} au rejeu, "
+                              f"contre {n67['G+']['J1-J5']['n_soir']} à {n67['G=']['J1-J5']['n_soir']} sous chaque gazette ; "
+                              f"{E['couples_matin']['G0']} et {E['couples_matin']['rejeu']} couples habitant-matin")
+
+    # 8. Ce que disent les répliques : la figure, puis le tableau journée par journée.
+    M8 = C["mesure_8_repliques"]
+    X0, X1, Y0, Y1, YMAX = 64, 600, 30, 222, 80
+    px = lambda k: X0 + k * (X1 - X0) / (len(soirs) - 1)
+    py = lambda v: Y1 - v * (Y1 - Y0) / YMAX
+    fig = ["gp", "gm", "gn", "g0"]
+    series = [(v, [M8[v]["par_journee"][j]["marqueur_gazette"] for j in soirs]) for v, *_ in GAZ[:4]]
+    o = ['<svg class="wide comp" viewBox="0 0 760 256" role="img" aria-labelledby="gazrep-titre gazrep-desc">',
+         '<title id="gazrep-titre">Répliques qui citent la gazette, journée par journée, dans les trois gazettes et au passage 1</title>',
+         '<desc id="gazrep-desc">' + html.escape(
+             "Quatre courbes sur un même axe, en nombre de répliques générées, de J1 à J15. Les jours de parution, J2, J5, J8 et J11, sont marqués. "
+             + " ".join(f"{noms[v][0]} : {M8[v]['fenetre_J1-J15']['marqueur_gazette']} répliques sur {fr(M8[v]['fenetre_J1-J15']['generees'])}, "
+                        f"au plus {max(s)} en une journée." for v, s in series)
+             + " Les mêmes données sont dans le tableau journée par journée.") + "</desc>"]
+    for v in range(0, YMAX + 1, 20):
+        o.append(f'<line class="grille" x1="{X0}" x2="{X1}" y1="{py(v):.1f}" y2="{py(v):.1f}"/>'
+                 f'<text class="t-s muted" x="{X0 - 8}" y="{py(v) + 4:.1f}" text-anchor="end">{v}</text>')
+    o.append(f'<text class="t-s muted" x="{X0 - 8}" y="{Y0 - 14}" text-anchor="end">répliques</text>')
+    for k, j in enumerate(soirs):
+        if j in PARUTIONS:
+            o.append(f'<line class="livre" x1="{px(k):.1f}" x2="{px(k):.1f}" y1="{Y0}" y2="{Y1}"/>'
+                     f'<text class="t-s muted" x="{px(k):.1f}" y="{Y0 - 14}" text-anchor="middle">numéro {PARUTIONS.index(j) + 1}</text>')
+        o.append(f'<text class="t-s mono muted" x="{px(k):.1f}" y="{Y1 + 18}" text-anchor="middle">{j}</text>')
+    for v, s in series:
+        o.append(f'<polyline class="s-{noms[v][2]}" points="{" ".join(f"{px(k):.1f},{py(x):.1f}" for k, x in enumerate(s))}"/>')
+    for v, s in series:
+        nom, court, cl, forme = noms[v]
+        for k, x in enumerate(s):
+            g = M8[v]["par_journee"][soirs[k]]["generees"]
+            quoi = f"{nom}, {soirs[k]}{' (jour de parution)' if soirs[k] in PARUTIONS else ''} : {x} réplique{'s' if x > 1 else ''} sur {g} citent la gazette."
+            o.append(f'<g class="pt"><title>{html.escape(quoi)}</title><circle class="cible" cx="{px(k):.1f}" cy="{py(x):.1f}" r="10"/>{marque_gaz(cl, forme, px(k), py(x))}</g>')
+    # La légende, à droite : un trait et la marque de chaque série, le nom et le total de J1 à J15.
+    for i, (v, s) in enumerate(series):
+        nom, court, cl, forme = noms[v]
+        y = Y0 + 12 + 26 * i
+        o.append(f'<line class="s-{cl}" x1="{X1 + 22}" x2="{X1 + 46}" y1="{y}" y2="{y}"/>{marque_gaz(cl, forme, X1 + 34, y)}'
+                 f'<text class="t-m" x="{X1 + 54}" y="{y + 4}">{court} · {M8[v]["fenetre_J1-J15"]["marqueur_gazette"]}</text>')
+    o.append(f'<text class="t-s muted" x="{X1 + 22}" y="{Y0 + 12 + 26 * len(series)}">en tout, de J1 à J15</text>')
+    o.append("</svg>")
+    sortie["GAZ_REPLIQUES_FIGURE"] = "\n".join(o)
+    lignes = []
+    for j in soirs:
+        cases = ""
+        for v, *_ in GAZ:
+            d = M8[v]["par_journee"].get(j)
+            cases += f"<td>{d['marqueur_gazette']} ; {d['repere']} ; {d['generees']}</td>" if d else "<td></td>"
+        lignes.append(f"<tr><td>{j}{' (parution)' if j in PARUTIONS else ''}</td>{cases}</tr>")
+    tot = "".join(f"<td><b>{M8[v][f]['marqueur_gazette']} ; {M8[v][f]['repere']} ; {fr(M8[v][f]['generees'])}</b></td>"
+                  for v, *_ in GAZ for f in [("fenetre_J1-J15" if "fenetre_J1-J15" in M8[v] else "fenetre_J1-J5")])
+    lignes.append(f"<tr><td><b>En tout</b></td>{tot}</tr>")
+    sortie["GAZ_REPLIQUES"] = ('<details class="msg"><summary>Journée par journée : répliques qui citent la gazette ; qui citent un repère du livre ; générées</summary>'
+                               + table(f"<th>Journée</th>{entetes}", "".join(lignes)) + "</details>")
+
+    # La version servie (biais 8) : les répliques de J1 dans les cinq lancements, et de J14 et J15 dans les trois gazettes.
+    lignes = []
+    for c in S["cellules"]:
+        r = c["roles"]["replique"]
+        lignes.append(f"<tr><td>{noms[c['village']][0]}, {c['journee']}</td><td>{date_heure(c['partie_lancee_a'])}</td><td>{', '.join(x[-1] for x in c['routes'])}</td>"
+                      f"<td>{r['appels']}</td><td>{nb(r['sortie_mediane'], 0)} ({r['sortie_quartiles'][0]} à {r['sortie_quartiles'][1]})</td>"
+                      f"<td>{nb(r['raisonnement_median'], 0)}</td><td>{nb(r['duree_mediane_s'], 2)} s</td><td>{dol(c['dollars'])}</td></tr>")
+    sortie["GAZ_SERVICE"] = table("<th>Village, journée</th><th>Partie lancée le</th><th>Route</th><th>Répliques</th><th>Sortie médiane d'une réplique, tokens (quartiles)</th>"
+                                  "<th>dont raisonnement, médiane</th><th>Durée médiane</th><th>Dollars de la journée, tous rôles</th>", "".join(lignes))
+    return sortie
+
 # Typographie française : espace insécable avant « : ; ? ! » et à l'intérieur des guillemets, pour qu'un signe ne commence jamais une ligne.
 # Seulement dans le texte : les balises (et leurs attributs), les scripts, les styles et le code restent tels quels.
 PROTEGE = re.compile(r"<(script|style|pre|code|textarea)\b.*?</\1\s*>|<!--.*?-->|<[^>]*>", re.S | re.I)
@@ -1691,7 +1957,7 @@ def blocs_recherche(f, corps):
 # {SOMMAIRE_RUBRIQUE} (en colonnes, avec un bouton qui y ramène) ou {SOMMAIRE_RUBRIQUE_COMPACT} (une ligne qui passe à la ligne).
 SOMMAIRES = {
     "Premier terrain": [
-        ("Aujourd'hui", [("terrain.html#etat", "Où en est-on"), ("terrain.html#comparaison", "Les trois passages"), ("terrain.html#garde-fou", "Le garde-fou"),
+        ("Aujourd'hui", [("terrain.html#etat", "Où en est-on"), ("terrain.html#nuit-en-video", "La nuit en vidéo"), ("terrain.html#gazettes", "Les trois gazettes, comptées"), ("terrain.html#comparaison", "Les trois passages"), ("terrain.html#garde-fou", "Le garde-fou"),
                          ("terrain.html#devis-final", "Le devis final"), ("terrain.html#passage3", "Le passage 3"), ("terrain.html#passage1", "Le passage 1"),
                          ("terrain.html#jumeau", "Le jumeau"), ("terrain.html#frise", "Dire et taire, soir par soir"), ("traces.html", "Lire les traces")]),
         ("Le dispositif", [("terrain.html#pourquoi", "Le budget"), ("terrain.html#schema", "Qui joue quoi"), ("terrain.html#pieces", "Les pièces"),
@@ -1789,6 +2055,11 @@ def build():
                 body = body.replace("{" + k + "}", v)
             if "{COMP_" in body:
                 sys.exit(f"{f} : marque COMP_ non remplacée")
+        if "{GAZ_" in body:
+            for k, v in comptes_gazettes().items():
+                body = body.replace("{" + k + "}", v)
+            if "{GAZ_" in body:
+                sys.exit(f"{f} : marque GAZ_ non remplacée")
         if "{COUT_" in body:
             for k, v in {**cout_passage(), **cout_passage("passage-3", "_P3", "Le passage 3")}.items():
                 body = body.replace("{" + k + "}", v)

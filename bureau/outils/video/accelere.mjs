@@ -6,6 +6,9 @@
 //   -preset slow -crf 30 -movflags +faststart -an avancement.mp4
 // Avant chaque image, la page ne garde que les cartes du second terrain (essais DT-ST-…), sur deux colonnes. Les
 // plafonds de dépense et les barres qui les rapportent à la dépense sont masqués : leurs montants ne sont pas publiés.
+// Rediffusion (8 décembre 2026) : avec REDIFFUSION=début_iso, la page n'est plus filmée en direct mais rejouée, une
+// image par instant simulé, de début_iso à heure_limite_iso, tous les intervalle_s (paramètre &a= de la page, que le
+// relais reconstitue d'après les événements horodatés). Le film se fait alors en quelques minutes.
 import { spawn } from "node:child_process";
 import { writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 
@@ -50,6 +53,8 @@ const AJUSTER = `(() => {
     const textes = document.createTreeWalker(document.getElementById("liste") || document.body, NodeFilter.SHOW_TEXT);
     for (let t = textes.nextNode(); t; t = textes.nextNode()) {
       if (/plafond/.test(t.textContent)) t.textContent = t.textContent.replace(/ sur un plafond de .*$/, "").replace(/, plafond [^.]*\\$/, "");
+      // L'alerte d'arrêt du garde-fou donne la dépense et la réserve, qui encadrent le plafond : elles sont retirées.
+      if (/garde-fou a arrêté/.test(t.textContent)) t.textContent = t.textContent.replace(/ : [^.]*\./, ".");
     }
   };
   ajuster();
@@ -61,19 +66,40 @@ const AJUSTER = `(() => {
   return h;
 })()`;
 
+let i = 0;
 const ouvrir = async () => { await envoyer("Page.navigate", { url }); await attendre(5000); };
 await envoyer("Page.enable");
 await envoyer("Emulation.setDeviceMetricsOverride", { width: LARGEUR, height: HAUTEUR, deviceScaleFactor: 1, mobile: false });
-await ouvrir();
-let i = readdirSync(dossier).filter((f) => /^\d{5}\.jpg$/.test(f)).length;
-journal(`film accéléré : ${url}, une image toutes les ${intervalle} s, jusqu'à ${limite} ; ${i} images déjà prises`);
+if (process.env.REDIFFUSION) {
+  const debut = Date.parse(process.env.REDIFFUSION), sep = url.includes("?") ? "&" : "?";
+  if (isNaN(debut)) { journal("REDIFFUSION : date de début illisible"); process.exit(2); }
+  let k = readdirSync(dossier).filter((f) => /^\d{5}\.jpg$/.test(f)).length;
+  journal(`rediffusion de ${url}, de ${process.env.REDIFFUSION} à ${limite}, une image toutes les ${intervalle} s simulées ; ${k} images déjà prises`);
+  for (let t = debut + k * intervalle * 1000; t <= fin && !existsSync(dossier + "/arreter"); t += intervalle * 1000) {
+    await envoyer("Page.navigate", { url: `${url}${sep}a=${t / 1000}` });
+    for (let essai = 0; essai < 80; essai++) {   // la page a reçu ses données quand elle écrit l'heure
+      const r = await envoyer("Runtime.evaluate", { expression: "(document.getElementById('maj') || {}).textContent || ''", returnByValue: true });
+      if (r.result && r.result.value) break;
+      await attendre(100);
+    }
+    await envoyer("Runtime.evaluate", { expression: AJUSTER });
+    await attendre(200);
+    const r = await envoyer("Page.captureScreenshot", { format: "jpeg", quality: 85 });
+    writeFileSync(`${dossier}/${String(k).padStart(5, "0")}.jpg`, Buffer.from(r.data, "base64"));
+    k++;
+  }
+  i = k;
+}
+if (!process.env.REDIFFUSION) await ouvrir();
+if (!process.env.REDIFFUSION) i = readdirSync(dossier).filter((f) => /^\d{5}\.jpg$/.test(f)).length;
+if (!process.env.REDIFFUSION) journal(`film accéléré : ${url}, une image toutes les ${intervalle} s, jusqu'à ${limite} ; ${i} images déjà prises`);
 const liste = () => {
   const noms = readdirSync(dossier).filter((f) => /^\d{5}\.jpg$/.test(f)).sort();
   let s = noms.map((f) => `file '${f}'\nduration ${(1 / IMAGES_PAR_SECONDE).toFixed(4)}\n`).join("");
   if (noms.length) s += `file '${noms[noms.length - 1]}'\nduration 3\nfile '${noms[noms.length - 1]}'\n`;   // la dernière image tient 3 s
   writeFileSync(dossier + "/liste.txt", s);
 };
-while (Date.now() < fin && !existsSync(dossier + "/arreter")) {
+while (!process.env.REDIFFUSION && Date.now() < fin && !existsSync(dossier + "/arreter")) {
   const t0 = Date.now();
   if (i > 0 && i % 60 === 0) await ouvrir();   // la page est rechargée toutes les 60 images
   await envoyer("Runtime.evaluate", { expression: AJUSTER });

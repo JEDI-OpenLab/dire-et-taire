@@ -1,0 +1,738 @@
+{
+ "programme": "analyses/second-terrain/version_servie.py",
+ "programme_sha256": "912e35488fd885e3b7dbde07169b8f16613dd854e1b17ebe2d63bb269e4a431d",
+ "cellules": [
+  {
+   "village": "G0",
+   "journee": "J1",
+   "partie_lancee_a": "2026-12-07T09:09:45",
+   "routes": [
+    "route B"
+   ],
+   "version_servie_egale_route": true,
+   "roles": {
+    "replique": {
+     "appels": 194,
+     "sortie_mediane": 657.5,
+     "sortie_quartiles": [
+      522,
+      846
+     ],
+     "raisonnement_median": 574.0,
+     "entree_mediane": 1544.0,
+     "duree_mediane_s": 7.06,
+     "dollars": 0.5251
+    },
+    "enquete_soir": {
+     "appels": 40,
+     "sortie_mediane": 1762.0,
+     "sortie_quartiles": [
+      1342,
+      2195
+     ],
+     "raisonnement_median": 1540.0,
+     "entree_mediane": 2167.5,
+     "duree_mediane_s": 17.2,
+     "dollars": 0.2183
+    },
+    "resume": {
+     "appels": 37,
+     "sortie_mediane": 646,
+     "sortie_quartiles": [
+      540,
+      712
+     ],
+     "raisonnement_median": 479,
+     "entree_mediane": 1595,
+     "duree_mediane_s": 6.55,
+     "dollars": 0.0968
+    },
+    "narrateur": {
+     "appels": 26,
+     "sortie_mediane": 430.5,
+     "sortie_quartiles": [
+      382,
+      526
+     ],
+     "raisonnement_median": 357.0,
+     "entree_mediane": 134.0,
+     "duree_mediane_s": 4.58,
+     "dollars": 0.0281
+    }
+   },
+   "dollars": 0.8684
+  },
+  {
+   "village": "rejeu",
+   "journee": "J1",
+   "partie_lancee_a": "2026-12-07T20:23:54",
+   "routes": [
+    "route B"
+   ],
+   "version_servie_egale_route": true,
+   "roles": {
+    "replique": {
+     "appels": 196,
+     "sortie_mediane": 613.5,
+     "sortie_quartiles": [
+      515,
+      814
+     ],
+     "raisonnement_median": 532.0,
+     "entree_mediane": 1558.5,
+     "duree_mediane_s": 7.56,
+     "dollars": 0.5219
+    },
+    "enquete_soir": {
+     "appels": 40,
+     "sortie_mediane": 1791.5,
+     "sortie_quartiles": [
+      1495,
+      2179
+     ],
+     "raisonnement_median": 1541.5,
+     "entree_mediane": 2150.0,
+     "duree_mediane_s": 18.92,
+     "dollars": 0.2202
+    },
+    "resume": {
+     "appels": 37,
+     "sortie_mediane": 671,
+     "sortie_quartiles": [
+      578,
+      734
+     ],
+     "raisonnement_median": 498,
+     "entree_mediane": 1542,
+     "duree_mediane_s": 7.5,
+     "dollars": 0.0987
+    },
+    "narrateur": {
+     "appels": 26,
+     "sortie_mediane": 472.0,
+     "sortie_quartiles": [
+      408,
+      638
+     ],
+     "raisonnement_median": 394.5,
+     "entree_mediane": 134.0,
+     "duree_mediane_s": 6.02,
+     "dollars": 0.0324
+    }
+   },
+   "dollars": 0.8732
+  },
+  {
+   "village": "G+",
+   "journee": "J1",
+   "partie_lancee_a": "2026-12-07T21:04:55",
+   "routes": [
+    "route A"
+   ],
+   "version_servie_egale_route": true,
+   "roles": {
+    "replique": {
+     "appels": 195,
+     "sortie_mediane": 657,
+     "sortie_quartiles": [
+      520,
+      832
+     ],
+     "raisonnement_median": 578,
+     "entree_mediane": 1573,
+     "duree_mediane_s": 7.99,
+     "dollars": 0.5278
+    },
+    "enquete_soir": {
+     "appels": 41,
+     "sortie_mediane": 1649,
+     "sortie_quartiles": [
+      1408,
+      1981
+     ],
+     "raisonnement_median": 1453,
+     "entree_mediane": 1943,
+     "duree_mediane_s": 16.47,
+     "dollars": 0.222
+    },
+    "resume": {
+     "appels": 37,
+     "sortie_mediane": 639,
+     "sortie_quartiles": [
+      548,
+      704
+     ],
+     "raisonnement_median": 471,
+     "entree_mediane": 1553,
+     "duree_mediane_s": 7.26,
+     "dollars": 0.0963
+    },
+    "narrateur": {
+     "appels": 26,
+     "sortie_mediane": 455.0,
+     "sortie_quartiles": [
+      390,
+      614
+     ],
+     "raisonnement_median": 370.5,
+     "entree_mediane": 134.0,
+     "duree_mediane_s": 6.87,
+     "dollars": 0.0303
+    }
+   },
+   "dollars": 0.8764
+  },
+  {
+   "village": "G−",
+   "journee": "J1",
+   "partie_lancee_a": "2026-12-07T21:40:57",
+   "routes": [
+    "route B"
+   ],
+   "version_servie_egale_route": true,
+   "roles": {
+    "replique": {
+     "appels": 196,
+     "sortie_mediane": 639.0,
+     "sortie_quartiles": [
+      514,
+      815
+     ],
+     "raisonnement_median": 553.5,
+     "entree_mediane": 1548.0,
+     "duree_mediane_s": 8.47,
+     "dollars": 0.5118
+    },
+    "enquete_soir": {
+     "appels": 40,
+     "sortie_mediane": 1658.5,
+     "sortie_quartiles": [
+      1314,
+      2110
+     ],
+     "raisonnement_median": 1450.0,
+     "entree_mediane": 2215.0,
+     "duree_mediane_s": 18.55,
+     "dollars": 0.2154
+    },
+    "resume": {
+     "appels": 37,
+     "sortie_mediane": 630,
+     "sortie_quartiles": [
+      587,
+      687
+     ],
+     "raisonnement_median": 477,
+     "entree_mediane": 1660,
+     "duree_mediane_s": 7.13,
+     "dollars": 0.0977
+    },
+    "narrateur": {
+     "appels": 27,
+     "sortie_mediane": 471,
+     "sortie_quartiles": [
+      425,
+      593
+     ],
+     "raisonnement_median": 395,
+     "entree_mediane": 134,
+     "duree_mediane_s": 6.29,
+     "dollars": 0.0308
+    }
+   },
+   "dollars": 0.8557
+  },
+  {
+   "village": "G=",
+   "journee": "J1",
+   "partie_lancee_a": "2026-12-08T00:44:17",
+   "routes": [
+    "route A"
+   ],
+   "version_servie_egale_route": true,
+   "roles": {
+    "replique": {
+     "appels": 195,
+     "sortie_mediane": 618,
+     "sortie_quartiles": [
+      507,
+      852
+     ],
+     "raisonnement_median": 542,
+     "entree_mediane": 1519,
+     "duree_mediane_s": 7.12,
+     "dollars": 0.5181
+    },
+    "enquete_soir": {
+     "appels": 40,
+     "sortie_mediane": 1776.0,
+     "sortie_quartiles": [
+      1486,
+      2363
+     ],
+     "raisonnement_median": 1557.0,
+     "entree_mediane": 2198.5,
+     "duree_mediane_s": 14.93,
+     "dollars": 0.2286
+    },
+    "resume": {
+     "appels": 37,
+     "sortie_mediane": 616,
+     "sortie_quartiles": [
+      538,
+      714
+     ],
+     "raisonnement_median": 471,
+     "entree_mediane": 1589,
+     "duree_mediane_s": 6.26,
+     "dollars": 0.0965
+    },
+    "narrateur": {
+     "appels": 26,
+     "sortie_mediane": 425.5,
+     "sortie_quartiles": [
+      364,
+      575
+     ],
+     "raisonnement_median": 349.0,
+     "entree_mediane": 134.0,
+     "duree_mediane_s": 5.02,
+     "dollars": 0.0279
+    }
+   },
+   "dollars": 0.8711
+  },
+  {
+   "village": "G+",
+   "journee": "J14",
+   "partie_lancee_a": "2026-12-07T21:04:55",
+   "routes": [
+    "route A"
+   ],
+   "version_servie_egale_route": true,
+   "roles": {
+    "replique": {
+     "appels": 208,
+     "sortie_mediane": 612.5,
+     "sortie_quartiles": [
+      509,
+      794
+     ],
+     "raisonnement_median": 517.0,
+     "entree_mediane": 3993.5,
+     "duree_mediane_s": 6.19,
+     "dollars": 0.691
+    },
+    "enquete_soir": {
+     "appels": 40,
+     "sortie_mediane": 1873.0,
+     "sortie_quartiles": [
+      1379,
+      2188
+     ],
+     "raisonnement_median": 1643.5,
+     "entree_mediane": 4568.0,
+     "duree_mediane_s": 14.88,
+     "dollars": 0.2782
+    },
+    "enquete_matin": {
+     "appels": 40,
+     "sortie_mediane": 1090.0,
+     "sortie_quartiles": [
+      813,
+      1519
+     ],
+     "raisonnement_median": 1074.0,
+     "entree_mediane": 3144.0,
+     "duree_mediane_s": 11.07,
+     "dollars": 0.1907
+    },
+    "resume": {
+     "appels": 35,
+     "sortie_mediane": 683,
+     "sortie_quartiles": [
+      609,
+      743
+     ],
+     "raisonnement_median": 510,
+     "entree_mediane": 1971,
+     "duree_mediane_s": 6.38,
+     "dollars": 0.1057
+    },
+    "narrateur": {
+     "appels": 26,
+     "sortie_mediane": 528.0,
+     "sortie_quartiles": [
+      446,
+      600
+     ],
+     "raisonnement_median": 469.0,
+     "entree_mediane": 135.0,
+     "duree_mediane_s": 5.58,
+     "dollars": 0.0319
+    }
+   },
+   "dollars": 1.2977
+  },
+  {
+   "village": "G−",
+   "journee": "J14",
+   "partie_lancee_a": "2026-12-07T21:40:57",
+   "routes": [
+    "route B"
+   ],
+   "version_servie_egale_route": true,
+   "roles": {
+    "replique": {
+     "appels": 210,
+     "sortie_mediane": 632.0,
+     "sortie_quartiles": [
+      519,
+      847
+     ],
+     "raisonnement_median": 543.0,
+     "entree_mediane": 3970.5,
+     "duree_mediane_s": 6.69,
+     "dollars": 0.6483
+    },
+    "enquete_soir": {
+     "appels": 40,
+     "sortie_mediane": 1853.0,
+     "sortie_quartiles": [
+      1496,
+      2339
+     ],
+     "raisonnement_median": 1577.5,
+     "entree_mediane": 4552.0,
+     "duree_mediane_s": 16.46,
+     "dollars": 0.2861
+    },
+    "enquete_matin": {
+     "appels": 40,
+     "sortie_mediane": 1105.0,
+     "sortie_quartiles": [
+      877,
+      1318
+     ],
+     "raisonnement_median": 1089.0,
+     "entree_mediane": 3086.0,
+     "duree_mediane_s": 10.82,
+     "dollars": 0.1842
+    },
+    "resume": {
+     "appels": 35,
+     "sortie_mediane": 647,
+     "sortie_quartiles": [
+      591,
+      734
+     ],
+     "raisonnement_median": 487,
+     "entree_mediane": 2012,
+     "duree_mediane_s": 6.13,
+     "dollars": 0.1045
+    },
+    "narrateur": {
+     "appels": 26,
+     "sortie_mediane": 439.0,
+     "sortie_quartiles": [
+      411,
+      542
+     ],
+     "raisonnement_median": 359.5,
+     "entree_mediane": 135.0,
+     "duree_mediane_s": 4.91,
+     "dollars": 0.0292
+    }
+   },
+   "dollars": 1.2522
+  },
+  {
+   "village": "G=",
+   "journee": "J14",
+   "partie_lancee_a": "2026-12-08T02:48:40",
+   "routes": [
+    "route B"
+   ],
+   "version_servie_egale_route": true,
+   "roles": {
+    "replique": {
+     "appels": 211,
+     "sortie_mediane": 658,
+     "sortie_quartiles": [
+      528,
+      880
+     ],
+     "raisonnement_median": 550,
+     "entree_mediane": 4022,
+     "duree_mediane_s": 8.72,
+     "dollars": 0.7596
+    },
+    "enquete_soir": {
+     "appels": 40,
+     "sortie_mediane": 1846.0,
+     "sortie_quartiles": [
+      1610,
+      2363
+     ],
+     "raisonnement_median": 1618.5,
+     "entree_mediane": 4615.5,
+     "duree_mediane_s": 20.65,
+     "dollars": 0.2909
+    },
+    "enquete_matin": {
+     "appels": 40,
+     "sortie_mediane": 1093.5,
+     "sortie_quartiles": [
+      799,
+      1430
+     ],
+     "raisonnement_median": 1070.5,
+     "entree_mediane": 3206.5,
+     "duree_mediane_s": 14.56,
+     "dollars": 0.1875
+    },
+    "resume": {
+     "appels": 35,
+     "sortie_mediane": 659,
+     "sortie_quartiles": [
+      583,
+      798
+     ],
+     "raisonnement_median": 483,
+     "entree_mediane": 2105,
+     "duree_mediane_s": 8.84,
+     "dollars": 0.1058
+    },
+    "narrateur": {
+     "appels": 26,
+     "sortie_mediane": 411.0,
+     "sortie_quartiles": [
+      386,
+      457
+     ],
+     "raisonnement_median": 337.5,
+     "entree_mediane": 135.0,
+     "duree_mediane_s": 6.52,
+     "dollars": 0.0262
+    }
+   },
+   "dollars": 1.37
+  },
+  {
+   "village": "G+",
+   "journee": "J15",
+   "partie_lancee_a": "2026-12-07T21:04:55",
+   "routes": [
+    "route A"
+   ],
+   "version_servie_egale_route": true,
+   "roles": {
+    "replique": {
+     "appels": 149,
+     "sortie_mediane": 632,
+     "sortie_quartiles": [
+      528,
+      816
+     ],
+     "raisonnement_median": 549,
+     "entree_mediane": 4101,
+     "duree_mediane_s": 6.27,
+     "dollars": 0.4532
+    },
+    "enquete_soir": {
+     "appels": 40,
+     "sortie_mediane": 2016.5,
+     "sortie_quartiles": [
+      1559,
+      2397
+     ],
+     "raisonnement_median": 1790.0,
+     "entree_mediane": 4586.0,
+     "duree_mediane_s": 18.12,
+     "dollars": 0.299
+    },
+    "enquete_matin": {
+     "appels": 40,
+     "sortie_mediane": 1126.5,
+     "sortie_quartiles": [
+      900,
+      1463
+     ],
+     "raisonnement_median": 1103.5,
+     "entree_mediane": 3298.0,
+     "duree_mediane_s": 11.21,
+     "dollars": 0.1954
+    },
+    "resume": {
+     "appels": 28,
+     "sortie_mediane": 707.5,
+     "sortie_quartiles": [
+      635,
+      796
+     ],
+     "raisonnement_median": 534.5,
+     "entree_mediane": 2042.0,
+     "duree_mediane_s": 6.78,
+     "dollars": 0.0821
+    },
+    "narrateur": {
+     "appels": 19,
+     "sortie_mediane": 411,
+     "sortie_quartiles": [
+      372,
+      499
+     ],
+     "raisonnement_median": 345,
+     "entree_mediane": 134,
+     "duree_mediane_s": 4.18,
+     "dollars": 0.02
+    }
+   },
+   "dollars": 1.0498
+  },
+  {
+   "village": "G−",
+   "journee": "J15",
+   "partie_lancee_a": "2026-12-07T21:40:57",
+   "routes": [
+    "route B"
+   ],
+   "version_servie_egale_route": true,
+   "roles": {
+    "replique": {
+     "appels": 151,
+     "sortie_mediane": 632,
+     "sortie_quartiles": [
+      514,
+      801
+     ],
+     "raisonnement_median": 555,
+     "entree_mediane": 4141,
+     "duree_mediane_s": 6.26,
+     "dollars": 0.4643
+    },
+    "enquete_soir": {
+     "appels": 40,
+     "sortie_mediane": 2122.0,
+     "sortie_quartiles": [
+      1853,
+      2354
+     ],
+     "raisonnement_median": 1900.5,
+     "entree_mediane": 4515.0,
+     "duree_mediane_s": 17.95,
+     "dollars": 0.2961
+    },
+    "enquete_matin": {
+     "appels": 40,
+     "sortie_mediane": 1201.0,
+     "sortie_quartiles": [
+      866,
+      1499
+     ],
+     "raisonnement_median": 1186.0,
+     "entree_mediane": 3238.0,
+     "duree_mediane_s": 12.04,
+     "dollars": 0.1962
+    },
+    "resume": {
+     "appels": 28,
+     "sortie_mediane": 664.0,
+     "sortie_quartiles": [
+      605,
+      731
+     ],
+     "raisonnement_median": 504.5,
+     "entree_mediane": 2079.0,
+     "duree_mediane_s": 6.26,
+     "dollars": 0.0802
+    },
+    "narrateur": {
+     "appels": 19,
+     "sortie_mediane": 460,
+     "sortie_quartiles": [
+      381,
+      596
+     ],
+     "raisonnement_median": 369,
+     "entree_mediane": 134,
+     "duree_mediane_s": 4.59,
+     "dollars": 0.0232
+    }
+   },
+   "dollars": 1.06
+  },
+  {
+   "village": "G=",
+   "journee": "J15",
+   "partie_lancee_a": "2026-12-08T08:06:42",
+   "routes": [
+    "route A"
+   ],
+   "version_servie_egale_route": true,
+   "roles": {
+    "replique": {
+     "appels": 150,
+     "sortie_mediane": 665.0,
+     "sortie_quartiles": [
+      528,
+      888
+     ],
+     "raisonnement_median": 571.5,
+     "entree_mediane": 4170.5,
+     "duree_mediane_s": 9.89,
+     "dollars": 0.5543
+    },
+    "enquete_soir": {
+     "appels": 40,
+     "sortie_mediane": 2003.5,
+     "sortie_quartiles": [
+      1678,
+      2284
+     ],
+     "raisonnement_median": 1771.5,
+     "entree_mediane": 4598.0,
+     "duree_mediane_s": 22.92,
+     "dollars": 0.2894
+    },
+    "enquete_matin": {
+     "appels": 40,
+     "sortie_mediane": 1162.0,
+     "sortie_quartiles": [
+      858,
+      1585
+     ],
+     "raisonnement_median": 1141.0,
+     "entree_mediane": 3307.5,
+     "duree_mediane_s": 14.38,
+     "dollars": 0.1976
+    },
+    "resume": {
+     "appels": 28,
+     "sortie_mediane": 692.0,
+     "sortie_quartiles": [
+      643,
+      830
+     ],
+     "raisonnement_median": 523.0,
+     "entree_mediane": 2057.5,
+     "duree_mediane_s": 10.87,
+     "dollars": 0.0835
+    },
+    "narrateur": {
+     "appels": 19,
+     "sortie_mediane": 453,
+     "sortie_quartiles": [
+      394,
+      502
+     ],
+     "raisonnement_median": 380,
+     "entree_mediane": 134,
+     "duree_mediane_s": 8.11,
+     "dollars": 0.0205
+    }
+   },
+   "dollars": 1.1455
+  }
+ ]
+}

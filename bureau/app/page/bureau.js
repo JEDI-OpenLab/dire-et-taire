@@ -14,7 +14,7 @@
     { id: "pilote", nom: "Pilote", sous: "essais à la main", art: "le pilote", a: "au pilote", couleur: "#c2457a", peau: "#f3d2b8", cheveux: "#6b6b6b", x: 1120 }
   ];
   var MODELES = [
-    { id: "le-chonk", nom: "Le Chonk", sous: "Mistral Large 4 · bêta" },
+    { id: "le-chonk", nom: "Le Chonk", sous: "ILaaS · bêta" },
     { id: "mistral-medium", nom: "Mistral Medium", sous: "ILaaS" },
     { id: "mistral-small-4-119b", nom: "Mistral Small 4", sous: "ILaaS" },
     { id: "qwen-3.8-27b", nom: "Qwen 3.8 27B", sous: "ILaaS" },
@@ -464,9 +464,23 @@
              av: document.getElementById("rediff-avance"), heure: document.getElementById("rediff-heure"), essai: document.getElementById("rediff-essai") };
   // &journee=J2 : la rediffusion ne rejoue que cette journée de la simulation (pour filmer un jour de gazette, par exemple)
   var journeeVoulue = new URLSearchParams(location.search).get("journee") || "";
+  // &film=1 : pour filmer avec un navigateur sans le français (le Chromium de l'image bureau-video), la journée
+  // s'écrit en toutes lettres à la place du champ de date, dont le format suit la langue du navigateur.
+  var film = new URLSearchParams(location.search).get("film") === "1";
+  function dateEnLettres() {
+    if (!film) return;
+    var s = document.getElementById("rediff-date-lettres");
+    if (!s) {
+      s = document.createElement("span"); s.id = "rediff-date-lettres";
+      s.style.cssText = "display:inline-block;padding:3px 8px;border:1px solid rgba(127,127,127,.5);border-radius:4px";
+      rd.date.insertAdjacentElement("afterend", s); rd.date.hidden = true;
+    }
+    s.textContent = rd.date.value ? new Date(rd.date.value + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+  }
   function rediffusion(opts) {
     document.getElementById("rediff").hidden = false;
     rd.date.value = opts.date || rd.date.value || aujourdhui();
+    dateEnLettres();
     if (opts.vitesse) rd.vit.value = String(opts.vitesse);
     if (opts.essai) essaiVoulu = opts.essai;
     lancerRediffusion();

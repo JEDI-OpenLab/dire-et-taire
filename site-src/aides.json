@@ -271,5 +271,19 @@
    "{GH}analyses/premier-terrain/comptes_passage.py",
    "Le programme"
   ]
+ },
+ "gaz-repliques": {
+  "titre": "Lire les courbes",
+  "texte": [
+   "<b>Une position</b> sur l'axe horizontal : une journée, de J1, jour où le lecteur reçoit le livre, à J15. Les lignes pointillées verticales marquent les quatre jours de parution de la gazette, J2, J5, J8 et J11 : chacun des quarante habitants la lit le matin, après l'enquête.",
+   "<b>La hauteur</b> : le nombre de répliques générées ce jour-là qui contiennent au moins un des marqueurs fixés d'avance : « gazette », « journal », « journaux », « article », « presse », « canard », avec leurs pluriels. Le programme ne lit pas les répliques : il cherche des mots. Une réplique qui parle de la gazette sans ces mots n'est pas comptée ; une réplique qui emploie l'un d'eux pour autre chose l'est.",
+   "<b>Les séries</b> : la gazette favorable en bleu, ronds ; la critique en orange, carrés ; la neutre en vert d'eau, losanges ; le passage 1, sans gazette, en gris, tirets et ronds creux : il donne le plancher de la mesure, c'est-à-dire ses fausses alertes. Chaque série est nommée à droite, avec son total de J1 à J15. Les trois couleurs restent distinctes pour les principales formes de daltonisme, en clair comme en sombre ; les formes des points les doublent.",
+   "<b>Un seul axe</b>, en répliques : les hauteurs se comparent directement. Le nombre de répliques générées varie pourtant d'une journée à l'autre, de 134 à 373, et surtout les samedis de marché, J6 et J13 : le tableau journée par journée le donne.",
+   "Ce sont des comptes d'un village par version, sur une graine : ils décrivent, ils ne prouvent rien. Les valeurs viennent du programme comptes_gazettes.py ; le site refuse de dessiner la figure si le programme a changé depuis."
+  ],
+  "lien": [
+   "{GH}analyses/second-terrain/comptes_gazettes.py",
+   "Le programme"
+  ]
  }
 }

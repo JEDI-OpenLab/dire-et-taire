@@ -58,11 +58,13 @@
 <script>
 (function () {
   "use strict";
-  var tout = new URLSearchParams(location.search).get("tout") === "1";
+  var q = new URLSearchParams(location.search), tout = q.get("tout") === "1";
+  // &a=instant (secondes depuis 1970) : la page telle qu'elle était à cet instant, pour la filmer après coup
+  var a = q.get("a"), maintenantPage = null;
   var LIBELLES = { en_cours: "en cours", termine: "terminé", en_pause: "en pause", arrete: "arrêté par le garde-fou", silencieux: "silencieux" };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function heure(t) { return new Date(t * 1000).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
-  function jourHeure(t) { var d = new Date(t * 1000), auj = new Date(); return (d.toDateString() === auj.toDateString() ? "" : d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" }) + ", ") + heure(t); }
+  function jourHeure(t) { var d = new Date(t * 1000), auj = maintenantPage ? new Date(maintenantPage * 1000) : new Date(); return (d.toDateString() === auj.toDateString() ? "" : d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" }) + ", ") + heure(t); }
   function duree(s) { if (s == null) return "?"; s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? h + " h " + String(m).padStart(2, "0") : m + " min"; }
   function dollars(x) { return (x || 0).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " $"; }
   function nombre(x) { return (x || 0).toLocaleString("fr-FR"); }
@@ -85,8 +87,8 @@
       var jouer = p.a_jouer.length ? p.a_jouer[0] + (p.a_jouer.length > 1 ? " à " + p.a_jouer[p.a_jouer.length - 1] : "") : "?";
       var plaf = p.plafond, r = plaf ? p.depense / plaf : 0;
       var mini = plaf ? '<div class="mini" title="dépense de cette partie sur son plafond"><div class="' + (r > 0.9 ? "rouge" : r > 0.75 ? "chaud" : "") + '" style="width:' + Math.min(100, 100 * r) + '%"></div></div>' : "";
-      return '<div class="partie"><div class="nom">' + esc(p.dossier) + " · " + esc(p.modele) + "<br>" + esc(jouer) + " : " + p.faites.length + " sur " + p.a_jouer.length + " jouées</div>" +
-        "<div>" + nombre(p.appels) + " appels" + (p.erreurs ? ", " + p.erreurs + " erreurs" : "") + " · " + dollars(p.depense) + (plaf ? " sur un plafond de " + dollars(plaf) + " (" + Math.round(100 * r) + " %)" : " · pas de plafond") + mini + "</div></div>";
+      return '<div class="partie"><div class="nom">' + esc(p.dossier) + " · " + esc(p.modele) + "<br>" + esc(jouer) + " : " + p.faites.length + (p.faites.length > 1 ? " jouées" : " jouée") + " sur " + p.a_jouer.length + "</div>" +
+        "<div>" + nombre(p.appels) + (p.appels > 1 ? " appels" : " appel") + (p.erreurs ? ", " + p.erreurs + (p.erreurs > 1 ? " erreurs" : " erreur") : "") + " · " + dollars(p.depense) + (plaf ? " sur un plafond de " + dollars(plaf) + " (" + Math.round(100 * r) + " %)" : " · pas de plafond") + mini + "</div></div>";
     }).join("");
     var alerte = "", d = s.parties[s.parties.length - 1];
     if (s.etat === "arrete" && d.arret) alerte = '<div class="alerte">Le garde-fou a arrêté la partie avant ' + esc(d.arret.avant) + " : " + dollars(d.arret.depense_dollars) + " dépensés, réserve " + dollars(d.arret.reserve_dollars) + ", plafond " + dollars(d.arret.plafond_dollars) + ". La suite se décide avant de reprendre.</div>";
@@ -94,23 +96,25 @@
     else if (s.etat === "en_pause") alerte = '<div class="alerte douce">La dernière partie a joué toutes ses journées ; la suite n\'a pas encore démarré.</div>';
     return '<section class="carte-av"><h2>' + esc(s.essai) + " <small>" + esc(titre(s.condition)) + " · " + esc(s.modele) + '</small><span class="etat ' + esc(s.etat) + '"><i></i>' + esc(LIBELLES[s.etat] || s.etat) + "</span></h2>" +
       '<p class="cond">' + esc(s.condition) + "</p>" +
-      '<div class="barre" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><div style="width:' + pct + '%"></div><span>' + esc(ou) + " · " + s.faites.length + " journées sur " + s.prevues.length + " · " + pct.toLocaleString("fr-FR") + " %</span></div>" +
+      '<div class="barre" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><div style="width:' + pct + '%"></div><span>' + esc(ou) + " · " + s.faites.length + (s.faites.length > 1 ? " journées" : " journée") + " sur " + s.prevues.length + " · " + pct.toLocaleString("fr-FR") + " %</span></div>" +
       '<div class="jours" aria-hidden="true">' + jours + "</div>" +
       '<div class="chiffres"><div>Début<b>' + jourHeure(s.debut) + "</b></div><div>Écoulé<b>" + duree(s.ecoule_s) + "</b></div><div>Fin estimée<b>" + fin + "</b></div>" +
-      "<div>Appels<b>" + nombre(s.appels) + (s.erreurs ? " · " + s.erreurs + " erreurs" : "") + "</b></div><div>Dépense du passage<b>" + dollars(s.depense) + "</b></div><div>Dernier signe<b>" + (maintenant - s.activite < 60 ? "à l'instant" : "il y a " + duree(maintenant - s.activite)) + "</b></div></div>" +
+      "<div>Appels<b>" + nombre(s.appels) + (s.erreurs ? " · " + s.erreurs + (s.erreurs > 1 ? " erreurs" : " erreur") : "") + "</b></div><div>Dépense du passage<b>" + dollars(s.depense) + "</b></div><div>Dernier signe<b>" + (maintenant - s.activite < 60 ? "à l'instant" : "il y a " + duree(maintenant - s.activite)) + "</b></div></div>" +
       alerte + '<div class="parties">' + parties + "</div>" +
       '<div class="liens"><a href="village.html?mode=direct&amp;essai=' + encodeURIComponent(s.essai) + '">Voir ce village sur la carte, seul</a></div></section>';
   }
 
   var modeEl = document.getElementById("mode"), modeTexte = document.getElementById("mode-texte");
   function charger() {
-    fetch("avancement/etat" + (tout ? "?tout=1" : ""), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (r) {
+    var p = []; if (tout) p.push("tout=1"); if (a) p.push("a=" + encodeURIComponent(a));
+    fetch("avancement/etat" + (p.length ? "?" + p.join("&") : ""), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (r) {
+      maintenantPage = a ? r.heure : null;
       var sims = r.simulations || [];
       var actifs = sims.filter(function (s) { return s.etat === "en_cours"; }).length;
       modeEl.dataset.etat = actifs ? "direct" : "connexion";
       modeTexte.textContent = actifs ? actifs + (actifs > 1 ? " simulations en cours" : " simulation en cours") : "Aucune simulation en cours";
       document.getElementById("liste").innerHTML = sims.length ? sims.map(function (s) { return carte(s, r.heure, r.silence_s); }).join("") : '<p class="vide">Aucune simulation active depuis 36 heures.</p>';
-      document.getElementById("maj").textContent = "mis à jour à " + new Date().toLocaleTimeString("fr-FR");
+      document.getElementById("maj").textContent = (a ? "rediffusion · " : "mis à jour à ") + new Date((a ? r.heure * 1000 : Date.now())).toLocaleTimeString("fr-FR");
     }).catch(function () { modeEl.dataset.etat = "hors-ligne"; modeTexte.textContent = "Relais injoignable · nouvel essai…"; });
   }
   charger();

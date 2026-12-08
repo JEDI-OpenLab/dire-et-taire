@@ -11,8 +11,14 @@ Les réglages sont ceux des vidéos du site (bureau/LISEZMOI.md) : 1280 × 800, 
 vidéos sont sans paroles, parce que les répliques du second terrain ne sont pas publiées. Tout va dans
 /srv/chonk/archives/videos/2026-12-07-nuit/, hors de /srv/chonk/mesures. Un échec n'empêche pas les vidéos suivantes.
 
-Usage, sur la station : python3 videos_fin_de_nuit.py [--sans-attendre] [--durees]
+Usage, sur la station : python3 videos_fin_de_nuit.py [--sans-attendre] [--durees] [--dossier NOM] [--sans-avancement]
   --durees : calcule seulement la durée de chaque rediffusion, sans rien filmer
+  --dossier : un autre dossier de /srv/chonk/archives/videos (vidéos refaites)
+  --sans-avancement : ne touche pas au film accéléré de la page d'avancement
+
+Refaites le 8 décembre 2026, après la nuit, pour corriger deux défauts des premières : la journée s'écrit en toutes
+lettres (&film=1 : le Chromium de l'image n'a pas le français, et son champ de date s'affichait à l'américaine) ;
+le tableau des modèles du bureau ne nomme plus le modèle servi sous Le Chonk.
 """
 import argparse
 import datetime
@@ -169,7 +175,7 @@ def rediffusions(seulement_durees):
             journal(f"{page}, {nom}, {JOURNEE} ({date}) : {n} événements, rediffusion de {ms / 1000:.0f} s à × {VITESSE}.")
             if not seulement_durees:
                 url = (f"{RELAIS}/{page}?mode=rediffusion&date={date}&essai={essai}&vitesse={VITESSE}&paroles=0"
-                       f"&journee={JOURNEE}")
+                       f"&journee={JOURNEE}&film=1")
                 filmer(f"{page}-{JOURNEE}-{nom}", url, ms + 15000)   # 15 s de plus : chargement, dernières bulles
 
 
@@ -177,12 +183,17 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--sans-attendre", action="store_true")
     p.add_argument("--durees", action="store_true", help="calcule seulement la durée de chaque rediffusion")
+    p.add_argument("--dossier", help="autre dossier de /srv/chonk/archives/videos")
+    p.add_argument("--sans-avancement", action="store_true")
     a = p.parse_args()
+    global NUIT, NUIT_CONTENEUR
+    if a.dossier:
+        NUIT, NUIT_CONTENEUR = NUIT.parent / a.dossier, f"/videos/{a.dossier}"
     NUIT.mkdir(parents=True, exist_ok=True)
     journal("Vidéos de fin de nuit" + (" : durées seulement" if a.durees else "") + ".")
     if not a.sans_attendre and not a.durees:
         attendre()
-    if not a.durees:
+    if not a.durees and not a.sans_avancement:
         avancement()
     rediffusions(a.durees)
     journal("Vidéos de fin de nuit terminées.")

@@ -3,7 +3,8 @@
    direct (événements du village et appels de la clé « village »), démonstration (village et répliques fictifs),
    rediffusion d'une journée. Adresse directe : village.html?mode=demo
    Les trajets sont une mise en scène : l'ordonnanceur décide des rencontres ; le dessin les fait marcher.
-   Options : &paroles=0 masque toutes les paroles (pour filmer), &panneau=1 ouvre le panneau de conversation (panneau.js),
+   Options : &paroles=0 masque toutes les paroles (pour filmer), &film=1 écrit la journée en toutes lettres (pour filmer
+   avec un navigateur sans le français), &panneau=1 ouvre le panneau de conversation (panneau.js),
    &essai=DT-M1-001 ne rejoue qu'un essai. Une simulation sans fichier en direct (étape −1) est posée sur la carte
    d'après son planning, que le relais lit dans le dossier de la simulation. */
 (function () {
@@ -1195,8 +1196,22 @@
   var rd = { date: document.getElementById("rediff-date"), vit: document.getElementById("rediff-vitesse"), go: document.getElementById("rediff-lancer"), av: document.getElementById("rediff-avance"), heure: document.getElementById("rediff-heure"), essai: document.getElementById("rediff-essai") };
   // &journee=J2 : la rediffusion ne rejoue que cette journée de la simulation (pour filmer un jour de gazette, par exemple)
   var journeeVoulue = new URLSearchParams(location.search).get("journee") || "";
+  // &film=1 : pour filmer avec un navigateur sans le français (le Chromium de l'image bureau-video), la journée
+  // s'écrit en toutes lettres à la place du champ de date, dont le format suit la langue du navigateur.
+  var film = new URLSearchParams(location.search).get("film") === "1";
+  function dateEnLettres() {
+    if (!film) return;
+    var s = document.getElementById("rediff-date-lettres");
+    if (!s) {
+      s = document.createElement("span"); s.id = "rediff-date-lettres";
+      s.style.cssText = "display:inline-block;padding:3px 8px;border:1px solid rgba(127,127,127,.5);border-radius:4px";
+      rd.date.insertAdjacentElement("afterend", s); rd.date.hidden = true;
+    }
+    s.textContent = rd.date.value ? new Date(rd.date.value + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+  }
   function rediffusion(opts) {
     rd.date.value = opts.date || rd.date.value || aujourdhui();
+    dateEnLettres();
     if (opts.vitesse) rd.vit.value = String(opts.vitesse);
     if (opts.essai) essaiVoulu = opts.essai;
     lancer();

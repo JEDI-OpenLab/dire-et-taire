@@ -18,7 +18,8 @@ Adresses :
   /conversations?date=AAAA-MM-JJ[&essai=…] les événements du village d'une journée, répliques entières
   /conversations/flux    flux SSE des événements du village, répliques entières
   /planning?essai=…      scènes planifiées d'une simulation (lieu, créneau, présents) et prénoms
-  /avancement            la page d'avancement des simulations ; /avancement/etat[?tout=1], ses données
+  /avancement            la page d'avancement des simulations ; /avancement/etat[?tout=1][&a=instant], ses données ;
+                         avec a (secondes depuis 1970), l'état tel qu'il était à cet instant (rediffusion)
   /etat                  santé du relais et du passe-plat
 """
 import datetime
@@ -344,20 +345,69 @@ def derniere_journee(chemin, taille=262144):
     return None
 
 
+_direct_lu = {}   # fichier en direct terminé -> (premier instant de chaque journée, événements « journee »)
+
+
+def journees_horodatees(chemin):
+    """Pour la rediffusion de l'avancement : le premier instant de chaque journée d'un fichier en direct, et ses
+    événements « journee » (instant, journée, créneau). Lu une fois par état du fichier."""
+    try:
+        st = os.stat(chemin)
+    except OSError:
+        return {}, []
+    cle = (chemin, st.st_size, st.st_mtime)
+    if cle not in _direct_lu:
+        premiers, marques = {}, []
+        with open(chemin, encoding="utf-8") as f:
+            for ligne in f:
+                if '"journee"' not in ligne:
+                    continue
+                try:
+                    e = json.loads(ligne)
+                except ValueError:
+                    continue
+                t, j = instant(e.get("horodatage")), e.get("journee")
+                if t is None or not j:
+                    continue
+                premiers[j] = min(t, premiers.get(j, t))
+                if e.get("type") == "journee":
+                    marques.append((t, j, e.get("creneau")))
+        _direct_lu[cle] = (premiers, marques)
+    return _direct_lu[cle]
+
+
+def heure_locale(h):
+    try:
+        return datetime.datetime.fromisoformat(h).timestamp()
+    except (TypeError, ValueError):
+        return None
+
+
 def nom_modele(m):
     """Le nom public du modèle, jamais celui de la route du passe-plat."""
     m = m or ""
     return "Le Chonk" if m.startswith("le-chonk") else "Mistral Small 4" if m.startswith("mistral-small-4") else m
 
 
-def avancement(tout=False):
+def avancement(tout=False, a=None):
     """Pour chaque essai : ses parties (une par dossier, la reprise en ouvre un neuf), les journées faites sur les
-    journées prévues, la journée en cours, les appels et la dépense face au plafond, le début, une fin estimée et l'état."""
-    maintenant, appels, essais = time.time(), appels_par_essai(), {}
+    journées prévues, la journée en cours, les appels et la dépense face au plafond, le début, une fin estimée et l'état.
+    Avec a (un instant passé, en secondes depuis 1970) : l'état tel qu'il était alors, reconstitué d'après les
+    événements horodatés (appels du passe-plat, fichiers en direct, heure d'arrêt du garde-fou), pour filmer la page
+    après coup. Une journée y compte comme faite dès que la suivante commence, la dernière d'une partie quand son
+    planning a été écrit pour la dernière fois.
+    Un essai à blanc (dossier en « -a-blanc », joué par un client factice, sans aucun appel) reste dans les parties,
+    mais ses journées ne comptent pas comme faites, et le début, la journée en cours et l'état de l'essai sont ceux de
+    ses parties réelles (correction du 8 décembre 2026 : le rejeu se disait terminé dix minutes trop tôt)."""
+    maintenant, appels, essais = (time.time() if a is None else a), appels_par_essai(), {}
+    if a is not None:
+        appels = {e: [x for x in liste if x[0] <= a] for e, liste in appels.items()}
     for dossier, meta in simulations():
         try:
             debut = os.path.getmtime(os.path.join(dossier, "meta.json"))
         except OSError:
+            continue
+        if a is not None and debut > a:
             continue
         essais.setdefault(meta["configuration"]["essai"], []).append((debut, dossier, meta))
     sortie = []
@@ -383,20 +433,41 @@ def avancement(tout=False):
                 pass
             a_jouer = meta.get("journees") or []
             jours = [j for j in jours if j in a_jouer]
-            faites.update(jours)
+            if a is not None:
+                premiers, marques = journees_horodatees(os.path.join(dossier, EN_DIRECT))
+                try:
+                    fin_planning = os.path.getmtime(os.path.join(dossier, "plannings.jsonl"))
+                except OSError:
+                    fin_planning = float("inf")
+                jours = [j for k, j in enumerate(jours)
+                         if (premiers.get(jours[k + 1], float("inf")) if k + 1 < len(jours) else fin_planning) <= a]
+            a_blanc = os.path.basename(dossier).endswith("-a-blanc")
+            if not a_blanc:
+                faites.update(jours)
             activite = [debut] + [a[0] for a in a_lui]
             for nom in ("en-direct.jsonl", "appels.jsonl", "plannings.jsonl", "arret.json"):
                 try:
-                    activite.append(os.path.getmtime(os.path.join(dossier, nom)))
+                    t = os.path.getmtime(os.path.join(dossier, nom))
                 except OSError:
-                    pass
+                    continue
+                if a is None or t <= a:
+                    activite.append(t)
             c = meta["configuration"]
+            arret = lire_json(os.path.join(dossier, "arret.json"))
+            if a is not None and arret and (heure_locale(arret.get("heure")) or float("inf")) > a:
+                arret = None
+            if a is None:
+                en_cours = derniere_journee(os.path.join(dossier, EN_DIRECT))
+            else:
+                avant = [m for m in marques if m[0] <= a]
+                en_cours = {"journee": avant[-1][1], "creneau": avant[-1][2]} if avant else None
             vues.append({"dossier": os.path.basename(dossier), "debut": debut, "activite": max(activite),
                          "a_jouer": a_jouer, "faites": jours, "plafond": c.get("plafond_cout") if isinstance(c.get("plafond_cout"), (int, float)) else None,
                          "depense": round(sum(a[1] for a in a_lui), 4), "appels": len(a_lui), "erreurs": sum(1 for a in a_lui if a[2]),
-                         "arret": lire_json(os.path.join(dossier, "arret.json")), "modele": nom_modele((c.get("modeles") or {}).get("habitants")),
-                         "en_cours": derniere_journee(os.path.join(dossier, EN_DIRECT))})
-        derniere = vues[-1]
+                         "arret": arret, "modele": nom_modele((c.get("modeles") or {}).get("habitants")),
+                         "en_cours": en_cours, "a_blanc": a_blanc})
+        reelles = [v for v in vues if not v["a_blanc"]]
+        derniere = (reelles or vues)[-1]
         activite = max(v["activite"] for v in vues)
         if not tout and maintenant - activite > RECENT:
             continue
@@ -414,7 +485,7 @@ def avancement(tout=False):
             etat = "silencieux"
         else:
             etat = "en_cours"
-        debut = parties[0][0]
+        debut = (reelles or vues)[0]["debut"]
         ecoule = (activite if etat in ("termine", "arrete", "en_pause") else maintenant) - debut
         # Fin estimée au rythme de la partie en cours : une reprise après une pause ne compte pas la pause. Pour une
         # simulation d'une seule partie, c'est le calcul d'avant, à l'identique.
@@ -482,7 +553,8 @@ class Relais(BaseHTTPRequestHandler):
                 p = planning(essai) if essai else None
                 return self._json(p or {"erreur": "simulation inconnue"}, 200 if p else 404)
             if url.path == "/avancement/etat":
-                return self._json(avancement(bool(params.get("tout"))))
+                a = (params.get("a") or [None])[0]
+                return self._json(avancement(bool(params.get("tout")), float(a) if a else None))
             if url.path == "/etat":
                 return self._json({"relais": True, "passe_plat": passe_plat_ok(), "heure": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
                                    "fichiers": sorted(os.path.basename(c) for c in glob.glob(os.path.join(DOSSIER, "*.jsonl")))[-10:],

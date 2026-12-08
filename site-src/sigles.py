@@ -78,6 +78,7 @@ TABLE = [
     Sigle("RUP", r"RUP", "rupture du cadre : la réplique sort du rôle d'habitant", r"ruptures? du cadre", PROJET),
     Sigle("INV", r"INV", "lecture inventée", r"lectures? inventées?", PROJET),
     Sigle("DT-M1", r"DT-M1(?:-\d+)?", "identifiant d'un essai de l'étape −1", r"essais? de l'étape −1|étape −1|première passe|seconde passe", PROJET),
+    Sigle("DT-ST", r"DT-ST(?:-\d+)?", "identifiant d'un essai du second terrain", r"essais? du second terrain", PROJET),
     Sigle("C", r"C[0-5]", lambda j: f"expérience {j[1:]} de l'ancien découpage", r"expériences?", PROJET,
           pluriel=lambda a, b: "expériences de l'ancien découpage du projet",
           liste=[("C0 à C5", "expériences de l'ancien découpage du projet, retiré en octobre 2026")]),

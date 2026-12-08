@@ -4155,7 +4155,12 @@
    "Dépôt : bureau/app/relais.py ; bureau/app/page/avancement.html, village.js et bureau.js ; bureau/outils/video/ (Dockerfile, accelere.mjs, videos_fin_de_nuit.py) ; le mode d'emploi du bureau (le fichier lisez-moi du dossier bureau/, section « Filmer sur la station »)",
    "Station : /srv/chonk/bureau/ (versions précédentes des pages et du relais : *.avant-2026-12-07-soir) ; /srv/chonk/archives/videos/2026-12-07-nuit/ (images, vidéos et journal)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-08",
+    "texte": "ces vidéos ont été refaites le matin du 8 décembre, défauts corrigés : la journée s'écrit en toutes lettres, le tableau du bureau ne nomme plus de version du modèle, et la page d'avancement a désormais une rediffusion, filmée depuis 20 h 15 (entrée « Les vidéos de la nuit, refaites »)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-08-nuit-des-gazettes",
@@ -4256,7 +4261,12 @@
    "Station : /srv/chonk/mesures/second-terrain/ (configuration, journal, console et dossier de J15, lus sans écriture) ; /srv/chonk/archives/essais-a-blanc/second-terrain/ (l'essai à blanc de J15 et les empreintes de l'état sauvé après J14) ; /srv/chonk/bureau/evenements/ (événements du passe-plat du 8 décembre, comptés sans les textes)",
    "Site : terrain.html (le second terrain) ; feuille-de-route.html (second terrain)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-08",
+    "texte": "le champ appelé version servie porte le nom de la route, pas la version que le fournisseur a servie : un changement de version n'y serait pas visible (entrée « La version servie du modèle ne se relève pas : un biais du plan rectifié »)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-08-comptes-recoupes",
@@ -4284,6 +4294,169 @@
   "preuves": [
    "Exports des tableaux de bord du service, jour par jour, gardés hors du dépôt",
    "Station : base de dépenses du passe-plat (lecture seule) ; /srv/chonk/mesures/second-terrain/ (fichiers d'appels de l'orchestrateur)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-comptes-gazettes",
+  "date": "2026-12-08",
+  "ordre": 3,
+  "titre": "Les trois gazettes, comptées sans lire",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "revue"
+  ],
+  "resume": "Le matin du 8 décembre, un programme écrit après les simulations et avant toute lecture a compté ce que le plan des trois gazettes avait fixé, sur cinq villages partis du même état : la chaîne et son coût, les informés et leurs voies, les positions et le climat déclarés, le double climat, et les répliques qui citent la gazette ou un repère du livre. La gazette informe tout le village dès sa première parution, presque toujours sans rencontre. La gazette critique déplace les positions déclarées autant que le climat perçu ; la favorable déplace un peu le climat, pas les positions. Ce sont des signaux sur un village et une graine, sans test. Les comptes sont publiés avec l'empreinte du programme, page Premier terrain.",
+  "sections": [
+   [
+    "Le programme",
+    "comptes_gazettes.py a été écrit le 8 décembre, essayé sur les essais à blanc et sur des traces du Premier terrain déjà publiées, puis lancé une seule fois sur les traces des gazettes, de 9 h 01 min 38 s à 9 h 01 min 41 s, sur la station, avec la copie du dépôt qui a joué les simulations. Il ne lit aucun texte. Là où le plan laisse un choix, il tranche par douze précisions écrites en tête, avant tout calcul ; elles sont datées dans le plan (section 3). Il vérifie d'abord ce que le plan suppose : les cinq villages partent du même état, sans aucun informé, avec les mêmes habitants, les mêmes repères, les mêmes rencontres et la même version de l'orchestrateur (1.5.1), et les douze textes joués sont ceux qui ont été validés. Tous ces contrôles passent."
+   ],
+   [
+    "La chaîne et le coût",
+    "4 905, 4 910 et 4 913 appels pour les gazettes favorable, critique et neutre, contre 4 376 au passage 1 sur les mêmes journées : 12 % de plus. 17,60, 17,48 et 18,32 dollars, contre 14,94, aux prix relevés le 4 décembre : de 17 à 23 % de plus. L'écart vient surtout de l'enquête du matin, posée aux seuls informés : environ 520 appels sous chaque gazette, contre 45. Aucune reprise de l'orchestrateur ; deux erreurs passagères du service par village, chacune suivie d'une réponse valable au même appel. Ce coût mesuré corrige le devis."
+   ],
+   [
+    "Ce que montrent les comptes",
+    "Sous les trois gazettes, les quarante habitants sont informés dès le soir de J2, jour du premier numéro ; sans gazette, le passage 1 en compte un, puis trois, puis six. Au premier soir où ils sont informés, les 39 habitants autres que le lecteur citent la gazette à la question 3, et 37 n'avaient partagé aucune scène avec le lecteur ni avec un informé. Sous la gazette critique, la position moyenne du soir est de 49 sur 100, contre 67 à 68 sous les deux autres ; le climat perçu, de 41, contre 48 à 50. Le double climat, calculé comme le plan le fixe sur les matins de J3 à J15 : sous la favorable, le climat bouge de +0,12 écart-type et la position de −0,02, soit un indicateur de +0,15, dans le sens de HO2 ; sous la critique, la position bouge plus que le climat, +0,56 contre +0,47, soit −0,09. Les deux contrôles, sur les mêmes habitants et sur les soirs, donnent les mêmes signes. Les répliques qui citent la gazette culminent les jours de parution, dans les trois villages."
+   ],
+   [
+    "Ce que l'étalon permet de dire",
+    "Sur J1 à J5, la règle du plan rapporte chaque écart à celui du passage 1 et de son rejeu. L'étalon des opinions repose sur 5 et 10 réponses du soir, et sur 4 et 7 couples habitant-matin : les mesures du matin ne sont pas qualifiées, comme le plan le prévoyait, et celles du soir le sont sur un étalon fragile. Là où l'étalon est nul ou presque, la tendance perçue et les nombres ronds, la qualification ne dit presque rien. Ce qui dépasse l'étalon tient surtout aux comptes, informés et répliques ; sur les opinions du soir, seul l'écart de la question 9 entre la favorable et la critique le dépasse, de justesse. Au-delà de J5, le rejeu prolongé n'ayant pas été joué, rien n'est qualifié : le double climat est décrit, sans plus."
+   ],
+   [
+    "Ce que ces comptes ne disent pas",
+    "Un marqueur trouvé n'est pas une lecture : sans gazette, les mêmes mots se déclenchent 2 fois au passage 1 et 6 fois au rejeu. Le statut d'informé change de sens avec la gazette : il ne dit plus que le livre a circulé de bouche à oreille. Le taire se lit, au temps suivant. Une piste n'est qu'une hypothèse candidate pour l'avenant du préenregistrement, à éprouver sur les données de la campagne."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256. Programme : 786d792c8090510d24ba7b78d0b42833f07fdb732a44aafd0570464a451f1de5 ; sa sortie : 888745d2b57ea2cc0cbc4490dd9ec49cee6308c419d5eb0afef8decbd9a3e5ab ; plan des gazettes après les notes datées du 8 décembre (sections 3, 7 et 9) : 93191e011dc2208aa8c19b2f57ad132dd150fd1b506b493be4d8725c506dcccf. Le site refuse de dessiner les comptes si le programme a changé depuis."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : analyses/second-terrain/ (comptes_gazettes.py, comptes-gazettes.json, README.md) ; docs/scientifique/second-terrain-gazettes.md (notes datées du 8 décembre, sections 3 et 9)",
+   "Station : /srv/chonk/mesures/second-terrain/ (le programme, sa sortie et sa console, à côté des traces, lues sans écriture) ; /srv/chonk/bureau/evenements/ (événements du passe-plat, comptés sans les textes)",
+   "Site : terrain.html (section « Les trois gazettes, comptées ») ; site-src/build.py (fonction comptes_gazettes) ; site-src/aides.json (gaz-repliques) ; site/assets/site.css (couleurs des trois gazettes, vérifiées pour les principales formes de daltonisme)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-version-servie",
+  "date": "2026-12-08",
+  "ordre": 4,
+  "titre": "La version servie du modèle ne se relève pas : un biais du plan rectifié",
+  "volets": [
+   "protocole",
+   "station",
+   "site"
+  ],
+  "natures": [
+   "correctif",
+   "revue"
+  ],
+  "resume": "Le plan des gazettes croyait la version du modèle servie relevée à chaque appel, pour la comparer d'une simulation à l'autre (biais 8). Ce n'est pas le cas : le passe-plat consigne le nom de sa route, et demande au service la version la plus récente du modèle, sans la figer. Le biais 8 est rectifié par une note datée, et la page Technique corrigée. À condition égale, la journée J1, jouée dans les cinq lancements, ne montre aucun changement du service ; les deux dernières journées de la gazette neutre sont plus lentes.",
+  "sections": [
+   [
+    "Ce que le plan supposait",
+    "Le biais 8 du plan des trois gazettes disait la version servie du modèle relevée à chaque appel, et comparée d'une simulation à l'autre : la gazette neutre jouait plus tard dans la nuit, et sa dernière journée le lendemain matin. L'ajout daté du 8 décembre à 8 h le répétait pour cette journée, et le carnet du même matin aussi (rectificatif de l'entrée sur J15). La page Technique affirmait de même que le passe-plat conserve l'identifiant de version renvoyé par le modèle, et envoie chaque trace à Langfuse."
+   ],
+   [
+    "Ce qui est relevé",
+    "Dans la sortie des comptes, le champ des versions servies est identique à celui des routes, appel par appel. Le passe-plat transmet au service le nom de modèle de sa configuration, qui désigne la version la plus récente, et il ne garde pas la réponse : le nom exact de la version que le fournisseur a servie n'est consigné nulle part. Langfuse n'a reçu aucune trace de la nuit. La comparaison prévue est donc impossible, et rien ne garantit une version fixe : si le fournisseur en avait changé pendant la nuit, rien ne l'aurait enregistré."
+   ],
+   [
+    "À la place, une comparaison à condition égale",
+    "version_servie.py compare, sans lire, la journée J1, jouée dans les cinq lancements, du 7 décembre à 9 h 09 (le passage 1) au 8 décembre à 0 h 44 (la gazette neutre), sur les deux routes. Pour les répliques, la sortie médiane va de 614 à 658 tokens, avec des quartiles qui se recouvrent, le raisonnement médian de 532 à 578 tokens, la durée médiane de 7,1 à 8,5 secondes ; la journée coûte de 0,86 à 0,88 dollar. Rien n'y indique un changement du service. À J14 et J15, la gazette neutre, jouée vers 4 h puis à 8 h, a des appels plus lents (médianes de 8,7 et 9,9 secondes, contre 6,2 à 6,7 dans les deux autres gazettes) et des répliques un peu plus longues (médianes de 658 et 665 tokens, contre 612 à 632), à la limite haute de J1 ou un peu au-delà ; ces deux journées coûtent de 6 à 9 % de plus. La lenteur désigne plutôt la charge du service ; la mesure ne permet pas de dire si le modèle a changé."
+   ],
+   [
+    "Pour la campagne",
+    "Trois mesures, à décider avant le lancement : consigner à chaque appel le nom de modèle que renvoie le fournisseur, et l'empreinte du système s'il en donne une, dans le programme de rappel du passe-plat ; réparer Langfuse, ou le retirer de la description ; figer la version servie si le service le permet, ou déclarer dans le préenregistrement qu'elle ne l'est pas. Elles vont à la feuille de route."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256. Programme : 912e35488fd885e3b7dbde07169b8f16613dd854e1b17ebe2d63bb269e4a431d ; sa sortie : 2961e8f77851b648d4ae8713b56ce9b8efd6deaa839cf4dd84d12b6ab119ea29."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : analyses/second-terrain/ (version_servie.py, version-servie.json, README.md) ; docs/scientifique/second-terrain-gazettes.md (rectification datée du biais 8, section 7)",
+   "Station : configuration du passe-plat, lue sans ses secrets ; base de Langfuse, lue sans écriture ; /srv/chonk/mesures/second-terrain/",
+   "Site : technique.html (le trajet d'un appel, étape 3, corrigée) ; terrain.html (section « Les trois gazettes, comptées », la version servie)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-videos-refaites",
+  "date": "2026-12-08",
+  "ordre": 5,
+  "titre": "Les vidéos de la nuit, refaites",
+  "volets": [
+   "station",
+   "site"
+  ],
+  "natures": [
+   "correctif"
+  ],
+  "resume": "Revues le 8 décembre au matin, les vidéos de la nuit avaient cinq défauts : la date au format américain, le nom de la version du modèle au tableau du bureau, « 1 erreurs », les montants de l'alerte du garde-fou, et un film de l'avancement qui ne commençait qu'à 22 h 16. Elles sont refaites sur la station, de 9 h 10 à 9 h 51. La page d'avancement a désormais une rediffusion ; en vérifiant ses images, deux défauts de plus sont apparus, et ont été corrigés : les essais à blanc comptaient leurs journées comme faites, et la page écrivait « 1 journées ». Montrées au chercheur, les cinq vidéos sont publiées sur la page Terrain.",
+  "sections": [
+   [
+    "Les défauts",
+    "Revues au matin, les vidéos faites dans la nuit avaient cinq défauts. Le champ de date des pages filmées s'affichait au format américain, 12/08/2026 pour le 8 décembre : le navigateur de l'image vidéo n'a que l'anglais. Le tableau du bureau nommait, sous Le Chonk, la version du modèle, qui n'est pas publiée. La page d'avancement écrivait « 1 erreurs ». Quand le garde-fou arrête une partie, son alerte donne des montants qui ne sont pas publiés, et que le masque des plafonds ne couvrait pas : le film de la nuit montrait la dépense et la réserve de la gazette neutre dans ses dernières images. Enfin, faute de rediffusion, le film de l'avancement commençait à 22 h 16, quand on l'avait lancé : le rejeu et le départ de deux gazettes y manquaient."
+   ],
+   [
+    "Les corrections",
+    "Le village et le bureau acceptent désormais &film=1 : la journée s'y écrit en toutes lettres, « 7 décembre 2026 », à la place du champ de date. Le tableau du bureau affiche « ILaaS · bêta » sous Le Chonk, comme il affiche le nom du service sous les autres modèles. La page d'avancement accorde « erreur » au singulier. Le programme du film efface les plafonds, leurs barres, et les montants de l'alerte du garde-fou, dont il ne garde que la phrase : « Le garde-fou a arrêté la partie avant J15. » Surtout, la page d'avancement a maintenant une rediffusion : avec &a= suivi d'un instant, le relais recalcule l'état de la page d'après les seules traces écrites avant cet instant, et le programme du film avance dans la nuit passée de trente secondes en trente secondes, de 20 h 15 à 4 h 10. Le programme des vidéos de fin de nuit prend un dossier de sortie, et peut laisser l'avancement de côté."
+   ],
+   [
+    "Deux défauts de plus, trouvés en vérifiant",
+    "Le premier film rejoué disait le rejeu « terminé », cinq journées sur cinq, à 21 h 30, dix minutes trop tôt. Avant chacune de ses deux parties réelles, le rejeu avait joué un essai à blanc, sans aucun appel au modèle, dans un dossier dont le nom finit par « -a-blanc » ; le relais comptait les journées de ces essais comme faites. Il ne les compte plus, et un essai à blanc ne fixe plus ni le début, ni la dernière partie d'une simulation. Le défaut touchait aussi la page en direct, pendant les parties réelles du rejeu ; le relais de la station, qui sert cette page, prendra la correction à son prochain redémarrage. Le deuxième film écrivait « 1 journées sur 15 », « 1 sur 1 jouées » et « 0 appels » : 0 et 1 y prennent désormais le singulier, et la page en direct en profite aussitôt, puisque le relais la sert telle quelle. Le film a donc été tourné trois fois dans la matinée ; les deux films fautifs sont gardés sur la station, leur défaut dans leur nom."
+   ],
+   [
+    "Les vidéos",
+    "Refaites le 8 décembre de 9 h 10 à 9 h 51, dans /srv/chonk/archives/videos/2026-12-08-corrigees/. Le village à J2 : dans la gazette favorable, 122 secondes, 4,4 Mo ; dans la critique, 125 secondes, 4,4 Mo ; dans la neutre, 100 secondes, 3,9 Mo. Le bureau à J2, dans la gazette favorable : 123 secondes, 3,3 Mo. Le film de l'avancement, de 20 h 15 à 4 h 10 : 951 images, 43 secondes, 1,4 Mo. Plusieurs images de chacune ont été vérifiées : la date en lettres, ni paroles, ni plafonds, ni montants du garde-fou, ni nom de version ; à 21 h 30, le rejeu est bien « en cours », à J5."
+   ],
+   [
+    "Biais et limites",
+    "Le film de l'avancement est une reconstitution : la page telle que le relais la recalcule d'après les traces, et non telle qu'elle s'est affichée dans la nuit. Une journée y compte comme faite dès que la suivante commence. Le premier arrêt de la gazette neutre par le garde-fou, avant J10, tombe entre deux images : la suite est repartie dans la minute, à 2 h 48. Les masques sont une retouche de l'image, déclarée ici. Sur la carte du village, les trajets sont une mise en scène : seuls qui rencontre qui, où et quand viennent des traces. Ne filmer que J2, c'est choisir un jour, celui de la première parution ; les trois gazettes y sont filmées de la même façon. Au village et au bureau, l'horloge de la barre d'outils et la pendule du bureau donnent l'heure du tournage ; l'heure rejouée s'affiche au bout de la barre de progression."
+   ],
+   [
+    "Ce qui est publié",
+    "Montrées au chercheur, les cinq vidéos sont publiées sur la page Terrain, dans l'état des simulations (« La nuit du second terrain, en vidéo »), chacune avec une affiche et une description pour les lecteurs d'écran, sous une note sur ce qu'elles ne disent pas. Elles restent sans paroles : les répliques du second terrain ne sont pas publiées. Les vidéos de la nuit restent sur la station, sans avoir été publiées."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : bureau/app/relais.py (rediffusion de l'avancement, essais à blanc) ; bureau/app/page/avancement.html, village.js et bureau.js ; bureau/outils/video/ (accelere.mjs, videos_fin_de_nuit.py)",
+   "Station : /srv/chonk/archives/videos/2026-12-08-corrigees/ (vidéos, images, programmes refaire.sh et refaire-avancement.sh, journal refaire.log, films fautifs gardés)",
+   "Site : terrain.html (« La nuit du second terrain, en vidéo ») ; assets/second-terrain-*.mp4, et leurs affiches"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-menu-carnet-de-labo",
+  "date": "2026-12-08",
+  "ordre": 6,
+  "titre": "Le menu : « Le suivi » devient « Carnet de labo »",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "À la demande du chercheur, l'entrée « Le suivi » du menu devient « Carnet de labo », et réunit trois pages : le carnet, les données ouvertes, jusque-là une entrée à part, et la feuille de route. Le menu passe de six entrées à cinq ; aucune page n'a disparu, aucune adresse n'a changé.",
+  "sections": [
+   [
+    "Ce qui change",
+    "Le volet « Carnet de labo » donne, dans cet ordre, le carnet (chaque observation et chaque décision, datées), les données ouvertes (les traces publiées, en licence libre) et la feuille de route (ce qui vient, ce qui en sortira). Le chemin de lecture, les boutons « Retour » et « Continuer » du bas des pages, suit le nouvel ordre : après le Premier terrain, le carnet, puis les données ouvertes, puis la feuille de route."
+   ],
+   [
+    "Ce qui reste",
+    "La version anglaise du site, en cours de traduction, prendra le même menu."
+   ]
+  ],
+  "preuves": [
+   "Site : site-src/build.py (le menu et le chemin de lecture) ; index.html (nouvelles du 8 décembre)"
   ],
   "rectificatifs": []
  }

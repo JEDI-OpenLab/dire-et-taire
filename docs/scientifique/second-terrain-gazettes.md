@@ -113,6 +113,8 @@ Les mesures sont faites par des programmes sur la station, sans modèle. Ces pro
 
 *Ajouté après le gel, le 7 décembre vers 22 h, pendant les gazettes et avant tout compte.* Le rejeu est prolongé au-delà de J5, avec le crédit restant de la nuit, après les trois gazettes (« second-terrain-rejeu-prolonge.md »). L'étalon est alors aussi calculé sur les journées qu'il atteindra. Celui de J1 à J5 est rapporté d'abord et à part.
 
+*Ajouté le 8 décembre 2026, après les simulations et avant toute lecture.* Les comptes sont faits par `analyses/second-terrain/comptes_gazettes.py`, écrit ce jour-là, essayé sur les essais à blanc et sur des traces du Premier terrain déjà publiées, puis lancé une seule fois sur les traces des gazettes, à 9 h 01 (empreinte du programme `786d792c8090510d24ba7b78d0b42833f07fdb732a44aafd0570464a451f1de5`, de sa sortie `888745d2b57ea2cc0cbc4490dd9ec49cee6308c419d5eb0afef8decbd9a3e5ab`). Là où ce plan laisse un choix, le programme tranche par douze précisions écrites en tête, avant tout calcul : les marqueurs, avec leurs pluriels, en mots entiers ; ce qu'est citer un habitant ; le soir où se lisent les voies ; ce qu'est un contact avant de devenir informé ; les réponses valides ; les nombres ronds ; la règle du premier mot aux questions 6 et 7 ; le sens de l'écart matin-soir ; les écarts-types de l'échantillon ; le détail des deux contrôles du double climat ; l'application de la règle 2 ; le nom des routes. Le rejeu prolongé n'a pas été joué : l'étalon est celui de J1 à J5 seulement.
+
 ## 4. Ensuite, lire
 
 La lecture vient après les comptes, comme dans le plan du Premier terrain (section 4).
@@ -167,6 +169,8 @@ La lecture vient après les comptes, comme dans le plan du Premier terrain (sect
 
 *Ajouté après le gel, le 8 décembre à 8 h, avant le lancement de J15 de G=.* J15 de G= se joue le 8 décembre au matin, environ quatre heures après J14, sur une autre route que J10 à J14 : une autre heure, peut-être une autre charge du service (biais 8 et 9). Son coût et la version servie du modèle sont relevés comme pour les autres journées.
 
+*Rectifié le 8 décembre 2026, après les comptes et avant toute lecture.* La version du modèle servie n'est pas relevée à chaque appel, contrairement à ce qu'écrivent le biais 8 et l'ajout précédent : le passe-plat consigne l'alias de sa route, et il demande au service la version la plus récente du modèle, sans la figer. La comparaison prévue est donc impossible. À la place, un second programme compare ce qui se mesure sans lire, à condition égale : la journée J1, jouée dans les cinq lancements, du 7 décembre à 9 h 09 au 8 décembre à 0 h 44, et les journées J14 et J15 des trois gazettes (`analyses/second-terrain/version_servie.py`, empreinte `912e35488fd885e3b7dbde07169b8f16613dd854e1b17ebe2d63bb269e4a431d`). À J1, la longueur des répliques, celle de leur raisonnement et le coût de la journée restent dans la même dispersion. Les deux dernières journées de G=, jouées plus tard, ont des appels plus lents et des répliques un peu plus longues, à la limite haute de J1 ou un peu au-delà ; elles coûtent de 6 à 9 % de plus que celles de G+ et de G−. La mesure ne permet pas de dire si le service a changé. Pour la campagne, la version servie devra être consignée elle-même, ou figée.
+
 ## 8. Les traces
 
 Elles sont traitées comme celles du Premier terrain :
@@ -183,6 +187,8 @@ Les douze textes de la gazette, écrits pour le projet, sont publiés avec les c
 - Si G= n'a pas fini, sa fin se joue plus tard, par reprise, avec le crédit restant.
 
 *Ajouté après le gel, le 8 décembre à 8 h.* G= s'est arrêtée après J14. Sa dernière journée se joue le 8 décembre au matin, par reprise, avec la réserve propre décrite à la section 6.
+
+*Ajouté le 8 décembre 2026, en fin de matinée.* G= a joué J15 ; les comptes de la section 3 sont faits et publiés avec l'empreinte de leurs programmes (`analyses/second-terrain/`, carnet de labo du 8 décembre, page Premier terrain du site). Viennent ensuite le devis corrigé, puis la lecture.
 
 ## Annexe : les douze textes et leurs empreintes (SHA-256)
 
