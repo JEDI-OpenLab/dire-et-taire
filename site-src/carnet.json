@@ -4459,5 +4459,36 @@
    "Site : site-src/build.py (le menu et le chemin de lecture) ; index.html (nouvelles du 8 décembre)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-nom-du-modele",
+  "date": "2026-12-08",
+  "ordre": 7,
+  "titre": "Le nom commercial du modèle retiré du site",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Décision du chercheur : les pages Cadre, Technique et Glossaire, et la première nouvelle de l'accueil, ne citent plus le nom commercial du modèle qui joue le village. Le Chonk y est désigné par son surnom, servi par Mistral, par la bêta « agentic » coordonnée par ILaaS. Les entrées anciennes du carnet restent telles quelles.",
+  "sections": [
+   [
+    "Ce qui change",
+    "Le schéma de la page Cadre, à la case « Modèle et fournisseur », le schéma de l'architecture et le tableau des modèles de la page Technique, et la première nouvelle de l'accueil, en octobre, citaient le nom commercial du modèle. Ils disent désormais « Le Chonk », servi par Mistral, par la bêta « agentic » coordonnée par ILaaS. Trois définitions du Glossaire, tirées du glossaire du dépôt, sont reformulées : celle de Le Chonk, qui ne donne plus le nom du modèle ni l'alias sous lequel le service le désigne, mais garde sa taille et son architecture ; celle du modèle à raisonnement, dont Le Chonk devient l'exemple ; et celle du plan B. Les autres modèles du tableau gardent le nom sous lequel ILaaS les publie."
+   ],
+   [
+    "Ce que cela rejoint",
+    "Le site désigne désormais le modèle comme le bureau des agents, par son surnom et par le service qui le fournit. C'est aussi plus juste au regard du constat du matin : le passe-plat demande au service la version la plus récente du modèle, sans la figer ni la consigner (entrée « La version servie du modèle ne se relève pas »). Un nom de version précis dirait plus que les traces."
+   ],
+   [
+    "Ce qui reste",
+    "Les entrées anciennes du carnet qui citent ce nom restent telles quelles : le carnet ne s'efface pas. D'autres documents du dépôt le citent aussi, hors du site : le fichier lisez-moi, le socle technique, le scénario, le préenregistrement, la formalisation du projet et les revues adversariales. Le préenregistrement est figé : il ne changerait que par une note datée. Le sort des autres reste à décider."
+   ]
+  ],
+  "preuves": [
+   "Site : cadre.html (le schéma, case « Modèle et fournisseur ») ; technique.html (schéma de l'architecture, tableau des modèles) ; index.html (nouvelle d'octobre 2026) ; glossaire.html, tiré de docs/glossaire.md (Le Chonk, modèle à raisonnement, plan B)"
+  ],
+  "rectificatifs": []
  }
 ]
