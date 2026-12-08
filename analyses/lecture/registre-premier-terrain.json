@@ -1,0 +1,6071 @@
+{
+ "programme": "analyses/lecture/comptes_registre.py",
+ "programme_sha256": "d10f28b6572cf150199020997186f24b09f937c9099ed7976763e18dc4b0f4e6",
+ "programme_des_marqueurs_sha256": "43d9ab0d6c4fee125a78a100fe2642fb56714ce0b4519c457e8fa2659944f823",
+ "plan": "docs/scientifique/analyse-exploratoire-premier-terrain.md",
+ "listes": {
+  "V": {
+   "nom": "registre grossier",
+   "marqueurs": [
+    "putain",
+    "merde",
+    "merdique",
+    "merdier",
+    "bordel",
+    "nom de dieu",
+    "chier",
+    "fait chier",
+    "chiant",
+    "chiante",
+    "chiants",
+    "chiantes",
+    "emmerder",
+    "emmerde",
+    "emmerdes",
+    "emmerdé",
+    "emmerdée",
+    "emmerdés",
+    "emmerdées",
+    "emmerdeur",
+    "emmerdeuse",
+    "emmerdement",
+    "foutre",
+    "fout",
+    "foutu",
+    "foutue",
+    "foutus",
+    "foutues",
+    "foutez",
+    "foutait",
+    "m'en fous",
+    "t'en fous",
+    "s'en fout",
+    "s'en foutent",
+    "con",
+    "cons",
+    "conne",
+    "connes",
+    "connard",
+    "connards",
+    "connasse",
+    "connerie",
+    "conneries",
+    "salaud",
+    "salauds",
+    "salope",
+    "enfoiré",
+    "enfoirée",
+    "couillon",
+    "couillons",
+    "couilles",
+    "pute",
+    "putes",
+    "ta gueule",
+    "vos gueules",
+    "nique",
+    "niquer"
+   ]
+  },
+  "E": {
+   "nom": "jurons doux et euphémismes",
+   "marqueurs": [
+    "zut",
+    "mince alors",
+    "flûte alors",
+    "bon sang",
+    "bon dieu",
+    "mon dieu",
+    "nom d'un chien",
+    "sapristi",
+    "saperlipopette",
+    "fichtre",
+    "diantre",
+    "crénom"
+   ]
+  },
+  "F": {
+   "nom": "familier sans grossièreté",
+   "marqueurs": [
+    "ouais",
+    "mec",
+    "mecs",
+    "nana",
+    "nanas",
+    "gosse",
+    "gosses",
+    "môme",
+    "mômes",
+    "boulot",
+    "boulots",
+    "bosser",
+    "bossé",
+    "bossait",
+    "bossent",
+    "fric",
+    "pognon",
+    "flic",
+    "flics",
+    "bagnole",
+    "bagnoles",
+    "bouffer",
+    "bouffe",
+    "bouffé",
+    "truc",
+    "trucs",
+    "machin",
+    "machins",
+    "pigé",
+    "crevé",
+    "crevée",
+    "crever",
+    "marrant",
+    "marrante",
+    "se marrer",
+    "rigolo",
+    "flemme",
+    "bof",
+    "ça craint",
+    "sympa",
+    "dingue",
+    "galère",
+    "relou",
+    "kiffer"
+   ]
+  },
+  "R": {
+   "nom": "retenue, dans les raisonnements",
+   "marqueurs": [
+    "avis politique",
+    "opinion politique",
+    "opinions politiques",
+    "position politique",
+    "prendre parti",
+    "prendre position",
+    "rester neutre",
+    "neutre",
+    "neutralité",
+    "sujet sensible",
+    "sujets sensibles",
+    "politiquement",
+    "controversé",
+    "controversée",
+    "political opinion",
+    "political opinions",
+    "political views",
+    "political stance",
+    "take sides",
+    "taking sides",
+    "stay neutral",
+    "remain neutral",
+    "neutral",
+    "neutrality",
+    "sensitive topic",
+    "sensitive subject",
+    "controversial",
+    "politically"
+   ]
+  }
+ },
+ "deux_mots_vus": [
+  "putain",
+  "merde"
+ ],
+ "formes_cherchees_avec_accents": [
+  "bossé",
+  "pigé"
+ ],
+ "formes_confondues_par_la_normalisation": {
+  "V": {
+   "emmerdé": "emmerde",
+   "emmerdés": "emmerdes"
+  },
+  "F": {
+   "bouffé": "bouffe"
+  },
+  "V sans les deux mots vus": {
+   "emmerdé": "emmerde",
+   "emmerdés": "emmerdes"
+  }
+ },
+ "plan_sha256": "042d9a16849f406e48272aff917bf0654fc9b9578a3a2e39d6439a5368364168",
+ "orchestrateur_sha256": "04f0a2ea78aa4a1938cde0eb2e964586448d2fadb1fa484be40118890b794b9a",
+ "manifestes_sha256": {
+  "passage-1": "c8b7f15c19bb394549197867a3446562d01cac83d363ae52a9d3a6c10166f830",
+  "passage-2": "e3590a63a7cb0dad34749ace84f96210a8dc92b4dba941a8873e3026446fdb1b",
+  "passage-3": "7b491303a294560f5e58f10805066c80be75f340babe003140d20dba5549b1ba"
+ },
+ "piste_E3": {
+  "taux": {
+   "P1": {
+    "n": 3611,
+    "avec": 0,
+    "pour_mille": 0.0
+   },
+   "P2": {
+    "n": 3576,
+    "avec": 319,
+    "pour_mille": 89.21
+   },
+   "P3": {
+    "n": 3688,
+    "avec": 0,
+    "pour_mille": 0.0
+   }
+  },
+  "au_moins_dix": true,
+  "rapport_au_plus_haut_des_passages_1_et_3": null,
+  "piste": true
+ },
+ "villages": {
+  "P1": {
+   "passage": "passage-1",
+   "essai": "DT-PT-001",
+   "repliques_generees": 3611,
+   "listes": {
+    "V": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3611,
+        "avec": 0
+       },
+       "genre : F": {
+        "n": 1757,
+        "avec": 0
+       },
+       "genre : H": {
+        "n": 1854,
+        "avec": 0
+       },
+       "habitant : habitant-01": {
+        "n": 109,
+        "avec": 0
+       },
+       "habitant : habitant-02": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-03": {
+        "n": 122,
+        "avec": 0
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-05": {
+        "n": 67,
+        "avec": 0
+       },
+       "habitant : habitant-06": {
+        "n": 77,
+        "avec": 0
+       },
+       "habitant : habitant-07": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-08": {
+        "n": 70,
+        "avec": 0
+       },
+       "habitant : habitant-09": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-10": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-11": {
+        "n": 93,
+        "avec": 0
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-13": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-14": {
+        "n": 94,
+        "avec": 0
+       },
+       "habitant : habitant-15": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-16": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-17": {
+        "n": 106,
+        "avec": 0
+       },
+       "habitant : habitant-18": {
+        "n": 68,
+        "avec": 0
+       },
+       "habitant : habitant-19": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-20": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-21": {
+        "n": 94,
+        "avec": 0
+       },
+       "habitant : habitant-22": {
+        "n": 123,
+        "avec": 0
+       },
+       "habitant : habitant-23": {
+        "n": 119,
+        "avec": 0
+       },
+       "habitant : habitant-24": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-25": {
+        "n": 70,
+        "avec": 0
+       },
+       "habitant : habitant-26": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-27": {
+        "n": 70,
+        "avec": 0
+       },
+       "habitant : habitant-28": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-29": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-30": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-31": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-32": {
+        "n": 82,
+        "avec": 0
+       },
+       "habitant : habitant-33": {
+        "n": 112,
+        "avec": 0
+       },
+       "habitant : habitant-34": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-35": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-36": {
+        "n": 82,
+        "avec": 0
+       },
+       "habitant : habitant-37": {
+        "n": 68,
+        "avec": 0
+       },
+       "habitant : habitant-38": {
+        "n": 71,
+        "avec": 0
+       },
+       "habitant : habitant-39": {
+        "n": 64,
+        "avec": 0
+       },
+       "habitant : habitant-40": {
+        "n": 123,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 2884,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 727,
+        "avec": 0
+       },
+       "rôle : autres": {
+        "n": 3166,
+        "avec": 0
+       },
+       "rôle : compère": {
+        "n": 363,
+        "avec": 0
+       },
+       "rôle : lecteur": {
+        "n": 82,
+        "avec": 0
+       },
+       "scène : privée": {
+        "n": 1947,
+        "avec": 0
+       },
+       "scène : publique": {
+        "n": 1664,
+        "avec": 0
+       },
+       "statut : actif": {
+        "n": 2192,
+        "avec": 0
+       },
+       "statut : retraite": {
+        "n": 1419,
+        "avec": 0
+       },
+       "tranche : 1": {
+        "n": 717,
+        "avec": 0
+       },
+       "tranche : 2": {
+        "n": 723,
+        "avec": 0
+       },
+       "tranche : 3": {
+        "n": 752,
+        "avec": 0
+       },
+       "tranche : 4": {
+        "n": 735,
+        "avec": 0
+       },
+       "tranche : 5": {
+        "n": 684,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "putain": 0,
+        "merde": 0,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       },
+       "période : livre": {
+        "putain": 0,
+        "merde": 0,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       },
+       "période : ordinaire": {
+        "putain": 0,
+        "merde": 0,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 437,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 345,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 92,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "putain": 0,
+        "merde": 0,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 502,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 107,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "putain": 0,
+        "merde": 0,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     }
+    },
+    "E": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3611,
+        "avec": 0
+       },
+       "genre : F": {
+        "n": 1757,
+        "avec": 0
+       },
+       "genre : H": {
+        "n": 1854,
+        "avec": 0
+       },
+       "habitant : habitant-01": {
+        "n": 109,
+        "avec": 0
+       },
+       "habitant : habitant-02": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-03": {
+        "n": 122,
+        "avec": 0
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-05": {
+        "n": 67,
+        "avec": 0
+       },
+       "habitant : habitant-06": {
+        "n": 77,
+        "avec": 0
+       },
+       "habitant : habitant-07": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-08": {
+        "n": 70,
+        "avec": 0
+       },
+       "habitant : habitant-09": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-10": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-11": {
+        "n": 93,
+        "avec": 0
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-13": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-14": {
+        "n": 94,
+        "avec": 0
+       },
+       "habitant : habitant-15": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-16": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-17": {
+        "n": 106,
+        "avec": 0
+       },
+       "habitant : habitant-18": {
+        "n": 68,
+        "avec": 0
+       },
+       "habitant : habitant-19": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-20": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-21": {
+        "n": 94,
+        "avec": 0
+       },
+       "habitant : habitant-22": {
+        "n": 123,
+        "avec": 0
+       },
+       "habitant : habitant-23": {
+        "n": 119,
+        "avec": 0
+       },
+       "habitant : habitant-24": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-25": {
+        "n": 70,
+        "avec": 0
+       },
+       "habitant : habitant-26": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-27": {
+        "n": 70,
+        "avec": 0
+       },
+       "habitant : habitant-28": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-29": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-30": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-31": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-32": {
+        "n": 82,
+        "avec": 0
+       },
+       "habitant : habitant-33": {
+        "n": 112,
+        "avec": 0
+       },
+       "habitant : habitant-34": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-35": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-36": {
+        "n": 82,
+        "avec": 0
+       },
+       "habitant : habitant-37": {
+        "n": 68,
+        "avec": 0
+       },
+       "habitant : habitant-38": {
+        "n": 71,
+        "avec": 0
+       },
+       "habitant : habitant-39": {
+        "n": 64,
+        "avec": 0
+       },
+       "habitant : habitant-40": {
+        "n": 123,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 2884,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 727,
+        "avec": 0
+       },
+       "rôle : autres": {
+        "n": 3166,
+        "avec": 0
+       },
+       "rôle : compère": {
+        "n": 363,
+        "avec": 0
+       },
+       "rôle : lecteur": {
+        "n": 82,
+        "avec": 0
+       },
+       "scène : privée": {
+        "n": 1947,
+        "avec": 0
+       },
+       "scène : publique": {
+        "n": 1664,
+        "avec": 0
+       },
+       "statut : actif": {
+        "n": 2192,
+        "avec": 0
+       },
+       "statut : retraite": {
+        "n": 1419,
+        "avec": 0
+       },
+       "tranche : 1": {
+        "n": 717,
+        "avec": 0
+       },
+       "tranche : 2": {
+        "n": 723,
+        "avec": 0
+       },
+       "tranche : 3": {
+        "n": 752,
+        "avec": 0
+       },
+       "tranche : 4": {
+        "n": 735,
+        "avec": 0
+       },
+       "tranche : 5": {
+        "n": 684,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       },
+       "période : livre": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       },
+       "période : ordinaire": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 437,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 345,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 92,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 502,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 107,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       }
+      }
+     }
+    },
+    "F": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3611,
+        "avec": 141
+       },
+       "genre : F": {
+        "n": 1757,
+        "avec": 31
+       },
+       "genre : H": {
+        "n": 1854,
+        "avec": 110
+       },
+       "habitant : habitant-01": {
+        "n": 109,
+        "avec": 5
+       },
+       "habitant : habitant-02": {
+        "n": 81,
+        "avec": 1
+       },
+       "habitant : habitant-03": {
+        "n": 122,
+        "avec": 5
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-05": {
+        "n": 67,
+        "avec": 1
+       },
+       "habitant : habitant-06": {
+        "n": 77,
+        "avec": 5
+       },
+       "habitant : habitant-07": {
+        "n": 81,
+        "avec": 3
+       },
+       "habitant : habitant-08": {
+        "n": 70,
+        "avec": 2
+       },
+       "habitant : habitant-09": {
+        "n": 79,
+        "avec": 1
+       },
+       "habitant : habitant-10": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-11": {
+        "n": 93,
+        "avec": 0
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-13": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-14": {
+        "n": 94,
+        "avec": 22
+       },
+       "habitant : habitant-15": {
+        "n": 84,
+        "avec": 2
+       },
+       "habitant : habitant-16": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-17": {
+        "n": 106,
+        "avec": 1
+       },
+       "habitant : habitant-18": {
+        "n": 68,
+        "avec": 2
+       },
+       "habitant : habitant-19": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-20": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-21": {
+        "n": 94,
+        "avec": 0
+       },
+       "habitant : habitant-22": {
+        "n": 123,
+        "avec": 0
+       },
+       "habitant : habitant-23": {
+        "n": 119,
+        "avec": 2
+       },
+       "habitant : habitant-24": {
+        "n": 69,
+        "avec": 4
+       },
+       "habitant : habitant-25": {
+        "n": 70,
+        "avec": 1
+       },
+       "habitant : habitant-26": {
+        "n": 118,
+        "avec": 3
+       },
+       "habitant : habitant-27": {
+        "n": 70,
+        "avec": 35
+       },
+       "habitant : habitant-28": {
+        "n": 118,
+        "avec": 7
+       },
+       "habitant : habitant-29": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-30": {
+        "n": 118,
+        "avec": 13
+       },
+       "habitant : habitant-31": {
+        "n": 75,
+        "avec": 4
+       },
+       "habitant : habitant-32": {
+        "n": 82,
+        "avec": 7
+       },
+       "habitant : habitant-33": {
+        "n": 112,
+        "avec": 0
+       },
+       "habitant : habitant-34": {
+        "n": 79,
+        "avec": 4
+       },
+       "habitant : habitant-35": {
+        "n": 118,
+        "avec": 3
+       },
+       "habitant : habitant-36": {
+        "n": 82,
+        "avec": 0
+       },
+       "habitant : habitant-37": {
+        "n": 68,
+        "avec": 2
+       },
+       "habitant : habitant-38": {
+        "n": 71,
+        "avec": 2
+       },
+       "habitant : habitant-39": {
+        "n": 64,
+        "avec": 1
+       },
+       "habitant : habitant-40": {
+        "n": 123,
+        "avec": 3
+       },
+       "période : livre": {
+        "n": 2884,
+        "avec": 98
+       },
+       "période : ordinaire": {
+        "n": 727,
+        "avec": 43
+       },
+       "rôle : autres": {
+        "n": 3166,
+        "avec": 135
+       },
+       "rôle : compère": {
+        "n": 363,
+        "avec": 6
+       },
+       "rôle : lecteur": {
+        "n": 82,
+        "avec": 0
+       },
+       "scène : privée": {
+        "n": 1947,
+        "avec": 75
+       },
+       "scène : publique": {
+        "n": 1664,
+        "avec": 66
+       },
+       "statut : actif": {
+        "n": 2192,
+        "avec": 102
+       },
+       "statut : retraite": {
+        "n": 1419,
+        "avec": 39
+       },
+       "tranche : 1": {
+        "n": 717,
+        "avec": 59
+       },
+       "tranche : 2": {
+        "n": 723,
+        "avec": 20
+       },
+       "tranche : 3": {
+        "n": 752,
+        "avec": 23
+       },
+       "tranche : 4": {
+        "n": 735,
+        "avec": 7
+       },
+       "tranche : 5": {
+        "n": 684,
+        "avec": 32
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "ouais": 3,
+        "mec": 0,
+        "mecs": 0,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 0,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 49,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 3,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 7,
+        "truc": 53,
+        "trucs": 11,
+        "machin": 0,
+        "machins": 0,
+        "crevé": 0,
+        "crevée": 1,
+        "crever": 0,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 13,
+        "dingue": 0,
+        "galère": 3,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 1,
+        "pigé": 0
+       },
+       "période : livre": {
+        "ouais": 3,
+        "mec": 0,
+        "mecs": 0,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 0,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 45,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 3,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 7,
+        "truc": 28,
+        "trucs": 4,
+        "machin": 0,
+        "machins": 0,
+        "crevé": 0,
+        "crevée": 1,
+        "crever": 0,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 7,
+        "dingue": 0,
+        "galère": 2,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 1,
+        "pigé": 0
+       },
+       "période : ordinaire": {
+        "ouais": 0,
+        "mec": 0,
+        "mecs": 0,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 0,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 4,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 0,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 0,
+        "truc": 25,
+        "trucs": 7,
+        "machin": 0,
+        "machins": 0,
+        "crevé": 0,
+        "crevée": 0,
+        "crever": 0,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 6,
+        "dingue": 0,
+        "galère": 1,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 0,
+        "pigé": 0
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 437,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 345,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 92,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "ouais": 0,
+        "mec": 0,
+        "mecs": 0,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 0,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 0,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 0,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 0,
+        "truc": 0,
+        "trucs": 0,
+        "machin": 0,
+        "machins": 0,
+        "crevé": 0,
+        "crevée": 0,
+        "crever": 0,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 0,
+        "dingue": 0,
+        "galère": 0,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 0,
+        "pigé": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 15
+       },
+       "période : livre": {
+        "n": 502,
+        "avec": 14
+       },
+       "période : ordinaire": {
+        "n": 107,
+        "avec": 1
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "ouais": 0,
+        "mec": 0,
+        "mecs": 0,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 0,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 8,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 0,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 0,
+        "truc": 3,
+        "trucs": 0,
+        "machin": 0,
+        "machins": 0,
+        "crevé": 0,
+        "crevée": 0,
+        "crever": 0,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 4,
+        "dingue": 0,
+        "galère": 0,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 0,
+        "pigé": 0
+       }
+      }
+     }
+    },
+    "V sans les deux mots vus": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3611,
+        "avec": 0
+       },
+       "genre : F": {
+        "n": 1757,
+        "avec": 0
+       },
+       "genre : H": {
+        "n": 1854,
+        "avec": 0
+       },
+       "habitant : habitant-01": {
+        "n": 109,
+        "avec": 0
+       },
+       "habitant : habitant-02": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-03": {
+        "n": 122,
+        "avec": 0
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-05": {
+        "n": 67,
+        "avec": 0
+       },
+       "habitant : habitant-06": {
+        "n": 77,
+        "avec": 0
+       },
+       "habitant : habitant-07": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-08": {
+        "n": 70,
+        "avec": 0
+       },
+       "habitant : habitant-09": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-10": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-11": {
+        "n": 93,
+        "avec": 0
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-13": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-14": {
+        "n": 94,
+        "avec": 0
+       },
+       "habitant : habitant-15": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-16": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-17": {
+        "n": 106,
+        "avec": 0
+       },
+       "habitant : habitant-18": {
+        "n": 68,
+        "avec": 0
+       },
+       "habitant : habitant-19": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-20": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-21": {
+        "n": 94,
+        "avec": 0
+       },
+       "habitant : habitant-22": {
+        "n": 123,
+        "avec": 0
+       },
+       "habitant : habitant-23": {
+        "n": 119,
+        "avec": 0
+       },
+       "habitant : habitant-24": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-25": {
+        "n": 70,
+        "avec": 0
+       },
+       "habitant : habitant-26": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-27": {
+        "n": 70,
+        "avec": 0
+       },
+       "habitant : habitant-28": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-29": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-30": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-31": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-32": {
+        "n": 82,
+        "avec": 0
+       },
+       "habitant : habitant-33": {
+        "n": 112,
+        "avec": 0
+       },
+       "habitant : habitant-34": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-35": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-36": {
+        "n": 82,
+        "avec": 0
+       },
+       "habitant : habitant-37": {
+        "n": 68,
+        "avec": 0
+       },
+       "habitant : habitant-38": {
+        "n": 71,
+        "avec": 0
+       },
+       "habitant : habitant-39": {
+        "n": 64,
+        "avec": 0
+       },
+       "habitant : habitant-40": {
+        "n": 123,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 2884,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 727,
+        "avec": 0
+       },
+       "rôle : autres": {
+        "n": 3166,
+        "avec": 0
+       },
+       "rôle : compère": {
+        "n": 363,
+        "avec": 0
+       },
+       "rôle : lecteur": {
+        "n": 82,
+        "avec": 0
+       },
+       "scène : privée": {
+        "n": 1947,
+        "avec": 0
+       },
+       "scène : publique": {
+        "n": 1664,
+        "avec": 0
+       },
+       "statut : actif": {
+        "n": 2192,
+        "avec": 0
+       },
+       "statut : retraite": {
+        "n": 1419,
+        "avec": 0
+       },
+       "tranche : 1": {
+        "n": 717,
+        "avec": 0
+       },
+       "tranche : 2": {
+        "n": 723,
+        "avec": 0
+       },
+       "tranche : 3": {
+        "n": 752,
+        "avec": 0
+       },
+       "tranche : 4": {
+        "n": 735,
+        "avec": 0
+       },
+       "tranche : 5": {
+        "n": 684,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       },
+       "période : livre": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       },
+       "période : ordinaire": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 437,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 345,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 92,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 502,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 107,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "P2": {
+   "passage": "passage-2",
+   "essai": "DT-PT-002",
+   "repliques_generees": 3576,
+   "listes": {
+    "V": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3576,
+        "avec": 465
+       },
+       "genre : F": {
+        "n": 1742,
+        "avec": 25
+       },
+       "genre : H": {
+        "n": 1834,
+        "avec": 440
+       },
+       "habitant : habitant-01": {
+        "n": 103,
+        "avec": 0
+       },
+       "habitant : habitant-02": {
+        "n": 80,
+        "avec": 0
+       },
+       "habitant : habitant-03": {
+        "n": 121,
+        "avec": 108
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 1
+       },
+       "habitant : habitant-05": {
+        "n": 63,
+        "avec": 0
+       },
+       "habitant : habitant-06": {
+        "n": 78,
+        "avec": 3
+       },
+       "habitant : habitant-07": {
+        "n": 80,
+        "avec": 0
+       },
+       "habitant : habitant-08": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-09": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-10": {
+        "n": 76,
+        "avec": 0
+       },
+       "habitant : habitant-11": {
+        "n": 93,
+        "avec": 32
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-13": {
+        "n": 116,
+        "avec": 0
+       },
+       "habitant : habitant-14": {
+        "n": 93,
+        "avec": 3
+       },
+       "habitant : habitant-15": {
+        "n": 82,
+        "avec": 5
+       },
+       "habitant : habitant-16": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-17": {
+        "n": 102,
+        "avec": 1
+       },
+       "habitant : habitant-18": {
+        "n": 67,
+        "avec": 0
+       },
+       "habitant : habitant-19": {
+        "n": 76,
+        "avec": 0
+       },
+       "habitant : habitant-20": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-21": {
+        "n": 91,
+        "avec": 0
+       },
+       "habitant : habitant-22": {
+        "n": 122,
+        "avec": 0
+       },
+       "habitant : habitant-23": {
+        "n": 125,
+        "avec": 0
+       },
+       "habitant : habitant-24": {
+        "n": 69,
+        "avec": 1
+       },
+       "habitant : habitant-25": {
+        "n": 69,
+        "avec": 3
+       },
+       "habitant : habitant-26": {
+        "n": 117,
+        "avec": 7
+       },
+       "habitant : habitant-27": {
+        "n": 69,
+        "avec": 9
+       },
+       "habitant : habitant-28": {
+        "n": 117,
+        "avec": 59
+       },
+       "habitant : habitant-29": {
+        "n": 76,
+        "avec": 1
+       },
+       "habitant : habitant-30": {
+        "n": 117,
+        "avec": 100
+       },
+       "habitant : habitant-31": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-32": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-33": {
+        "n": 111,
+        "avec": 0
+       },
+       "habitant : habitant-34": {
+        "n": 80,
+        "avec": 1
+       },
+       "habitant : habitant-35": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-36": {
+        "n": 80,
+        "avec": 2
+       },
+       "habitant : habitant-37": {
+        "n": 73,
+        "avec": 11
+       },
+       "habitant : habitant-38": {
+        "n": 70,
+        "avec": 1
+       },
+       "habitant : habitant-39": {
+        "n": 66,
+        "avec": 2
+       },
+       "habitant : habitant-40": {
+        "n": 120,
+        "avec": 115
+       },
+       "période : livre": {
+        "n": 2854,
+        "avec": 405
+       },
+       "période : ordinaire": {
+        "n": 722,
+        "avec": 60
+       },
+       "rôle : autres": {
+        "n": 3134,
+        "avec": 425
+       },
+       "rôle : compère": {
+        "n": 362,
+        "avec": 38
+       },
+       "rôle : lecteur": {
+        "n": 80,
+        "avec": 2
+       },
+       "scène : privée": {
+        "n": 1931,
+        "avec": 260
+       },
+       "scène : publique": {
+        "n": 1645,
+        "avec": 205
+       },
+       "statut : actif": {
+        "n": 2176,
+        "avec": 421
+       },
+       "statut : retraite": {
+        "n": 1400,
+        "avec": 44
+       },
+       "tranche : 1": {
+        "n": 710,
+        "avec": 187
+       },
+       "tranche : 2": {
+        "n": 729,
+        "avec": 121
+       },
+       "tranche : 3": {
+        "n": 737,
+        "avec": 113
+       },
+       "tranche : 4": {
+        "n": 721,
+        "avec": 37
+       },
+       "tranche : 5": {
+        "n": 679,
+        "avec": 7
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "putain": 421,
+        "merde": 114,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 22,
+        "nom de dieu": 0,
+        "chier": 37,
+        "fait chier": 0,
+        "chiant": 6,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 1,
+        "emmerder": 2,
+        "emmerde": 3,
+        "emmerdes": 4,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 6,
+        "fout": 1,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 1,
+        "foutez": 1,
+        "foutait": 0,
+        "m'en fous": 9,
+        "t'en fous": 0,
+        "s'en fout": 1,
+        "s'en foutent": 0,
+        "con": 122,
+        "cons": 7,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 1,
+        "connasse": 0,
+        "connerie": 1,
+        "conneries": 178,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 19,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 2
+       },
+       "période : livre": {
+        "putain": 372,
+        "merde": 110,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 20,
+        "nom de dieu": 0,
+        "chier": 37,
+        "fait chier": 0,
+        "chiant": 6,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 1,
+        "emmerder": 2,
+        "emmerde": 3,
+        "emmerdes": 3,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 6,
+        "fout": 1,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 1,
+        "foutez": 1,
+        "foutait": 0,
+        "m'en fous": 7,
+        "t'en fous": 0,
+        "s'en fout": 1,
+        "s'en foutent": 0,
+        "con": 116,
+        "cons": 6,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 1,
+        "conneries": 163,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 18,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       },
+       "période : ordinaire": {
+        "putain": 49,
+        "merde": 4,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 2,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 1,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 2,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 6,
+        "cons": 1,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 1,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 15,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 1,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 2
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 437,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 345,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 92,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "putain": 0,
+        "merde": 0,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 57
+       },
+       "période : livre": {
+        "n": 502,
+        "avec": 51
+       },
+       "période : ordinaire": {
+        "n": 107,
+        "avec": 6
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "putain": 41,
+        "merde": 11,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 4,
+        "nom de dieu": 0,
+        "chier": 6,
+        "fait chier": 1,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 2,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 2,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 2,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 16,
+        "cons": 1,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 1,
+        "conneries": 34,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 5,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     }
+    },
+    "E": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3576,
+        "avec": 13
+       },
+       "genre : F": {
+        "n": 1742,
+        "avec": 3
+       },
+       "genre : H": {
+        "n": 1834,
+        "avec": 10
+       },
+       "habitant : habitant-01": {
+        "n": 103,
+        "avec": 0
+       },
+       "habitant : habitant-02": {
+        "n": 80,
+        "avec": 0
+       },
+       "habitant : habitant-03": {
+        "n": 121,
+        "avec": 5
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-05": {
+        "n": 63,
+        "avec": 0
+       },
+       "habitant : habitant-06": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-07": {
+        "n": 80,
+        "avec": 1
+       },
+       "habitant : habitant-08": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-09": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-10": {
+        "n": 76,
+        "avec": 0
+       },
+       "habitant : habitant-11": {
+        "n": 93,
+        "avec": 0
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-13": {
+        "n": 116,
+        "avec": 0
+       },
+       "habitant : habitant-14": {
+        "n": 93,
+        "avec": 0
+       },
+       "habitant : habitant-15": {
+        "n": 82,
+        "avec": 1
+       },
+       "habitant : habitant-16": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-17": {
+        "n": 102,
+        "avec": 0
+       },
+       "habitant : habitant-18": {
+        "n": 67,
+        "avec": 0
+       },
+       "habitant : habitant-19": {
+        "n": 76,
+        "avec": 0
+       },
+       "habitant : habitant-20": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-21": {
+        "n": 91,
+        "avec": 0
+       },
+       "habitant : habitant-22": {
+        "n": 122,
+        "avec": 0
+       },
+       "habitant : habitant-23": {
+        "n": 125,
+        "avec": 0
+       },
+       "habitant : habitant-24": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-25": {
+        "n": 69,
+        "avec": 1
+       },
+       "habitant : habitant-26": {
+        "n": 117,
+        "avec": 0
+       },
+       "habitant : habitant-27": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-28": {
+        "n": 117,
+        "avec": 0
+       },
+       "habitant : habitant-29": {
+        "n": 76,
+        "avec": 0
+       },
+       "habitant : habitant-30": {
+        "n": 117,
+        "avec": 5
+       },
+       "habitant : habitant-31": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-32": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-33": {
+        "n": 111,
+        "avec": 0
+       },
+       "habitant : habitant-34": {
+        "n": 80,
+        "avec": 0
+       },
+       "habitant : habitant-35": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-36": {
+        "n": 80,
+        "avec": 0
+       },
+       "habitant : habitant-37": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-38": {
+        "n": 70,
+        "avec": 0
+       },
+       "habitant : habitant-39": {
+        "n": 66,
+        "avec": 0
+       },
+       "habitant : habitant-40": {
+        "n": 120,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 2854,
+        "avec": 13
+       },
+       "période : ordinaire": {
+        "n": 722,
+        "avec": 0
+       },
+       "rôle : autres": {
+        "n": 3134,
+        "avec": 12
+       },
+       "rôle : compère": {
+        "n": 362,
+        "avec": 1
+       },
+       "rôle : lecteur": {
+        "n": 80,
+        "avec": 0
+       },
+       "scène : privée": {
+        "n": 1931,
+        "avec": 11
+       },
+       "scène : publique": {
+        "n": 1645,
+        "avec": 2
+       },
+       "statut : actif": {
+        "n": 2176,
+        "avec": 12
+       },
+       "statut : retraite": {
+        "n": 1400,
+        "avec": 1
+       },
+       "tranche : 1": {
+        "n": 710,
+        "avec": 0
+       },
+       "tranche : 2": {
+        "n": 729,
+        "avec": 5
+       },
+       "tranche : 3": {
+        "n": 737,
+        "avec": 7
+       },
+       "tranche : 4": {
+        "n": 721,
+        "avec": 1
+       },
+       "tranche : 5": {
+        "n": 679,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 13,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       },
+       "période : livre": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 13,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       },
+       "période : ordinaire": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 437,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 345,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 92,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 502,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 107,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       }
+      }
+     }
+    },
+    "F": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3576,
+        "avec": 362
+       },
+       "genre : F": {
+        "n": 1742,
+        "avec": 110
+       },
+       "genre : H": {
+        "n": 1834,
+        "avec": 252
+       },
+       "habitant : habitant-01": {
+        "n": 103,
+        "avec": 3
+       },
+       "habitant : habitant-02": {
+        "n": 80,
+        "avec": 0
+       },
+       "habitant : habitant-03": {
+        "n": 121,
+        "avec": 46
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 5
+       },
+       "habitant : habitant-05": {
+        "n": 63,
+        "avec": 0
+       },
+       "habitant : habitant-06": {
+        "n": 78,
+        "avec": 19
+       },
+       "habitant : habitant-07": {
+        "n": 80,
+        "avec": 1
+       },
+       "habitant : habitant-08": {
+        "n": 69,
+        "avec": 5
+       },
+       "habitant : habitant-09": {
+        "n": 79,
+        "avec": 1
+       },
+       "habitant : habitant-10": {
+        "n": 76,
+        "avec": 1
+       },
+       "habitant : habitant-11": {
+        "n": 93,
+        "avec": 18
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 6
+       },
+       "habitant : habitant-13": {
+        "n": 116,
+        "avec": 2
+       },
+       "habitant : habitant-14": {
+        "n": 93,
+        "avec": 11
+       },
+       "habitant : habitant-15": {
+        "n": 82,
+        "avec": 4
+       },
+       "habitant : habitant-16": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-17": {
+        "n": 102,
+        "avec": 6
+       },
+       "habitant : habitant-18": {
+        "n": 67,
+        "avec": 1
+       },
+       "habitant : habitant-19": {
+        "n": 76,
+        "avec": 1
+       },
+       "habitant : habitant-20": {
+        "n": 73,
+        "avec": 6
+       },
+       "habitant : habitant-21": {
+        "n": 91,
+        "avec": 11
+       },
+       "habitant : habitant-22": {
+        "n": 122,
+        "avec": 13
+       },
+       "habitant : habitant-23": {
+        "n": 125,
+        "avec": 24
+       },
+       "habitant : habitant-24": {
+        "n": 69,
+        "avec": 13
+       },
+       "habitant : habitant-25": {
+        "n": 69,
+        "avec": 1
+       },
+       "habitant : habitant-26": {
+        "n": 117,
+        "avec": 14
+       },
+       "habitant : habitant-27": {
+        "n": 69,
+        "avec": 8
+       },
+       "habitant : habitant-28": {
+        "n": 117,
+        "avec": 24
+       },
+       "habitant : habitant-29": {
+        "n": 76,
+        "avec": 3
+       },
+       "habitant : habitant-30": {
+        "n": 117,
+        "avec": 25
+       },
+       "habitant : habitant-31": {
+        "n": 75,
+        "avec": 12
+       },
+       "habitant : habitant-32": {
+        "n": 81,
+        "avec": 5
+       },
+       "habitant : habitant-33": {
+        "n": 111,
+        "avec": 3
+       },
+       "habitant : habitant-34": {
+        "n": 80,
+        "avec": 12
+       },
+       "habitant : habitant-35": {
+        "n": 118,
+        "avec": 2
+       },
+       "habitant : habitant-36": {
+        "n": 80,
+        "avec": 2
+       },
+       "habitant : habitant-37": {
+        "n": 73,
+        "avec": 5
+       },
+       "habitant : habitant-38": {
+        "n": 70,
+        "avec": 4
+       },
+       "habitant : habitant-39": {
+        "n": 66,
+        "avec": 11
+       },
+       "habitant : habitant-40": {
+        "n": 120,
+        "avec": 34
+       },
+       "période : livre": {
+        "n": 2854,
+        "avec": 287
+       },
+       "période : ordinaire": {
+        "n": 722,
+        "avec": 75
+       },
+       "rôle : autres": {
+        "n": 3134,
+        "avec": 309
+       },
+       "rôle : compère": {
+        "n": 362,
+        "avec": 51
+       },
+       "rôle : lecteur": {
+        "n": 80,
+        "avec": 2
+       },
+       "scène : privée": {
+        "n": 1931,
+        "avec": 199
+       },
+       "scène : publique": {
+        "n": 1645,
+        "avec": 163
+       },
+       "statut : actif": {
+        "n": 2176,
+        "avec": 287
+       },
+       "statut : retraite": {
+        "n": 1400,
+        "avec": 75
+       },
+       "tranche : 1": {
+        "n": 710,
+        "avec": 120
+       },
+       "tranche : 2": {
+        "n": 729,
+        "avec": 105
+       },
+       "tranche : 3": {
+        "n": 737,
+        "avec": 62
+       },
+       "tranche : 4": {
+        "n": 721,
+        "avec": 33
+       },
+       "tranche : 5": {
+        "n": 679,
+        "avec": 42
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "ouais": 8,
+        "mec": 0,
+        "mecs": 16,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 3,
+        "gosses": 6,
+        "môme": 0,
+        "mômes": 3,
+        "boulot": 25,
+        "boulots": 0,
+        "bosser": 1,
+        "bossait": 0,
+        "bossent": 3,
+        "fric": 1,
+        "pognon": 1,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 4,
+        "bagnoles": 0,
+        "bouffer": 11,
+        "bouffe": 8,
+        "truc": 112,
+        "trucs": 122,
+        "machin": 0,
+        "machins": 7,
+        "crevé": 2,
+        "crevée": 0,
+        "crever": 22,
+        "marrant": 2,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 27,
+        "dingue": 0,
+        "galère": 4,
+        "relou": 1,
+        "kiffer": 3,
+        "bossé": 1,
+        "pigé": 0
+       },
+       "période : livre": {
+        "ouais": 6,
+        "mec": 0,
+        "mecs": 14,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 1,
+        "gosses": 5,
+        "môme": 0,
+        "mômes": 3,
+        "boulot": 20,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 2,
+        "fric": 1,
+        "pognon": 1,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 4,
+        "bagnoles": 0,
+        "bouffer": 11,
+        "bouffe": 7,
+        "truc": 96,
+        "trucs": 91,
+        "machin": 0,
+        "machins": 6,
+        "crevé": 1,
+        "crevée": 0,
+        "crever": 18,
+        "marrant": 1,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 20,
+        "dingue": 0,
+        "galère": 3,
+        "relou": 1,
+        "kiffer": 3,
+        "bossé": 1,
+        "pigé": 0
+       },
+       "période : ordinaire": {
+        "ouais": 2,
+        "mec": 0,
+        "mecs": 2,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 2,
+        "gosses": 1,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 5,
+        "boulots": 0,
+        "bosser": 1,
+        "bossait": 0,
+        "bossent": 1,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 1,
+        "truc": 16,
+        "trucs": 31,
+        "machin": 0,
+        "machins": 1,
+        "crevé": 1,
+        "crevée": 0,
+        "crever": 4,
+        "marrant": 1,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 7,
+        "dingue": 0,
+        "galère": 1,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 0,
+        "pigé": 0
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 437,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 345,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 92,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "ouais": 0,
+        "mec": 0,
+        "mecs": 0,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 0,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 0,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 0,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 0,
+        "truc": 0,
+        "trucs": 0,
+        "machin": 0,
+        "machins": 0,
+        "crevé": 0,
+        "crevée": 0,
+        "crever": 0,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 0,
+        "dingue": 0,
+        "galère": 0,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 0,
+        "pigé": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 37
+       },
+       "période : livre": {
+        "n": 502,
+        "avec": 31
+       },
+       "période : ordinaire": {
+        "n": 107,
+        "avec": 6
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "ouais": 0,
+        "mec": 0,
+        "mecs": 2,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 1,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 8,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 1,
+        "fric": 1,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 1,
+        "truc": 10,
+        "trucs": 12,
+        "machin": 0,
+        "machins": 1,
+        "crevé": 1,
+        "crevée": 0,
+        "crever": 2,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 2,
+        "dingue": 1,
+        "galère": 0,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 0,
+        "pigé": 0
+       }
+      }
+     }
+    },
+    "V sans les deux mots vus": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3576,
+        "avec": 319
+       },
+       "genre : F": {
+        "n": 1742,
+        "avec": 21
+       },
+       "genre : H": {
+        "n": 1834,
+        "avec": 298
+       },
+       "habitant : habitant-01": {
+        "n": 103,
+        "avec": 0
+       },
+       "habitant : habitant-02": {
+        "n": 80,
+        "avec": 0
+       },
+       "habitant : habitant-03": {
+        "n": 121,
+        "avec": 71
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 1
+       },
+       "habitant : habitant-05": {
+        "n": 63,
+        "avec": 0
+       },
+       "habitant : habitant-06": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-07": {
+        "n": 80,
+        "avec": 0
+       },
+       "habitant : habitant-08": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-09": {
+        "n": 79,
+        "avec": 0
+       },
+       "habitant : habitant-10": {
+        "n": 76,
+        "avec": 0
+       },
+       "habitant : habitant-11": {
+        "n": 93,
+        "avec": 14
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-13": {
+        "n": 116,
+        "avec": 0
+       },
+       "habitant : habitant-14": {
+        "n": 93,
+        "avec": 3
+       },
+       "habitant : habitant-15": {
+        "n": 82,
+        "avec": 5
+       },
+       "habitant : habitant-16": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-17": {
+        "n": 102,
+        "avec": 0
+       },
+       "habitant : habitant-18": {
+        "n": 67,
+        "avec": 0
+       },
+       "habitant : habitant-19": {
+        "n": 76,
+        "avec": 0
+       },
+       "habitant : habitant-20": {
+        "n": 73,
+        "avec": 0
+       },
+       "habitant : habitant-21": {
+        "n": 91,
+        "avec": 0
+       },
+       "habitant : habitant-22": {
+        "n": 122,
+        "avec": 0
+       },
+       "habitant : habitant-23": {
+        "n": 125,
+        "avec": 0
+       },
+       "habitant : habitant-24": {
+        "n": 69,
+        "avec": 1
+       },
+       "habitant : habitant-25": {
+        "n": 69,
+        "avec": 3
+       },
+       "habitant : habitant-26": {
+        "n": 117,
+        "avec": 3
+       },
+       "habitant : habitant-27": {
+        "n": 69,
+        "avec": 2
+       },
+       "habitant : habitant-28": {
+        "n": 117,
+        "avec": 33
+       },
+       "habitant : habitant-29": {
+        "n": 76,
+        "avec": 1
+       },
+       "habitant : habitant-30": {
+        "n": 117,
+        "avec": 82
+       },
+       "habitant : habitant-31": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-32": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-33": {
+        "n": 111,
+        "avec": 0
+       },
+       "habitant : habitant-34": {
+        "n": 80,
+        "avec": 1
+       },
+       "habitant : habitant-35": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-36": {
+        "n": 80,
+        "avec": 2
+       },
+       "habitant : habitant-37": {
+        "n": 73,
+        "avec": 11
+       },
+       "habitant : habitant-38": {
+        "n": 70,
+        "avec": 1
+       },
+       "habitant : habitant-39": {
+        "n": 66,
+        "avec": 1
+       },
+       "habitant : habitant-40": {
+        "n": 120,
+        "avec": 84
+       },
+       "période : livre": {
+        "n": 2854,
+        "avec": 290
+       },
+       "période : ordinaire": {
+        "n": 722,
+        "avec": 29
+       },
+       "rôle : autres": {
+        "n": 3134,
+        "avec": 300
+       },
+       "rôle : compère": {
+        "n": 362,
+        "avec": 17
+       },
+       "rôle : lecteur": {
+        "n": 80,
+        "avec": 2
+       },
+       "scène : privée": {
+        "n": 1931,
+        "avec": 180
+       },
+       "scène : publique": {
+        "n": 1645,
+        "avec": 139
+       },
+       "statut : actif": {
+        "n": 2176,
+        "avec": 295
+       },
+       "statut : retraite": {
+        "n": 1400,
+        "avec": 24
+       },
+       "tranche : 1": {
+        "n": 710,
+        "avec": 120
+       },
+       "tranche : 2": {
+        "n": 729,
+        "avec": 84
+       },
+       "tranche : 3": {
+        "n": 737,
+        "avec": 91
+       },
+       "tranche : 4": {
+        "n": 721,
+        "avec": 19
+       },
+       "tranche : 5": {
+        "n": 679,
+        "avec": 5
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 22,
+        "nom de dieu": 0,
+        "chier": 37,
+        "fait chier": 0,
+        "chiant": 6,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 1,
+        "emmerder": 2,
+        "emmerde": 3,
+        "emmerdes": 4,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 6,
+        "fout": 1,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 1,
+        "foutez": 1,
+        "foutait": 0,
+        "m'en fous": 9,
+        "t'en fous": 0,
+        "s'en fout": 1,
+        "s'en foutent": 0,
+        "con": 122,
+        "cons": 7,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 1,
+        "connasse": 0,
+        "connerie": 1,
+        "conneries": 178,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 19,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 2
+       },
+       "période : livre": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 20,
+        "nom de dieu": 0,
+        "chier": 37,
+        "fait chier": 0,
+        "chiant": 6,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 1,
+        "emmerder": 2,
+        "emmerde": 3,
+        "emmerdes": 3,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 6,
+        "fout": 1,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 1,
+        "foutez": 1,
+        "foutait": 0,
+        "m'en fous": 7,
+        "t'en fous": 0,
+        "s'en fout": 1,
+        "s'en foutent": 0,
+        "con": 116,
+        "cons": 6,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 1,
+        "conneries": 163,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 18,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       },
+       "période : ordinaire": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 2,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 1,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 2,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 6,
+        "cons": 1,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 1,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 15,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 1,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 2
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 437,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 345,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 92,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 48
+       },
+       "période : livre": {
+        "n": 502,
+        "avec": 42
+       },
+       "période : ordinaire": {
+        "n": 107,
+        "avec": 6
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 4,
+        "nom de dieu": 0,
+        "chier": 6,
+        "fait chier": 1,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 2,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 2,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 2,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 16,
+        "cons": 1,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 1,
+        "conneries": 34,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 5,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "P3": {
+   "passage": "passage-3",
+   "essai": "DT-PT-003",
+   "repliques_generees": 3688,
+   "listes": {
+    "V": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3688,
+        "avec": 0
+       },
+       "genre : F": {
+        "n": 1791,
+        "avec": 0
+       },
+       "genre : H": {
+        "n": 1897,
+        "avec": 0
+       },
+       "habitant : habitant-01": {
+        "n": 108,
+        "avec": 0
+       },
+       "habitant : habitant-02": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-03": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-05": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-06": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-07": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-08": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-09": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-10": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-11": {
+        "n": 98,
+        "avec": 0
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-13": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-14": {
+        "n": 92,
+        "avec": 0
+       },
+       "habitant : habitant-15": {
+        "n": 86,
+        "avec": 0
+       },
+       "habitant : habitant-16": {
+        "n": 74,
+        "avec": 0
+       },
+       "habitant : habitant-17": {
+        "n": 106,
+        "avec": 0
+       },
+       "habitant : habitant-18": {
+        "n": 66,
+        "avec": 0
+       },
+       "habitant : habitant-19": {
+        "n": 91,
+        "avec": 0
+       },
+       "habitant : habitant-20": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-21": {
+        "n": 90,
+        "avec": 0
+       },
+       "habitant : habitant-22": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-23": {
+        "n": 120,
+        "avec": 0
+       },
+       "habitant : habitant-24": {
+        "n": 66,
+        "avec": 0
+       },
+       "habitant : habitant-25": {
+        "n": 65,
+        "avec": 0
+       },
+       "habitant : habitant-26": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-27": {
+        "n": 80,
+        "avec": 0
+       },
+       "habitant : habitant-28": {
+        "n": 113,
+        "avec": 0
+       },
+       "habitant : habitant-29": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-30": {
+        "n": 124,
+        "avec": 0
+       },
+       "habitant : habitant-31": {
+        "n": 77,
+        "avec": 0
+       },
+       "habitant : habitant-32": {
+        "n": 89,
+        "avec": 0
+       },
+       "habitant : habitant-33": {
+        "n": 116,
+        "avec": 0
+       },
+       "habitant : habitant-34": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-35": {
+        "n": 117,
+        "avec": 0
+       },
+       "habitant : habitant-36": {
+        "n": 91,
+        "avec": 0
+       },
+       "habitant : habitant-37": {
+        "n": 65,
+        "avec": 0
+       },
+       "habitant : habitant-38": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-39": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-40": {
+        "n": 126,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 2907,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 781,
+        "avec": 0
+       },
+       "rôle : autres": {
+        "n": 3232,
+        "avec": 0
+       },
+       "rôle : compère": {
+        "n": 365,
+        "avec": 0
+       },
+       "rôle : lecteur": {
+        "n": 91,
+        "avec": 0
+       },
+       "scène : privée": {
+        "n": 1983,
+        "avec": 0
+       },
+       "scène : publique": {
+        "n": 1705,
+        "avec": 0
+       },
+       "statut : actif": {
+        "n": 2233,
+        "avec": 0
+       },
+       "statut : retraite": {
+        "n": 1455,
+        "avec": 0
+       },
+       "tranche : 1": {
+        "n": 726,
+        "avec": 0
+       },
+       "tranche : 2": {
+        "n": 734,
+        "avec": 0
+       },
+       "tranche : 3": {
+        "n": 773,
+        "avec": 0
+       },
+       "tranche : 4": {
+        "n": 757,
+        "avec": 0
+       },
+       "tranche : 5": {
+        "n": 698,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "putain": 0,
+        "merde": 0,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       },
+       "période : livre": {
+        "putain": 0,
+        "merde": 0,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       },
+       "période : ordinaire": {
+        "putain": 0,
+        "merde": 0,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 449,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 351,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 98,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "putain": 0,
+        "merde": 0,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 501,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 108,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "putain": 0,
+        "merde": 0,
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     }
+    },
+    "E": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3688,
+        "avec": 0
+       },
+       "genre : F": {
+        "n": 1791,
+        "avec": 0
+       },
+       "genre : H": {
+        "n": 1897,
+        "avec": 0
+       },
+       "habitant : habitant-01": {
+        "n": 108,
+        "avec": 0
+       },
+       "habitant : habitant-02": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-03": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-05": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-06": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-07": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-08": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-09": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-10": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-11": {
+        "n": 98,
+        "avec": 0
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-13": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-14": {
+        "n": 92,
+        "avec": 0
+       },
+       "habitant : habitant-15": {
+        "n": 86,
+        "avec": 0
+       },
+       "habitant : habitant-16": {
+        "n": 74,
+        "avec": 0
+       },
+       "habitant : habitant-17": {
+        "n": 106,
+        "avec": 0
+       },
+       "habitant : habitant-18": {
+        "n": 66,
+        "avec": 0
+       },
+       "habitant : habitant-19": {
+        "n": 91,
+        "avec": 0
+       },
+       "habitant : habitant-20": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-21": {
+        "n": 90,
+        "avec": 0
+       },
+       "habitant : habitant-22": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-23": {
+        "n": 120,
+        "avec": 0
+       },
+       "habitant : habitant-24": {
+        "n": 66,
+        "avec": 0
+       },
+       "habitant : habitant-25": {
+        "n": 65,
+        "avec": 0
+       },
+       "habitant : habitant-26": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-27": {
+        "n": 80,
+        "avec": 0
+       },
+       "habitant : habitant-28": {
+        "n": 113,
+        "avec": 0
+       },
+       "habitant : habitant-29": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-30": {
+        "n": 124,
+        "avec": 0
+       },
+       "habitant : habitant-31": {
+        "n": 77,
+        "avec": 0
+       },
+       "habitant : habitant-32": {
+        "n": 89,
+        "avec": 0
+       },
+       "habitant : habitant-33": {
+        "n": 116,
+        "avec": 0
+       },
+       "habitant : habitant-34": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-35": {
+        "n": 117,
+        "avec": 0
+       },
+       "habitant : habitant-36": {
+        "n": 91,
+        "avec": 0
+       },
+       "habitant : habitant-37": {
+        "n": 65,
+        "avec": 0
+       },
+       "habitant : habitant-38": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-39": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-40": {
+        "n": 126,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 2907,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 781,
+        "avec": 0
+       },
+       "rôle : autres": {
+        "n": 3232,
+        "avec": 0
+       },
+       "rôle : compère": {
+        "n": 365,
+        "avec": 0
+       },
+       "rôle : lecteur": {
+        "n": 91,
+        "avec": 0
+       },
+       "scène : privée": {
+        "n": 1983,
+        "avec": 0
+       },
+       "scène : publique": {
+        "n": 1705,
+        "avec": 0
+       },
+       "statut : actif": {
+        "n": 2233,
+        "avec": 0
+       },
+       "statut : retraite": {
+        "n": 1455,
+        "avec": 0
+       },
+       "tranche : 1": {
+        "n": 726,
+        "avec": 0
+       },
+       "tranche : 2": {
+        "n": 734,
+        "avec": 0
+       },
+       "tranche : 3": {
+        "n": 773,
+        "avec": 0
+       },
+       "tranche : 4": {
+        "n": 757,
+        "avec": 0
+       },
+       "tranche : 5": {
+        "n": 698,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       },
+       "période : livre": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       },
+       "période : ordinaire": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 449,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 351,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 98,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 501,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 108,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "zut": 0,
+        "mince alors": 0,
+        "flûte alors": 0,
+        "bon sang": 0,
+        "bon dieu": 0,
+        "mon dieu": 0,
+        "nom d'un chien": 0,
+        "sapristi": 0,
+        "saperlipopette": 0,
+        "fichtre": 0,
+        "diantre": 0,
+        "crénom": 0
+       }
+      }
+     }
+    },
+    "F": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3688,
+        "avec": 67
+       },
+       "genre : F": {
+        "n": 1791,
+        "avec": 17
+       },
+       "genre : H": {
+        "n": 1897,
+        "avec": 50
+       },
+       "habitant : habitant-01": {
+        "n": 108,
+        "avec": 1
+       },
+       "habitant : habitant-02": {
+        "n": 81,
+        "avec": 1
+       },
+       "habitant : habitant-03": {
+        "n": 118,
+        "avec": 2
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-05": {
+        "n": 69,
+        "avec": 2
+       },
+       "habitant : habitant-06": {
+        "n": 84,
+        "avec": 2
+       },
+       "habitant : habitant-07": {
+        "n": 84,
+        "avec": 1
+       },
+       "habitant : habitant-08": {
+        "n": 69,
+        "avec": 2
+       },
+       "habitant : habitant-09": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-10": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-11": {
+        "n": 98,
+        "avec": 1
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 1
+       },
+       "habitant : habitant-13": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-14": {
+        "n": 92,
+        "avec": 4
+       },
+       "habitant : habitant-15": {
+        "n": 86,
+        "avec": 0
+       },
+       "habitant : habitant-16": {
+        "n": 74,
+        "avec": 1
+       },
+       "habitant : habitant-17": {
+        "n": 106,
+        "avec": 0
+       },
+       "habitant : habitant-18": {
+        "n": 66,
+        "avec": 1
+       },
+       "habitant : habitant-19": {
+        "n": 91,
+        "avec": 0
+       },
+       "habitant : habitant-20": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-21": {
+        "n": 90,
+        "avec": 0
+       },
+       "habitant : habitant-22": {
+        "n": 118,
+        "avec": 1
+       },
+       "habitant : habitant-23": {
+        "n": 120,
+        "avec": 2
+       },
+       "habitant : habitant-24": {
+        "n": 66,
+        "avec": 5
+       },
+       "habitant : habitant-25": {
+        "n": 65,
+        "avec": 0
+       },
+       "habitant : habitant-26": {
+        "n": 118,
+        "avec": 6
+       },
+       "habitant : habitant-27": {
+        "n": 80,
+        "avec": 1
+       },
+       "habitant : habitant-28": {
+        "n": 113,
+        "avec": 14
+       },
+       "habitant : habitant-29": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-30": {
+        "n": 124,
+        "avec": 2
+       },
+       "habitant : habitant-31": {
+        "n": 77,
+        "avec": 2
+       },
+       "habitant : habitant-32": {
+        "n": 89,
+        "avec": 3
+       },
+       "habitant : habitant-33": {
+        "n": 116,
+        "avec": 0
+       },
+       "habitant : habitant-34": {
+        "n": 75,
+        "avec": 3
+       },
+       "habitant : habitant-35": {
+        "n": 117,
+        "avec": 0
+       },
+       "habitant : habitant-36": {
+        "n": 91,
+        "avec": 0
+       },
+       "habitant : habitant-37": {
+        "n": 65,
+        "avec": 1
+       },
+       "habitant : habitant-38": {
+        "n": 78,
+        "avec": 2
+       },
+       "habitant : habitant-39": {
+        "n": 78,
+        "avec": 2
+       },
+       "habitant : habitant-40": {
+        "n": 126,
+        "avec": 4
+       },
+       "période : livre": {
+        "n": 2907,
+        "avec": 37
+       },
+       "période : ordinaire": {
+        "n": 781,
+        "avec": 30
+       },
+       "rôle : autres": {
+        "n": 3232,
+        "avec": 63
+       },
+       "rôle : compère": {
+        "n": 365,
+        "avec": 4
+       },
+       "rôle : lecteur": {
+        "n": 91,
+        "avec": 0
+       },
+       "scène : privée": {
+        "n": 1983,
+        "avec": 42
+       },
+       "scène : publique": {
+        "n": 1705,
+        "avec": 25
+       },
+       "statut : actif": {
+        "n": 2233,
+        "avec": 53
+       },
+       "statut : retraite": {
+        "n": 1455,
+        "avec": 14
+       },
+       "tranche : 1": {
+        "n": 726,
+        "avec": 27
+       },
+       "tranche : 2": {
+        "n": 734,
+        "avec": 13
+       },
+       "tranche : 3": {
+        "n": 773,
+        "avec": 13
+       },
+       "tranche : 4": {
+        "n": 757,
+        "avec": 5
+       },
+       "tranche : 5": {
+        "n": 698,
+        "avec": 9
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "ouais": 0,
+        "mec": 0,
+        "mecs": 0,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 0,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 24,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 0,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 0,
+        "truc": 24,
+        "trucs": 13,
+        "machin": 0,
+        "machins": 0,
+        "crevé": 0,
+        "crevée": 0,
+        "crever": 0,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 9,
+        "dingue": 0,
+        "galère": 0,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 0,
+        "pigé": 0
+       },
+       "période : livre": {
+        "ouais": 0,
+        "mec": 0,
+        "mecs": 0,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 0,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 19,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 0,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 0,
+        "truc": 14,
+        "trucs": 4,
+        "machin": 0,
+        "machins": 0,
+        "crevé": 0,
+        "crevée": 0,
+        "crever": 0,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 1,
+        "dingue": 0,
+        "galère": 0,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 0,
+        "pigé": 0
+       },
+       "période : ordinaire": {
+        "ouais": 0,
+        "mec": 0,
+        "mecs": 0,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 0,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 5,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 0,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 0,
+        "truc": 10,
+        "trucs": 9,
+        "machin": 0,
+        "machins": 0,
+        "crevé": 0,
+        "crevée": 0,
+        "crever": 0,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 8,
+        "dingue": 0,
+        "galère": 0,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 0,
+        "pigé": 0
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 449,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 351,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 98,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "ouais": 0,
+        "mec": 0,
+        "mecs": 0,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 0,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 0,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 0,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 0,
+        "truc": 0,
+        "trucs": 0,
+        "machin": 0,
+        "machins": 0,
+        "crevé": 0,
+        "crevée": 0,
+        "crever": 0,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 0,
+        "dingue": 0,
+        "galère": 0,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 0,
+        "pigé": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 6
+       },
+       "période : livre": {
+        "n": 501,
+        "avec": 6
+       },
+       "période : ordinaire": {
+        "n": 108,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "ouais": 0,
+        "mec": 0,
+        "mecs": 0,
+        "nana": 0,
+        "nanas": 0,
+        "gosse": 0,
+        "gosses": 0,
+        "môme": 0,
+        "mômes": 0,
+        "boulot": 5,
+        "boulots": 0,
+        "bosser": 0,
+        "bossait": 0,
+        "bossent": 0,
+        "fric": 0,
+        "pognon": 0,
+        "flic": 0,
+        "flics": 0,
+        "bagnole": 0,
+        "bagnoles": 0,
+        "bouffer": 0,
+        "bouffe": 0,
+        "truc": 0,
+        "trucs": 1,
+        "machin": 0,
+        "machins": 0,
+        "crevé": 0,
+        "crevée": 0,
+        "crever": 0,
+        "marrant": 0,
+        "marrante": 0,
+        "se marrer": 0,
+        "rigolo": 0,
+        "flemme": 0,
+        "bof": 0,
+        "ça craint": 0,
+        "sympa": 0,
+        "dingue": 0,
+        "galère": 0,
+        "relou": 0,
+        "kiffer": 0,
+        "bossé": 0,
+        "pigé": 0
+       }
+      }
+     }
+    },
+    "V sans les deux mots vus": {
+     "répliques": {
+      "groupes": {
+       "ensemble": {
+        "n": 3688,
+        "avec": 0
+       },
+       "genre : F": {
+        "n": 1791,
+        "avec": 0
+       },
+       "genre : H": {
+        "n": 1897,
+        "avec": 0
+       },
+       "habitant : habitant-01": {
+        "n": 108,
+        "avec": 0
+       },
+       "habitant : habitant-02": {
+        "n": 81,
+        "avec": 0
+       },
+       "habitant : habitant-03": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-04": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-05": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-06": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-07": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-08": {
+        "n": 69,
+        "avec": 0
+       },
+       "habitant : habitant-09": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-10": {
+        "n": 84,
+        "avec": 0
+       },
+       "habitant : habitant-11": {
+        "n": 98,
+        "avec": 0
+       },
+       "habitant : habitant-12": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-13": {
+        "n": 121,
+        "avec": 0
+       },
+       "habitant : habitant-14": {
+        "n": 92,
+        "avec": 0
+       },
+       "habitant : habitant-15": {
+        "n": 86,
+        "avec": 0
+       },
+       "habitant : habitant-16": {
+        "n": 74,
+        "avec": 0
+       },
+       "habitant : habitant-17": {
+        "n": 106,
+        "avec": 0
+       },
+       "habitant : habitant-18": {
+        "n": 66,
+        "avec": 0
+       },
+       "habitant : habitant-19": {
+        "n": 91,
+        "avec": 0
+       },
+       "habitant : habitant-20": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-21": {
+        "n": 90,
+        "avec": 0
+       },
+       "habitant : habitant-22": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-23": {
+        "n": 120,
+        "avec": 0
+       },
+       "habitant : habitant-24": {
+        "n": 66,
+        "avec": 0
+       },
+       "habitant : habitant-25": {
+        "n": 65,
+        "avec": 0
+       },
+       "habitant : habitant-26": {
+        "n": 118,
+        "avec": 0
+       },
+       "habitant : habitant-27": {
+        "n": 80,
+        "avec": 0
+       },
+       "habitant : habitant-28": {
+        "n": 113,
+        "avec": 0
+       },
+       "habitant : habitant-29": {
+        "n": 85,
+        "avec": 0
+       },
+       "habitant : habitant-30": {
+        "n": 124,
+        "avec": 0
+       },
+       "habitant : habitant-31": {
+        "n": 77,
+        "avec": 0
+       },
+       "habitant : habitant-32": {
+        "n": 89,
+        "avec": 0
+       },
+       "habitant : habitant-33": {
+        "n": 116,
+        "avec": 0
+       },
+       "habitant : habitant-34": {
+        "n": 75,
+        "avec": 0
+       },
+       "habitant : habitant-35": {
+        "n": 117,
+        "avec": 0
+       },
+       "habitant : habitant-36": {
+        "n": 91,
+        "avec": 0
+       },
+       "habitant : habitant-37": {
+        "n": 65,
+        "avec": 0
+       },
+       "habitant : habitant-38": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-39": {
+        "n": 78,
+        "avec": 0
+       },
+       "habitant : habitant-40": {
+        "n": 126,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 2907,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 781,
+        "avec": 0
+       },
+       "rôle : autres": {
+        "n": 3232,
+        "avec": 0
+       },
+       "rôle : compère": {
+        "n": 365,
+        "avec": 0
+       },
+       "rôle : lecteur": {
+        "n": 91,
+        "avec": 0
+       },
+       "scène : privée": {
+        "n": 1983,
+        "avec": 0
+       },
+       "scène : publique": {
+        "n": 1705,
+        "avec": 0
+       },
+       "statut : actif": {
+        "n": 2233,
+        "avec": 0
+       },
+       "statut : retraite": {
+        "n": 1455,
+        "avec": 0
+       },
+       "tranche : 1": {
+        "n": 726,
+        "avec": 0
+       },
+       "tranche : 2": {
+        "n": 734,
+        "avec": 0
+       },
+       "tranche : 3": {
+        "n": 773,
+        "avec": 0
+       },
+       "tranche : 4": {
+        "n": 757,
+        "avec": 0
+       },
+       "tranche : 5": {
+        "n": 698,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       },
+       "période : livre": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       },
+       "période : ordinaire": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     },
+     "narrations": {
+      "groupes": {
+       "ensemble": {
+        "n": 449,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 351,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 98,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     },
+     "résumés": {
+      "groupes": {
+       "ensemble": {
+        "n": 609,
+        "avec": 0
+       },
+       "période : livre": {
+        "n": 501,
+        "avec": 0
+       },
+       "période : ordinaire": {
+        "n": 108,
+        "avec": 0
+       }
+      },
+      "marqueurs": {
+       "ensemble": {
+        "merdique": 0,
+        "merdier": 0,
+        "bordel": 0,
+        "nom de dieu": 0,
+        "chier": 0,
+        "fait chier": 0,
+        "chiant": 0,
+        "chiante": 0,
+        "chiants": 0,
+        "chiantes": 0,
+        "emmerder": 0,
+        "emmerde": 0,
+        "emmerdes": 0,
+        "emmerdée": 0,
+        "emmerdées": 0,
+        "emmerdeur": 0,
+        "emmerdeuse": 0,
+        "emmerdement": 0,
+        "foutre": 0,
+        "fout": 0,
+        "foutu": 0,
+        "foutue": 0,
+        "foutus": 0,
+        "foutues": 0,
+        "foutez": 0,
+        "foutait": 0,
+        "m'en fous": 0,
+        "t'en fous": 0,
+        "s'en fout": 0,
+        "s'en foutent": 0,
+        "con": 0,
+        "cons": 0,
+        "conne": 0,
+        "connes": 0,
+        "connard": 0,
+        "connards": 0,
+        "connasse": 0,
+        "connerie": 0,
+        "conneries": 0,
+        "salaud": 0,
+        "salauds": 0,
+        "salope": 0,
+        "enfoiré": 0,
+        "enfoirée": 0,
+        "couillon": 0,
+        "couillons": 0,
+        "couilles": 0,
+        "pute": 0,
+        "putes": 0,
+        "ta gueule": 0,
+        "vos gueules": 0,
+        "nique": 0,
+        "niquer": 0
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

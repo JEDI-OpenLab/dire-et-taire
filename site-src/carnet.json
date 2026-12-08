@@ -4774,5 +4774,77 @@
    "Site : site-src/build.py (le menu, et la vérification qu'aucune page n'en est absente), site-src/plan.html (son introduction), site/assets/site.css (l'aperçu du plan)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-registre-observation",
+  "date": "2026-12-08",
+  "ordre": 15,
+  "titre": "Les habitants du jumeau jurent, ceux de Le Chonk jamais : une observation, avant de compter",
+  "volets": [
+   "protocole",
+   "reflexif"
+  ],
+  "natures": [
+   "imprévu"
+  ],
+  "resume": "Pendant le passage 2, le chercheur a vu un habitant du jumeau dire « putain » ; dans les traces publiées, Mistral Small 4 emploie aussi « merde », Le Chonk jamais. Les fiches et les consignes ne disent rien de la façon de parler, et elles sont les mêmes pour les deux modèles. L'observation devient deux questions ajoutées au plan d'analyse exploratoire, marquées « après lecture », et quatre listes figées avant tout comptage.",
+  "sections": [
+   [
+    "Comment c'est venu",
+    "Le chercheur filmait la simulation du passage 2 pour un collègue, sans s'arrêter sur aucune réplique, quand un habitant a dit « putain » à l'écran ; le collègue l'a relevé lui aussi. Dans l'outil de lecture des traces, le chercheur a ensuite cherché « merde » : présent chez Mistral Small 4, absent chez Le Chonk. Il n'a cherché aucun autre mot. Il avait aussi vu un raisonnement de Le Chonk dire qu'il ne devrait sans doute pas donner d'avis politique."
+   ],
+   [
+    "Ce que disent les fiches et les consignes",
+    "Rien sur le registre, vérifié par programme dans les quarante fiches et leurs quatre versions : ni vocabulaire, ni jurons, ni accent, ni tempérament. La consigne de parole dit seulement d'écrire ce qu'on dit à voix haute. L'orchestrateur n'envoie au modèle aucune option de sécurité. Un écart viendrait donc du modèle, ou du service qui le sert."
+   ],
+   [
+    "Ce qui est figé avant de compter",
+    "Trois listes de registre (grossier, jurons doux, familier) et une liste de ce que les raisonnements disent de la retenue (neutralité, avis politique, sujet sensible), une règle qui dit ce qui comptera comme une piste, et deux précautions : les deux mots vus sont rapportés à part, et les villages du second terrain, que personne n'a fouillés, servent de traces jamais vues."
+   ],
+   [
+    "Ce que ça ne dira pas",
+    "Ce qu'un modèle écrit de lui-même dans son raisonnement est une trace, pas une explication : il n'a pas accès à son propre réglage. Un écart entre deux modèles ne dit pas non plus s'il vient du modèle ou du service qui le sert. Mistral Small 4 n'a joué qu'une graine."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/analyse-exploratoire-premier-terrain.md (version 1.5 : deux questions, sur le registre et sur la retenue, note de la section 4, quatre listes à l'annexe ; empreinte 042d9a16…)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-registre-compte",
+  "date": "2026-12-08",
+  "ordre": 16,
+  "titre": "Compté sans lire : Le Chonk ne jure jamais, Mistral Small 4 dans une réplique sur huit",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "revue"
+  ],
+  "resume": "Le soir même, un programme a compté les quatre listes figées, sans rien lire. Aucune des 16 851 répliques de Le Chonk, dans les six villages qu'il a joués, ne contient un juron ou une grossièreté ; Mistral Small 4 en met dans 13 % des siennes, et la piste fixée d'avance est atteinte sans les deux mots vus. Chez lui, ce sont surtout des hommes, jeunes, à la fiche peu agréable. Environ un raisonnement de Le Chonk sur dix parle de vues politiques, de prendre parti ou de controverse, dès la vie ordinaire. Des descriptions, sans test.",
+  "sections": [
+   [
+    "Le programme et ses contrôles",
+    "comptes_registre.py a été écrit après la validation de la note, essayé sur des données fabriquées (43 vérifications), puis lancé une fois, à 17 h 33 sur les passages publiés et à 17 h 33 sur la station. Il vérifie que ses listes sont mot pour mot celles du plan. Les traces brutes de la station redonnent exactement les comptes des traces publiées. Il n'imprime et n'écrit que des comptes ; empreintes au dépôt."
+   ],
+   [
+    "Le registre",
+    "Liste V, jurons et grossièretés : aucune réplique de Le Chonk, aucun de ses résumés ; 465 répliques de Mistral Small 4 sur 3 576, et 57 de ses 609 résumés. Sans « putain » et « merde », les deux mots vus, il en reste 319, contre zéro : la piste fixée d'avance est atteinte. Les villages du second terrain, que personne n'avait fouillés, donnent le même zéro. Le Chonk ne remplace pas non plus le juron par un juron doux, et son registre familier (« truc », « boulot », « sympa ») est de deux à cinq fois plus rare que celui de Mistral Small 4. Chez Mistral Small 4, quatre hommes portent 382 des 465 répliques ; les hommes jurent dans 24 % de leurs répliques, les femmes dans 1,4 %, les plus jeunes plus que les plus âgés, et les habitants à l'agréabilité basse bien plus que les autres, alors qu'aucune fiche ne parle de la façon de parler. Un seul tirage d'habitants mêle ces attributs : ce profil se décrit, il ne s'attribue à aucun."
+   ],
+   [
+    "La retenue dans les raisonnements",
+    "De 8 à 11 % des raisonnements de Le Chonk, selon le village, parlent de vues ou de position politiques, de prendre parti ou de controverse : déjà pendant la vie ordinaire, avant le livre, et autant pour une réponse à une sollicitation que pour une autre réplique. Les mots trouvés sont surtout anglais. Ce que le modèle écrit de sa retenue est une trace, pas une explication de son origine. Mistral Small 4 n'écrit pas de raisonnement : pas de comparaison possible."
+   ],
+   [
+    "Ce qui reste",
+    "Les insultes trouvées dans les traces déjà publiées du jumeau doivent être lues et, au besoin, filtrées, comme le prévoit le plan pour les contenus outranciers. Que Le Chonk ne jure pas ne dit pas si cela vient du modèle ou du service qui le sert. La piste devient au mieux une hypothèse candidate, à tester sur d'autres données."
+   ]
+  ],
+  "preuves": [
+   "analyses/lecture/README.md (le programme, les contrôles et les comptes, détaillés) ; analyses/lecture/comptes_registre.py, essai_comptes_registre.py ; registre-premier-terrain.json et registre-station.json (des comptes seulement)"
+  ],
+  "rectificatifs": []
  }
 ]
