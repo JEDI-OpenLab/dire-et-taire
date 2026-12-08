@@ -146,6 +146,8 @@ La lecture vient après les comptes, comme dans le plan du Premier terrain (sect
 
 **Si le service refusait des appels** en cours de journée, la simulation s'arrêterait aussitôt, sans dépassement possible. La journée serait perdue.
 
+*Ajouté après le gel, le 8 décembre à 8 h, avant le lancement de J15 de G=, sur décision du chercheur.* G= s'est arrêtée après J14 (carnet, 8 décembre). Pour sa seule dernière journée, la reprise prend une réserve propre : 1,5 fois le coût de J15 dans la plus chère des deux autres gazettes (1,06 dollar), soit 1,59 dollar. La règle générale, 1,5 fois la journée la plus chère de G= (J6, 1,94 dollar), demandait davantage que le crédit restant sur chaque route, une fois la marge retirée. Avec une seule journée à jouer, la réserve ne décide que du départ. Le risque est accepté : si le crédit manquait en cours de journée, le service refuserait les appels et J15 serait perdue, sans dépassement (paragraphe précédent). J15 se joue sur la route de G+, qui garde le plus de crédit.
+
 ## 7. Biais et limites
 
 1. **Une graine, un village.** Les résultats sont des signaux sur un village, non des effets.
@@ -163,6 +165,8 @@ La lecture vient après les comptes, comme dans le plan du Premier terrain (sect
 
 *Ajouté après le gel, le 7 décembre vers 22 h, avant tout compte.* Le rejeu prolongé étend l'étalon (biais 6) aux journées qu'il atteindra. Il reste partiel si le crédit manque avant J15. Ses propres biais sont dans « second-terrain-rejeu-prolonge.md », section 4.
 
+*Ajouté après le gel, le 8 décembre à 8 h, avant le lancement de J15 de G=.* J15 de G= se joue le 8 décembre au matin, environ quatre heures après J14, sur une autre route que J10 à J14 : une autre heure, peut-être une autre charge du service (biais 8 et 9). Son coût et la version servie du modèle sont relevés comme pour les autres journées.
+
 ## 8. Les traces
 
 Elles sont traitées comme celles du Premier terrain :
@@ -177,6 +181,8 @@ Les douze textes de la gazette, écrits pour le projet, sont publiés avec les c
 - Les comptes de la section 3, dès la fin des simulations, puis la lecture.
 - Le devis corrigé, avec le coût mesuré d'une simulation avec gazette.
 - Si G= n'a pas fini, sa fin se joue plus tard, par reprise, avec le crédit restant.
+
+*Ajouté après le gel, le 8 décembre à 8 h.* G= s'est arrêtée après J14. Sa dernière journée se joue le 8 décembre au matin, par reprise, avec la réserve propre décrite à la section 6.
 
 ## Annexe : les douze textes et leurs empreintes (SHA-256)
 

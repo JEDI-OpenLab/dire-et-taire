@@ -4204,6 +4204,58 @@
    "Station : /srv/chonk/mesures/second-terrain/ (journal de l'enchaînement ; journaux, fichiers d'appels et arrêts du garde-fou des parties de gazette et du rejeu, lus sans écriture) ; /srv/chonk/bureau/evenements/ (événements du passe-plat du 7 décembre, comptés sans les textes)",
    "Site : terrain.html (le second terrain) ; feuille-de-route.html (second terrain ; où en est le projet)"
   ],
+  "rectificatifs": [
+   {
+    "date": "2026-12-08",
+    "texte": "le même jour, de 8 h 06 à 8 h 22, J15 de la gazette neutre a été jouée, avec une réserve propre décidée par le chercheur : les trois gazettes ont désormais joué J1 à J15, et les comparaisons à J15 portent sur les trois (entrée suivante du même jour, « La dernière journée de la gazette neutre, avec une réserve propre »)."
+   }
+  ]
+ },
+ {
+  "id": "j-2026-12-08-j15-gazette-neutre",
+  "date": "2026-12-08",
+  "ordre": 1,
+  "titre": "La dernière journée de la gazette neutre, avec une réserve propre",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "décision",
+   "revue"
+  ],
+  "resume": "Le 8 décembre à 8 h, le chercheur décide de jouer J15 de la gazette neutre, arrêtée après J14 par le garde-fou de dépense. La règle du plan aurait demandé une réserve que le crédit restant ne couvrait plus sur aucune route. Un ajout daté au plan, écrit avant le lancement, fixe pour cette seule journée une réserve de 1,5 fois le J15 le plus cher des deux autres gazettes. Après un essai à blanc, J15 a joué de 8 h 06 à 8 h 22, sans incident : 277 appels, 1,15 dollar. Les trois gazettes ont désormais joué J1 à J15.",
+  "sections": [
+   [
+    "La décision",
+    "Le plan fixe la réserve d'une reprise de la gazette neutre à 1,5 fois sa journée la plus chère déjà jouée (section 6) : J6, 1,94 dollar, soit 2,92 dollars. Une fois la marge retirée, le crédit restant ne couvrait cette réserve sur aucune des deux routes, alors que J15 avait coûté 1,05 dollar dans la gazette favorable et 1,06 dans la critique. Trois choix ont été présentés au chercheur : garder la règle et arrêter la gazette neutre à J14, comme le plan le prévoit si le crédit manque ; attendre du crédit ; ou écrire un ajout daté au plan. Il a retenu le dernier (« Ajout daté, puis J15 »). Pour cette seule journée, la réserve vaut 1,5 fois le J15 le plus cher des deux autres gazettes, soit 1,59 dollar. Avec une seule journée à jouer, la réserve ne décide que du départ. Le risque était accepté : si le crédit avait manqué en cours de journée, le service aurait refusé les appels et J15 aurait été perdue, sans dépassement."
+   ],
+   [
+    "L'essai à blanc",
+    "À 8 h 05, la même configuration a joué J15 à blanc, avec le client factice de l'orchestrateur, dans un dossier hors des mesures : J15 seule, 266 appels factices, aucun coût, sur la route prévue, sans arrêt du garde-fou. L'état sauvé après J14 est resté identique : l'empreinte de chacun de ses fichiers a été vérifiée avant et après."
+   ],
+   [
+    "La journée jouée, sans lire",
+    "De 8 h 06 à 8 h 22, sur la route de la gazette favorable, qui gardait le plus de crédit : 277 appels, contre 276 et 278 pour J15 dans la favorable et la critique ; 1,04 million de tokens d'entrée, dont 0,23 million relus du cache, et 0,27 million de tokens de sortie, dont 0,24 million de raisonnement ; 1,15 dollar, aux prix relevés le 4 décembre. Aucune erreur du service : le passe-plat a vu 277 débuts et 277 fins d'appels. Aucune réponse vide ni coupée ; code de sortie 0, état sauvé après J15. La gazette neutre, de J1 à J15, en trois parties : 4 913 appels, contre 4 376 au passage 1 sur les mêmes journées ; 15,02 millions de tokens d'entrée, dont 2,76 millions relus du cache, et 4,55 millions de tokens de sortie, dont 4,00 millions de raisonnement ; 18,32 dollars. Avec elle, le second terrain compte 16 047 appels, 47,48 millions de tokens d'entrée et 14,67 millions de tokens de sortie, soit 57,53 dollars."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreinte SHA-256 de la configuration de J15 : 9910a2c92c78e37cb6f04fde1bbd62f3f01ec9ef80ee12c502c8c9b89ba0c287. Elle reprend celle de la reprise après J9 ; seuls changent la condition, le départ (l'état après J14), la route et le garde-fou. Plan des gazettes après l'ajout daté (sections 6, 7 et 9) : 398fef664781164736cc45ff603f4b83a808070d64bdabc45b8a2f62eef70309 ; avant l'ajout : 727fef4ea294ab56e7b3ecb58bdde35b80e100bf1024a4e1cbbfcb456ee21e88."
+   ],
+   [
+    "Biais et limites",
+    "J15 a joué le 8 décembre au matin, environ quatre heures après J14, et sur une autre route que J10 à J14, vers le même modèle aux mêmes réglages : une autre heure, peut-être une autre charge du service (plan, biais 8 et 9). Elle a coûté un peu plus que J15 dans les deux autres gazettes, 1,15 dollar contre 1,05 et 1,06 ; ce n'est pas un résultat. La version servie relevée dans les fichiers d'appels et dans les événements du passe-plat porte le nom de la route, le même pour J1 à J9 et pour J15 : aucun changement de version n'y est visible. La réserve de J15 déroge à la règle générale du plan ; la dérogation est datée, écrite avant le lancement, et ne change rien à ce que joue le village."
+   ],
+   [
+    "Ce qui n'est pas publié",
+    "Le plafond de J15 et le crédit restant, comme pour les autres simulations ; les répliques."
+   ]
+  ],
+  "preuves": [
+   "Plan : docs/scientifique/second-terrain-gazettes.md (ajouts datés du 8 décembre, sections 6, 7 et 9)",
+   "Station : /srv/chonk/mesures/second-terrain/ (configuration, journal, console et dossier de J15, lus sans écriture) ; /srv/chonk/archives/essais-a-blanc/second-terrain/ (l'essai à blanc de J15 et les empreintes de l'état sauvé après J14) ; /srv/chonk/bureau/evenements/ (événements du passe-plat du 8 décembre, comptés sans les textes)",
+   "Site : terrain.html (le second terrain) ; feuille-de-route.html (second terrain)"
+  ],
   "rectificatifs": []
  }
 ]
