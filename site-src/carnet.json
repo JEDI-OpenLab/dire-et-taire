@@ -4257,5 +4257,34 @@
    "Site : terrain.html (le second terrain) ; feuille-de-route.html (second terrain)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-comptes-recoupes",
+  "date": "2026-12-08",
+  "ordre": 2,
+  "titre": "Les comptes du second terrain, recoupés avec le service",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "revue"
+  ],
+  "resume": "Les comptes du second terrain concordent exactement avec ceux du passe-plat et avec les tableaux de bord du service : mêmes appels, mêmes tokens, même dépense, au centime près. Le chercheur a exporté le 8 décembre à 8 h 29, jour par jour, l'usage relevé par le service ; il a été comparé à la base de dépenses du passe-plat et aux fichiers d'appels de l'orchestrateur. Les huit erreurs passagères de la nuit n'y sont ni comptées ni facturées.",
+  "sections": [
+   [
+    "Ce que cela confirme",
+    "Les dollars publiés pour le second terrain, aux prix relevés le 4 décembre, sont ceux que le service a comptés : 16 047 appels et 57,53 dollars, du rejeu de J1 à J15 de la gazette neutre. Aucune requête n'apparaît en échec, ni au service ni au passe-plat : chaque appel touché par une erreur passagère n'y figure qu'une fois, réussi. Qui l'a relancé, du passe-plat ou de la bibliothèque cliente de l'orchestrateur, reste à établir."
+   ],
+   [
+    "Ce qui n'est pas publié",
+    "Les exports eux-mêmes, qui détaillent la dépense relevée par le service, comme les montants du crédit."
+   ]
+  ],
+  "preuves": [
+   "Exports des tableaux de bord du service, jour par jour, gardés hors du dépôt",
+   "Station : base de dépenses du passe-plat (lecture seule) ; /srv/chonk/mesures/second-terrain/ (fichiers d'appels de l'orchestrateur)"
+  ],
+  "rectificatifs": []
  }
 ]
