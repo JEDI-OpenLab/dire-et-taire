@@ -52,3 +52,5 @@ Si le service refusait des appels en cours de journée, parce qu'un plafond de c
 ## 7. Ce qui suit
 
 Les données du rejeu font partie du pilote : elles n'entrent pas dans l'analyse de la campagne. Ses traces sont publiées comme celles du Premier terrain, verbatim filtré, sous licence Creative Commons Attribution 4.0, et les textes sources ne le sont jamais. Les comptes de la section 3 sont publiés le jour même, avec l'empreinte du programme qui les a produits.
+
+*Ajouté après le gel, le 7 décembre vers 22 h.* Le rejeu s'est arrêté après J5, comme prévu. Il est prolongé au-delà, avec le crédit restant de la nuit, après les trois gazettes, pour étendre l'étalon du plan des gazettes (« second-terrain-rejeu-prolonge.md »).

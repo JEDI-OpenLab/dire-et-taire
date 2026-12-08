@@ -4034,6 +4034,176 @@
    "Station : /srv/chonk/mesures/second-terrain/ (journal de l'enchaînement, essai à blanc et sa vérification, configurations et dossiers des simulations, lus sans écriture)",
    "Site : terrain.html (où en est-on : le second terrain) ; feuille-de-route.html (la gazette de T1, second terrain, où en est le projet) ; index.html (en tête, et le fil du projet) ; a-quoi-ca-sert.html (le Premier terrain) ; donnees.html (le second terrain, le protocole versionné) ; site/assets/site.css (le retour à la ligne dans le carnet)"
   ],
+  "rectificatifs": [
+   {
+    "date": "2026-12-07",
+    "texte": "le même soir, à 21 h 49, les quatre dossiers de l'essai à blanc des gazettes sont déplacés vers /srv/chonk/archives/essais-a-blanc/second-terrain/, hors des dossiers que la page parcourt. La page montre de nouveau les gazettes en cours, avec leur fin estimée. Leurs configurations et leurs journaux restent dans /srv/chonk/mesures/second-terrain/. Les essais à blanc du rejeu y restent aussi : ils jouent les mêmes journées que le rejeu, et l'entrée du rejeu de J1 cite le sien. La leçon est appliquée le soir même : l'essai à blanc du rejeu prolongé écrit hors de ces dossiers (entrée suivante du même jour, « Le rejeu prolongé au-delà de J5, pour la fin de la nuit »)."
+   },
+   {
+    "date": "2026-12-08",
+    "texte": "le 8 décembre au matin, les empreintes des configurations de la gazette critique et de la gazette neutre, et celle de la reprise de la gazette neutre, sont consignées avec les résultats de la nuit (entrée du 8 décembre, « Les trois gazettes jouées dans la nuit, la neutre jusqu'à J14 »)."
+   }
+  ]
+ },
+ {
+  "id": "j-2026-12-07-rejeu-prolonge",
+  "date": "2026-12-07",
+  "ordre": 29,
+  "titre": "Le rejeu prolongé au-delà de J5, pour la fin de la nuit",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "décision",
+   "installation"
+  ],
+  "resume": "Le chercheur décide d'employer la fin de la nuit à prolonger le rejeu au-delà de J5, avec le crédit restant après les trois gazettes. L'étalon du bruit du tirage couvrira ainsi plus de journées. Un ajout daté au plan, figé avant tout appel, fixe le principe, les bornes et ce que cela change à la lecture. Sur la station, un programme attendait la fin des gazettes pour lancer le rejeu. Il n'a rien lancé : la gazette neutre s'est arrêtée après J14.",
+  "sections": [
+   [
+    "Pourquoi",
+    "La graine n'est pas respectée : chaque village est aussi un autre tirage. Le plan des gazettes mesure ce bruit avec le rejeu, qui sert d'étalon, mais le rejeu s'arrête à J5. Au-delà, faute de rejeu, les écarts entre gazettes devaient être « décrits sans être qualifiés ». Or la gazette paraît aussi à J8 et à J11. Le chercheur voulait que la nuit serve jusque vers 8 h, et le crédit restant après les trois gazettes permet quelques journées de plus. Prolonger le rejeu est l'usage de ce crédit qui sert le plus la lecture des gazettes."
+   ],
+   [
+    "Ce qui est joué",
+    "Le rejeu reprend de son propre état après J5, avec la même configuration. Seuls changent les journées, le départ, la route du passe-plat et le garde-fou. Il ne part qu'après les gazettes, et seulement si les trois ont fini J15 sans erreur ; sinon, le crédit est laissé au chercheur. Il joue d'abord sur la route qui a le moins de crédit, puis reprend à la journée sur l'autre, comme G=. La réserve du garde-fou suit la règle des gazettes. Rien n'est lancé après 7 h 30, et rien n'est relancé après une erreur. Au coût du passage 1, le rejeu devrait atteindre J10 environ ; la journée J6 est la plus chère du passage 1."
+   ],
+   [
+    "Ce que cela change à la lecture",
+    "L'étalon de J1 à J5 est rapporté d'abord et à part, comme prévu. Sur les journées prolongées, les mêmes mesures sont calculées pour le rejeu et pour le passage 1. La règle qui qualifie un écart s'y applique avec cet étalon prolongé, rapporté à part. Au-delà de la dernière journée rejouée, rien ne change."
+   ],
+   [
+    "Un ajout après le gel",
+    "La décision est prise après le départ des gazettes, mais avant tout compte et toute lecture. Elle ne dépend que du crédit et de l'heure. C'est pourtant un ajout à des plans figés : il est écrit dans un document à part, daté, et chacun des deux plans gagne une note datée qui y renvoie, sans rien effacer. Le programme vérifie l'empreinte de l'ajout avant tout lancement."
+   ],
+   [
+    "L'essai à blanc",
+    "Il est fait à 22 h 06, avec le client factice, sans aucun appel, et il écrit cette fois hors des dossiers que lit la page d'avancement. Une coupure exprès après J7 éprouve le changement de route : le rejeu reprend de son état après J7 sur l'autre route, jusqu'à J15. Les configurations ne diffèrent de celle du rejeu que par les champs prévus. Le programme attend la fin des gazettes depuis 22 h 07."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256. L'ajout au plan : e78d8d123b7b99197ac6e80eb752031cc16c45c119625c70dcd5d4ccf5c0dbe5. Le programme du prolongement : b854f78156c50c17d644c171bdca9773a846de68af448dfbd84343a6de63a464. Les deux plans figés, avec leur note datée : plan des gazettes 727fef4ea294ab56e7b3ecb58bdde35b80e100bf1024a4e1cbbfcb456ee21e88 (au gel, 2ae6c64c…), plan du rejeu 27e545e31a1b6e37102e2e1fec77b74ef525f55226c84270f3255952b773a805 (au gel, 2bf1d2ea…)."
+   ],
+   [
+    "Biais et limites",
+    "L'ajout en dresse la liste (section 4). Les principaux : une autre heure et une autre charge du service ; un étalon toujours partiel si le crédit manque avant J15 ; un seul tirage de plus, qui donne un écart et non une variance ; un écart qui s'accumule avec les journées, porté par un seul couple de villages."
+   ],
+   [
+    "Ce qui n'est pas publié",
+    "Les montants du crédit et des plafonds, comme pour les gazettes."
+   ],
+   [
+    "Le 8 décembre, à 4 h 08 : rien n'est lancé",
+    "La gazette neutre s'est arrêtée après J14, sur le garde-fou de dépense. La condition de départ, les trois gazettes à J15, n'était pas remplie : le programme a noté pourquoi dans son journal et s'est arrêté, sans aucun appel. Comme le prévoient l'ajout et le plan des gazettes (section 9), le crédit restant revient à la gazette neutre, dont la dernière journée se jouera plus tard, par reprise. L'étalon reste le rejeu de J1 à J5, et aucun dossier du rejeu prolongé n'a été créé (entrée du 8 décembre, « Les trois gazettes jouées dans la nuit, la neutre jusqu'à J14 »)."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : docs/scientifique/second-terrain-rejeu-prolonge.md ; notes datées dans second-terrain-gazettes.md (sections 3, 5 et 7) et second-terrain-rejeu-j1.md (section 7) ; analyses/second-terrain/prolonger_rejeu.py",
+   "Station : /srv/chonk/mesures/second-terrain/ (journal prolongement-rejeu.log : l'attente, puis l'arrêt sans lancement) ; essai à blanc dans /srv/chonk/archives/essais-a-blanc/second-terrain/prolongement-rejeu/",
+   "Site : terrain.html (le second terrain) ; feuille-de-route.html (second terrain) ; donnees.html (les documents du protocole)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-07-videos-de-la-nuit",
+  "date": "2026-12-07",
+  "ordre": 30,
+  "titre": "La page d'avancement corrigée, et les vidéos de la nuit faites sur la station",
+  "volets": [
+   "station"
+  ],
+  "natures": [
+   "correctif",
+   "installation"
+  ],
+  "resume": "Deux corrections de la page d'avancement : les journées d'un essai sont comptées sur toutes ses parties, et les cartes du second terrain ne s'intitulent plus « Passage 1 ». À la demande du chercheur, les vidéos de la nuit sont fabriquées sur la station, sans paroles : un film accéléré de la page d'avancement, et le jour où paraît la gazette, au village et au bureau. Elles sont faites le 8 décembre, de 4 h 18 à 4 h 28, après un défaut d'attente corrigé.",
+  "sections": [
+   [
+    "La page d'avancement",
+    "Le relais tirait les journées prévues d'un essai de sa première partie. Le rejeu prolongé, qui ajoute des journées à un essai fini, aurait donc paru « terminé ». Le relais les compte maintenant sur toutes les parties, et la fin estimée suit le rythme de la partie en cours : une pause entre deux parties ne la fausse plus. Pour une simulation d'une seule partie, le calcul reste le même. Autre défaut : la page tirait le titre d'une carte de sa condition, et celle du second terrain cite « l'état du passage 1 ». Les cartes s'intitulent désormais « Second terrain · gazette favorable », « Second terrain · rejeu », et ainsi de suite. Le relais a redémarré en quelques secondes, ce que la règle permet pendant une simulation : il ne fait que lire."
+   ],
+   [
+    "Rejouer une seule journée",
+    "En rediffusion, le village et le bureau acceptent désormais &journee=J2 : seule cette journée de la simulation est rejouée. C'est ce qui permet de filmer le jour où paraît la gazette."
+   ],
+   [
+    "Filmer sur la station",
+    "Le chercheur préfère que la capture et la compression tournent sur la station, et non sur son ordinateur. La station n'a ni navigateur, ni ffmpeg, ni node, mais elle a Docker, utilisable sans sudo. Une image Docker les réunit (bureau/outils/video/Dockerfile) : l'image officielle de node 22, plus Chromium, ffmpeg et des polices des dépôts Debian, soit 341 Mo téléchargés le 7 décembre au soir. Rien n'est installé sur le système. Dans un conteneur, Chromium tourne sans son bac à sable."
+   ],
+   [
+    "Ce qui est filmé",
+    "La page d'avancement n'a pas de rediffusion : elle est filmée en direct, une image toutes les 30 secondes depuis 22 h 16, jusqu'à la fin de la nuit. Le film ne garde que les cartes du second terrain, sur deux colonnes. Il masque les plafonds de dépense et les barres qui les rapportent à la dépense : leurs montants ne sont pas publiés. Après la dernière simulation, un programme filme J2 de chacune des trois gazettes au village, le jour de la première parution, et J2 de la gazette favorable au bureau. Les réglages sont ceux des vidéos du site : 1280 sur 800 points, vitesse × 10, sans paroles, parce que les répliques du second terrain ne sont pas encore publiées."
+   ],
+   [
+    "Un défaut, corrigé le 8 décembre à 4 h 17",
+    "Le programme des vidéos attendait la fin des simulations en cherchant leurs processus. L'un de ses motifs reconnaissait aussi les sessions screen des deux rejeux, qui gardent la commande qu'elles ont lancée bien après la fin du programme. Sans correction, les vidéos auraient attendu l'heure limite, 9 h 30. Le motif est désormais ancré au début de la commande du processus ; l'attente a été arrêtée à la main, et le programme relancé, à 4 h 17. Le film accéléré finit donc par dix minutes d'une page immobile, moins d'une seconde à l'écran."
+   ],
+   [
+    "Les vidéos",
+    "Faites de 4 h 18 à 4 h 28, dans /srv/chonk/archives/videos/2026-12-07-nuit/. Le film accéléré de la page d'avancement, de 22 h 16 à 4 h 18 : 723 images, 33 secondes, 1,1 Mo. Le village à J2 : dans la gazette favorable, 122 secondes, 4,3 Mo ; dans la critique, 124 secondes, 4,3 Mo ; dans la neutre, 100 secondes, 3,8 Mo. Le bureau à J2, dans la gazette favorable : 123 secondes, 3,3 Mo. Une image de chacune a été vérifiée : les paroles et les plafonds sont masqués."
+   ],
+   [
+    "Biais et limites",
+    "Le film de l'avancement montre la page, pas les traces. Ses masques sont une retouche de l'image, déclarée ici. Sur la carte du village, les trajets sont une mise en scène : seuls qui rencontre qui, où et quand viennent des traces. Ne filmer que J2, c'est choisir un jour, celui de la première parution ; les trois gazettes y sont filmées de la même façon. Enfin, les polices de la station ne sont pas celles de l'ordinateur qui a filmé les vidéos du site. Le champ de date des pages filmées s'affiche au format américain, 12/08/2026 pour le 8 décembre : le navigateur de l'image n'a pas le français."
+   ],
+   [
+    "Ce qui n'est pas publié",
+    "Les vidéos restent sur la station, dans /srv/chonk/archives/videos/2026-12-07-nuit/, jusqu'à ce que le chercheur les ait vues. Aucune ne va sur le site sans son accord."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : bureau/app/relais.py ; bureau/app/page/avancement.html, village.js et bureau.js ; bureau/outils/video/ (Dockerfile, accelere.mjs, videos_fin_de_nuit.py) ; le mode d'emploi du bureau (le fichier lisez-moi du dossier bureau/, section « Filmer sur la station »)",
+   "Station : /srv/chonk/bureau/ (versions précédentes des pages et du relais : *.avant-2026-12-07-soir) ; /srv/chonk/archives/videos/2026-12-07-nuit/ (images, vidéos et journal)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-nuit-des-gazettes",
+  "date": "2026-12-08",
+  "ordre": 0,
+  "titre": "Les trois gazettes jouées dans la nuit, la neutre jusqu'à J14",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "revue"
+  ],
+  "resume": "Dans la nuit du 7 au 8 décembre, les trois villages de la gazette ont joué sans incident. La gazette favorable et la gazette critique sont allées jusqu'à J15. La gazette neutre, partie la dernière, a été arrêtée deux fois par le garde-fou de dépense, avant J10 puis avant J15 : sa dernière journée se jouera plus tard, par reprise. Avec le rejeu, le second terrain compte 15 770 appels, 46,44 millions de tokens d'entrée et 14,40 millions de tokens de sortie, soit 56,38 dollars aux prix relevés le 4 décembre. Les comptes sont relevés sur la station sans lire une réplique.",
+  "sections": [
+   [
+    "Ce qui a été joué",
+    "Trois villages partis du même état, celui du passage 1 au soir de J−1, avec la même configuration et les mêmes rencontres ; seule change la version de la gazette, qui paraît à J2, J5, J8 et J11. La gazette favorable a joué de 21 h 04 à 0 h 44. La gazette critique est partie à 21 h 41, à la fin du rejeu de J2 à J5, et a fini à 1 h 12. La gazette neutre est partie à 0 h 44, à la fin de la favorable, sur le même crédit. Le garde-fou l'a arrêtée avant J10, à 2 h 48, entre deux journées ; elle a repris aussitôt de son état après J9, sur l'autre crédit, libre depuis la fin de la critique, et le garde-fou l'a de nouveau arrêtée avant J15, à 4 h 08. L'enchaînement s'est terminé seul, dans la foulée, sans intervention."
+   ],
+   [
+    "Les comptes, sans lire",
+    "Relevés sur la station dans les fichiers d'appels et les journaux, sans afficher une réplique. Aucune erreur dans les journaux de l'orchestrateur, et chaque partie a fini normalement. Gazette favorable : 4 905 appels, contre 4 376 au passage 1 sur les mêmes journées, sans gazette ; 14,94 millions de tokens d'entrée, dont 3,66 millions relus du cache, et 4,50 millions de tokens de sortie, dont 3,96 millions de raisonnement ; 17,60 dollars ; une réponse vide, régénérée, et une coupée. Gazette critique : 4 910 appels ; 14,81 millions de tokens d'entrée, dont 3,71 millions relus du cache, et 4,50 millions de tokens de sortie, dont 3,97 millions de raisonnement ; 17,48 dollars ; aucune réponse vide, deux coupées. Gazette neutre, de J1 à J14 : 4 636 appels, contre 4 132 au passage 1 sur les mêmes journées ; 13,98 millions de tokens d'entrée, dont 2,53 millions relus du cache, et 4,28 millions de tokens de sortie, dont 3,77 millions de raisonnement ; 17,18 dollars ; deux réponses vides, régénérées, aucune coupée. Rejeu de J2 à J5, de 20 h 46 à 21 h 40 : 1 020 appels, contre 1 009 au passage 1 ; 2,17 millions de tokens d'entrée et 0,87 million de tokens de sortie ; 3,25 dollars ; une réponse coupée. Les dollars sont aux prix relevés le 4 décembre."
+   ],
+   [
+    "Des erreurs passagères du service",
+    "Le service a renvoyé huit erreurs dans la nuit (code 500), deux par simulation : pendant le rejeu, à J4, à 21 h 16 ; dans la gazette favorable, à J8, à 23 h 07 ; dans la critique, à J6 et à J8 ; dans la neutre, à J7 et à J10. Chacune a été suivie, en quinze secondes au plus, d'une réponse valable au même appel, sans token ni coût. La page d'avancement, qui lit les événements du passe-plat, les compte avec les appels : 1 022 appels, dont 2 erreurs, pour le rejeu de J2 à J5. L'orchestrateur n'en garde pas trace : il compte 1 020 appels, tous valables. Les deux nombres sont justes ; ils ne comptent pas la même chose."
+   ],
+   [
+    "Ce qui reste à jouer",
+    "La dernière journée de la gazette neutre, J15. Le plan le prévoyait : si elle n'a pas fini, sa fin se joue plus tard, par reprise, avec le crédit restant (section 9). Elle ne sera lancée qu'avec l'accord du chercheur ; d'ici là, les comparaisons à J15 ne portent que sur deux gazettes. Le rejeu prolongé n'a pas été lancé : il ne partait que si les trois gazettes avaient fini J15 (entrée du 7 décembre, « Le rejeu prolongé au-delà de J5, pour la fin de la nuit »)."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256 des configurations écrites au départ de chaque partie, promises le 7 décembre. Gazette critique : 7827e5c4b29139cac95e55bd47894c26bf344fda02b0414f62d59c5b0a1a5fff. Gazette neutre : c807dc3b0c57d4545a28d3b1a91e7415c481ce0db0899e4800698e8ba205939c ; sa reprise après J9 : df0d87535199f75d4e33c0b62ba859e08be82750fd66f42527e641b2f3103bbf. Celle de la gazette favorable est dans l'entrée du 7 décembre. Les configurations restent privées : elles contiennent les plafonds."
+   ],
+   [
+    "Ce que ces comptes ne disent pas",
+    "Rien encore sur les hypothèses : les comptes de la section 3 du plan, puis la lecture, viennent ensuite, dans l'ordre fixé. Les villages à gazette font environ 12 % d'appels de plus que le passage 1 sur les mêmes journées, quand le rejeu n'en fait que 1 % de plus sur J2 à J5 ; d'où viennent ces appels, ce sont les comptes du plan qui le diront, avant toute lecture. La gazette neutre a joué plus tard dans la nuit que les deux autres, et ses cinq dernières journées sur l'autre crédit : une autre heure, une autre charge du service (plan, section 7)."
+   ],
+   [
+    "Ce qui n'est pas publié",
+    "Les répliques et les textes de la gazette, à ce stade ; les montants du crédit et les plafonds, comme pour le Premier terrain."
+   ]
+  ],
+  "preuves": [
+   "Station : /srv/chonk/mesures/second-terrain/ (journal de l'enchaînement ; journaux, fichiers d'appels et arrêts du garde-fou des parties de gazette et du rejeu, lus sans écriture) ; /srv/chonk/bureau/evenements/ (événements du passe-plat du 7 décembre, comptés sans les textes)",
+   "Site : terrain.html (le second terrain) ; feuille-de-route.html (second terrain ; où en est le projet)"
+  ],
   "rectificatifs": []
  }
 ]

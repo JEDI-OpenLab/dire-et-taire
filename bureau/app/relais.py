@@ -365,7 +365,8 @@ def avancement(tout=False):
         parties.sort(key=lambda p: p[0])
         liste = sorted(appels.get(essai, []))
         c0 = parties[0][2]["configuration"]
-        prevues = [j for j in JOURNEES if j in (c0.get("journees") or JOURNEES)]
+        # Les journées prévues sont celles de toutes les parties : une reprise peut en ajouter (un rejeu prolongé).
+        prevues = [j for j in JOURNEES if any(j in (p[2]["configuration"].get("journees") or JOURNEES) for p in parties)]
         faites, vues = set(), []
         for k, (debut, dossier, meta) in enumerate(parties):
             fin_partie = parties[k + 1][0] if k + 1 < len(parties) else float("inf")
@@ -415,7 +416,12 @@ def avancement(tout=False):
             etat = "en_cours"
         debut = parties[0][0]
         ecoule = (activite if etat in ("termine", "arrete", "en_pause") else maintenant) - debut
-        reste = ecoule * (1 - progression) / progression if etat == "en_cours" and progression >= 0.03 else None
+        # Fin estimée au rythme de la partie en cours : une reprise après une pause ne compte pas la pause. Pour une
+        # simulation d'une seule partie, c'est le calcul d'avant, à l'identique.
+        n_derniere = len([j for j in prevues if j in derniere["faites"]]) + part
+        restantes = max(0.0, len(prevues) - n_faites - part)
+        reste = ((maintenant - derniere["debut"]) * restantes / n_derniere
+                 if etat == "en_cours" and n_derniere > 0 and n_derniere >= 0.03 * len(prevues) else None)
         sortie.append({"essai": essai, "condition": c0.get("condition"), "modele": derniere["modele"],
                        "prevues": prevues, "faites": [j for j in JOURNEES if j in faites], "en_cours": en_cours,
                        "progression": round(progression, 4), "etat": etat, "debut": debut, "activite": activite,

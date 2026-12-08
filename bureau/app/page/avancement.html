@@ -66,7 +66,12 @@
   function duree(s) { if (s == null) return "?"; s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? h + " h " + String(m).padStart(2, "0") : m + " min"; }
   function dollars(x) { return (x || 0).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " $"; }
   function nombre(x) { return (x || 0).toLocaleString("fr-FR"); }
-  function titre(cond) { var m = /passage\s*(\d+)\s*(?:,\s*([^:]+))?/i.exec(cond || ""); return m ? "Passage " + m[1] + (m[2] ? " · " + m[2].trim() : "") : ""; }
+  // Le second terrain part de l'état du passage 1 : sa condition nomme ce passage, qui n'est pas le sien.
+  var CONDITIONS_ST = { "G0": "rejeu", "G+": "gazette favorable", "G−": "gazette critique", "G=": "gazette neutre" };
+  function titre(cond) {
+    if (/^second terrain/i.test(cond || "")) { var g = /,\s*(G0|G\+|G−|G=)\s*,/.exec(cond); return "Second terrain" + (g ? " · " + CONDITIONS_ST[g[1]] : ""); }
+    var m = /passage\s*(\d+)\s*(?:,\s*([^:]+))?/i.exec(cond || ""); return m ? "Passage " + m[1] + (m[2] ? " · " + m[2].trim() : "") : "";
+  }
 
   function carte(s, maintenant, silence) {
     var pct = Math.round(s.progression * 1000) / 10;

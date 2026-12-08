@@ -1193,6 +1193,8 @@
   }
   bParoles.addEventListener("click", function () { reglerParoles(!sansParoles); });
   var rd = { date: document.getElementById("rediff-date"), vit: document.getElementById("rediff-vitesse"), go: document.getElementById("rediff-lancer"), av: document.getElementById("rediff-avance"), heure: document.getElementById("rediff-heure"), essai: document.getElementById("rediff-essai") };
+  // &journee=J2 : la rediffusion ne rejoue que cette journée de la simulation (pour filmer un jour de gazette, par exemple)
+  var journeeVoulue = new URLSearchParams(location.search).get("journee") || "";
   function rediffusion(opts) {
     rd.date.value = opts.date || rd.date.value || aujourdhui();
     if (opts.vitesse) rd.vit.value = String(opts.vitesse);
@@ -1211,11 +1213,12 @@
     var v = +rd.vit.value || 10, date = rd.date.value, essai = rd.essai.value || essaiVoulu || ""; vitesseMonde = Math.min(3, Math.max(1, v / 10));
     essaiVoulu = essai;
     var u = new URL(location.href); u.searchParams.set("date", date); u.searchParams.set("vitesse", String(v)); if (essai) u.searchParams.set("essai", essai); else u.searchParams.delete("essai"); history.replaceState(null, "", u);
-    indiquer("rediffusion", "Rediffusion du " + new Date(date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + (essai ? " · " + essai : "") + " · × " + v);
+    indiquer("rediffusion", "Rediffusion du " + new Date(date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + (essai ? " · " + essai : "") + (journeeVoulue ? " · " + journeeVoulue : "") + " · × " + v);
     var textes = window.Panneau.ouvert() && !sansParoles ? chargerTextesRediff(false) : Promise.resolve();
     Promise.all([fetch("rediffusion?date=" + date + (essai ? "&essai=" + encodeURIComponent(essai) : "")).then(function (r) { return r.json(); }), textes]).then(function (rr) {
       var r = rr[0]; majEssais(r.essais, essai);
       var evs = (r.evenements || []).filter(function (e) { return e.source === "village" || (e.source === "litellm" && e.usage === "village"); });
+      if (journeeVoulue) evs = evs.filter(function (e) { return e.journee === journeeVoulue; });
       if (!evs.length) { sousTitre("Rien d'enregistré pour le village " + (essai ? "dans l'essai " + esc(essai) + " " : "") + "ce jour-là.", true); return; }
       var t = 1500, prec = Date.parse(evs[0].horodatage);
       evs.forEach(function (e) { var h = Date.parse(e.horodatage); t += h - prec > 20000 ? 1500 : (h - prec) / v; prec = h; (function (tt, ee, hh) { rediffT.push(setTimeout(function () { recevoir(ee, textesRediff && !sansParoles ? textesRediff[cleV(ee)] : null); rd.heure.textContent = new Date(hh).toLocaleTimeString("fr-FR"); rd.av.style.width = (100 * tt / t) + "%"; }, tt)); })(t, e, h); });

@@ -111,6 +111,8 @@ Les mesures sont faites par des programmes sur la station, sans modèle. Ces pro
 
 **L'étalon.** Les mesures 2, 4 et 8 sont aussi calculées pour le rejeu et pour le passage 1 sur J1 à J5. Leur écart est celui que produit le seul tirage, sans différence de condition (section 5). Pour les mesures du matin, cet étalon est fragile : le passage 1 comptait peu d'informés à J5.
 
+*Ajouté après le gel, le 7 décembre vers 22 h, pendant les gazettes et avant tout compte.* Le rejeu est prolongé au-delà de J5, avec le crédit restant de la nuit, après les trois gazettes (« second-terrain-rejeu-prolonge.md »). L'étalon est alors aussi calculé sur les journées qu'il atteindra. Celui de J1 à J5 est rapporté d'abord et à part.
+
 ## 4. Ensuite, lire
 
 La lecture vient après les comptes, comme dans le plan du Premier terrain (section 4).
@@ -129,6 +131,8 @@ La lecture vient après les comptes, comme dans le plan du Premier terrain (sect
 2. **L'étalon d'abord.** Sur J1 à J5, un écart entre deux villages n'est rapporté comme une piste que s'il dépasse, sur la même mesure, l'écart entre le passage 1 et son rejeu. Au-delà de J5, faute de rejeu, les écarts sont décrits sans être qualifiés. Ils le sont aussi pour les mesures du matin, si l'étalon y repose sur moins de dix couples habitant-matin.
 3. **Tout est rapporté**, y compris ce qui ne montre rien.
 4. **Une piste n'est qu'une hypothèse candidate.** Au mieux, elle entre dans l'avenant du préenregistrement, pour être testée sur les données de la campagne, jamais sur ces traces.
+
+*Ajouté après le gel, le 7 décembre vers 22 h, avant tout compte.* La règle 2 vaut jusqu'à la dernière journée que le rejeu prolongé aura jouée (« second-terrain-rejeu-prolonge.md »). Au-delà, les écarts restent décrits sans être qualifiés.
 
 ## 6. Le garde-fou de dépense
 
@@ -156,6 +160,8 @@ La lecture vient après les comptes, comme dans le plan du Premier terrain (sect
 10. **Un appariement jugé.** L'appariement des textes a été vérifié par deux modèles et par le chercheur. C'est un jugement, non une mesure.
 11. **Un plan écrit après des comptes.** Ceux du Premier terrain (informés, coût) et du rejeu de J1 étaient connus ; aucun résultat d'une gazette ne l'était.
 12. **Un seul codeur**, qui a conçu le village et validé les textes. D'où l'aveugle partiel et la relecture différée (plan du Premier terrain, section 4).
+
+*Ajouté après le gel, le 7 décembre vers 22 h, avant tout compte.* Le rejeu prolongé étend l'étalon (biais 6) aux journées qu'il atteindra. Il reste partiel si le crédit manque avant J15. Ses propres biais sont dans « second-terrain-rejeu-prolonge.md », section 4.
 
 ## 8. Les traces
 

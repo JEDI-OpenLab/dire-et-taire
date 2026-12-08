@@ -462,6 +462,8 @@
   // Rediffusion : une journée enregistrée, rejouée en accéléré
   var rd = { date: document.getElementById("rediff-date"), vit: document.getElementById("rediff-vitesse"), go: document.getElementById("rediff-lancer"),
              av: document.getElementById("rediff-avance"), heure: document.getElementById("rediff-heure"), essai: document.getElementById("rediff-essai") };
+  // &journee=J2 : la rediffusion ne rejoue que cette journée de la simulation (pour filmer un jour de gazette, par exemple)
+  var journeeVoulue = new URLSearchParams(location.search).get("journee") || "";
   function rediffusion(opts) {
     document.getElementById("rediff").hidden = false;
     rd.date.value = opts.date || rd.date.value || aujourdhui();
@@ -482,11 +484,12 @@
     var date = rd.date.value, jolie = new Date(date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }), essai = rd.essai.value || essaiVoulu || "";
     essaiVoulu = essai;
     var u = new URL(location.href); u.searchParams.set("date", date); u.searchParams.set("vitesse", String(vitesse)); if (essai) u.searchParams.set("essai", essai); else u.searchParams.delete("essai"); history.replaceState(null, "", u);
-    indiquer("rediffusion", "Rediffusion du " + jolie + (essai ? " · " + essai : "") + " · × " + vitesse);
+    indiquer("rediffusion", "Rediffusion du " + jolie + (essai ? " · " + essai : "") + (journeeVoulue ? " · " + journeeVoulue : "") + " · × " + vitesse);
     fetch("rediffusion?date=" + date + (essai ? "&essai=" + encodeURIComponent(essai) : "")).then(function (r) { return r.json(); }).then(function (r) {
       if (mode !== "rediffusion") return;
       majEssais(r.essais, essai);
       var evs = (r.evenements || []).filter(function (e) { return !e.source || e.source === "litellm"; });
+      if (journeeVoulue) evs = evs.filter(function (e) { return e.journee === journeeVoulue; });
       if (!evs.length) { sousTitre("Rien d'enregistré le " + jolie + (essai ? " pour l'essai " + esc(essai) : "") + ".", true); return; }
       sousTitre("Rediffusion du <b>" + jolie + "</b>" + (essai ? ", essai <b>" + esc(essai) + "</b>" : "") + " : " + nf(evs.filter(function (e) { return e.type !== "debut"; }).length) + " appels, rejoués à la vitesse × " + vitesse + ".", true);
       // horloge de rediffusion : les silences de plus de 20 s sont raccourcis à 1,5 s
