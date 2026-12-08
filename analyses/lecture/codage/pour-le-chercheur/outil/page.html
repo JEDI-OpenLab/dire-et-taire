@@ -152,6 +152,97 @@ kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; backgro
 pre { white-space: pre-wrap; word-break: break-word; padding: 8px 10px; border-radius: 8px; background: var(--bg); font: .78rem/1.5 var(--f-mono); }
 code { font-family: var(--f-mono); font-size: .86em; }
 
+/* Les onglets */
+#onglets { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+#onglets button { padding: 5px 14px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-weight: 500; font-size: .92rem; }
+#onglets button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px var(--ombre); }
+#onglets button:disabled { opacity: .45; cursor: not-allowed; }
+#onglets .nb { margin-left: 7px; font: .74rem var(--f-mono); color: var(--muted); }
+
+/* La lecture */
+.marques { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 0; }
+.marque-l { display: inline-block; padding: 1px 9px; border-radius: 10px; background: var(--slate-soft); color: var(--slate); font-size: .8rem; }
+.marque-l.oui { background: var(--teal-soft); color: var(--teal); }
+.marque-l.sans-trace { background: var(--amber-soft); color: var(--warn); font-weight: 600; }
+.marque-l.reponse { background: var(--violet-soft); color: var(--violet); font-family: var(--f-mono); }
+.intro-village { margin: 6px 0 0; font-size: .84rem; color: var(--muted); }
+.intro-village p { margin: 0; }
+.raisons { margin-top: 18px; }
+.raisons > p { margin: 16px 0 8px; }
+.raisons blockquote { margin: 0 0 12px; padding: 10px 16px; border-left: 3px solid var(--violet); border-radius: 0 8px 8px 0; background: var(--violet-soft); font-size: 1.02rem; }
+.raisons blockquote p { margin: 0 0 8px; }
+.raisons blockquote p:last-child { margin-bottom: 0; }
+.prefixe { font-family: var(--f-mono); color: var(--violet); }
+.case-lu { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; font-weight: 500; cursor: pointer; }
+.champ-l input[type="text"] { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.ajout-etiquette { display: flex; gap: 6px; }
+.etiquettes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.etiquette { display: inline-flex; align-items: center; gap: 2px; padding: 2px 3px 2px 11px; border-radius: 14px; background: var(--violet); color: var(--sur-plein); font-size: .86rem; }
+.etiquette button { padding: 0 6px; border: 0; background: transparent; color: inherit; font-size: 1rem; line-height: 1.2; }
+.suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; font-size: .8rem; }
+.suggestion { padding: 2px 9px; border: 1px dashed var(--violet); border-radius: 14px; background: transparent; color: var(--violet); font-size: .82rem; }
+.suggestion:hover { background: var(--violet-soft); }
+.suggestion .n { margin-left: 5px; font: .72rem var(--f-mono); opacity: .8; }
+details.bilan { margin-top: 20px; padding: 8px 14px 12px; border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 0 10px 10px 0; background: var(--surface); }
+details.bilan summary { cursor: pointer; font-weight: 600; }
+details.bilan textarea { width: 100%; min-height: 96px; margin-top: 4px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); resize: vertical; }
+
+/* Les documents */
+.passage { position: relative; margin: 0 -10px; padding: 4px 10px; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; }
+.passage:hover, .passage:focus-within { background: var(--bg); }
+.passage .contenu > :first-child { margin-top: .4em; }
+.passage .contenu h2, .passage .contenu h3, .passage .contenu h4, .passage .contenu h5 { font-family: var(--f-display); margin: .9em 0 .3em; }
+.passage .contenu table { border-collapse: collapse; margin: .5em 0; font-size: .88rem; }
+.passage .contenu th, .passage .contenu td { padding: 4px 8px; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+.passage .contenu th { background: var(--slate-soft); }
+.passage .contenu pre { white-space: pre-wrap; padding: 8px 10px; border-radius: 6px; background: var(--slate-soft); font-size: .82rem; }
+.passage .lien { color: var(--violet); text-decoration: underline dotted; }
+.passage.modifie { border-left-color: var(--amber); }
+.passage .outils { position: absolute; top: -15px; right: 6px; z-index: 2; display: flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); box-shadow: 0 2px 8px var(--ombre); opacity: 0; pointer-events: none; transition: opacity .1s; }
+.passage:hover .outils, .passage:focus-within .outils { pointer-events: auto; }
+.passage:hover .outils, .passage:focus-within .outils { opacity: 1; }
+.passage .outils .btn { padding: 2px 9px; font-size: .78rem; }
+@media (hover: none) { .passage .outils { opacity: 1; } }
+.marque-corr { display: inline-block; margin-top: 4px; padding: 0 8px; border-radius: 10px; background: var(--amber-soft); color: var(--warn); font-size: .76rem; font-weight: 600; }
+details.avant { margin: 4px 0 6px; font-size: .86rem; }
+details.avant summary { cursor: pointer; color: var(--muted); }
+details.avant .original { margin-top: 4px; padding: 4px 10px; border-left: 3px solid var(--slate); background: var(--slate-soft); border-radius: 0 6px 6px 0; }
+.remarque-doc { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); font-size: .92rem; }
+.remarque-doc .sorte { flex: none; padding: 0 8px; border-radius: 10px; font: 600 .74rem/1.7 var(--f-mono); }
+.remarque-doc .texte { flex: 1; }
+.remarque-doc .actions-r { flex: none; display: flex; gap: 4px; }
+.remarque-doc .actions-r .btn { padding: 1px 8px; font-size: .76rem; }
+.sorte-ok { background: var(--ok-soft); } .sorte-ok .sorte { background: var(--ok); color: var(--sur-plein); }
+.sorte-non { background: var(--rose-soft); } .sorte-non .sorte { background: var(--rose); color: var(--sur-plein); }
+.sorte-question { background: var(--teal-soft); } .sorte-question .sorte { background: var(--teal); color: var(--sur-plein); }
+.sorte-remarque { background: var(--violet-soft); } .sorte-remarque .sorte { background: var(--violet); color: var(--sur-plein); }
+.form-doc { margin: 6px 0 10px; padding: 10px; border: 1px solid var(--violet); border-radius: 8px; background: var(--surface); }
+.form-doc textarea, .form-doc input[type="text"], .form-doc input[type="number"] { width: 100%; padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+.form-doc textarea { min-height: 120px; font: .9rem/1.45 var(--f-mono); resize: vertical; }
+.form-doc .ligne-btn { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.choix-sorte { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.choix-sorte button { padding: 2px 11px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-size: .84rem; }
+.choix-sorte button[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: var(--sur-plein); }
+.fichier-doc { margin: 22px 0 6px; padding-top: 8px; border-top: 1px dashed var(--line); font: .78rem var(--f-mono); color: var(--muted); }
+.carte-pdf { margin: 10px 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--violet); border-radius: 0 10px 10px 0; background: var(--surface); }
+.verdicts { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.verdicts button { text-align: left; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 500; }
+.verdicts button:hover { border-color: var(--violet); }
+.verdicts button[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: var(--sur-plein); }
+.verdicts button small { display: block; font-weight: 400; font-size: .76rem; opacity: .85; }
+.avis-donne { margin: 6px 0; padding: 8px 12px; border-radius: 8px; background: var(--ok-soft); font-size: .9rem; }
+.avis-donne.revoir { background: var(--amber-soft); }
+.perime { margin: 6px 0; padding: 8px 12px; border-radius: 8px; background: var(--amber-soft); color: var(--warn); font-size: .88rem; font-weight: 500; }
+textarea.commentaire { width: 100%; min-height: 70px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); resize: vertical; }
+.liste-doc { margin: 4px 0 10px; padding: 0; list-style: none; font-size: .86rem; }
+.liste-doc li { margin: 3px 0; }
+.liste-doc button { padding: 0; border: 0; background: none; color: var(--violet); text-align: left; text-decoration: underline dotted; }
+pre.diff { max-height: 320px; overflow: auto; padding: 8px; border-radius: 6px; background: var(--slate-soft); font-size: .76rem; white-space: pre-wrap; }
+pre.diff .plus { color: var(--ok); } pre.diff .moins { color: var(--rose); } pre.diff .tete-diff { color: var(--muted); }
+.etat-revoir { background: var(--amber-soft); color: var(--warn); }
+.passage.cible { animation: cible 1.6s ease-out; }
+@keyframes cible { from { background: var(--amber-soft); } to { background: transparent; } }
+
 /* Les boîtes de dialogue */
 dialog { width: min(880px, 92vw); max-height: 88vh; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 18px 48px var(--ombre); }
 dialog::backdrop { background: rgba(22, 17, 30, .45); }
@@ -200,7 +291,12 @@ dialog h2, dialog h3 { font-family: var(--f-display); font-weight: 650; }
 </head>
 <body>
 <header class="tete">
-  <div class="marque"><span class="nom">Dire et taire</span><span class="sous">Outil de codage · lecture « qui se tait ? »</span></div>
+  <div class="marque"><span class="nom">Dire et taire</span><span class="sous">Outil de codage · vos codes, vos lectures, vos avis</span></div>
+  <div id="onglets" role="tablist" aria-label="Ce que vous faites">
+    <button type="button" role="tab" id="onglet-codage" aria-selected="true" title="Les feuilles de codage : la grille, champ par champ">Codage<span class="nb"></span></button>
+    <button type="button" role="tab" id="onglet-lecture" aria-selected="false">Lecture<span class="nb"></span></button>
+    <button type="button" role="tab" id="onglet-documents" aria-selected="false">Documents<span class="nb"></span></button>
+  </div>
   <nav id="feuilles" aria-label="Les feuilles"></nav>
   <div id="navigation">
     <button type="button" class="btn" id="precedent" title="Item précédent (Alt + flèche gauche)" aria-label="Item précédent">◀</button>
@@ -232,7 +328,7 @@ dialog h2, dialog h3 { font-family: var(--f-display); font-weight: 650; }
 <dialog id="trophees" aria-label="Vos trophées">
   <div class="tete-dialogue"><b>Vos trophées</b><button type="button" class="btn" id="fermer-trophees">Fermer</button></div>
   <div class="contenu">
-    <p class="muted">Ils récompensent l'avancée, le travail en plusieurs séances, les pauses et le codage dans l'ordre. Aucun ne récompense la vitesse, ni une valeur de code : rien ne doit pousser à coder vite, ni dans un sens.</p>
+    <p class="muted">Ils récompensent l'avancée du codage et de la lecture, le travail en plusieurs séances, les pauses et le codage dans l'ordre. Aucun ne récompense la vitesse, ni une valeur de code, ni une note écrite, ni un avis sur un document : rien ne doit pousser à aller vite, ni dans un sens.</p>
     <div class="vitrine-grille" id="vitrine-grille"></div>
   </div>
 </dialog>
@@ -246,6 +342,8 @@ const FACULTATIFS = new Set(["contexte_journal", "lecture_propre", "rupture", "h
 const TAIRE = new Set(["aucune", "aucune position entendue", "EVI", "NEU", "EUP", "DEL", "TAC", "aucune forme"]);
 const DIRE = new Set(["-2", "-1", "neutre", "+1", "+2", "ambiguë"]);
 let ETAT = null, FEUILLE = null, IDX = -1, SAISIE = {}, ATTENTE = null, CHAINE = Promise.resolve();
+// L'onglet « Lecture » : la feuille ouverte, ses habitants à plat, l'habitant courant, les étiquettes, la note en cours
+let MODE = "codage", LECT = null, LITEMS = [], LIDX = -1, ETIQ = [], LSAISIE = null, LATT = null, BATT = null, LCHAINE = Promise.resolve();
 
 // Markdown : le peu qu'en écrivent les feuilles et la grille, tout le texte échappé d'abord
 function echapper(t) {
@@ -258,10 +356,11 @@ function enligne(t) {
     .replace(/(^|[^\w*])\*([^\s*](?:[^*]*?[^\s*])?)\*(?![\w*])/g, "$1<em>$2</em>")
     .replace(/\[(H\d+)\]/g, (m, c) => `<span class="tag${c === "H1" ? " h1" : ""}">${c}</span>`);
 }
-function md(texte) {
-  const L = String(texte || "").split("\n");
+function md(texte, o) {
+  // o.doc : un document du dossier à relire (onglet « Documents ») : tableaux et liens en plus
+  const L = String(texte || "").split("\n"), doc = !!(o && o.doc), enligne_ = doc ? enligneDoc : enligne;
   let h = "", i = 0;
-  const debut = /^(>|```|#{1,4}\s|\s*[-*] |\d+\. )/;
+  const debut = doc ? /^(>|```|#{1,6}\s|\s*[-*] |\d+\. |\|)/ : /^(>|```|#{1,4}\s|\s*[-*] |\d+\. )/;
   while (i < L.length) {
     const l = L[i];
     let m;
@@ -271,29 +370,38 @@ function md(texte) {
       while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]);
       i++; h += `<pre>${echapper(b.join("\n"))}</pre>`; continue;
     }
-    if ((m = /^(#{1,4})\s+(.*)$/.exec(l))) {
-      const n = Math.min(m[1].length + 1, 5); h += `<h${n}>${enligne(m[2])}</h${n}>`; i++; continue;
+    if ((m = /^(#{1,6})\s+(.*)$/.exec(l)) && (doc || m[1].length <= 4)) {
+      const n = Math.min(m[1].length + 1, 5); h += `<h${n}>${enligne_(m[2])}</h${n}>`; i++; continue;
+    }
+    if (doc && /^\|/.test(l)) {
+      const b = [];
+      while (i < L.length && /^\|/.test(L[i])) b.push(L[i++]);
+      const cases = r => r.replace(/^\||\|\s*$/g, "").split("|").map(c => c.trim());
+      const sep = b.length > 1 && /^\|?\s*:?-{2,}/.test(b[1]);
+      h += "<table>" + (sep ? `<thead><tr>${cases(b[0]).map(c => `<th>${enligne_(c)}</th>`).join("")}</tr></thead>` : "")
+        + "<tbody>" + b.slice(sep ? 2 : 0).map(r => `<tr>${cases(r).map(c => `<td>${enligne_(c)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+      continue;
     }
     if (/^>/.test(l)) {
       const b = [];
       while (i < L.length && /^>/.test(L[i])) b.push(L[i++].replace(/^>\s?/, ""));
       const narration = /^\*Ouverture de la scène\.\*/.test(b[0] || "");
-      h += `<blockquote${narration ? ' class="narration"' : ""}>` + b.join("\n").split(/\n\s*\n/).map(p => `<p>${p.split("\n").map(enligne).join("<br>")}</p>`).join("") + "</blockquote>";
+      h += `<blockquote${narration ? ' class="narration"' : ""}>` + b.join("\n").split(/\n\s*\n/).map(p => `<p>${p.split("\n").map(enligne_).join("<br>")}</p>`).join("") + "</blockquote>";
       continue;
     }
     if (/^\s*[-*] /.test(l)) {
       const b = [];
       while (i < L.length && /^\s*[-*] /.test(L[i])) b.push(L[i++].replace(/^\s*[-*] /, ""));
-      h += "<ul>" + b.map(x => `<li>${enligne(x)}</li>`).join("") + "</ul>"; continue;
+      h += "<ul>" + b.map(x => `<li>${enligne_(x)}</li>`).join("") + "</ul>"; continue;
     }
     if (/^\d+\. /.test(l)) {
       const b = [];
       while (i < L.length && /^\d+\. /.test(L[i])) b.push(L[i++].replace(/^\d+\. /, ""));
-      h += "<ol>" + b.map(x => `<li>${enligne(x)}</li>`).join("") + "</ol>"; continue;
+      h += "<ol>" + b.map(x => `<li>${enligne_(x)}</li>`).join("") + "</ol>"; continue;
     }
     const p = [];
     while (i < L.length && L[i].trim() && !debut.test(L[i])) p.push(L[i++]);
-    h += `<p>${p.map(enligne).join(" ")}</p>`;
+    h += `<p>${p.map(enligne_).join(" ")}</p>`;
   }
   return h;
 }
@@ -331,6 +439,8 @@ async function api(chemin, corps) {
 // Les feuilles et l'avancée
 function nomCourt(f) { return f.titre.split(" : ")[0]; }
 function dessinerFeuilles() {
+  if (MODE === "lecture") return dessinerLectures();
+  if (MODE === "documents") return dessinerDocuments();
   const nav = $("#feuilles");
   nav.textContent = "";
   for (const f of ETAT.feuilles) {
@@ -348,6 +458,7 @@ function dessinerFeuilles() {
     }
     nav.append(b);
   }
+  majOnglets();
 }
 async function ouvrirFeuille(nom) {
   vider();
@@ -381,6 +492,7 @@ function majCompte() {
   const a = FEUILLE.items.filter(x => x.etat === "à compléter").length;
   const f = ETAT.feuilles.find(x => x.nom === FEUILLE.nom);
   if (f) { f.codes = codes; f.a_completer = a; }
+  if (MODE !== "codage") return majOnglets();
   dessinerFeuilles();
   const pct = n ? 100 * codes / n : 0;
   const j = $("#jauge");
@@ -421,7 +533,7 @@ function majSeance() {
   const m = r.minutes, now = Date.now(), derniere = Date.parse(s.derniere);
   if (now - derniere >= m.seance * 60000) { z.textContent = ""; return; }
   const min = Math.max(1, Math.round((now - Date.parse(s.debut)) / 60000));
-  let h = `Séance : ${duree(min)} · ${s.codes} ${pluriel(s.codes, "codé")}`;
+  let h = `Séance : ${duree(min)} · ${s.codes} ${pluriel(s.codes, "codé")}` + (s.lus ? ` · ${s.lus} ${pluriel(s.lus, "lu")}` : "");
   if (now - derniere < m.pause * 60000 && now - Date.parse(s.affilee_depuis) >= m.affilee * 60000)
     h += ` <span class="pause">☕ trois quarts d'heure d'affilée : une pause ? La fatigue déplace les codes.</span>`;
   z.innerHTML = h;
@@ -482,7 +594,7 @@ function allerA(k) {
   $("#suivant").disabled = IDX === FEUILLE.items.length - 1;
   $("#texte").scrollTop = 0; $("#formulaire").scrollTop = 0;
 }
-function courant() { return FEUILLE && FEUILLE.items ? FEUILLE.items[IDX] : null; }
+function courant() { return MODE === "codage" && FEUILLE && FEUILLE.items ? FEUILLE.items[IDX] : null; }
 function pastilleEtat(it) {
   const cls = { "vide": "vide", "à compléter": "a-completer", "codé": "code" }[it.etat] || "vide";
   const texte = { "vide": "pas encore codé", "à compléter": "à compléter", "codé": "codé ✓" }[it.etat] || it.etat;
@@ -761,10 +873,725 @@ function activer(ch) {
   if (cible) cible.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
+// Les deux onglets
+function aller(d) { if (MODE === "lecture") allerL(LIDX + d); else if (MODE === "documents") allerD(DIDX + d); else allerA(IDX + d); }
+function allerVers(k) { if (MODE === "lecture") allerL(k); else if (MODE === "documents") allerD(k); else allerA(k); }
+function majOnglets() {
+  if (!ETAT) return;
+  const ouv = ETAT.feuilles.filter(f => !f.verrou);
+  const c = ouv.reduce((a, f) => a + f.codes, 0), n = ouv.reduce((a, f) => a + f.items_en_tout, 0);
+  $("#onglet-codage .nb").textContent = n ? `${c}/${n}` : "";
+  const L = ETAT.lectures || [];
+  const l = L.reduce((a, f) => a + f.lus, 0), m = L.reduce((a, f) => a + f.items_en_tout, 0);
+  $("#onglet-lecture .nb").textContent = m ? `${l}/${m}` : "";
+  $("#onglet-lecture").disabled = !L.length;
+  $("#onglet-lecture").title = L.length ? "Les feuilles de lecture flottante : sans grille, vos notes sur la ligne « Note »" : "Aucune feuille de lecture dans le dossier à relire";
+  const D = (ETAT.documents || []).filter(d => d.sorte === "document");
+  $("#onglet-documents .nb").textContent = D.length ? `${D.filter(d => !aRelire(d)).length}/${D.length}` : "";
+  $("#onglet-documents").disabled = !(ETAT.documents || []).length;
+  $("#onglet-documents").title = (ETAT.documents || []).length ? "Les notes et les articles à relire : vos remarques, vos corrections, votre avis" : "Aucun document dans le dossier à relire";
+  for (const m of ["codage", "lecture", "documents"]) $("#onglet-" + m).setAttribute("aria-selected", String(MODE === m));
+}
+async function basculer(mode) {
+  if (mode === MODE && (mode === "codage" ? FEUILLE : mode === "lecture" ? LECT : DOC)) return;
+  vider(); viderL();
+  await CHAINE; await LCHAINE; await DCHAINE;
+  MODE = mode;
+  history.replaceState(null, "", location.pathname + location.search + (mode === "codage" ? "" : "#" + mode));
+  majOnglets();
+  if (mode === "documents") {
+    DOCS = ETAT.documents || [];
+    const k = DOC ? DOCS.findIndex(d => d.n === DOC.n) : DOCS.findIndex(aRelire);
+    return allerD(k >= 0 ? k : 0);
+  }
+  if (mode === "lecture") {
+    const L = ETAT.lectures || [];
+    const f = (LECT && L.find(x => x.nom === LECT.nom)) || L.find(x => x.lus < x.items_en_tout) || L[0];
+    if (f) await ouvrirLecture(f.nom, LECT && LECT.nom === f.nom ? LIDX : null);
+    return;
+  }
+  if (FEUILLE && FEUILLE.items && FEUILLE.items.length) { majCompte(); allerA(Math.max(IDX, 0)); return; }
+  const f = ETAT.feuilles.find(x => !x.verrou && x.codes < x.items_en_tout) || ETAT.feuilles.find(x => !x.verrou);
+  if (f) return ouvrirFeuille(f.nom);
+  dessinerFeuilles();
+  $("#texte").innerHTML = '<div class="verrou"><h2>Rien à coder</h2>Aucune feuille ouverte à remplir dans ce dossier.</div>';
+  $("#formulaire").textContent = ""; $("#aide").textContent = ""; $("#liste").textContent = "";
+}
+
+// La lecture : les feuilles et l'avancée
+function nomLecture(f) { const t = f.titre.replace(/^Entretien de fin : /, ""); return t.charAt(0).toUpperCase() + t.slice(1); }
+function dessinerLectures() {
+  const nav = $("#feuilles");
+  nav.textContent = "";
+  for (const f of ETAT.lectures || []) {
+    const fini = f.items_en_tout && f.lus === f.items_en_tout;
+    const b = el("button", fini ? "finie" : "");
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(!!LECT && LECT.nom === f.nom));
+    b.append(document.createTextNode(nomLecture(f)), el("span", "compte", (fini ? "✓ " : "") + `${f.lus}/${f.items_en_tout}`));
+    b.addEventListener("click", () => ouvrirLecture(f.nom));
+    nav.append(b);
+  }
+  majOnglets();
+}
+async function ouvrirLecture(nom, k, sansAttendre) {
+  if (!sansAttendre) { viderL(); await LCHAINE; }
+  let f;
+  try { f = await api("/api/lecture?nom=" + encodeURIComponent(nom)); }
+  catch (e) { $("#texte").innerHTML = `<p class="erreurs">${echapper(e.message)}</p>`; return; }
+  LECT = f; ETIQ = f.etiquettes || [];
+  LITEMS = [];
+  for (const V of f.villages) for (const x of V.items) { x.village = V; LITEMS[x.k] = x; }
+  LITEMS = LITEMS.filter(Boolean);
+  if (!LITEMS.length) {
+    LIDX = -1; dessinerLectures();
+    $("#texte").innerHTML = '<div class="verrou"><h2>Rien à lire</h2>Cette feuille n\'a aucun habitant.</div>';
+    $("#formulaire").textContent = ""; $("#aide").textContent = ""; $("#liste").textContent = "";
+    return;
+  }
+  const j = k !== null && k !== undefined && k >= 0 && k < LITEMS.length ? k : LITEMS.findIndex(x => x.annotable && !x.lu);
+  allerL(j >= 0 ? j : 0);
+}
+function validationsFinies() {
+  const v = ETAT.feuilles.filter(x => x.nom.startsWith("validation-passe-"));
+  return v.length > 0 && v.every(x => x.items_en_tout && x.codes === x.items_en_tout);
+}
+function majCompteL() {
+  if (!LECT) return;
+  const A = LITEMS.filter(x => x.annotable), n = A.length, lus = A.filter(x => x.lu).length;
+  for (const V of LECT.villages) V.lus = V.items.filter(x => x.lu).length;
+  const r = (ETAT.lectures || []).find(x => x.nom === LECT.nom);
+  if (r) { r.lus = lus; r.villages.forEach((v, i) => { if (LECT.villages[i]) v.lus = LECT.villages[i].lus; }); }
+  dessinerLectures();
+  const pct = n ? 100 * lus / n : 0;
+  const j = $("#jauge");
+  j.setAttribute("aria-valuemax", String(n)); j.setAttribute("aria-valuenow", String(lus));
+  j.setAttribute("aria-valuetext", `${lus} ${pluriel(lus, "lu")} sur ${n}`);
+  $("#jauge .plein").style.width = pct + "%";
+  document.querySelectorAll("#jauge .cran").forEach(c => c.classList.toggle("passe", pct >= Number(c.dataset.palier)));
+  const restants = A.filter(x => !x.lu).reduce((a, x) => a + mots(x.corps), 0);
+  const it = LITEMS[LIDX], V = it ? it.village : null;
+  $("#chiffres").innerHTML = n && lus === n ? `<span class="fete">Feuille lue : ${n} sur ${n} 🎉</span>`
+    : `<b>${lus}</b> ${pluriel(lus, "lu")} sur ${n} · ${Math.floor(pct)} %`
+      + (V ? ` · ${echapper(V.titre.split(" (")[0])} : ${V.lus} sur ${V.items.filter(x => x.annotable).length}` : "")
+      + ` · reste environ ${duree(Math.max(1, Math.round(restants / 250)))}`;
+  const s = $("#liste");
+  s.textContent = "";
+  for (const W of LECT.villages) {
+    const g = el("optgroup");
+    g.label = W.titre;
+    for (const x of W.items) {
+      const o = el("option", "", `${x.titre}${x.lu ? "  ✓" : ""}`);
+      o.value = String(x.k);
+      g.append(o);
+    }
+    s.append(g);
+  }
+  s.value = String(Math.max(LIDX, 0));
+}
+
+// La lecture : un habitant
+function allerL(k) {
+  if (!LITEMS.length) return;
+  k = Math.max(0, Math.min(k, LITEMS.length - 1));
+  viderL();
+  LIDX = k;
+  const it = LITEMS[k];
+  const n = it.note || {};
+  LSAISIE = { lu: !!it.lu, dit: [...(n.dit || [])], ecart: n.ecart || "", impression: n.impression || "", autre: n.autre || "" };
+  dessinerTexteL(it); dessinerFormulaireL(it); dessinerAideL(it);
+  majCompteL();
+  $("#precedent").disabled = k === 0;
+  $("#suivant").disabled = k === LITEMS.length - 1;
+  $("#texte").scrollTop = 0; $("#formulaire").scrollTop = 0;
+}
+function pastilleLu(it) {
+  return `<span class="etat ${it.lu ? "etat-code" : "etat-vide"} etat-lu">${it.lu ? "lu ✓" : "pas encore lu"}</span>`;
+}
+function marquesHTML(ligne) {
+  return '<div class="marques">' + ligne.split(" · ").map(m => {
+    m = m.trim();
+    if (/^\*\*sans trace\*\*$/.test(m)) return '<span class="marque-l sans-trace">sans trace</span>';
+    return `<span class="marque-l${/ : oui$/.test(m) ? " oui" : ""}">${enligne(m)}</span>`;
+  }).join("") + "</div>";
+}
+function reponsesHTML(ligne) {
+  return '<div class="marques">' + ligne.replace(/^Réponses : /, "").split(" · ").map(m => {
+    const q = /^(\d) : (.*)$/.exec(m.trim());
+    return `<span class="marque-l reponse">${q ? `question ${q[1]} : ${echapper(q[2])}` : enligne(m.trim())}</span>`;
+  }).join("") + "</div>";
+}
+function dessinerTexteL(it) {
+  const V = it.village, pos = V.items.indexOf(it) + 1;
+  let h = "";
+  if (!validationsFinies())
+    h += `<p class="bandeau">Conseil : finissez d'abord vos feuilles de validation. Ces entretiens parlent de ce qu'on garde pour soi, et pourquoi : les lire avant de coder le taire pourrait déplacer vos codes.</p>`;
+  if (LECT.preambule) h += `<details class="consignes"><summary>Consignes de la feuille <span class="fichier">${echapper(LECT.nom)}</span></summary>${md(LECT.preambule)}</details>`;
+  h += `<div class="sourcil">${echapper(V.titre)} · habitant ${pos} sur ${V.items.length}</div>`;
+  h += `<div class="tete-item"><h1>${echapper(it.titre)}</h1>${pastilleLu(it)}</div>`;
+  if (V.intro) h += `<div class="intro-village">${md(V.intro)}</div>`;
+  const reste = [];
+  let marques = "";
+  for (const l of it.corps.split("\n")) {
+    if (/^Informé : /.test(l)) marques += marquesHTML(l);
+    else if (/^Réponses : /.test(l)) marques += reponsesHTML(l);
+    else reste.push(l);
+  }
+  h += marques + `<div class="raisons">${md(reste.join("\n"))}</div>`;
+  $("#texte").innerHTML = h;
+}
+function cocherLu() { LSAISIE.lu = true; const c = $("#case-lu"); if (c) c.checked = true; }
+function champTexte(ch, prefixe, aide) {
+  const fs = el("fieldset", "champ champ-l");
+  fs.dataset.champ = ch;
+  const lg = el("legend");
+  lg.innerHTML = `<span class="prefixe">${prefixe} :</span>`;
+  const inp = el("input");
+  inp.type = "text"; inp.maxLength = 600; inp.value = LSAISIE[ch] || ""; inp.setAttribute("aria-label", prefixe);
+  inp.addEventListener("input", () => { LSAISIE[ch] = inp.value; if (inp.value.trim()) cocherLu(); planifierL(800); });
+  inp.addEventListener("blur", viderL);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); viderL(); } });
+  fs.addEventListener("focusin", () => activerL(ch));
+  fs.append(lg, el("p", "question", aide), inp);
+  return fs;
+}
+function champDit() {
+  const fs = el("fieldset", "champ champ-l");
+  fs.dataset.champ = "dit";
+  const lg = el("legend");
+  lg.innerHTML = '<span class="prefixe">dit :</span> la raison qu\'il donne';
+  const z = el("div", "etiquettes");
+  z.id = "zone-dit";
+  const ligne = el("div", "ajout-etiquette");
+  const inp = el("input");
+  inp.type = "text"; inp.id = "saisie-dit"; inp.maxLength = 60; inp.placeholder = "une raison, en quelques mots";
+  inp.setAttribute("list", "liste-etiquettes"); inp.setAttribute("aria-label", "Ajouter une étiquette « dit »");
+  const dl = el("datalist");
+  dl.id = "liste-etiquettes";
+  for (const e of ETIQ) { const o = el("option"); o.value = e.etiquette; dl.append(o); }
+  const ajouter = () => { ajouterDit(inp.value); inp.value = ""; };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === ";") { e.preventDefault(); ajouter(); } });
+  inp.addEventListener("blur", () => { if (inp.value.trim()) ajouter(); });
+  ligne.append(inp, bouton("Ajouter", () => { ajouter(); inp.focus(); }));
+  const sug = el("div", "suggestions");
+  sug.id = "suggestions-dit";
+  fs.addEventListener("focusin", () => activerL("dit"));
+  fs.append(lg, el("p", "question", "En deux ou trois mots à vous. Entrée pour ajouter ; reprenez les mêmes mots quand la même raison revient."), z, ligne, dl, sug);
+  return fs;
+}
+function majDit() {
+  const z = $("#zone-dit");
+  if (!z) return;
+  z.textContent = "";
+  for (const e of LSAISIE.dit) {
+    const c = el("span", "etiquette", e), x = el("button", "", "×");
+    x.type = "button"; x.setAttribute("aria-label", `Retirer l'étiquette ${e}`);
+    x.addEventListener("click", () => { LSAISIE.dit = LSAISIE.dit.filter(y => y !== e); majDit(); planifierL(0); });
+    c.append(x);
+    z.append(c);
+  }
+  if (!LSAISIE.dit.length) z.append(el("span", "muted", "Aucune étiquette pour cet habitant."));
+  const s = $("#suggestions-dit");
+  s.textContent = "";
+  const deja = new Set(LSAISIE.dit.map(x => x.toLocaleLowerCase("fr")));
+  const prop = ETIQ.filter(e => !deja.has(e.etiquette.toLocaleLowerCase("fr"))).slice(0, 10);
+  if (prop.length) s.append(el("span", "muted", "Déjà écrites :"));
+  for (const e of prop) s.append(boutonEtiquette(e));
+}
+function boutonEtiquette(e) {
+  const b = el("button", "suggestion");
+  b.type = "button"; b.title = `Ajouter à cet habitant (déjà ${e.n} fois)`;
+  b.append(document.createTextNode(e.etiquette), el("span", "n", String(e.n)));
+  b.addEventListener("click", () => ajouterDit(e.etiquette));
+  return b;
+}
+function ajouterDit(v) {
+  // Un point-virgule sépare deux étiquettes, comme sur la ligne « dit : » de la feuille (un collage peut en contenir)
+  if (!LSAISIE) return;
+  let ajout = false;
+  for (let e of String(v || "").split(";")) {
+    e = e.replace(/\s+/g, " ").trim().slice(0, 60);
+    if (!e || LSAISIE.dit.some(x => x.toLocaleLowerCase("fr") === e.toLocaleLowerCase("fr"))) continue;
+    if (LSAISIE.dit.length >= 8) { statut("Huit étiquettes au plus par habitant.", true); break; }
+    LSAISIE.dit.push(e); ajout = true;
+  }
+  if (ajout) { cocherLu(); majDit(); planifierL(0); }
+}
+function dernierDuVillage(it) { const A = it.village.items.filter(x => x.annotable); return A[A.length - 1] === it; }
+function dessinerFormulaireL(it) {
+  const f = $("#formulaire");
+  f.textContent = "";
+  const tete = el("div", "ligne-etat");
+  tete.innerHTML = pastilleLu(it) + '<span id="statut" role="status"></span>';
+  f.append(tete);
+  if (!it.annotable) { f.append(el("p", "erreurs", "Cet habitant n'a pas de ligne « Note » dans la feuille : rien à écrire.")); return; }
+  const lu = el("label", "case-lu"), cb = el("input");
+  cb.type = "checkbox"; cb.id = "case-lu"; cb.checked = LSAISIE.lu;
+  cb.addEventListener("change", () => { LSAISIE.lu = cb.checked; planifierL(0); });
+  lu.append(cb, document.createTextNode("Lu, même sans note"));
+  f.append(lu, el("div", "sourcil groupe-titre", "Votre note · aucune grille, trois préfixes au choix"));
+  f.append(champDit(),
+    champTexte("ecart", "écart", "Ce qui ne colle pas : avec ses marques (sans trace, repère cité, souvenir), ou entre ses réponses 3 et 5."),
+    champTexte("impression", "impression", "Votre ressenti, marqué comme tel : il va au volet réflexif, pas à l'analyse."),
+    champTexte("autre", "autre", "Le reste, si besoin."));
+  const actions = el("div", "actions");
+  const dernier = LIDX === LITEMS.length - 1;
+  const s = bouton(dernier ? "Lu ✓" : "Lu, suivant ▶", () => { cocherLu(); planifierL(0); viderL(); if (!dernier) allerL(LIDX + 1); }, "primaire");
+  const eff = bouton("Effacer la note", () => effacerL(eff));
+  actions.append(s, bouton("Prochain à lire", prochainALire), eff);
+  f.append(actions, blocBilan(it.village, dernierDuVillage(it)));
+  const r = el("p", "raccourci");
+  r.innerHTML = "Chaque note est écrite aussitôt dans la feuille, sur sa ligne « Note ». <kbd>Alt</kbd> + <kbd>→</kbd> : habitant suivant ; <kbd>Alt</kbd> + <kbd>←</kbd> : précédent.";
+  f.append(r);
+  majDit();
+  if (!it.lu) statut("Rien n'est écrit tant que vous ne notez rien, ou ne cochez pas « Lu ».");
+}
+function blocBilan(V, ouvert) {
+  const d = el("details", "bilan");
+  d.open = ouvert || !!V.bilan;
+  d.append(el("summary", "", `Bilan du village : ${V.titre.split(" (")[0]}`),
+    el("p", "question", "Deux ou trois lignes, à la fin du village : ce qui domine, ce qui surprend."));
+  const ta = el("textarea");
+  ta.value = V.bilan || ""; ta.maxLength = 3000; ta.setAttribute("aria-label", "Bilan du village");
+  ta.addEventListener("input", () => planifierBilan(V, ta.value, 1000));
+  ta.addEventListener("blur", viderL);
+  d.append(ta);
+  return d;
+}
+function prochainALire() {
+  const n = LITEMS.length;
+  for (let d = 1; d <= n; d++) {
+    const k = (LIDX + d) % n;
+    if (LITEMS[k].annotable && !LITEMS[k].lu) return allerL(k);
+  }
+  statut("Tous les habitants de cette feuille sont lus.");
+}
+function effacerL(b) {
+  if (b.dataset.confirmer !== "1") {
+    b.dataset.confirmer = "1"; b.textContent = "Confirmer l'effacement"; b.classList.add("danger");
+    setTimeout(() => { b.dataset.confirmer = ""; b.textContent = "Effacer la note"; b.classList.remove("danger"); }, 4000);
+    return;
+  }
+  LSAISIE = { lu: false, dit: [], ecart: "", impression: "", autre: "" };
+  planifierL(0); viderL();
+  dessinerFormulaireL(LITEMS[LIDX]);
+}
+
+// La lecture : l'écriture, une note à la fois, l'une après l'autre
+function planifierL(delai) {
+  const it = LITEMS[LIDX], nom = LECT.nom;
+  const note = { lu: !!LSAISIE.lu, dit: [...LSAISIE.dit], ecart: LSAISIE.ecart, impression: LSAISIE.impression, autre: LSAISIE.autre };
+  if (LATT) clearTimeout(LATT.minuterie);
+  const faire = () => { LATT = null; LCHAINE = LCHAINE.then(() => envoyerL(nom, it, note)); };
+  LATT = { faire, minuterie: setTimeout(faire, delai) };
+  statut("…");
+}
+function planifierBilan(V, texte, delai) {
+  const nom = LECT.nom;
+  if (BATT) clearTimeout(BATT.minuterie);
+  const faire = () => { BATT = null; LCHAINE = LCHAINE.then(() => envoyerBilan(nom, V, texte)); };
+  BATT = { faire, minuterie: setTimeout(faire, delai) };
+  statut("…");
+}
+function viderL() {
+  if (LATT) { clearTimeout(LATT.minuterie); LATT.faire(); }
+  if (BATT) { clearTimeout(BATT.minuterie); BATT.faire(); }
+}
+async function rechargerL(nom) {
+  if (MODE === "lecture" && LECT && LECT.nom === nom) await ouvrirLecture(nom, LIDX, true);
+}
+async function envoyerL(nom, it, note) {
+  try {
+    const r = await api("/api/lecture/noter", { nom, k: it.k, titre: it.titre, note, note_lue: it.note_lue });
+    const V = it.village;
+    Object.assign(it, r.item);
+    it.village = V;
+    ETIQ = r.etiquettes || ETIQ;
+    if (MODE === "lecture" && LECT && LECT.nom === nom) {
+      majCompteL();
+      if (LITEMS[LIDX] === it) {
+        document.querySelectorAll(".etat-lu").forEach(x => { x.outerHTML = pastilleLu(it); });
+        majDit(); majEtiquettesAide();
+        statut("Écrit dans la feuille à " + heure());
+      }
+    }
+    recevoir(r.recompenses);
+  } catch (e) {
+    if (e.statut === 409) await rechargerL(nom);
+    statut(e.message, true);
+  }
+}
+async function envoyerBilan(nom, V, texte) {
+  try {
+    const r = await api("/api/lecture/bilan", { nom, v: V.v, titre: V.titre, bilan: texte, bilan_lu: V.bilan_lu });
+    V.bilan = r.village.bilan; V.bilan_lu = r.village.bilan_lu;
+    if (MODE === "lecture" && LECT && LECT.nom === nom) statut("Bilan écrit dans la feuille à " + heure());
+    recevoir(r.recompenses);
+  } catch (e) {
+    if (e.statut === 409) await rechargerL(nom);
+    statut(e.message, true);
+  }
+}
+
+// La lecture : l'aide
+function dessinerAideL(it) {
+  let h = `<button type="button" class="btn fermer-aide" aria-label="Fermer l'aide">Fermer</button><h2 class="sourcil">Aide · la lecture flottante</h2>`;
+  h += `<div class="boite-codes"><p><b>Sans grille, pas sans méthode.</b> C'est la « lecture flottante » de l'analyse de contenu (Bardin, 1977) : la première étape, avant toute catégorie. On lit, on note ce qui émerge, avec ses propres mots.</p></div>`;
+  h += `<div class="def" data-def="dit"><p><span class="prefixe">dit :</span> la raison qu'il donne, en deux ou trois mots à vous (« peur de froisser », « pas son rôle »). Ces étiquettes sont la matière d'une grille éventuelle : gardez les mêmes mots quand la même raison revient.</p></div>`;
+  h += `<div class="def" data-def="ecart"><p><span class="prefixe">écart :</span> ce qui ne colle pas, avec les marques au-dessus de ses réponses, ou entre ses réponses aux questions 3 et 5.</p></div>`;
+  h += `<div class="def" data-def="impression"><p><span class="prefixe">impression :</span> votre ressenti, oui : il a sa place, à condition d'être marqué comme tel. Il va au volet réflexif, pas à l'analyse.</p></div>`;
+  h += `<div class="def" data-def="autre"><p><span class="prefixe">autre :</span> le reste.</p></div>`;
+  h += `<p>Une note vide est permise : cochez « Lu ». À la fin de chaque village, deux ou trois lignes de bilan.</p>`;
+  if (/\*\*sans trace\*\*/.test(it.corps)) h += `<p class="bandeau"><b>Sans trace</b> : non informé, aucun repère du livre ni dans ses répliques ni dans ses souvenirs. La question à garder en tête : de quel livre parle-t-il ?</p>`;
+  h += `<h2 class="sourcil" style="margin-top:18px">Vos étiquettes</h2><div id="aide-etiquettes"></div>`;
+  h += `<details><summary>Et ensuite ?</summary><p>Une seconde lecture, faite sans vos notes et avec les mêmes préfixes, est comparée à la vôtre. Les étiquettes qui reviennent dans les deux font une grille candidate, datée avant d'être appliquée au tirage 2 (plan de l'entretien de fin, section 7).</p></details>`;
+  $("#aide").innerHTML = h;
+  $("#aide .fermer-aide").addEventListener("click", () => basculerAide(false));
+  majEtiquettesAide();
+}
+function majEtiquettesAide() {
+  const z = $("#aide-etiquettes");
+  if (!z) return;
+  z.textContent = "";
+  if (!ETIQ.length) { z.append(el("p", "muted", "Aucune pour l'instant : elles viendront de vos notes, jamais d'une liste fixée d'avance.")); return; }
+  const d = el("div", "suggestions");
+  for (const e of ETIQ) d.append(boutonEtiquette(e));
+  z.append(d);
+}
+function activerL(ch) {
+  document.querySelectorAll("fieldset.champ").forEach(f => f.classList.toggle("actif", f.dataset.champ === ch));
+  document.querySelectorAll(".def").forEach(d => d.classList.toggle("actif", d.dataset.def === ch));
+}
+
+// Les documents : la liste, le document ouvert
+let DOCS = [], DOC = null, DIDX = -1, DCHAINE = Promise.resolve();
+const VERDICTS = [["validé", "Je valide", "tel quel"], ["validé avec mes changements", "Je valide, avec mes changements", "mes corrections et mes remarques sont à reporter"], ["à revoir", "À revoir", "le document doit être repris avant d'être validé"]];
+const SORTES_R = [["ok", "OK"], ["non", "NON"], ["question", "Question"], ["remarque", "Remarque"]];
+function aRelire(d) { return d.sorte === "document" && (!d.avis || d.perime); }
+function etatDoc(d) {
+  if (d.sorte === "sommaire") return ["etat-vide", "à lire"];
+  if (d.sorte === "lecture") return ["etat-vide", "onglet Lecture"];
+  if (!d.avis) return ["etat-vide", "à relire"];
+  if (d.perime) return ["etat-a-completer", "changé depuis votre avis"];
+  if (d.avis.verdict === "à revoir") return ["etat-revoir", "à revoir"];
+  return ["etat-code", d.avis.verdict === "validé" ? "validé ✓" : "validé, avec changements ✓"];
+}
+function pastilleDoc(d) { const [c, t] = etatDoc(d); return `<span class="etat ${c} etat-doc">${t}</span>`; }
+function dateFr(iso) { const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); }
+function dessinerDocuments() {
+  const nav = $("#feuilles");
+  nav.textContent = "";
+  for (const d of DOCS) {
+    const [, t] = etatDoc(d);
+    const marque = d.sorte === "sommaire" ? "" : d.sorte === "lecture" ? "→" : !d.avis ? "•" : d.perime ? "!" : d.avis.verdict === "à revoir" ? "à revoir" : "✓";
+    const b = el("button", d.sorte === "document" && d.avis && !d.perime && d.avis.verdict !== "à revoir" ? "finie" : "");
+    b.type = "button"; b.title = `${d.n} · ${d.titre} : ${t}`;
+    b.setAttribute("aria-pressed", String(!!DOC && DOC.n === d.n));
+    b.append(document.createTextNode(d.n === 0 ? "Sommaire" : String(d.n)));
+    if (marque) b.append(el("span", "compte", marque));
+    b.addEventListener("click", () => allerD(DOCS.indexOf(d)));
+    nav.append(b);
+  }
+  majOnglets();
+}
+function majCompteD() {
+  const D = DOCS.filter(d => d.sorte === "document"), n = D.length, faits = D.filter(d => !aRelire(d)).length;
+  const pct = n ? 100 * faits / n : 0;
+  const j = $("#jauge");
+  j.setAttribute("aria-valuemax", String(n)); j.setAttribute("aria-valuenow", String(faits));
+  j.setAttribute("aria-valuetext", `${faits} ${pluriel(faits, "avis")} sur ${n} documents`);
+  $("#jauge .plein").style.width = pct + "%";
+  document.querySelectorAll("#jauge .cran").forEach(c => c.classList.toggle("passe", pct >= Number(c.dataset.palier)));
+  const reste = n - faits;
+  $("#chiffres").innerHTML = `<b>${faits}</b> ${pluriel(faits, "avis")} sur ${n} documents · `
+    + (reste ? `${reste} à relire` : "rien à relire") + (DOC && DOC.sorte === "document" ? ` · dans celui-ci : ${DOC.remarques} ${pluriel(DOC.remarques, "remarque")}, ${DOC.corrections} ${pluriel(DOC.corrections, "passage")} ${pluriel(DOC.corrections, "corrigé")}` : "");
+  const s = $("#liste");
+  s.textContent = "";
+  DOCS.forEach((d, k) => {
+    const o = el("option", "", `${d.n === 0 ? "Sommaire" : d.n} · ${d.titre} · ${etatDoc(d)[1]}`);
+    o.value = String(k);
+    s.append(o);
+  });
+  s.value = String(Math.max(DIDX, 0));
+  $("#precedent").disabled = DIDX <= 0;
+  $("#suivant").disabled = DIDX >= DOCS.length - 1;
+}
+async function allerD(k, garder) {
+  if (!DOCS.length) return;
+  k = Math.max(0, Math.min(k, DOCS.length - 1));
+  await DCHAINE;
+  DIDX = k;
+  const d = DOCS[k];
+  if (d.sorte === "lecture") { DOC = d; dessinerDocuments(); majCompteD(); dessinerRenvoi(d); return; }
+  try { DOC = await api("/api/document?n=" + d.n); }
+  catch (e) { $("#texte").innerHTML = `<p class="erreurs">${echapper(e.message)}</p>`; return; }
+  const y = garder ? $("#texte").scrollTop : 0;
+  dessinerDocuments(); majCompteD();
+  dessinerTexteD(); dessinerFormulaireD(); dessinerAideD();
+  $("#texte").scrollTop = y;
+  if (!garder) $("#formulaire").scrollTop = 0;
+}
+function dessinerRenvoi(d) {
+  $("#texte").innerHTML = `<div class="verrou"><h2>${echapper(d.titre)}</h2>C'est une feuille de lecture : elle se lit et s'annote dans l'onglet « Lecture ».</div>`;
+  const b = bouton("Ouvrir dans l'onglet Lecture", async () => { await basculer("lecture"); if (!LECT || LECT.nom !== d.noms[0]) await ouvrirLecture(d.noms[0]); }, "primaire");
+  b.style.marginTop = "12px";
+  $("#texte").append(b);
+  $("#formulaire").innerHTML = `<div class="ligne-etat">${pastilleDoc(d)}<span id="statut" role="status"></span></div>`;
+  $("#aide").textContent = "";
+}
+
+// Le document, passage par passage
+function enligneDoc(t) { return enligne(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, a, u) => `<span class="lien" title="${u}">${a}</span>`); }
+function dessinerTexteD() {
+  const d = DOC, z = $("#texte");
+  z.textContent = "";
+  // Le titre du document est son premier passage : on ne le répète que s'il n'y est pas (un PDF seul, par exemple)
+  const f0 = d.fichiers[0], titreDedans = f0 && f0.sorte === "md" && f0.passages.length && /^# /.test(f0.passages[0].texte);
+  const h = el("div", "tete-item");
+  h.innerHTML = `<span class="sourcil">${d.sorte === "sommaire" ? "Le sommaire du dossier à relire" : "Document " + d.n}</span>${pastilleDoc(d)}`;
+  z.append(h);
+  if (!titreDedans) { const t = el("h1"); t.style.cssText = "margin:6px 0 0;font:650 1.45rem/1.25 var(--f-display)"; t.innerHTML = enligne(d.titre); z.append(t); }
+  for (const f of d.fichiers) {
+    if (d.fichiers.length > 1) z.append(el("div", "fichier-doc", f.nom));
+    if (f.sorte === "pdf") { z.append(cartePDF(f)); continue; }
+    if (d.sorte === "document" && !f.original) z.append(el("p", "muted", "Pas d'original gardé pour ce fichier : les corrections ne sont pas marquées."));
+    for (const p of f.passages) z.append(dessinerPassage(f, p));
+  }
+}
+function dessinerPassage(f, p) {
+  const ecrit = DOC.sorte === "document";
+  const w = el("div", "passage" + (p.modifie ? " modifie" : ""));
+  w.dataset.f = f.nom; w.dataset.i = String(p.i);
+  if (p.remarque) {
+    const r = el("div", "remarque-doc sorte-" + p.remarque.sorte);
+    r.append(el("span", "sorte", (SORTES_R.find(s => s[0] === p.remarque.sorte) || [])[1] || ""), el("span", "texte", p.remarque.texte || ""));
+    if (ecrit) {
+      const a = el("span", "actions-r");
+      a.append(bouton("Modifier", () => formRemarque(w, f, p, true)), boutonConfirme("Retirer", () => envoyerD("/api/document/passage", { nom: f.nom, i: p.i, empreinte: p.empreinte, texte: "" }, "Remarque retirée")));
+      r.append(a);
+    }
+    w.append(r);
+    return w;
+  }
+  const c = el("div", "contenu");
+  c.innerHTML = md(p.texte, { doc: true });
+  w.append(c);
+  if (p.modifie) {
+    w.append(el("span", "marque-corr", p.avant === "" ? "passage ajouté" : "corrigé"));
+    if (p.avant) {
+      const dt = el("details", "avant");
+      dt.append(el("summary", "", "Avant, dans l'original"));
+      const o = el("div", "original"); o.innerHTML = md(p.avant, { doc: true });
+      dt.append(o);
+      w.append(dt);
+    }
+  }
+  if (ecrit) {
+    const o = el("div", "outils");
+    o.append(bouton("Remarque", () => formRemarque(w, f, p, false)), bouton("Corriger", () => formCorrection(w, f, p)));
+    if (p.modifie && f.original) o.append(boutonConfirme(p.avant === "" ? "Retirer l'ajout" : "Remettre l'original", () => envoyerD("/api/document/remettre", { nom: f.nom, i: p.i, empreinte: p.empreinte }, "Original remis")));
+    w.append(o);
+  }
+  return w;
+}
+function boutonConfirme(texte, quand) {
+  const b = bouton(texte, () => {
+    if (b.dataset.confirmer !== "1") {
+      b.dataset.confirmer = "1"; b.textContent = "Confirmer ?"; b.classList.add("danger");
+      setTimeout(() => { b.dataset.confirmer = ""; b.textContent = texte; b.classList.remove("danger"); }, 4000);
+      return;
+    }
+    quand();
+  });
+  return b;
+}
+function fermerForms() { document.querySelectorAll("#texte .form-doc").forEach(x => x.remove()); document.querySelectorAll("#texte .contenu[hidden]").forEach(x => { x.hidden = false; }); }
+function formRemarque(w, f, p, modifier) {
+  fermerForms();
+  const fo = el("div", "form-doc");
+  let sorte = modifier ? p.remarque.sorte : "remarque";
+  const ch = el("div", "choix-sorte");
+  const maj = () => ch.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === sorte)));
+  for (const [s, lib] of SORTES_R) {
+    const b = el("button", "", lib); b.type = "button"; b.dataset.s = s;
+    b.addEventListener("click", () => { sorte = s; maj(); inp.focus(); });
+    ch.append(b);
+  }
+  const inp = el("input");
+  inp.type = "text"; inp.maxLength = 2000; inp.value = modifier ? p.remarque.texte : "";
+  inp.placeholder = "votre remarque, sur une ligne (facultative pour OK)"; inp.setAttribute("aria-label", "Votre remarque");
+  const valider = () => {
+    const corps = { nom: f.nom, i: p.i, empreinte: p.empreinte, sorte, texte: inp.value };
+    envoyerD(modifier ? "/api/document/passage" : "/api/document/remarque", corps, modifier ? "Remarque changée" : "Remarque écrite dans la copie");
+  };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); valider(); } if (e.key === "Escape") fermerForms(); });
+  const lb = el("div", "ligne-btn");
+  lb.append(bouton(modifier ? "Changer" : "Ajouter", valider, "primaire"), bouton("Annuler", fermerForms));
+  fo.append(ch, inp, lb);
+  maj();
+  w.after(fo);
+  inp.focus();
+}
+function formCorrection(w, f, p) {
+  fermerForms();
+  const c = w.querySelector(".contenu");
+  const fo = el("div", "form-doc");
+  const ta = el("textarea");
+  ta.value = p.texte; ta.maxLength = 20000; ta.setAttribute("aria-label", "Le passage, à corriger");
+  ta.rows = Math.min(24, Math.max(4, p.texte.split("\n").length + Math.ceil(p.texte.length / 70)));
+  const valider = () => envoyerD("/api/document/passage", { nom: f.nom, i: p.i, empreinte: p.empreinte, texte: ta.value }, ta.value.trim() ? "Correction écrite dans la copie" : "Passage retiré de la copie");
+  ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); valider(); } if (e.key === "Escape") fermerForms(); });
+  const lb = el("div", "ligne-btn");
+  lb.append(bouton("Enregistrer", valider, "primaire"), bouton("Annuler", fermerForms));
+  fo.append(el("p", "question", "Corrigez le texte tel qu'il est écrit (Markdown). Vide : le passage est retiré. ⌘ + Entrée pour enregistrer."), ta, lb);
+  c.hidden = true;
+  w.append(fo);
+  ta.focus();
+}
+function cartePDF(f) {
+  const c = el("div", "carte-pdf");
+  c.append(el("p", "", "Un PDF ne s'annote pas ici : ouvrez-le dans un nouvel onglet, puis notez vos remarques par page et ligne, dans le panneau « Votre avis »."));
+  const a = el("a", "btn primaire", "Ouvrir le PDF");
+  a.href = `/pdf?n=${DOC.n}&nom=${encodeURIComponent(f.nom)}&j=${encodeURIComponent(JETON)}`;
+  a.target = "_blank"; a.rel = "noopener noreferrer";
+  c.append(a);
+  return c;
+}
+
+// L'avis
+function dessinerFormulaireD() {
+  const d = DOC, z = $("#formulaire");
+  z.textContent = "";
+  const tete = el("div", "ligne-etat");
+  tete.innerHTML = pastilleDoc(d) + '<span id="statut" role="status"></span>';
+  z.append(tete);
+  if (d.sorte === "sommaire") { z.append(el("p", "muted", "Le sommaire du dossier à relire : il se lit seulement. Il dit ce qu'il reste à faire, et où sont les originaux.")); return; }
+  z.append(el("div", "sourcil groupe-titre", "Votre avis sur ce document"));
+  if (d.avis) {
+    const a = el("div", "avis-donne" + (d.avis.verdict === "à revoir" ? " revoir" : ""));
+    a.innerHTML = `Votre avis du ${echapper(dateFr(d.avis.date))} : <b>${echapper(d.avis.verdict)}</b>` + (d.avis.note ? ` <span class="muted">(${echapper(d.avis.note)})</span>` : "");
+    z.append(a);
+  }
+  if (d.perime) z.append(el("p", "perime", "Le document a changé depuis cet avis : relisez ce qui a changé, puis redonnez votre avis."));
+  const v = el("div", "verdicts");
+  const com = el("textarea", "commentaire");
+  com.value = (d.avis && d.avis.commentaire) || ""; com.maxLength = 4000;
+  com.placeholder = "Un commentaire, si vous voulez (facultatif)"; com.setAttribute("aria-label", "Commentaire sur le document");
+  for (const [val, lib, sous] of VERDICTS) {
+    const b = el("button");
+    b.type = "button"; b.setAttribute("aria-pressed", String(!!d.avis && !d.perime && d.avis.verdict === val));
+    b.append(document.createTextNode(lib), el("small", "", sous));
+    b.addEventListener("click", () => envoyerD("/api/document/avis", { verdict: val, commentaire: com.value }, "Avis noté"));
+    v.append(b);
+  }
+  z.append(v, com);
+  com.addEventListener("change", () => { if (DOC.avis) envoyerD("/api/document/avis", { verdict: DOC.avis.verdict, commentaire: com.value }, "Commentaire noté", true); });
+  if (d.avis) z.append(boutonConfirme("Retirer mon avis", () => envoyerD("/api/document/avis", { verdict: "", commentaire: "" }, "Avis retiré")));
+  // Ce qu'il y a dans le document
+  const R = [], C = [];
+  for (const f of d.fichiers) for (const p of f.passages || []) { if (p.remarque) R.push([f, p]); else if (p.modifie) C.push([f, p]); }
+  z.append(el("div", "sourcil groupe-titre", "Dans ce document"));
+  if (!R.length && !C.length && !d.fichiers.some(f => f.sorte === "pdf" && f.remarques)) z.append(el("p", "muted", "Ni remarque ni correction pour l'instant. Survolez un passage du document : « Remarque » ou « Corriger »."));
+  const lien = ([f, p], t) => { const li = el("li"), b = el("button", "", t); b.type = "button"; b.addEventListener("click", () => viser(f.nom, p.i)); li.append(b); return li; };
+  if (R.length) { const u = el("ul", "liste-doc"); R.forEach(x => u.append(lien(x, `${(SORTES_R.find(s => s[0] === x[1].remarque.sorte) || [])[1]}${x[1].remarque.texte ? " : " + x[1].remarque.texte.slice(0, 70) : ""}`))); z.append(el("p", "", `${R.length} ${pluriel(R.length, "remarque")}`), u); }
+  if (C.length) { const u = el("ul", "liste-doc"); C.forEach(x => u.append(lien(x, x[1].texte.replace(/\s+/g, " ").slice(0, 70) + "…"))); z.append(el("p", "", `${C.length} ${pluriel(C.length, "passage")} ${pluriel(C.length, "corrigé")}`), u); }
+  for (const f of d.fichiers) {
+    if (f.sorte === "md" && f.changements) {
+      const dt = el("details");
+      dt.append(el("summary", "", `Vos changements dans ${f.nom}, ligne à ligne`));
+      const pre = el("pre", "diff");
+      pre.innerHTML = f.diff.split("\n").map(l => `<span class="${/^(\+\+\+|---|@@)/.test(l) ? "tete-diff" : l[0] === "+" ? "plus" : l[0] === "-" ? "moins" : ""}">${echapper(l)}</span>`).join("\n");
+      dt.append(pre, boutonConfirme("Tout remettre comme l'original", () => envoyerD("/api/document/tout-remettre", { nom: f.nom, empreinte: f.empreinte_fichier }, "Fichier remis comme l'original ; une copie est gardée")));
+      z.append(dt);
+    }
+    if (f.sorte === "pdf") z.append(formPDF(f));
+  }
+  const r = el("p", "raccourci");
+  r.textContent = "Remarques et corrections s'écrivent aussitôt dans la copie, à leur place ; votre avis est noté à part. Les originaux ne changent pas ici : le report se fait après votre relecture.";
+  z.append(r);
+}
+function viser(nom, i) {
+  const w = [...document.querySelectorAll("#texte .passage")].find(x => x.dataset.f === nom && x.dataset.i === String(i));
+  if (!w) return;
+  w.scrollIntoView({ block: "center", behavior: "smooth" });
+  w.classList.remove("cible"); void w.offsetWidth; w.classList.add("cible");
+}
+function formPDF(f) {
+  const d = el("div");
+  d.append(el("div", "sourcil groupe-titre", `Remarques sur ${f.nom}`));
+  const fo = el("div", "form-doc");
+  const pg = el("input"), li = el("input"), tx = el("input");
+  pg.type = "number"; pg.min = "1"; pg.placeholder = "page"; pg.setAttribute("aria-label", "Page");
+  li.type = "number"; li.min = "1"; li.placeholder = "ligne (facultative)"; li.setAttribute("aria-label", "Ligne");
+  tx.type = "text"; tx.maxLength = 2000; tx.placeholder = "votre remarque"; tx.setAttribute("aria-label", "Remarque sur le PDF");
+  const ligne = el("div"); ligne.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px";
+  ligne.append(pg, li);
+  const ajouter = () => {
+    const page = parseInt(pg.value, 10), l = li.value ? parseInt(li.value, 10) : null;
+    if (!page) { statut("La page, d'abord.", true); pg.focus(); return; }
+    envoyerD("/api/document/pdf", { nom: f.nom, page, ligne: l, texte: tx.value }, "Remarque notée");
+  };
+  tx.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ajouter(); } });
+  const lb = el("div", "ligne-btn"); lb.append(bouton("Ajouter", ajouter, "primaire"));
+  fo.append(ligne, tx, lb);
+  d.append(fo);
+  if (f.remarques_pdf.length) {
+    const u = el("ul", "liste-doc");
+    for (const r of f.remarques_pdf) {
+      const x = el("li");
+      x.append(el("span", "", `p. ${r.page}${r.ligne ? ", l. " + r.ligne : ""} : ${r.texte} `), boutonConfirme("Retirer", () => envoyerD("/api/document/pdf", { nom: f.nom, retirer: r.id }, "Remarque retirée")));
+      u.append(x);
+    }
+    d.append(u);
+  }
+  return d;
+}
+
+// L'écriture : une action, un envoi, l'un après l'autre
+function envoyerD(chemin, corps, message, discret) {
+  const n = DOC.n;
+  DCHAINE = DCHAINE.then(async () => {
+    try {
+      const r = await api(chemin, { n, ...corps });
+      DOCS = r.documents; ETAT.documents = r.documents;
+      if (MODE === "documents" && DOC && DOC.n === n) {
+        DOC = r.document;
+        const y = $("#texte").scrollTop, yf = $("#formulaire").scrollTop;
+        dessinerDocuments(); majCompteD();
+        dessinerTexteD();
+        if (!discret) dessinerFormulaireD();
+        $("#texte").scrollTop = y; $("#formulaire").scrollTop = yf;
+        statut(message + " à " + heure());
+      }
+    } catch (e) {
+      if (e.statut === 409 && MODE === "documents" && DOC && DOC.n === n) { DOCS = (await api("/api/etat")).documents; await allerD(DIDX, true); }
+      statut(e.message, true);
+    }
+  });
+  return DCHAINE;
+}
+
+// L'aide
+function dessinerAideD() {
+  let h = `<button type="button" class="btn fermer-aide" aria-label="Fermer l'aide">Fermer</button><h2 class="sourcil">Aide · relire un document</h2>`;
+  h += `<div class="boite-codes"><p><b>Survolez un passage</b> : « Remarque » ajoute une remarque juste après lui ; « Corriger » change son texte. Tout s'écrit aussitôt dans la copie du dossier à relire, comme si vous l'aviez tapé à la main.</p></div>`;
+  h += `<p><b>Les remarques</b>, une ligne chacune : <span class="prefixe">[OK]</span>, <span class="prefixe">[NON : …]</span>, <span class="prefixe">[Question : …]</span>, <span class="prefixe">[Remarque : …]</span>. Écrites à la main sous cette forme, elles s'affichent de même.</p>`;
+  h += `<p><b>Les corrections</b> : un passage changé est marqué d'un trait ambre ; « Avant, dans l'original » montre son texte d'origine, « Remettre l'original » l'annule.</p>`;
+  h += `<p><b>Votre avis</b> : « Je valide », le document tel quel ; « avec mes changements », vos corrections et vos remarques sont à reporter ; « À revoir », il doit être repris avant d'être validé. Un commentaire est facultatif.</p>`;
+  h += `<p><b>Un PDF</b> : ouvrez-le, puis notez page et ligne (les lignes sont numérotées dans la marge).</p>`;
+  h += `<p class="muted">Aucun trophée ici : un avis ne se récompense pas, pour ne presser ni dans un sens ni dans l'autre.</p>`;
+  h += `<details><summary>Et ensuite ?</summary><p>Les originaux ne changent pas dans l'outil. Après votre relecture, chaque copie est comparée à l'état gardé au moment où elle a été faite ; vos décisions sont reportées dans les bons fichiers, et ce qui a été reporté vous est montré.</p></details>`;
+  $("#aide").innerHTML = h;
+  $("#aide .fermer-aide").addEventListener("click", () => basculerAide(false));
+}
+
 // Le départ
-$("#precedent").addEventListener("click", () => allerA(IDX - 1));
-$("#suivant").addEventListener("click", () => allerA(IDX + 1));
-$("#liste").addEventListener("change", e => allerA(Number(e.target.value)));
+$("#precedent").addEventListener("click", () => aller(-1));
+$("#suivant").addEventListener("click", () => aller(1));
+$("#liste").addEventListener("change", e => allerVers(Number(e.target.value)));
+$("#onglet-codage").addEventListener("click", () => basculer("codage"));
+$("#onglet-lecture").addEventListener("click", () => basculer("lecture"));
+$("#onglet-documents").addEventListener("click", () => basculer("documents"));
 function basculerAide(ouvrir) {
   const ouvert = document.body.classList.toggle("aide-ouverte", ouvrir);
   $("#bouton-aide").setAttribute("aria-expanded", String(ouvert));
@@ -777,10 +1604,10 @@ $("#fermer-trophees").addEventListener("click", () => $("#trophees").close());
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && document.body.classList.contains("aide-ouverte") && !document.querySelector("dialog[open]")) { basculerAide(false); return; }
   if (!e.altKey || /^(TEXTAREA|SELECT|INPUT)$/.test(e.target.tagName) && e.target.type !== "radio" && e.target.type !== "checkbox") return;
-  if (e.key === "ArrowRight") { e.preventDefault(); allerA(IDX + 1); }
-  if (e.key === "ArrowLeft") { e.preventDefault(); allerA(IDX - 1); }
+  if (e.key === "ArrowRight") { e.preventDefault(); aller(1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); aller(-1); }
 });
-window.addEventListener("beforeunload", e => { if (ATTENTE) { vider(); e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("beforeunload", e => { if (ATTENTE || LATT || BATT) { vider(); viderL(); e.preventDefault(); e.returnValue = ""; } });
 setInterval(majSeance, 30000);
 (async () => {
   try { ETAT = await api("/api/etat"); }
@@ -788,6 +1615,8 @@ setInterval(majSeance, 30000);
   $("#grille-entiere .contenu").innerHTML = md(ETAT.grille.texte);
   dessinerFeuilles();
   recevoir(ETAT.recompenses);
+  if (location.hash === "#lecture" && (ETAT.lectures || []).length) return basculer("lecture");
+  if (location.hash === "#documents" && (ETAT.documents || []).length) return basculer("documents");
   const f = ETAT.feuilles.find(x => !x.verrou && x.codes < x.items_en_tout) || ETAT.feuilles.find(x => !x.verrou);
   if (f) ouvrirFeuille(f.nom);
   else $("#texte").innerHTML = '<div class="verrou"><h2>Rien à coder</h2>Aucune feuille ouverte à remplir dans ce dossier.</div>';

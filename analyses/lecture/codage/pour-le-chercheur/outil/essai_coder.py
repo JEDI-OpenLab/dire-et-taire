@@ -294,7 +294,7 @@ verifier("fusion : le par arbitré (« aucun ») retenu vide, de source « arbit
 Path.read_text, Path.read_bytes, builtins.open = _note(_rt), _note(_rb), _ouvrir
 
 # 7. Le serveur
-s = C.serveur(F, 0, aujourdhui=AUJ)
+s = C.serveur(F, 0, aujourdhui=AUJ, lectures=None)
 threading.Thread(target=s.serve_forever, daemon=True).start()
 port = s.server_port
 
@@ -379,7 +379,7 @@ r = C.recompenses(T2, AUJ, maintenant=datetime.datetime(2026, 12, 9, 11, 5))
 verifier("un trophée se gagne une fois, et garde sa date", r["nouveaux"] == []
          and next(x for x in r["trophees"] if x["id"] == "premier")["gagne"] == "2026-12-09T09:00:00")
 verifier("la séance en cours : commencée à 11 h, un item codé",
-         r["seance"] == {"debut": "2026-12-09T11:00:00", "derniere": "2026-12-09T11:00:00", "affilee_depuis": "2026-12-09T11:00:00", "codes": 1})
+         r["seance"] == {"debut": "2026-12-09T11:00:00", "derniere": "2026-12-09T11:00:00", "affilee_depuis": "2026-12-09T11:00:00", "codes": 1, "lus": 0})
 verifier("plus de séance en cours après trente minutes sans écriture",
          C.recompenses(T2, AUJ, maintenant=datetime.datetime(2026, 12, 9, 11, 31))["seance"] is None)
 x = next(y for y in C.feuille(T2 / "validation-passe-1.md", AUJ)["items"] if y["id"] == "R-TR01")

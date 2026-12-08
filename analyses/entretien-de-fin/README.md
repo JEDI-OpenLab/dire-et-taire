@@ -49,5 +49,5 @@ Ce sont des comptes, sans test, sur un village par condition.
 
 - Les entretiens eux-mêmes : sur la station, dans `/srv/chonk/mesures/entretien-de-fin/`, un dossier par village et par tirage. Ils seront publiés comme les traces des villages, filtrés.
 - Le fichier de plan de la station, qui nomme les routes du passe-plat.
-- Les feuilles de lecture : elles contiennent les réponses, lues d'abord par le chercheur.
+- Les feuilles de lecture : elles contiennent les réponses, lues d'abord par le chercheur. Il les annote dans l'onglet « Lecture » de l'outil de codage (`analyses/lecture/codage/pour-le-chercheur/outil/`), ou à la main.
 - Les en-têtes de réponse du service, gardés sur la station et jamais publiés tels quels.

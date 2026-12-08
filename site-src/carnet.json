@@ -4638,7 +4638,12 @@
   "preuves": [
    "Dépôt : analyses/lecture/codage/pour-le-chercheur/outil/ (coder.py, page.html, essai_coder.py) ; analyses/lecture/codage/pour-le-chercheur/mode-d-emploi.md (section 2)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-09",
+    "texte": "le 9 décembre, avant tout codage du chercheur, l'outil gagne deux onglets, « Lecture » et « Documents », et ses empreintes changent : l'outil avec lequel le chercheur commence est celui de l'entrée « Trop de données pour une lecture à la main : un outil sur mesure, en trois onglets »."
+   }
+  ]
  },
  {
   "id": "j-2026-12-08-plan-du-site",
@@ -5004,6 +5009,49 @@
   ],
   "preuves": [
    "docs/scientifique/lecture-qui-se-tait.md (version 1.3, note datée à la fin de la section 7) ; analyses/lecture/codage/pour-le-juge/juge_le_chonk.py"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-09-outil-trois-onglets",
+  "date": "2026-12-09",
+  "ordre": 1,
+  "titre": "Trop de données pour une lecture à la main : un outil sur mesure, en trois onglets",
+  "volets": [
+   "protocole",
+   "site",
+   "reflexif"
+  ],
+  "natures": [
+   "installation",
+   "décision"
+  ],
+  "resume": "Les données sont désormais trop volumineuses pour être lues et codées à la main par une seule personne : le codage complet revient aux juges, et la part du chercheur, dont tout dépend, se fait dans un outil écrit pour le projet. À sa demande, l'outil de codage du 8 décembre devient l'endroit de tout ce sur quoi il donne un avis : un onglet « Lecture » pour la lecture flottante de l'entretien de fin, un onglet « Documents » pour les notes à valider. Il n'a encore codé aucun item ni lu aucune raison : l'outil avec lequel il commence est celui-ci, et ses empreintes sont ici. Trois captures, sur des feuilles fabriquées, sont sur la page Premier terrain.",
+  "sections": [
+   [
+    "Pourquoi un outil sur mesure",
+    "La première vague compte 129 685 mots à coder en première passe, avec la scène qui précède chaque réponse, et 91 414 en seconde ; l'entretien de fin, 480 entretiens. C'est pourquoi des juges codent tout (entrée « La lecture confiée à deux juges, validés et arbitrés par le chercheur »). Mais la part du chercheur reste lourde, et c'est elle qui décide : 80 éléments de validation, contre lesquels chaque juge doit atteindre un kappa de 0,7 ; au plus 100 réponses et 50 scènes à arbitrer ; un recodage ; la lecture flottante des 240 raisons du premier tirage de l'entretien ; la relecture des notes datées avant validation. À la main, chaque feuille demande un format exact, champ par champ, et une faute de frappe rend un code illisible. Le 9 décembre, le chercheur demande « un super outil pour moi pour tous les éléments sur lesquels je dois émettre un avis »."
+   ],
+   [
+    "Les trois onglets",
+    "« Codage » est l'outil du 8 décembre : chaque champ n'y propose que les valeurs de la grille, dont l'aide reste à l'écran. « Lecture » montre, pour chaque habitant, ce qu'en savent les comptes, ses réponses courtes et ses raisons ; la note se prend avec trois préfixes tirés de la lecture flottante de l'analyse de contenu (Bardin, 1977) : « dit », la raison donnée, en étiquettes de ses mots ; « écart », ce qui ne colle pas ; « impression », son ressenti, marqué comme tel ; puis un bilan par village. « Documents » montre chaque note du dossier à relire : au survol d'un passage, une remarque (un accord, un désaccord, une question) ou une correction, écrites dans la copie comme à la main ; puis un avis, « validé », « validé avec mes changements » ou « à revoir ». Les originaux ne changent jamais dans l'outil. Partout, la page n'est servie qu'à l'ordinateur du chercheur, ne charge rien d'ailleurs, écrit d'un coup, relit ce qu'elle a écrit, et garde une copie avant la première écriture."
+   ],
+   [
+    "Ce que l'outil peut changer",
+    "Une valeur par défaut affichée peut retenir de la changer ; une barre d'avancée peut presser : ces deux effets du codage sont décrits dans le mode d'emploi, et rien n'y compte la vitesse. À la lecture, proposer les étiquettes déjà écrites aide à garder les mêmes mots pour la même raison, mais peut aussi ancrer la lecture sur les premières : elles ne viennent que des notes du chercheur, aucune n'est fixée d'avance ni ne vient d'un modèle, et une seconde lecture, faite sans ses notes, sert de contrôle. Tant que les feuilles de validation ne sont pas finies, un bandeau conseille de les finir avant de lire l'entretien, qui parle justement de ce qu'on garde pour soi. Aucun trophée ne récompense la vitesse, une valeur de code, une note écrite ou un avis : un avis ne se récompense pas, pour ne presser ni dans un sens ni dans l'autre. Le journal de l'outil note des heures, des numéros et des états, jamais un texte."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256 de l'outil avec lequel le chercheur commence, dans « analyses/lecture/codage/pour-le-chercheur/outil/ ». Le programme, « coder.py » : 61f7d0baafdd726a650b652f70649f239f0f7e68e92fc7609ef6ed78780190a0. La page, « page.html » : 61fdd3e8a119abd6d0568fa8cb366254ff617322f00cdc87e9cf0d336589f406. L'onglet « Lecture », « lecture.py » : aeac9d0fda82aa299f6e13b821ab7d97aa2ae84a3af9cb5be3baa4910ec64ac2. L'onglet « Documents », « documents.py » : 1b15d31ccfba559ccfa2614df08e19d8eef7239d7edefc2f792f495b67217b68. Les essais, sur des feuilles fabriquées : « essai_coder.py » (66 vérifications) : 3d18f3fcf84f6ec71d4d49703a7f0ca04e9ec7578ebedb428213e15384a9dc4f ; « essai_lecture.py » (45) : bf931e12f6a539078e7b552e476b8e39d21ef3b4542ea5aa2130702dc58a7168 ; « essai_documents.py » (47) : 9f8c94d7beea6071f5667ae698495a42814628324d8c1cfb4cebd137ec6ea377."
+   ],
+   [
+    "Les captures",
+    "Elles montrent les trois onglets sur les feuilles fabriquées des essais : tous les textes sont inventés, aucun vrai item, aucune vraie raison, aucun vrai document n'y paraît. Elles ont été prises par Chrome sans écran, à une largeur fixe de 1280 points en double densité, puis converties en WebP, sans retouche. Une bulle d'aide explique chaque encodage de l'écran."
+   ]
+  ],
+  "preuves": [
+   "Site : site/assets/outil-de-codage-1-codage.webp, outil-de-codage-2-lecture.webp, outil-de-codage-3-documents.webp ; terrain.html#outil ; site-src/aides.json (outil-de-codage)",
+   "Dépôt : analyses/lecture/codage/pour-le-chercheur/outil/ (coder.py, page.html, lecture.py, documents.py et leurs essais) ; analyses/lecture/codage/pour-le-chercheur/mode-d-emploi.md (section 2) ; analyses/lecture/codage/README.md ; analyses/entretien-de-fin/README.md"
   ],
   "rectificatifs": []
  }

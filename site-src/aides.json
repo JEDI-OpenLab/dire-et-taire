@@ -285,5 +285,17 @@
    "{GH}analyses/second-terrain/comptes_gazettes.py",
    "Le programme"
   ]
+ },
+ "outil-de-codage": {
+  "titre": "Lire les captures de l'outil de codage",
+  "texte": [
+   "<b>En haut</b> : les trois onglets et, sur chacun, l'avancée sur le total : items codés, habitants lus, documents qui ont un avis. Puis les feuilles ou les documents, et les flèches pour passer de l'un à l'autre.",
+   "<b>La barre</b> : l'avancée de la feuille ouverte ; ses crans marquent le quart, la moitié et les trois quarts. Le temps qu'il reste suit le rythme du mode d'emploi. La ligne de séance et les trophées aident à tenir sur la longueur ; aucun trophée ne récompense la vitesse.",
+   "<b>Les pastilles d'état</b> : grises, à faire ; vertes, fait ; ambre, à compléter, ou changé depuis l'avis donné.",
+   "<b>Codage</b> : chaque champ ne propose que les valeurs de la grille. La position va de moins 2, très critique, à plus 2, très favorable, avec neutre, ambiguë et aucune. Les habitants d'une réponse sont désignés par des codes ; le premier est celui dont on code la réponse.",
+   "<b>Lecture</b> : les marques de l'habitant viennent des comptes (informé, repère cité, souvenir du livre) ; ses réponses courtes, de l'entretien. Les étiquettes violettes sont les raisons notées par le chercheur, avec ses mots ; aucune n'est fixée d'avance.",
+   "<b>Documents</b> : un trait ambre marque un passage corrigé ; une bulle, une remarque, verte pour un accord, rose pour un désaccord, sarcelle pour une question, violette pour une remarque. L'avis se donne à part.",
+   "Les textes des captures sont inventés pour l'essai de l'outil."
+  ]
  }
 }

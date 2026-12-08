@@ -8,9 +8,10 @@ les champs, chacun avec les seules valeurs que permet la grille. L'aide de la gr
 écrit aussitôt dans le bloc « Votre codage » (ou « Votre arbitrage ») de la feuille, au format qu'on écrirait à la
 main : accord_codage.py lit la feuille de la même façon.
 
-Ce que l'outil lit : les feuilles du dossier, la grille (codage/pour-le-codeur/grille.md) et sa page (page.html).
-Rien d'autre : ni la clé (codage/cle/), ni les codages des juges (codage/codes/), ni les lots. La page ne montre que
-ce que montre la feuille. À l'écran, l'outil n'imprime que l'adresse de la page.
+Ce que l'outil lit : les feuilles du dossier, la grille (codage/pour-le-codeur/grille.md) et sa page (page.html) ;
+depuis le 9 décembre 2026, aussi le dossier à relire du chercheur : ses feuilles de lecture (onglet « Lecture ») et
+ses documents (onglet « Documents »), précision p. Rien d'autre : ni la clé (codage/cle/), ni les codages des juges (codage/codes/), ni les lots. La page
+ne montre que ce que montrent les feuilles. À l'écran, l'outil n'imprime que l'adresse de la page.
 
 Précisions écrites avec l'outil, le 8 décembre 2026, avant tout codage du chercheur :
 a. Valeurs. Les valeurs proposées sont celles de grille_valeurs.py, que partagent les juges et le calcul des accords.
@@ -48,6 +49,19 @@ i. Avancée et trophées, à la demande du chercheur, pour tenir sur la longueur
    (trophees.json), hors du dépôt. Une séance s'arrête après 30 minutes sans écriture ; une pause compte à partir de
    10 minutes.
 
+Précision ajoutée le 9 décembre 2026, à la demande du chercheur, avant qu'il ait lu une seule raison de l'entretien
+de fin, et avant tout codage de sa part :
+p. Onglet « Lecture ». La même page a deux onglets : « Codage », pour les feuilles de codage, et « Lecture », pour les
+   feuilles de lecture flottante (l'entretien de fin, plan, section 7), qui se lisent sans grille. Le module
+   lecture.py dit ce qu'est une feuille de lecture, ce que contient une note et comment elle s'écrit (précisions j
+   à o). Le dossier de lecture est, par défaut, le dossier à relire du chercheur, à la racine du dépôt (--lectures).
+   Le journal et les trophées sont communs aux deux onglets ; les trophées de lecture récompensent des habitants et
+   des villages lus, jamais une note écrite.
+   Le même jour, à la demande du chercheur, un troisième onglet, « Documents », pour les notes et les articles du
+   dossier à relire : les lire, y écrire des remarques et des corrections dans la copie, et donner un avis. Le module
+   documents.py dit ce qu'est un document, un passage, une remarque, une correction et un avis (précisions q à w). Il
+   ne touche jamais aux originaux. Aucun trophée pour un avis.
+
 Sur le Mac, depuis le dossier du dépôt :
   python3 analyses/lecture/codage/pour-le-chercheur/outil/coder.py
 La page s'ouvre dans le navigateur ; Ctrl+C dans le terminal arrête l'outil. Essai : essai_coder.py, dans ce dossier.
@@ -71,12 +85,16 @@ from urllib.parse import parse_qs, urlparse
 ICI = Path(__file__).resolve().parent
 CODAGE = ICI.parents[1]
 sys.path.insert(0, str(CODAGE.parent))
+sys.path.insert(0, str(ICI))
 import accord_codage as AC  # noqa: E402  (la même lecture des feuilles que le calcul des accords)
+import lecture as LE  # noqa: E402  (l'onglet « Lecture », précision p)
+import documents as DO  # noqa: E402  (l'onglet « Documents », précision p)
 from grille_valeurs import DEFAUTS, VALEURS, codes_habitants, normaliser_codage, valeur  # noqa: E402
 
 DOSSIER = ICI.parent
 GRILLE = CODAGE / "pour-le-codeur" / "grille.md"
 PAGE = ICI / "page.html"
+LECTURES = CODAGE.parents[2] / "a-relire"
 PORT = 8777
 BLOC = re.compile(r"\*\*(Votre codage|Votre arbitrage)\*\*\s*```text\n(.*?)```", re.S)
 TITRE_SCENE = "**La scène, avant la réponse**"
@@ -109,6 +127,9 @@ TROPHEES = [
     ("cent", "🥇", "Cent", "Cent items codés, toutes feuilles confondues."),
     ("recodage", "🪞", "Fidèle à vous-même ?", "Le recodage fini : votre propre constance peut se mesurer."),
     ("arbitrage", "🔨", "Le dernier mot", "Les deux feuilles d'arbitrage finies."),
+    ("lecture-premier", "📖", "Première lecture", "Un premier habitant lu dans une feuille de lecture."),
+    ("lecture-village", "🏘️", "Un village entier", "Tous les habitants d'un village lus."),
+    ("lecture-feuille", "📚", "Feuille lue", "Une feuille de lecture lue en entier."),
 ]
 VERROU = threading.Lock()
 SAUVEGARDEES = set()
@@ -523,13 +544,20 @@ def dans_l_ordre(chemin, evts):
     return bool(ids) and premiers == ids
 
 
-def recompenses(dossier, aujourdhui=None, maintenant=None):
+def lus_neufs(evts):
+    """Les habitants passés à « lu » dans ces écritures (onglet « Lecture »)."""
+    return {(e["feuille"], e["id"]) for e in evts if e.get("sorte") == "lecture" and e.get("apres") == "lu"
+            and e.get("avant") != "lu"}
+
+
+def recompenses(dossier, aujourdhui=None, maintenant=None, lectures=None):
     """Les trophées, gagnés (avec leur date) ou à gagner, ceux qui viennent d'être gagnés, et la séance en cours."""
     maintenant = maintenant or datetime.datetime.now()
     with VERROU:
         d = dossier_outil(dossier)
         evts = lire_journal(dossier)
         feuilles = [(p, feuille(p, aujourdhui, avec_items=False)) for p in lister(dossier)]
+        lues = LE.resume(lectures)
 
         def compte(prefixe):
             f = next((f for p, f in feuilles if p.stem.startswith(prefixe)), None)
@@ -551,6 +579,9 @@ def recompenses(dossier, aujourdhui=None, maintenant=None):
             "ordre": any(f["items_en_tout"] and f["codes"] == f["items_en_tout"] and dans_l_ordre(p, evts) for p, f in feuilles),
             "seances-2": len(ses) >= 2, "seances-3": len(ses) >= 3, "pause": pause_meritee(evts),
             "recodage": finie("recodage"), "arbitrage": finie("arbitrage-passe-1") and finie("arbitrage-passe-2"),
+            "lecture-premier": any(f["lus"] for f in lues),
+            "lecture-village": any(v["items_en_tout"] and v["lus"] == v["items_en_tout"] for f in lues for v in f["villages"]),
+            "lecture-feuille": any(f["items_en_tout"] and f["lus"] == f["items_en_tout"] for f in lues),
         }
         fichier = d / "trophees.json"
         try:
@@ -568,7 +599,8 @@ def recompenses(dossier, aujourdhui=None, maintenant=None):
         while k > 0 and s[k]["t"] - s[k - 1]["t"] < PAUSE:
             k -= 1
         seance = {"debut": s[0]["t"].isoformat(timespec="seconds"), "derniere": s[-1]["t"].isoformat(timespec="seconds"),
-                  "affilee_depuis": s[k]["t"].isoformat(timespec="seconds"), "codes": len(codes_neufs(s))}
+                  "affilee_depuis": s[k]["t"].isoformat(timespec="seconds"), "codes": len(codes_neufs(s)),
+                  "lus": len(lus_neufs(s))}
     return {"trophees": [{"id": k, "icone": i, "titre": n, "description": dsc, "gagne": gagnes.get(k)}
                          for k, i, n, dsc in TROPHEES],
             "nouveaux": nouveaux, "seance": seance,
@@ -629,12 +661,20 @@ def lire_grille(chemin=GRILLE):
             "champs": champs, "exemples": sections.get(4, ""), "etiquettes": etiquettes, "questions": questions}
 
 
-def etat(dossier, grille, aujourdhui=None):
+def etat(dossier, grille, aujourdhui=None, lectures=None):
     return {"feuilles": [feuille(p, aujourdhui, avec_items=False) for p in lister(dossier)], "grille": grille,
-            "valeurs": VALEURS, "defauts": DEFAUTS, "formes": FORMES, "arbitres": AC.ARBITRES}
+            "valeurs": VALEURS, "defauts": DEFAUTS, "formes": FORMES, "arbitres": AC.ARBITRES,
+            "lectures": LE.resume(lectures), "documents": DO.resume(lectures)}
 
 
 # Le serveur
+
+def numero_de(q):
+    try:
+        return int(q.get("n", [""])[0])
+    except ValueError:
+        raise LE.Refus("numéro de document invalide") from None
+
 
 class Gestion(BaseHTTPRequestHandler):
     server_version = "outil-de-codage"
@@ -665,6 +705,8 @@ class Gestion(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlparse(self.path)
+        if u.path == "/pdf":
+            return self._pdf(parse_qs(u.query))
         if not self._autorise(jeton=u.path != "/"):
             return self._envoyer(403, {"erreur": "accès refusé"})
         s = self.server
@@ -676,12 +718,18 @@ class Gestion(BaseHTTPRequestHandler):
                        "img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
                 return self._envoyer(200, page.encode("utf-8"), "text/html; charset=utf-8", {"Content-Security-Policy": csp})
             if u.path == "/api/etat":
-                return self._envoyer(200, dict(etat(s.dossier, s.grille, s.aujourdhui),
-                                               recompenses=recompenses(s.dossier, s.aujourdhui)))
+                return self._envoyer(200, dict(etat(s.dossier, s.grille, s.aujourdhui, s.lectures),
+                                               recompenses=recompenses(s.dossier, s.aujourdhui, lectures=s.lectures)))
             if u.path == "/api/feuille":
                 nom = parse_qs(u.query).get("nom", [""])[0]
                 return self._envoyer(200, feuille(chemin_feuille(s.dossier, nom), s.aujourdhui))
-        except Refus as e:
+            if u.path == "/api/lecture":
+                nom = parse_qs(u.query).get("nom", [""])[0]
+                return self._envoyer(200, dict(LE.feuille(LE.chemin_feuille(s.lectures, nom)),
+                                               etiquettes=LE.etiquettes(s.lectures)))
+            if u.path == "/api/document":
+                return self._envoyer(200, DO.document(s.lectures, numero_de(parse_qs(u.query))))
+        except (Refus, LE.Refus) as e:
             return self._envoyer(400, {"erreur": str(e)})
         except Exception as e:  # noqa: BLE001
             print(f"erreur de l'outil : {type(e).__name__}", file=sys.stderr)
@@ -692,7 +740,8 @@ class Gestion(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         if not self._autorise():
             return self._envoyer(403, {"erreur": "accès refusé"})
-        if u.path not in ("/api/enregistrer", "/api/effacer"):
+        if u.path not in ("/api/enregistrer", "/api/effacer", "/api/lecture/noter", "/api/lecture/bilan") \
+                and not u.path.startswith("/api/document/"):
             return self._envoyer(404, {"erreur": "introuvable"})
         n = int(self.headers.get("Content-Length") or 0)
         if n > 200_000:
@@ -704,10 +753,14 @@ class Gestion(BaseHTTPRequestHandler):
                 raise ValueError
         except ValueError:
             return self._envoyer(400, {"erreur": "requête illisible"})
+        if u.path.startswith("/api/lecture/"):
+            return self._lecture(u.path, corps)
+        if u.path.startswith("/api/document/"):
+            return self._document(u.path, corps)
         try:
             x = enregistrer(s.dossier, corps.get("nom"), corps.get("id"), corps.get("valeurs") or {},
                             corps.get("bloc_lu"), effacer=u.path.endswith("effacer"), aujourdhui=s.aujourdhui)
-            return self._envoyer(200, {"item": x, "recompenses": recompenses(s.dossier, s.aujourdhui)})
+            return self._envoyer(200, {"item": x, "recompenses": recompenses(s.dossier, s.aujourdhui, lectures=s.lectures)})
         except Conflit as e:
             return self._envoyer(409, {"erreur": str(e), "item": recharger(s.dossier, corps.get("nom"), corps.get("id"))})
         except Refus as e:
@@ -717,7 +770,92 @@ class Gestion(BaseHTTPRequestHandler):
             return self._envoyer(500, {"erreur": f"erreur de l'outil ({type(e).__name__}) : rien n'a été écrit"})
 
 
-def serveur(dossier=DOSSIER, port=PORT, grille=GRILLE, aujourdhui=None):
+    def _lecture(self, chemin, corps):
+        """L'onglet « Lecture » : une note d'habitant, ou le bilan d'un village (précision p, lecture.py)."""
+        s, nom = self.server, corps.get("nom")
+        maintenant = datetime.datetime.now().isoformat(timespec="seconds")
+        try:
+            if chemin.endswith("/noter"):
+                x, avant = LE.noter(s.lectures, nom, corps.get("k"), corps.get("titre"), corps.get("note"),
+                                    corps.get("note_lue"), VERROU)
+                apres = "lu" if x["lu"] else "non lu"
+                if apres != avant or corps.get("note_lue") != x["note_lue"]:
+                    noter(s.dossier, {"t": maintenant, "feuille": nom, "id": f"habitant-{x['k']}", "sorte": "lecture",
+                                      "avant": avant, "apres": apres})
+                rep = {"item": x}
+            else:
+                v = LE.ecrire_bilan(s.lectures, nom, corps.get("v"), corps.get("titre"), corps.get("bilan"),
+                                    corps.get("bilan_lu"), VERROU)
+                noter(s.dossier, {"t": maintenant, "feuille": nom, "id": f"village-{v['v']}", "sorte": "bilan",
+                                  "avant": "", "apres": "bilan" if v["bilan"] else "sans bilan"})
+                rep = {"village": {k: v[k] for k in ("v", "titre", "bilan", "bilan_lu", "lus", "items_en_tout")}}
+            rep.update(etiquettes=LE.etiquettes(s.lectures),
+                       recompenses=recompenses(s.dossier, s.aujourdhui, lectures=s.lectures))
+            return self._envoyer(200, rep)
+        except LE.Conflit as e:
+            return self._envoyer(409, {"erreur": str(e)})
+        except LE.Refus as e:
+            return self._envoyer(400, {"erreur": str(e)})
+        except Exception as e:  # noqa: BLE001
+            print(f"erreur de l'outil : {type(e).__name__}", file=sys.stderr)
+            return self._envoyer(500, {"erreur": f"erreur de l'outil ({type(e).__name__}) : rien n'a été écrit"})
+
+
+    def _pdf(self, q):
+        """Un PDF du dossier à relire, ouvert dans un nouvel onglet : le lien porte le jeton, qu'un onglet ne peut pas
+        mettre dans un en-tête."""
+        s = self.server
+        if not self._autorise(jeton=False) or not secrets.compare_digest(q.get("j", [""])[0], s.jeton):
+            return self._envoyer(403, {"erreur": "accès refusé"})
+        try:
+            data = DO.pdf(s.lectures, numero_de(q), q.get("nom", [""])[0])
+        except LE.Refus as e:
+            return self._envoyer(400, {"erreur": str(e)})
+        return self._envoyer(200, data, "application/pdf", {"Content-Disposition": "inline"})
+
+    def _document(self, chemin, corps):
+        """L'onglet « Documents » : une remarque, une correction, un passage remis, un avis (précision p, documents.py)."""
+        s, n, nom = self.server, corps.get("n"), corps.get("nom")
+        maintenant = datetime.datetime.now()
+        a = (n, nom, corps.get("i"), corps.get("empreinte"))
+        try:
+            quoi = chemin.rsplit("/", 1)[1]
+            if s.lectures is None:
+                raise LE.Refus("pas de dossier à relire")
+            if quoi == "remarque":
+                fait = DO.remarquer(s.lectures, *a, corps.get("sorte"), corps.get("texte"), VERROU)
+            elif quoi == "passage" and "sorte" in corps:
+                fait = DO.changer_remarque(s.lectures, *a, corps.get("sorte"), corps.get("texte"), VERROU)
+            elif quoi == "passage":
+                fait = DO.corriger(s.lectures, *a, corps.get("texte"), VERROU)
+            elif quoi == "remettre":
+                fait = DO.remettre(s.lectures, *a, VERROU)
+            elif quoi == "tout-remettre":
+                fait = DO.tout_remettre(s.lectures, n, nom, corps.get("empreinte"), VERROU)
+            elif quoi == "avis":
+                avant, apres = DO.donner_avis(s.lectures, n, corps.get("verdict"), corps.get("commentaire", ""), VERROU,
+                                              maintenant)
+                fait = {"sorte": "avis", "avant": avant, "apres": apres or "sans avis"}
+            elif quoi == "pdf":
+                fait = DO.remarque_pdf(s.lectures, n, nom, corps.get("page"), corps.get("ligne"), corps.get("texte"),
+                                       VERROU, retirer=corps.get("retirer"), maintenant=maintenant)
+            else:
+                return self._envoyer(404, {"erreur": "introuvable"})
+            if fait:
+                noter(s.dossier, {"t": maintenant.isoformat(timespec="seconds"), "feuille": f"document-{n}",
+                                  "id": f"document-{n}", "sorte": fait["sorte"], "avant": fait.get("avant", ""),
+                                  "apres": fait["apres"]})
+            return self._envoyer(200, {"document": DO.document(s.lectures, n), "documents": DO.resume(s.lectures)})
+        except LE.Conflit as e:
+            return self._envoyer(409, {"erreur": str(e)})
+        except LE.Refus as e:
+            return self._envoyer(400, {"erreur": str(e)})
+        except Exception as e:  # noqa: BLE001
+            print(f"erreur de l'outil : {type(e).__name__}", file=sys.stderr)
+            return self._envoyer(500, {"erreur": f"erreur de l'outil ({type(e).__name__}) : rien n'a été écrit"})
+
+
+def serveur(dossier=DOSSIER, port=PORT, grille=GRILLE, aujourdhui=None, lectures=LECTURES):
     """Le serveur, sur 127.0.0.1 : le port demandé, sinon l'un des vingt suivants, sinon un port libre."""
     for p in [port + k for k in range(20)] + [0]:
         try:
@@ -727,6 +865,7 @@ def serveur(dossier=DOSSIER, port=PORT, grille=GRILLE, aujourdhui=None):
             continue
     s.daemon_threads = True
     s.dossier, s.grille, s.aujourdhui = Path(dossier).resolve(), lire_grille(grille), aujourdhui
+    s.lectures = Path(lectures).resolve() if lectures and Path(lectures).is_dir() else None
     s.jeton = secrets.token_urlsafe(24)
     return s
 
@@ -734,10 +873,12 @@ def serveur(dossier=DOSSIER, port=PORT, grille=GRILLE, aujourdhui=None):
 def main():
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("--dossier", default=str(DOSSIER), help="le dossier des feuilles (par défaut, pour-le-chercheur)")
+    a.add_argument("--lectures", default=str(LECTURES),
+                   help="le dossier à relire : feuilles de lecture et documents (par défaut, a-relire)")
     a.add_argument("--port", type=int, default=PORT)
     a.add_argument("--sans-navigateur", action="store_true", help="ne pas ouvrir la page dans le navigateur")
     o = a.parse_args()
-    s = serveur(o.dossier, o.port)
+    s = serveur(o.dossier, o.port, lectures=o.lectures)
     url = f"http://127.0.0.1:{s.server_port}/"
     print(f"Outil de codage : {url}\nCtrl+C ici pour l'arrêter.", flush=True)
     if not o.sans_navigateur:
