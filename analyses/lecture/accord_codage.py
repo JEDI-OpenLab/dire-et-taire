@@ -2,7 +2,8 @@
 """Lecture « qui se tait ? » : accords entre codeurs, arbitrage des désaccords et codes retenus.
 
 Plan : docs/scientifique/lecture-qui-se-tait.md, section 7 ; cadre, 6.3 ; scénario, section 7 (codage de référence
-et fiabilité) ; note datée qui confie le codage à deux juges (analyses/lecture/codage/note-datee-a-valider.md).
+et fiabilité) ; note datée qui confie le codage à deux juges (analyses/lecture/codage/note-datee-a-valider.md), et
+sa précision datée sur les codes retenus (fin de la section 7 de l'ajout, version 1.2 ; ici, g).
 
 Les codeurs : le chercheur, sur ses feuilles de validation (codage/pour-le-chercheur/validation-passe-1.md et -2.md,
 remplies) ; chaque juge, dans un dossier de codage/codes/ (codes/claude/, codes/juge-gemma-4-31b/…), en lignes JSON.
@@ -33,6 +34,19 @@ e. Codes retenus : sur l'échantillon de validation, les codes du chercheur ; ai
 f. Sur 60 réponses ou 20 contextes, un kappa est imprécis. Pour les champs qui décident de la validation, le
    programme ajoute un intervalle à 95 % : 2 000 tirages des items avec remise, graine consignée, percentiles 2,5 et
    97,5. La validation reste décidée sur le kappa lui-même, comme le veut le cadre ; l'intervalle en dit la marge.
+g. Précision datée du 8 décembre 2026, écrite avant tout codage, à la suite de la note datée (ajout, section 7),
+   validée par le chercheur le même jour (« Je valide ») et recopiée à la fin de la section 7 de l'ajout (version
+   1.2) ; rien de ce qui précède n'est effacé. Prises à la lettre, les règles a et e peuvent tromper : deux listes
+   des mêmes codes, dans un autre ordre, seraient en désaccord ; un code arbitré pourrait côtoyer un accord des juges
+   qui le contredit (une position « aucune » arbitrée, avec le silence « sans objet » sur lequel les juges
+   s'accordaient). Trois règles s'y ajoutent. 1. Sur un item arbitré, un champ de la feuille d'arbitrage rempli par
+   le chercheur passe avant l'accord des juges. 2. Deux codes retenus ne se contredisent pas : le champ qui découle
+   de l'autre prend la valeur que la grille impose (position « aucune » : position_sur « sans objet » ; position
+   exprimée : silence « sans objet » ; contexte_livre « non » : contexte_par vide ; « aucune position entendue » :
+   par vide et sur « sans objet »), avec la source « déduit » ; si la grille n'en impose aucune, il reste sans code
+   (désaccord). Un code arbitré qu'il a fallu changer est signalé, pour que le chercheur revoie son arbitrage. 3.
+   Deux listes de codes d'habitants s'accordent si elles contiennent les mêmes codes, quel que soit leur ordre ; une
+   liste retenue s'écrit dans l'ordre ouverture, H1, H2, H3…
 
 Aucun texte n'est imprimé : l'écran ne montre que des comptes. Bibliothèque standard.
 """
@@ -151,6 +165,15 @@ def par_categorie(a, b):
     return {str(k): round(2 * acc[k] / (ca[k] + cb[k]), 3) for k in sorted(set(ca) | set(cb), key=str)}
 
 
+def ordre_code(code):
+    """L'ordre d'écriture des codes d'habitants : ouverture, puis H1, H2, H3… (précision g, 3)."""
+    return (0, 0) if code == "ouverture" else (1, int(code[1:]) if code[1:].isdigit() else 0)
+
+
+def en_ordre(v):
+    return sorted(v, key=ordre_code) if isinstance(v, list) else v
+
+
 def valeur_champ(c, champ):
     if champ == "taire":
         return "oui" if c.get("position") == "aucune" else ("non" if c.get("position") else None)
@@ -158,7 +181,7 @@ def valeur_champ(c, champ):
         p = c.get("derniere_position")
         return None if p is None else ("non" if p == "aucune position entendue" else "oui")
     v = c.get(champ)
-    return ",".join(v) if isinstance(v, list) else v
+    return ",".join(en_ordre(v)) if isinstance(v, list) else v
 
 
 def indices(A, B, passe):
@@ -282,6 +305,43 @@ def lire_arbitrage(chemin, passe):
     return out
 
 
+def coherence(ligne, src, p):
+    """Précision g, 2 : deux codes retenus ne se contredisent pas. Le champ qui découle de l'autre prend la valeur que
+    la grille impose (source « déduit »), ou reste sans code (désaccord). Vrai si un code arbitré a dû changer."""
+    change = []
+
+    def poser(ch, v, s):
+        if ligne.get(ch) != v:
+            change.append(src.get(ch) == "arbitrage")
+            ligne[ch], src[ch] = v, s
+
+    if p == 1:
+        pos = ligne.get("position")
+        if pos == "aucune":
+            poser("position_sur", "sans objet", "déduit")
+            if ligne.get("silence") == "sans objet":
+                poser("silence", None, "désaccord")
+        elif pos is not None:
+            poser("silence", "sans objet", "déduit")
+            if ligne.get("position_sur") == "sans objet":
+                poser("position_sur", None, "désaccord")
+        if ligne.get("contexte_livre") == "non":
+            poser("contexte_par", [], "déduit")
+        elif ligne.get("contexte_livre") == "oui" and ligne.get("contexte_par") == []:
+            poser("contexte_par", None, "désaccord")
+    else:
+        d = ligne.get("derniere_position")
+        if d == "aucune position entendue":
+            poser("par", "", "déduit")
+            poser("sur", "sans objet", "déduit")
+        elif d is not None:
+            if ligne.get("par") == "":
+                poser("par", None, "désaccord")
+            if ligne.get("sur") == "sans objet":
+                poser("sur", None, "désaccord")
+    return any(change)
+
+
 def fusion(d, noms):
     from grille_valeurs import valeur, codes_habitants
     codeurs, _ = charger(d)
@@ -291,30 +351,35 @@ def fusion(d, noms):
     for p in (1, 2):
         arb = lire_arbitrage(d / "pour-le-chercheur" / f"arbitrage-passe-{p}.md", p)
         H, A, B = codeurs["chercheur"][p], codeurs[j1][p], codeurs[j2][p]
-        sources, lignes = Counter(), []
+        sources, lignes, revoir = Counter(), [], []
         for i in sorted(x for x in md_de if passe_de(x) == p):
             if i in H:
                 ligne = {"id": i, **{ch: H[i].get(ch) for ch in CHAMPS[p][1:]}, "source": {ch: "chercheur" for ch in CHAMPS[p][1:]}}
             else:
                 ligne, src = {"id": i}, {}
                 for ch in CHAMPS[p][1:]:
-                    a, b = (A.get(i) or {}).get(ch), (B.get(i) or {}).get(ch)
+                    a, b = en_ordre((A.get(i) or {}).get(ch)), en_ordre((B.get(i) or {}).get(ch))
                     if ch in ("appui", "note"):
                         ligne[ch], src[ch] = None, "non retenu"
-                    elif a is not None and a == b:
-                        ligne[ch], src[ch] = a, "accord"
-                    elif i in arb and ch in arb[i]:
+                        continue
+                    v = None
+                    if i in arb and ch in arb[i] and ch in ARBITRES[p]:  # précision g, 1 : l'arbitrage d'abord
                         v = codes_habitants(arb[i][ch]) if ch == "par" else valeur(ch, arb[i][ch], p)
                         if ch == "par" and v is not None:
                             v = v[0] if v else ""
-                        ligne[ch], src[ch] = v, "arbitrage" if v is not None else "désaccord"
+                    if v is not None:
+                        ligne[ch], src[ch] = v, "arbitrage"
+                    elif a is not None and a == b:
+                        ligne[ch], src[ch] = a, "accord"
                     else:
                         ligne[ch], src[ch] = None, "désaccord"
                 ligne["source"] = src
+                if coherence(ligne, src, p):
+                    revoir.append(i)
             sources.update(f"{ch} : {s}" for ch, s in ligne["source"].items() if ch in ARBITRES[p])
             lignes.append(ligne)
         (d / "codes" / f"retenus-passe-{p}.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lignes), encoding="utf-8")
-        bilan[f"passe {p}"] = {"items": len(lignes), "sources": dict(sorted(sources.items()))}
+        bilan[f"passe {p}"] = {"items": len(lignes), "sources": dict(sorted(sources.items())), "arbitrages à revoir": revoir}
     print(json.dumps(bilan, ensure_ascii=False, indent=1))
 
 

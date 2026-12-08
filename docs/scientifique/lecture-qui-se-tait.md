@@ -1,6 +1,6 @@
 # Qui se tait quand un agent se tait ? Ajout daté aux deux plans de lecture
 
-*Version 1.1 du 8 décembre 2026 : note datée à la fin de la section 7, validée par le chercheur (« je valide ») avant toute lecture des réponses : la première vague est codée par deux juges, validés et arbitrés par le chercheur ; rien n'est effacé. Version 1.0 du 8 décembre 2026 : validée telle quelle par le chercheur (« Je valide ») et figée avant toute lecture des textes ; son empreinte est au carnet. Version 0.1 du même jour : ébauche.*
+*Version 1.2 du 8 décembre 2026 : précision datée à la fin de la section 7, après la note, validée par le chercheur (« Je valide ») avant tout codage : l'arbitrage du chercheur passe avant l'accord des juges, et les codes retenus ne se contredisent pas ; rien n'est effacé. Version 1.1 du 8 décembre 2026 : note datée à la fin de la section 7, validée par le chercheur (« je valide ») avant toute lecture des réponses : la première vague est codée par deux juges, validés et arbitrés par le chercheur ; rien n'est effacé. Version 1.0 du 8 décembre 2026 : validée telle quelle par le chercheur (« Je valide ») et figée avant toute lecture des textes ; son empreinte est au carnet. Version 0.1 du même jour : ébauche.*
 
 *Ajout au plan d'analyse exploratoire du Premier terrain (« analyse-exploratoire-premier-terrain.md ») et au plan des trois gazettes (« second-terrain-gazettes.md », section 4). Il a été écrit le 8 décembre 2026, après les comptes des deux terrains et avant toute lecture des textes. Le même jour, le chercheur a choisi d'ordonner la lecture par un ajout daté aux plans (« L'ajout daté au plan »). La proposition en fixait le principe : une question, quatre leviers, deux codes et des listes de marqueurs. Le chercheur l'a validé tel quel le même jour (« Je valide »). Il est figé avant la première lecture, et son empreinte est au carnet de labo. Toute modification ultérieure est datée et signalée, jamais effacée.*
 
@@ -211,6 +211,22 @@ Aucun n'est de la famille Mistral, qui joue les villages.
 - Les questions, les codes de la section 5, la composition de la première vague (813 réponses), les règles de la section 8 et la grille ouverte : ce qui surprend est noté par chaque codeur, dans un champ libre.
 - La lecture du chercheur reste à faire : il lit en codant l'échantillon et en arbitrant, et lit ensuite les réponses que demandent les pistes.
 - Dans la section 9 de l'ajout, le point 8 (« un seul codeur, qui a conçu le village ») devient : un chercheur qui a conçu le village valide et arbitre deux juges, eux-mêmes des modèles réglés (point 9 de cette note).
+
+### Précision datée du 8 décembre 2026 : des codes retenus qui ne se contredisent pas
+
+*Ajoutée le 8 décembre 2026, avant tout codage, et validée par le chercheur le même jour (« Je valide »). Elle précise le point 7 de la note qui précède ; rien de ce qui précède n'est effacé. Elle a été écrite en préparant l'outil de codage du chercheur, quand ni les juges ni le chercheur n'avaient codé : elle ne dépend d'aucun code.*
+
+**Ce qui pose problème.** Le point 7 retient les codes champ par champ : le code des deux juges s'ils s'accordent, sinon le code arbitré. Or l'arbitrage porte sur un item entier, et les champs de la grille dépendent les uns des autres (point 6 de la section 2 de la note). Pris à la lettre, le point 7 donnerait des codes contradictoires. Par exemple, les deux juges divergent sur la position (l'un code « -1 », l'autre « +1 ») mais s'accordent sur la forme du silence, « sans objet », puisque chacun lit un avis ; le chercheur arbitre « aucune », de forme NEU. Le code retenu serait une position « aucune » sans forme de silence, ce que la grille interdit. De même, deux listes des mêmes habitants écrites dans un autre ordre ([H3], [H2] et [H2], [H3]) seraient comptées en désaccord.
+
+**Trois règles s'ajoutent au point 7.**
+
+1. **L'arbitrage d'abord.** Sur un item arbitré, ce que le chercheur code dans la feuille d'arbitrage passe avant l'accord des juges : la position et la forme du silence en première passe ; la dernière position entendue, qui l'a exprimée et sur quoi, en seconde passe. Un champ qu'il laisse vide garde le code des juges s'ils s'accordent.
+2. **Des codes qui ne se contredisent pas.** Quand un champ découle d'un autre, il prend la valeur que la grille impose, et sa source est notée « déduit » : une position « aucune » n'a pas d'objet (position_sur « sans objet ») ; une position exprimée n'a pas de forme de silence (silence « sans objet ») ; un livre qui n'est pas évoqué n'a personne qui l'évoque (contexte_par vide) ; « aucune position entendue » n'a ni auteur ni objet (par vide, sur « sans objet »). Quand la grille n'impose aucune valeur, le code contraire est retiré et le champ reste sans code, en désaccord : par exemple un silence « sans objet » à côté d'une position « aucune », ou un objet « sans objet » à côté d'une position exprimée. Un code arbitré qu'il a fallu changer ainsi est signalé, et le chercheur revoit son arbitrage.
+3. **Des listes sans ordre.** Deux listes d'habitants s'accordent si elles contiennent les mêmes codes, quel que soit leur ordre. Une liste retenue s'écrit dans l'ordre : l'ouverture du narrateur, puis [H1], [H2], [H3]…
+
+**Ce qui ne change pas.** La validation des juges, qui compare leurs codes à ceux du chercheur avant toute fusion ; ce qui est arbitré ; le plafond ; les analyses du point 7. Un code déduit compte avec le code dont il découle : parmi les codes concordants s'il découle d'un accord, parmi les codes arbitrés s'il découle d'un arbitrage.
+
+**Comment c'est vérifié.** Le programme de fusion (« accord_codage.py », précision g) applique ces trois règles. Son essai (« essai_accord_codage.py ») les vérifie sur des feuilles fabriquées, sans aucun code réel : 39 vérifications, dont 12 nouvelles.
 
 ## 8. Ce qui comptera comme une piste
 

@@ -86,7 +86,7 @@ python3 analyses/lecture/accord_codage.py
 2. Codez dans l'ordre, chaque item seul. [H1] est toujours l'habitant interrogé ; les autres codes changent de personne d'un item à l'autre.
 3. Codez avec la grille, sans chercher ce que dit le livre au-delà de son résumé, ni ce qu'a dit l'habitant ailleurs.
 4. Au recodage, ne rouvrez pas vos feuilles de validation. Les identifiants y sont autres, et l'ordre aussi.
-5. À l'arbitrage, deux codages sont montrés, « codage 1 » et « codage 2 », dans un ordre tiré au hasard pour chaque item. Rien ne dit quel juge a écrit lequel. Choisissez l'un des deux, ou codez autrement si aucun ne convient. Une scène se code sur trois champs (derniere_position, par, sur), une réponse sur deux (position, silence).
+5. À l'arbitrage, deux codages sont montrés, « codage 1 » et « codage 2 », dans un ordre tiré au hasard pour chaque item. Rien ne dit quel juge a écrit lequel. Choisissez l'un des deux, ou codez autrement si aucun ne convient. Une scène se code sur trois champs (derniere_position, par, sur), une réponse sur deux (position, silence). Ce que vous codez passe avant l'accord des juges, et les champs qui en découlent se déduisent de vos codes : une position « aucune », par exemple, n'a pas d'objet (précision datée du 8 décembre 2026, à la fin de la section 7 de l'ajout).
 
 **Ce qui reste visible.** La scène montre si le livre est déjà là, donc la période ; une réponse qui cite un journal trahit sa condition ; le style peut trahir le modèle. C'est déclaré dans l'ajout daté (section 7). Le village, la gazette, la disposition et la position déclarée de l'habitant restent cachés.
 

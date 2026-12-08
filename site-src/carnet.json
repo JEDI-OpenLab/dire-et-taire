@@ -4586,7 +4586,12 @@
    "Dépôt : docs/scientifique/lecture-qui-se-tait.md (version 1.1, section 7) ; analyses/lecture/codage/ (grille, consignes, programmes, mode d'emploi)",
    "Site : terrain.html (lire les textes)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-08",
+    "texte": "le même jour, avant tout codage, une précision datée validée par le chercheur s'ajoute après la note, à la fin de la section 7 : l'arbitrage du chercheur passe avant l'accord des juges, et les codes retenus ne se contredisent pas. L'ajout passe en version 1.2, dont l'empreinte est dans l'entrée « Avant tout codage, des codes retenus qui ne se contredisent pas » ; l'empreinte ci-dessus reste celle de la version 1.1, telle qu'elle a été validée."
+   }
+  ]
  },
  {
   "id": "j-2026-12-08-outil-de-codage",
@@ -4663,6 +4668,42 @@
   ],
   "preuves": [
    "Site : plan.html, tiré de site-src/plan.html (la page et son filtre) et de site-src/build.py (le plan, lu dans les pages construites) ; traces.html (la section de lecture reçoit un nom, que le plan reprend)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-precision-fusion",
+  "date": "2026-12-08",
+  "ordre": 12,
+  "titre": "Avant tout codage, des codes retenus qui ne se contredisent pas",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "correctif"
+  ],
+  "resume": "En écrivant l'outil de codage, un défaut est apparu dans la règle qui retient les codes : prise à la lettre, elle pouvait garder deux codes contradictoires pour une même réponse. Le chercheur valide une précision datée, avant que personne n'ait codé : sur un item arbitré, son arbitrage passe avant l'accord des juges, et les codes retenus ne se contredisent pas. L'ajout « qui se tait ? » passe en version 1.2 ; son empreinte est ici.",
+  "sections": [
+   [
+    "Ce qu'on constate",
+    "La note datée retenait les codes champ par champ : le code des deux juges s'ils s'accordent, sinon le code arbitré. Or l'arbitrage porte sur une réponse entière, et les champs de la grille dépendent les uns des autres. Un exemple, sur des feuilles fabriquées : les juges divergent sur la position, l'un favorable, l'autre défavorable, mais s'accordent à ne noter aucune forme de silence, puisque chacun lit un avis ; le chercheur arbitre une absence d'avis. Le code retenu aurait été une absence d'avis sans forme de silence, ce que la grille interdit. De même, deux listes des mêmes habitants, écrites dans un autre ordre, comptaient comme un désaccord."
+   ],
+   [
+    "Ce qu'on change",
+    "Trois règles s'ajoutent, à la fin de la section 7 de l'ajout. Sur un item arbitré, ce que code le chercheur passe avant l'accord des juges. Un champ qui découle d'un autre prend la valeur que la grille impose, avec la source « déduit », ou reste sans code si la grille n'en impose aucune : une absence d'avis n'a pas d'objet, un avis exprimé n'a pas de forme de silence. Un code arbitré qu'il faudrait changer ainsi est signalé au chercheur, qui revoit son arbitrage. Enfin, deux listes d'habitants s'accordent si elles contiennent les mêmes codes, dans n'importe quel ordre."
+   ],
+   [
+    "Ce qui ne change pas",
+    "La validation des juges, qui compare leurs codes à ceux du chercheur avant toute fusion ; ce qui est arbitré ; le plafond ; les analyses. Aucun code n'existait encore : la correction ne dépend d'aucune donnée. L'essai du programme la vérifie sur des feuilles fabriquées : 39 vérifications, dont 12 nouvelles."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256. L'ajout, « docs/scientifique/lecture-qui-se-tait.md », version 1.2, avec la note et la précision à la fin de la section 7 : 0d0194ac6280e3f0419fe82e708545fa05e56a06a10f9fbe8b9ba0c5023913cc. Le programme des accords et des codes retenus, « analyses/lecture/accord_codage.py » : bf0ec5fa16f605d302a44055b8d7ea72cae8e472cf49081789ce744800076800. Son essai, « analyses/lecture/essai_accord_codage.py » : 4dcaa98f3d64af49bb08045a570c7ffdf376faccfb8e10478235c40247f4a794."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : docs/scientifique/lecture-qui-se-tait.md (version 1.2, section 7) ; analyses/lecture/accord_codage.py (précision g) et essai_accord_codage.py ; analyses/lecture/codage/README.md ; analyses/lecture/codage/pour-le-chercheur/mode-d-emploi.md (section 4)",
+   "Site : terrain.html (lire les textes)"
   ],
   "rectificatifs": []
  }

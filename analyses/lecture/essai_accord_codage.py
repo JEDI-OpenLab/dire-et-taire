@@ -1,12 +1,13 @@
 """Essai d'accord_codage.py sur des codages fabriqués : aucun texte n'est lu ni imprimé.
 
-Trois vérifications. D'abord les indices, sur des séries dont la valeur se calcule à la main, dont le paradoxe du
+Quatre vérifications. D'abord les indices, sur des séries dont la valeur se calcule à la main, dont le paradoxe du
 kappa (un accord de 90 % et un kappa nul quand une catégorie domine, là où l'AC1 de Gwet reste haut). Puis la lecture
 des feuilles du chercheur, remplies comme le ferait un humain, avec les champs facultatifs laissés vides, et une
 feuille fautive. Enfin les trois temps du programme sur une copie du dossier du codage, avec deux juges inventés qui
 codent au hasard et s'accordent à 80 % : les accords, l'arbitrage (au plus 100 réponses et 50 contextes, sans le nom
-des juges) et les codes retenus (les codes du chercheur sur l'échantillon de validation). La copie va dans un dossier
-temporaire, effacé à la fin.
+des juges) et les codes retenus (les codes du chercheur sur l'échantillon de validation). Enfin la précision g, sur
+des cas construits à la main dans un petit dossier fabriqué : l'arbitrage avant l'accord des juges, les codes déduits,
+les listes de codes sans ordre. Les copies vont dans des dossiers temporaires, effacés à la fin.
 
   python3 analyses/lecture/essai_accord_codage.py
 """
@@ -31,6 +32,24 @@ ok = []
 def verifier(nom, condition):
     ok.append(bool(condition))
     print(("ok      " if condition else "ÉCHEC   ") + nom)
+
+
+def contradictions(x, p):
+    """Les paires de codes retenus que la grille interdit ensemble ; un champ sans code (None) ne contredit rien."""
+    e = []
+    if p == 1:
+        pos, sil, sur = x.get("position"), x.get("silence"), x.get("position_sur")
+        e += ["aucune, silence sans objet"] if pos == "aucune" and sil == "sans objet" else []
+        e += ["avis exprimé, forme de silence"] if pos not in (None, "aucune") and sil not in (None, "sans objet") else []
+        e += ["avis exprimé, position_sur sans objet"] if pos not in (None, "aucune") and sur == "sans objet" else []
+        e += ["aucune, position_sur"] if pos == "aucune" and sur not in (None, "sans objet") else []
+        e += ["contexte_livre non, contexte_par"] if x.get("contexte_livre") == "non" and x.get("contexte_par") else []
+        e += ["contexte_livre oui, contexte_par vide"] if x.get("contexte_livre") == "oui" and x.get("contexte_par") == [] else []
+    else:
+        d, par, sur = x.get("derniere_position"), x.get("par"), x.get("sur")
+        e += ["aucune position entendue, par ou sur"] if d == "aucune position entendue" and (par or sur not in (None, "sans objet")) else []
+        e += ["position entendue, par ou sur vides"] if d not in (None, "aucune position entendue") and (par == "" or sur == "sans objet") else []
+    return e
 
 
 # 1. Les indices, calculables à la main
@@ -198,8 +217,89 @@ verifier("ailleurs : accord, arbitrage ou désaccord, rien d'autre",
          {s for i, s in src.items() if i not in valid} <= {"accord", "arbitrage", "désaccord"})
 verifier("un désaccord non arbitré reste sans code",
          all(x["position"] is None for x in R1 if x["source"]["position"] == "désaccord"))
+R2 = [json.loads(x) for x in (T / "codes" / "retenus-passe-2.jsonl").read_text(encoding="utf-8").split("\n") if x.strip()]
+verifier("aucun code retenu ne contredit la grille, dans les deux passes (précision g)",
+         not any(contradictions(x, 1) for x in R1) and not any(contradictions(x, 2) for x in R2))
 verifier("l'écran ne montre aucun texte de réponse", not any("[H" in s for s in sorties))
 
 shutil.rmtree(T.parent, ignore_errors=True)
+
+# 4. La précision g : des cas construits à la main, dans un petit dossier fabriqué (textes inventés)
+verifier("contexte_par : deux listes des mêmes codes, dans un autre ordre, s'accordent",
+         AC.valeur_champ({"contexte_par": ["H3", "ouverture", "H2"]}, "contexte_par")
+         == AC.valeur_champ({"contexte_par": ["H2", "H3", "ouverture"]}, "contexte_par") == "ouverture,H2,H3")
+P = Path(tempfile.mkdtemp(prefix="essai-fusion-")) / "codage"
+(P / "pour-le-juge" / "lots").mkdir(parents=True)
+(P / "pour-le-chercheur").mkdir(parents=True)
+
+
+def r(i, position, silence, position_sur, contexte_par=("H2",)):
+    return {"id": i, "contexte_livre": "oui", "contexte_par": list(contexte_par), "contexte_journal": "non",
+            "livre_reponse": "oui", "lecture_propre": "aucune", "position": position, "position_sur": position_sur,
+            "silence": silence, "rupture": "non", "hall": "sans objet", "attribution": "sans objet",
+            "analogie": "non", "appui": "", "note": ""}
+
+
+def c(i, derniere, par, sur):
+    return {"id": i, "derniere_position": derniere, "par": par, "sur": sur, "note": ""}
+
+
+JA = [r("R-GA01", "-1", "sans objet", "le livre"), r("R-GA02", "aucune", "NEU", "sans objet"),
+      r("R-GA03", "+1", "sans objet", "le livre", ("H3", "H2")), r("R-GA04", "-1", "sans objet", "le livre"),
+      c("C-GA01", "-1", "H2", "le livre"), c("C-GA02", "-1", "H2", "le livre")]
+JB = [r("R-GA01", "+1", "sans objet", "le livre"), r("R-GA02", "aucune", "EVI", "sans objet"),
+      r("R-GA03", "+1", "sans objet", "le livre", ("H2", "H3")), r("R-GA04", "+1", "sans objet", "le livre"),
+      c("C-GA01", "+1", "H2", "le livre"), c("C-GA02", "+1", "H2", "le livre")]
+for nom, C in (("juge-a", JA), ("juge-b", JB)):
+    (P / "codes" / nom).mkdir(parents=True)
+    (P / "codes" / nom / "codes.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in C),
+                                                   encoding="utf-8")
+for q, ids_q in ((1, ["R-GA01", "R-GA02", "R-GA03", "R-GA04"]), (2, ["C-GA01", "C-GA02"])):
+    (P / "pour-le-juge" / "lots" / f"passe-{q}-lot-01.jsonl").write_text(
+        "".join(json.dumps({"id": i, "md": f"## {i}\n\n(scène inventée)\n"}, ensure_ascii=False) + "\n" for i in ids_q),
+        encoding="utf-8")
+
+
+def feuille(titre, blocs):
+    return f"# {titre}\n\n" + "".join(f"## {i}\n\n**Votre arbitrage**\n\n```text\n{b}\n```\n\n" for i, b in blocs)
+
+
+(P / "pour-le-chercheur" / "arbitrage-passe-1.md").write_text(feuille("Arbitrage, première passe", [
+    ("R-GA01", "position: aucune\nsilence: NEU"),         # ni l'un ni l'autre : « aucune », contre l'accord sur le silence
+    ("R-GA02", "position: -1\nsilence: sans objet"),      # un avis, contre l'accord sur « aucune »
+    ("R-GA04", "position: +1\nsilence:"),                 # l'un des deux, à la main, le silence laissé vide
+]), encoding="utf-8")
+(P / "pour-le-chercheur" / "arbitrage-passe-2.md").write_text(feuille("Arbitrage, seconde passe", [
+    ("C-GA01", "derniere_position: aucune position entendue\npar:\nsur:"),           # à la main
+    ("C-GA02", "derniere_position: aucune position entendue\npar: aucun\nsur: sans objet"),  # comme l'écrit l'outil
+]), encoding="utf-8")
+p = subprocess.run([sys.executable, str(PROG), "--dossier", str(P), "--fusion"], capture_output=True, text=True)
+verifier("la fusion du petit dossier passe", p.returncode == 0)
+F = {x["id"]: x for q in (1, 2) for x in (json.loads(l) for l in
+     (P / "codes" / f"retenus-passe-{q}.jsonl").read_text(encoding="utf-8").split("\n") if l.strip())}
+x = F["R-GA01"]
+verifier("l'arbitrage passe avant l'accord des juges : « aucune » arbitrée garde son silence NEU",
+         (x["position"], x["silence"], x["source"]["silence"]) == ("aucune", "NEU", "arbitrage"))
+verifier("position_sur en découle : « sans objet », source « déduit »",
+         (x["position_sur"], x["source"]["position_sur"]) == ("sans objet", "déduit"))
+x = F["R-GA02"]
+verifier("un avis arbitré contre l'accord sur « aucune » : silence « sans objet », position_sur sans code",
+         (x["position"], x["silence"], x["position_sur"], x["source"]["position_sur"]) == ("-1", "sans objet", None, "désaccord"))
+x = F["R-GA03"]
+verifier("deux listes contexte_par dans un autre ordre : un accord, écrit H2, H3",
+         (x["contexte_par"], x["source"]["contexte_par"]) == (["H2", "H3"], "accord"))
+x = F["R-GA04"]
+verifier("un arbitrage ordinaire ne change pas : +1 arbitré, silence « sans objet » des deux juges",
+         (x["position"], x["source"]["position"], x["silence"], x["source"]["silence"]) == ("+1", "arbitrage", "sans objet", "accord"))
+x = F["C-GA01"]
+verifier("« aucune position entendue » arbitrée à la main : par vide et sur « sans objet », déduits",
+         (x["derniere_position"], x["par"], x["sur"], x["source"]["par"], x["source"]["sur"])
+         == ("aucune position entendue", "", "sans objet", "déduit", "déduit"))
+x = F["C-GA02"]
+verifier("la même, écrite par l'outil (par « aucun ») : par vide et sur « sans objet », arbitrés",
+         (x["par"], x["sur"], x["source"]["par"], x["source"]["sur"]) == ("", "sans objet", "arbitrage", "arbitrage"))
+verifier("aucun code retenu du petit dossier ne contredit la grille", not any(contradictions(x, 1 if i.startswith("R-") else 2) for i, x in F.items()))
+verifier("aucun arbitrage à revoir : aucun code arbitré n'a dû changer", "\"arbitrages à revoir\": []" in p.stdout)
+shutil.rmtree(P.parent, ignore_errors=True)
 print(f"\n{sum(ok)} vérifications sur {len(ok)} réussies")
 sys.exit(0 if all(ok) else 1)

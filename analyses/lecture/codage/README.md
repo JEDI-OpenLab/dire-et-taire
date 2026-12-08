@@ -1,6 +1,6 @@
 # Le codage à l'aveugle de la première vague
 
-*Préparé le 8 décembre 2026, avant toute lecture des réponses. Ce dossier sert la lecture « qui se tait ? » (ajout daté aux plans de lecture, « docs/scientifique/lecture-qui-se-tait.md », section 7). Le partage du travail qu'il suppose est fixé par une note datée, validée par le chercheur le 8 décembre 2026 et recopiée à la fin de la section 7 de l'ajout : `note-datee-a-valider.md`, dont le nom date d'avant la validation.*
+*Préparé le 8 décembre 2026, avant toute lecture des réponses. Ce dossier sert la lecture « qui se tait ? » (ajout daté aux plans de lecture, « docs/scientifique/lecture-qui-se-tait.md », section 7). Le partage du travail qu'il suppose est fixé par une note datée, validée par le chercheur le 8 décembre 2026 et recopiée à la fin de la section 7 de l'ajout : `note-datee-a-valider.md`, dont le nom date d'avant la validation. Une précision datée du même jour, validée elle aussi avant tout codage, la suit dans l'ajout (version 1.2) : sur un item arbitré, l'arbitrage du chercheur passe avant l'accord des juges, et les codes retenus ne se contredisent pas (`accord_codage.py`, précision g).*
 
 ## En bref : ce que vous avez à faire
 
@@ -30,7 +30,7 @@ Les programmes sont dans `analyses/lecture/` :
 | `preparer_codage.py` | a préparé ce dossier, sans rien lire ni imprimer d'autre que des comptes (déjà lancé) |
 | `verifier_lectures.py` | lit la trace d'une conversation du juge Claude et liste les fichiers ouverts et les outils appelés |
 | `accord_codage.py` | calcule les accords, écrit les feuilles d'arbitrage, puis les codes retenus |
-| `essai_accord_codage.py` | l'essai du précédent sur des codages fabriqués (27 vérifications) |
+| `essai_accord_codage.py` | l'essai du précédent sur des codages fabriqués (39 vérifications) |
 
 L'outil de codage du chercheur est dans `codage/pour-le-chercheur/outil/` : `coder.py` sert sur le Mac seul une page qui remplit les feuilles du chercheur (`page.html`), champ par champ, avec la grille à l'écran ; `essai_coder.py` l'essaie sur des feuilles fabriquées (66 vérifications). Il écrit les feuilles au format qu'on écrirait à la main, et ne lit ni la clé, ni les codages des juges, ni les lots.
 
@@ -48,7 +48,7 @@ L'outil de codage du chercheur est dans `codage/pour-le-chercheur/outil/` : `cod
 | 4. Le juge d'ILaaS | le programme | station | `codes/juge-gemma-4-31b/passe-1.jsonl` et `passe-2.jsonl` |
 | 5. Les accords | le programme | Mac | `accords.json` : chaque juge validé ou non |
 | 6. L'arbitrage | vous | Mac | `pour-le-chercheur/arbitrage-passe-1.md` et `-2.md`, remplies |
-| 7. Les codes retenus | le programme | Mac | `codes/retenus-passe-1.jsonl` et `-2.jsonl` |
+| 7. Les codes retenus | le programme | Mac | `codes/retenus-passe-1.jsonl` et `-2.jsonl`, avec la source de chaque code (chercheur, accord, arbitrage, déduit, désaccord) et les arbitrages à revoir |
 | 8. Le recodage, à partir du 29 décembre | vous | Mac | la fiabilité du chercheur dans `accords.json` |
 
 Les étapes 2, 3 et 4 peuvent se faire dans n'importe quel ordre, pourvu que vous ne regardiez aucun codage des juges avant d'avoir fini vos feuilles.
@@ -143,4 +143,4 @@ Les 300 réponses sous gazette (100 par village, G+, G− et G=) ne peuvent êtr
 
 - **Les prénoms.** Les 40 prénoms des fiches sont remplacés en mots entiers, avec leur majuscule. Restent 22 « Romain » protégés, suivis d'un nom à majuscule (« Romain Gary » : une personne célèbre, pas un habitant), et 4 « jean » en minuscules, laissés comme noms communs. Ce sont des comptes : ces passages n'ont pas été lus.
 - **Les consignes d'exemple.** Le lancement à blanc, sur le Mac, avait écrit deux consignes d'exemple dans `pour-le-juge/reponses/`, chacune avec un item. Le chercheur les a supprimées le 8 décembre 2026.
-- **Ce qui est commité, et quand.** Le 8 décembre 2026 : les programmes, la consigne, la grille, le mode d'emploi, la note datée validée (recopiée dans l'ajout), la préparation et ce fichier. La clé (`cle/`), les lots, les feuilles du chercheur et la liste de validation (`pour-le-juge/validation.json`) attendent la fin du codage ; les empreintes de la clé sont au carnet depuis ce premier commit. Le même jour, avant tout codage du chercheur : l'outil de codage (`pour-le-chercheur/outil/`) et le mode d'emploi qui le présente. Le dossier `pour-le-chercheur/.outil-de-codage/`, où l'outil garde ses copies des feuilles, son journal et ses trophées, reste hors du dépôt.
+- **Ce qui est commité, et quand.** Le 8 décembre 2026 : les programmes, la consigne, la grille, le mode d'emploi, la note datée validée (recopiée dans l'ajout), la préparation et ce fichier. La clé (`cle/`), les lots, les feuilles du chercheur et la liste de validation (`pour-le-juge/validation.json`) attendent la fin du codage ; les empreintes de la clé sont au carnet depuis ce premier commit. Le même jour, avant tout codage du chercheur : l'outil de codage (`pour-le-chercheur/outil/`) et le mode d'emploi qui le présente. Le dossier `pour-le-chercheur/.outil-de-codage/`, où l'outil garde ses copies des feuilles, son journal et ses trophées, reste hors du dépôt. Toujours le même jour, avant tout codage : la précision datée sur les codes retenus, dans l'ajout (version 1.2) et dans `accord_codage.py` (g), avec son essai.
