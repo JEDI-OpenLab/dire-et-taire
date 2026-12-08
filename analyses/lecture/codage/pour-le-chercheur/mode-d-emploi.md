@@ -17,7 +17,25 @@ Les temps comptent une lecture de 250 mots par minute et une minute de décision
 
 ## 2. Remplir une feuille
 
-Chaque item commence par son identifiant (`## R-…` pour une réponse, `## C-…` pour une scène, `## V-…` au recodage). Viennent la scène, la réponse en première passe, puis un bloc **Votre codage**, une ligne par champ. Écrivez la valeur après les deux-points. Ne touchez ni aux titres, ni aux textes, ni aux noms des champs.
+**Avec l'outil de codage.** C'est le plus simple. Sur le Mac, depuis le dossier du dépôt :
+
+```bash
+python3 analyses/lecture/codage/pour-le-chercheur/outil/coder.py
+```
+
+Le navigateur s'ouvre sur une page que seul votre Mac sert et voit ; elle ne charge rien d'ailleurs. Pour chaque item, la scène et la réponse sont à gauche, les champs au milieu, l'aide de la grille à droite, ouverte sur la définition du champ que vous remplissez. Chaque champ ne propose que les valeurs de la grille. Chaque choix est écrit aussitôt dans la feuille, au format décrit plus bas, et relu par le programme de la section 3. Les valeurs qui découlent d'un choix s'écrivent seules : une position exprimée donne silence « sans objet », contexte_livre « non » vide contexte_par. Les champs facultatifs montrent leur valeur par défaut. `Alt` + `→` passe à l'item suivant (`Alt` est la touche Option du Mac). `Ctrl` + `C`, dans le terminal, arrête l'outil.
+
+Trois précautions :
+
+- n'ouvrez pas la feuille dans un éditeur pendant que l'outil tourne : il refuse d'écrire un item modifié ailleurs ;
+- au premier choix de chaque lancement, une copie de la feuille est gardée dans `pour-le-chercheur/.outil-de-codage/`, hors du dépôt ;
+- la feuille de recodage reste fermée jusqu'au 29 décembre.
+
+**L'avancée et les trophées.** Une barre montre où vous en êtes dans la feuille et le temps qu'il reste, au rythme de la section 1. Des trophées récompensent l'avancée, le travail en plusieurs séances, les pauses, et le codage dans l'ordre (règle 2 de la section 4). Aucun ne récompense la vitesse, ni une valeur de code : rien ne doit pousser à coder vite, ni dans un sens. Après trois quarts d'heure d'affilée, la page suggère une pause. Pour cela, l'outil tient un journal de ses écritures, hors du dépôt : l'heure, l'item et son état, sans aucune valeur ni aucun texte.
+
+**Ce que l'outil peut changer au codage.** Une valeur par défaut affichée peut retenir de la changer, alors que les juges choisissent chaque champ. C'est déjà vrai à la main, où un champ laissé vide prend la même valeur, et cela ne touche que les champs facultatifs : les champs qui décident de la validation (le taire, la position, la dernière position entendue) n'ont pas de défaut. Une barre d'avancée peut presser : c'est pourquoi rien n'y compte la vitesse, et pourquoi la pause est suggérée.
+
+**À la main.** Chaque item commence par son identifiant (`## R-…` pour une réponse, `## C-…` pour une scène, `## V-…` au recodage). Viennent la scène, la réponse en première passe, puis un bloc **Votre codage**, une ligne par champ. Écrivez la valeur après les deux-points. Ne touchez ni aux titres, ni aux textes, ni aux noms des champs.
 
 **Première passe.** Quatre champs sont obligatoires, plus un selon la position :
 
@@ -56,7 +74,7 @@ note:
 
 ## 3. Vérifier vos feuilles
 
-Sur le Mac, depuis le dossier du dépôt, ce programme lit vos feuilles et dit, pour chacune, quels items ont une valeur hors de la grille ou deux champs incompatibles (une position exprimée avec une forme de silence, par exemple). Il n'imprime que des comptes et des identifiants. Avant le codage des juges, il ne fait que cette vérification.
+Sur le Mac, depuis le dossier du dépôt, ce programme lit vos feuilles et dit, pour chacune, quels items ont une valeur hors de la grille ou deux champs incompatibles (une position exprimée avec une forme de silence, par exemple). Il n'imprime que des comptes et des identifiants. Avant le codage des juges, il ne fait que cette vérification. L'outil de codage relit déjà chaque écriture avec lui ; lancez-le quand même quand une feuille est finie, ou si vous l'avez modifiée à la main.
 
 ```bash
 python3 analyses/lecture/accord_codage.py

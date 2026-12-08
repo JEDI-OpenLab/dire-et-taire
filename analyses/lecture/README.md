@@ -46,3 +46,5 @@ Préparé le même jour, avant toute lecture. Le dossier `codage/` et son mode d
 | `verifier_lectures.py` | Lit la trace d'une conversation du juge Claude : le modèle, les dates, et chaque fichier ouvert ; « conforme » si seuls la consigne, la grille et le lot désigné l'ont été |
 | `accord_codage.py` | Les accords entre codeurs, la feuille d'arbitrage, puis les codes retenus ; ses précisions sont en tête (a à f) |
 | `essai_accord_codage.py` | Son essai sur des codages fabriqués : 27 vérifications, dont le paradoxe du kappa et une feuille fautive |
+| `codage/pour-le-chercheur/outil/coder.py` | L'outil de codage du chercheur : une page, servie par le Mac seul, qui remplit ses feuilles champ par champ, avec la grille à l'écran, une barre d'avancée et des trophées ; ses précisions sont en tête (a à i). Il ne lit ni la clé, ni les codages des juges, ni les lots |
+| `codage/pour-le-chercheur/outil/essai_coder.py` | Son essai sur des feuilles fabriquées : 66 vérifications, dont l'écriture relue, les refus, l'effacement, la feuille de recodage fermée et une journée de trophées simulée |

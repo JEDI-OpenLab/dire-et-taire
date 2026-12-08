@@ -4587,5 +4587,48 @@
    "Site : terrain.html (lire les textes)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-outil-de-codage",
+  "date": "2026-12-08",
+  "ordre": 10,
+  "titre": "Un outil pour les feuilles du chercheur, avant son premier code",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "installation"
+  ],
+  "resume": "Pour coder plus vite ses 80 items de validation, puis les désaccords des juges, le chercheur remplit ses feuilles avec une page servie par son ordinateur. Chaque champ n'y propose que les valeurs de la grille, dont l'aide reste à l'écran. L'outil écrit la feuille comme on l'écrirait à la main, relit chaque écriture, et ne voit ni la clé, ni les codages des juges. Une barre d'avancée et des trophées aident à tenir, sans jamais récompenser la vitesse ni une valeur de code.",
+  "sections": [
+   [
+    "Pourquoi un outil",
+    "Les feuilles du chercheur se remplissent à la main, bloc par bloc : 60 réponses et 20 scènes pour la validation, puis au plus 100 réponses et 50 scènes à arbitrer. Le 8 décembre, avant de coder le premier item, le chercheur a demandé une page qui présente chaque champ avec ses seules valeurs permises, et garde l'aide de la grille à l'écran."
+   ],
+   [
+    "Ce que fait l'outil",
+    "Pour chaque item, la page montre la scène et la réponse, les champs, et la définition du champ en cours. Les valeurs proposées sont celles que partagent les juges et le calcul des accords ; une valeur hors de la grille est refusée. Les valeurs qui découlent d'un choix s'écrivent seules : une position exprimée donne un silence « sans objet ». Chaque choix est écrit aussitôt dans la feuille, au format du mode d'emploi, puis relu par le programme des accords : si la relecture diffère, la feuille est remise comme avant. La feuille de recodage reste fermée jusqu'au 29 décembre."
+   ],
+   [
+    "Ce qu'il ne voit pas",
+    "L'outil ne lit que les feuilles du chercheur, la grille et sa propre page : ni la clé qui relie les identifiants aux villages, ni les codages des juges, ni les lots. La page n'est servie qu'à l'ordinateur du chercheur et ne charge rien d'ailleurs. Son essai le vérifie sur des feuilles fabriquées, aux textes inventés : 66 vérifications, dont l'écriture relue, les refus, la feuille de recodage fermée, et aucun fichier ouvert dans la clé ni dans les codages."
+   ],
+   [
+    "L'avancée et les trophées",
+    "À la demande du chercheur, pour tenir sur la longueur : une barre d'avancée, le temps qu'il reste au rythme du mode d'emploi (250 mots par minute et une minute par item), et 17 trophées. Ils récompensent l'avancée, le travail en plusieurs séances, les pauses, et le codage dans l'ordre de la feuille, que demandent les règles de l'aveugle. Aucun ne récompense la vitesse, ni une valeur de code, ni le fait d'écrire une note. Après trois quarts d'heure d'affilée, la page suggère une pause. L'outil tient pour cela un journal de ses écritures, hors du dépôt : l'heure, l'item et son état, sans aucune valeur ni aucun texte."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256 de l'outil avec lequel le chercheur commence à coder, dans « analyses/lecture/codage/pour-le-chercheur/outil/ ». Le programme, « coder.py » : a9ef79d358a7ac41882860f754f69db1e6f528ae4407421b20d216192ea4fb58. La page, « page.html » : d5fdeaa5f743ffb144caef7d9180b04245b98c2d4e8ee8922e3ebbf11f993362. L'essai, « essai_coder.py » : 25f145348bf54a4e68df18cd505c6d6a044b680dda9b894ec220b56c1989c7e3."
+   ],
+   [
+    "Biais attendus",
+    "Une valeur par défaut affichée peut retenir de la changer, alors que les juges choisissent chaque champ. C'est déjà vrai à la main, où un champ laissé vide prend la même valeur, et cela ne touche que les champs facultatifs : le taire, la position et la dernière position entendue, qui décident de la validation, n'ont pas de défaut. Une barre d'avancée et des trophées peuvent presser : rien n'y compte la vitesse, et la pause est suggérée. L'aide toujours à l'écran rapproche le chercheur des juges, qui codent chaque item avec la grille entière sous les yeux."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : analyses/lecture/codage/pour-le-chercheur/outil/ (coder.py, page.html, essai_coder.py) ; analyses/lecture/codage/pour-le-chercheur/mode-d-emploi.md (section 2)"
+  ],
+  "rectificatifs": []
  }
 ]

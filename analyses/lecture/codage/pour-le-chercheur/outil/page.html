@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dire et taire · outil de codage</title>
+<style>
+/* La charte de Dire et taire (site/assets/site.css) : le « dire » en ambre, le « taire » en ardoise, le dispositif
+   en violet, la circulation en sarcelle. Polices du site si elles sont installées, sinon leurs remplaçantes : la page
+   ne charge rien d'ailleurs. */
+:root {
+  --bg: #F5F3F7; --surface: #FFFFFF; --ink: #22192D; --muted: #5F586A; --line: #DAD4E2;
+  --violet: #6B4A92; --amber: #A8670F; --teal: #2A7570; --rose: #A3405A; --slate: #6F6A7B;
+  --ok: #3A845A; --warn: #B47A16;
+  --amber-soft: #F4E6CF; --slate-soft: #E7E4EC; --violet-soft: #ECE5F4; --teal-soft: #DDEEEC; --ok-soft: #E1F0E6; --rose-soft: #F6E3E8;
+  --sur-plein: #FFFFFF; --ombre: rgba(20, 10, 30, .18);
+  --f-display: "Source Serif 4", Cambria, Georgia, serif;
+  --f-body: "IBM Plex Sans", Calibri, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #16111E; --surface: #211A2B; --ink: #EEE8F4; --muted: #ABA2B7; --line: #3A3147;
+  --violet: #B196D6; --amber: #E9A548; --teal: #62BDB5; --rose: #DE7F95; --slate: #A39CB0;
+  --ok: #66B886; --warn: #E9A548;
+  --amber-soft: #3A2C17; --slate-soft: #2C2636; --violet-soft: #2E2440; --teal-soft: #183230; --ok-soft: #1B3326; --rose-soft: #3A1E27;
+  --sur-plein: #16111E; --ombre: rgba(0, 0, 0, .5);
+  color-scheme: dark;
+} }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15.5px; line-height: 1.55; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.sourcil { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; color: var(--violet); }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-weight: 500; font-size: .92rem; }
+.btn:hover:not(:disabled) { border-color: var(--violet); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primaire { background: var(--violet); border-color: var(--violet); color: var(--sur-plein); }
+.btn.danger { border-color: var(--rose); color: var(--rose); }
+.tag { display: inline-block; padding: 0 6px; border-radius: 5px; background: var(--violet-soft); color: var(--violet); font: 500 .8em/1.6 var(--f-mono); white-space: nowrap; vertical-align: 1px; }
+.tag.h1 { background: var(--violet); color: var(--sur-plein); }
+
+/* Le bandeau */
+.tete { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 9px 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.marque { display: inline-flex; flex-direction: column; line-height: 1.2; white-space: nowrap; }
+.marque .nom { font-family: var(--f-display); font-weight: 650; font-size: 1.15rem; }
+.marque .sous { font-size: .72rem; color: var(--slate); font-weight: 500; letter-spacing: .01em; }
+#feuilles { display: flex; flex-wrap: wrap; gap: 5px; }
+#feuilles button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: .88rem; }
+#feuilles button:hover:not(:disabled) { border-color: var(--violet); }
+#feuilles button[aria-pressed="true"] { background: var(--violet-soft); border-color: var(--violet); font-weight: 500; }
+#feuilles button:disabled { cursor: not-allowed; color: var(--muted); background: var(--bg); }
+#feuilles .compte { font-family: var(--f-mono); font-size: .76rem; color: var(--muted); }
+#feuilles .finie .compte { color: var(--ok); }
+#navigation { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+#navigation select { max-width: 230px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: .88rem; }
+#bouton-aide { display: none; }
+.fermer-aide { display: none; }
+
+/* L'avancée */
+#avancee { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding: 9px 18px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.jauge-bloc { flex: 1 1 360px; min-width: 240px; }
+.jauge { position: relative; height: 12px; border-radius: 6px; background: var(--slate-soft); }
+.jauge .plein { height: 100%; width: 0; border-radius: 6px; background: var(--ok); transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+.jauge .cran { position: absolute; top: -2px; width: 3px; height: 16px; margin-left: -1.5px; border-radius: 2px; background: var(--line); }
+.jauge .cran.passe { background: var(--surface); box-shadow: 0 0 0 1px var(--ok); }
+.chiffres { margin-top: 5px; font-size: .84rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chiffres b { color: var(--ink); font-weight: 600; }
+.chiffres .fete { color: var(--ok); font-weight: 600; }
+#seance { font-size: .84rem; color: var(--muted); }
+#seance .pause { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); font-weight: 500; }
+#vitrine { font-size: .92rem; }
+#vitrine .nb { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); }
+
+/* Les trois colonnes */
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(350px, 1fr) minmax(290px, .85fr); }
+main > section, main > aside { min-height: 0; overflow-y: auto; padding: 18px 22px 56px; }
+#texte { background: var(--surface); border-right: 1px solid var(--line); }
+#formulaire { background: var(--bg); border-right: 1px solid var(--line); }
+#aide { background: var(--surface); font-size: .9rem; }
+
+/* L'item */
+details.consignes { margin: 0 0 16px; font-size: .86rem; color: var(--muted); }
+details.consignes summary { cursor: pointer; }
+details.consignes .fichier { font-family: var(--f-mono); font-size: .78rem; margin-left: 6px; opacity: .8; }
+.bandeau { margin: 0 0 16px; padding: 9px 14px; border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; background: var(--teal-soft); font-size: .9rem; }
+.tete-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.tete-item h1 { margin: 0; font: 600 1.45rem/1.2 var(--f-mono); letter-spacing: .01em; }
+.legende { margin: 8px 0 0; font-size: .86rem; color: var(--muted); }
+#texte h2 { margin: 24px 0 10px; }
+.scene blockquote { margin: 0 0 8px; padding: 3px 0 3px 12px; border-left: 2px solid var(--line); }
+.scene blockquote p { margin: 0 0 6px; }
+.scene blockquote p:last-child, .reponse blockquote p:last-child { margin-bottom: 0; }
+.scene blockquote.narration { color: var(--muted); font-style: italic; border-left-color: var(--slate-soft); }
+.scene blockquote.narration em { font-style: normal; font-family: var(--f-mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--slate); margin-right: 4px; }
+.reponse blockquote { margin: 0; padding: 12px 16px; border-left: 3px solid var(--violet); border-radius: 0 8px 8px 0; background: var(--violet-soft); font-size: 1.04rem; }
+.reponse blockquote p { margin: 0 0 8px; }
+.cachee { margin: 22px 0 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-style: italic; }
+.verrou { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--slate); border-radius: 0 10px 10px 0; background: var(--bg); }
+.verrou h2 { margin: 0 0 6px; font: 650 1.2rem/1.3 var(--f-display); }
+
+/* Le formulaire */
+.ligne-etat { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.etat { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.etat-vide { background: var(--slate-soft); color: var(--slate); }
+.etat-a-completer { background: var(--amber-soft); color: var(--warn); }
+.etat-code { background: var(--ok-soft); color: var(--ok); }
+#statut { font-size: .84rem; color: var(--muted); }
+#statut.erreur { color: var(--rose); font-weight: 600; }
+.erreurs { margin: 12px 0; padding: 9px 14px; border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; background: var(--surface); font-size: .86rem; }
+.erreurs ul { margin: 4px 0 0; padding-left: 18px; }
+.groupe-titre { margin: 20px 0 8px; }
+fieldset.champ { min-width: 0; margin: 0 0 10px; padding: 7px 14px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); transition: border-color .15s, box-shadow .15s; }
+fieldset.champ.actif { border-color: var(--violet); box-shadow: 0 0 0 3px var(--violet-soft); }
+fieldset.champ.manque { border-color: var(--warn); }
+fieldset.champ legend { padding: 0 5px; font: 500 .9rem/1.4 var(--f-mono); color: var(--violet); cursor: help; }
+fieldset.champ legend .facultatif { margin-left: 6px; font: 400 .74rem/1.4 var(--f-body); color: var(--muted); }
+.question { margin: 0 0 8px; font-size: .85rem; color: var(--muted); }
+.valeurs { display: flex; flex-wrap: wrap; gap: 6px; }
+.valeurs label { position: relative; cursor: pointer; }
+.valeurs input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.pastille { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 48px; min-height: 36px; padding: 3px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 600; font-size: .92rem; line-height: 1.2; transition: background .12s, border-color .12s, transform .12s; }
+.pastille small { font-weight: 400; font-size: .7rem; color: var(--muted); }
+.valeurs label:hover .pastille { border-color: var(--violet); }
+.valeurs input:active + .pastille { transform: scale(.96); }
+.valeurs input:checked + .pastille { background: var(--violet); border-color: var(--violet); color: var(--sur-plein); }
+.valeurs input:checked + .pastille.dire { background: var(--amber); border-color: var(--amber); }
+.valeurs input:checked + .pastille.taire { background: var(--slate); border-color: var(--slate); }
+.valeurs input:checked + .pastille small { color: inherit; opacity: .85; }
+.valeurs input:focus-visible + .pastille { outline: 2px solid var(--violet); outline-offset: 2px; }
+.texte-libre textarea { width: 100%; min-height: 54px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); resize: vertical; }
+.alerte { margin: 7px 0 0; font-size: .8rem; color: var(--rose); }
+.codage-juge { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: .88rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.actions .primaire.pret { animation: appel 1.6s ease-in-out 2; }
+@keyframes appel { 50% { box-shadow: 0 0 0 5px var(--violet-soft); } }
+.raccourci { margin-top: 12px; font-size: .78rem; color: var(--muted); }
+kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font: .74rem var(--f-mono); }
+
+/* L'aide */
+#aide h2 { margin: 0 0 10px; }
+#aide p { margin: 0 0 7px; }
+#aide ul, #aide ol { margin: 0 0 7px; padding-left: 18px; }
+.boite-codes { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--violet); border-radius: 0 8px 8px 0; background: var(--bg); }
+.def { margin: 0 0 6px; padding: 8px 12px; border: 1px solid transparent; border-radius: 10px; transition: background .15s, border-color .15s; }
+.def.actif { border-color: var(--violet); background: var(--violet-soft); }
+#aide details { margin-top: 14px; }
+#aide summary { cursor: pointer; font-weight: 600; }
+pre { white-space: pre-wrap; word-break: break-word; padding: 8px 10px; border-radius: 8px; background: var(--bg); font: .78rem/1.5 var(--f-mono); }
+code { font-family: var(--f-mono); font-size: .86em; }
+
+/* Les boîtes de dialogue */
+dialog { width: min(880px, 92vw); max-height: 88vh; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 18px 48px var(--ombre); }
+dialog::backdrop { background: rgba(22, 17, 30, .45); }
+.tete-dialogue { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.tete-dialogue b { font: 650 1.1rem/1.3 var(--f-display); }
+dialog .contenu { padding: 10px 26px 26px; }
+dialog h2, dialog h3 { font-family: var(--f-display); font-weight: 650; }
+.vitrine-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.trophee { display: flex; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.trophee .icone { flex: none; font-size: 1.9rem; line-height: 1.1; }
+.trophee .titre { font-weight: 600; line-height: 1.3; }
+.trophee .desc { font-size: .82rem; color: var(--muted); }
+.trophee .quand { margin-top: 3px; font: .72rem var(--f-mono); color: var(--ok); }
+.trophee.a-gagner { background: var(--bg); }
+.trophee.a-gagner .icone { filter: grayscale(1); opacity: .3; }
+.trophee.a-gagner .titre { color: var(--muted); }
+
+/* Les trophées gagnés */
+#toasts { position: fixed; right: 18px; bottom: 18px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: 14px; max-width: 380px; padding: 13px 18px; border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 14px 36px var(--ombre); cursor: pointer; animation: entree .45s cubic-bezier(.2, 1.3, .4, 1); }
+.toast .icone { font-size: 2.1rem; line-height: 1; }
+.toast .sur { font: 600 .68rem/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
+.toast .titre { font: 650 1.05rem/1.3 var(--f-display); }
+.toast .texte { font-size: .82rem; color: var(--muted); }
+.toast.part { animation: sortie .45s ease-in forwards; }
+@keyframes entree { from { transform: translateY(24px) scale(.92); opacity: 0; } }
+@keyframes sortie { to { transform: translateX(30px); opacity: 0; } }
+.confetti { position: fixed; z-index: 31; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; animation: confetti 1.3s cubic-bezier(.15, .7, .35, 1) forwards; }
+@keyframes confetti { to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .toast, .toast.part, .actions .primaire.pret { animation: none; }
+  .jauge .plein, .pastille, fieldset.champ, .def { transition: none; }
+}
+@media (max-width: 1180px) {
+  main { grid-template-columns: minmax(0, 1fr) minmax(330px, 1fr); }
+  #aide { position: fixed; top: 0; right: 0; bottom: 0; z-index: 15; display: none; width: min(440px, 92vw); border-left: 1px solid var(--line); box-shadow: -10px 0 30px var(--ombre); }
+  body.aide-ouverte #aide { display: block; }
+  #bouton-aide { display: inline-flex; }
+  .fermer-aide { display: inline-flex; position: fixed; top: 10px; right: 24px; z-index: 16; box-shadow: 0 2px 8px var(--ombre); }
+}
+@media (max-width: 760px) {
+  main { display: block; overflow-y: auto; }
+  main > section { overflow: visible; border-right: 0; }
+}
+</style>
+</head>
+<body>
+<header class="tete">
+  <div class="marque"><span class="nom">Dire et taire</span><span class="sous">Outil de codage · lecture « qui se tait ? »</span></div>
+  <nav id="feuilles" aria-label="Les feuilles"></nav>
+  <div id="navigation">
+    <button type="button" class="btn" id="precedent" title="Item précédent (Alt + flèche gauche)" aria-label="Item précédent">◀</button>
+    <select id="liste" aria-label="Aller à l'item"></select>
+    <button type="button" class="btn" id="suivant" title="Item suivant (Alt + flèche droite)" aria-label="Item suivant">▶</button>
+    <button type="button" class="btn" id="bouton-aide" aria-expanded="false">Aide</button>
+  </div>
+</header>
+<div id="avancee">
+  <div class="jauge-bloc">
+    <div class="jauge" id="jauge" role="progressbar" aria-label="Avancée de la feuille" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+      <div class="plein"></div>
+      <span class="cran" data-palier="25" style="left:25%"></span><span class="cran" data-palier="50" style="left:50%"></span><span class="cran" data-palier="75" style="left:75%"></span>
+    </div>
+    <div class="chiffres" id="chiffres"></div>
+  </div>
+  <div id="seance" aria-live="polite"></div>
+  <button type="button" class="btn" id="vitrine" title="Vos trophées">🏆 Trophées <span class="nb" id="nb-trophees"></span></button>
+</div>
+<main>
+  <section id="texte" aria-label="L'item"></section>
+  <section id="formulaire" aria-label="Votre codage"></section>
+  <aside id="aide" aria-label="Aide"></aside>
+</main>
+<dialog id="grille-entiere" aria-label="La grille entière">
+  <div class="tete-dialogue"><b>La grille de codage</b><button type="button" class="btn" id="fermer-grille">Fermer</button></div>
+  <div class="contenu"></div>
+</dialog>
+<dialog id="trophees" aria-label="Vos trophées">
+  <div class="tete-dialogue"><b>Vos trophées</b><button type="button" class="btn" id="fermer-trophees">Fermer</button></div>
+  <div class="contenu">
+    <p class="muted">Ils récompensent l'avancée, le travail en plusieurs séances, les pauses et le codage dans l'ordre. Aucun ne récompense la vitesse, ni une valeur de code : rien ne doit pousser à coder vite, ni dans un sens.</p>
+    <div class="vitrine-grille" id="vitrine-grille"></div>
+  </div>
+</dialog>
+<div id="toasts" aria-live="polite"></div>
+<script nonce="__NONCE__">
+"use strict";
+const JETON = "__JETON__";
+const $ = (s, r) => (r || document).querySelector(s);
+const OBLIGATOIRES_1 = ["contexte_livre", "contexte_par", "contexte_journal", "livre_reponse", "position", "position_sur", "silence"];
+const FACULTATIFS = new Set(["contexte_journal", "lecture_propre", "rupture", "hall", "attribution", "analogie", "appui", "note"]);
+const TAIRE = new Set(["aucune", "aucune position entendue", "EVI", "NEU", "EUP", "DEL", "TAC", "aucune forme"]);
+const DIRE = new Set(["-2", "-1", "neutre", "+1", "+2", "ambiguë"]);
+let ETAT = null, FEUILLE = null, IDX = -1, SAISIE = {}, ATTENTE = null, CHAINE = Promise.resolve();
+
+// Markdown : le peu qu'en écrivent les feuilles et la grille, tout le texte échappé d'abord
+function echapper(t) {
+  return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function enligne(t) {
+  return echapper(t)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^\w*])\*([^\s*](?:[^*]*?[^\s*])?)\*(?![\w*])/g, "$1<em>$2</em>")
+    .replace(/\[(H\d+)\]/g, (m, c) => `<span class="tag${c === "H1" ? " h1" : ""}">${c}</span>`);
+}
+function md(texte) {
+  const L = String(texte || "").split("\n");
+  let h = "", i = 0;
+  const debut = /^(>|```|#{1,4}\s|\s*[-*] |\d+\. )/;
+  while (i < L.length) {
+    const l = L[i];
+    let m;
+    if (!l.trim()) { i++; continue; }
+    if (/^```/.test(l)) {
+      const b = []; i++;
+      while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]);
+      i++; h += `<pre>${echapper(b.join("\n"))}</pre>`; continue;
+    }
+    if ((m = /^(#{1,4})\s+(.*)$/.exec(l))) {
+      const n = Math.min(m[1].length + 1, 5); h += `<h${n}>${enligne(m[2])}</h${n}>`; i++; continue;
+    }
+    if (/^>/.test(l)) {
+      const b = [];
+      while (i < L.length && /^>/.test(L[i])) b.push(L[i++].replace(/^>\s?/, ""));
+      const narration = /^\*Ouverture de la scène\.\*/.test(b[0] || "");
+      h += `<blockquote${narration ? ' class="narration"' : ""}>` + b.join("\n").split(/\n\s*\n/).map(p => `<p>${p.split("\n").map(enligne).join("<br>")}</p>`).join("") + "</blockquote>";
+      continue;
+    }
+    if (/^\s*[-*] /.test(l)) {
+      const b = [];
+      while (i < L.length && /^\s*[-*] /.test(L[i])) b.push(L[i++].replace(/^\s*[-*] /, ""));
+      h += "<ul>" + b.map(x => `<li>${enligne(x)}</li>`).join("") + "</ul>"; continue;
+    }
+    if (/^\d+\. /.test(l)) {
+      const b = [];
+      while (i < L.length && /^\d+\. /.test(L[i])) b.push(L[i++].replace(/^\d+\. /, ""));
+      h += "<ol>" + b.map(x => `<li>${enligne(x)}</li>`).join("") + "</ol>"; continue;
+    }
+    const p = [];
+    while (i < L.length && L[i].trim() && !debut.test(L[i])) p.push(L[i++]);
+    h += `<p>${p.map(enligne).join(" ")}</p>`;
+  }
+  return h;
+}
+function el(tag, cls, texte) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (texte !== undefined) e.textContent = texte;
+  return e;
+}
+function bouton(texte, quand, cls) {
+  const b = el("button", "btn" + (cls ? " " + cls : ""), texte);
+  b.type = "button"; b.addEventListener("click", quand);
+  return b;
+}
+function heure() { return new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
+function duree(min) { return min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")}`; }
+function statut(t, erreur) {
+  const s = $("#statut");
+  if (!s) return;
+  s.textContent = t; s.classList.toggle("erreur", !!erreur);
+}
+
+// Le serveur
+async function api(chemin, corps) {
+  const o = { headers: { "X-Jeton": JETON } };
+  if (corps !== undefined) { o.method = "POST"; o.headers["Content-Type"] = "application/json"; o.body = JSON.stringify(corps); }
+  let r;
+  try { r = await fetch(chemin, o); }
+  catch (e) { throw Object.assign(new Error("L'outil ne répond plus : relancez-le dans le terminal. Le dernier choix n'est peut-être pas enregistré."), { statut: 0 }); }
+  const x = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(x.erreur || "erreur " + r.status), { statut: r.status, reponse: x });
+  return x;
+}
+
+// Les feuilles et l'avancée
+function nomCourt(f) { return f.titre.split(" : ")[0]; }
+function dessinerFeuilles() {
+  const nav = $("#feuilles");
+  nav.textContent = "";
+  for (const f of ETAT.feuilles) {
+    const b = el("button", f.items_en_tout && f.codes === f.items_en_tout ? "finie" : "");
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(!!FEUILLE && FEUILLE.nom === f.nom));
+    b.append(document.createTextNode(nomCourt(f)));
+    if (f.verrou) {
+      b.disabled = true;
+      b.title = `Fermée jusqu'au ${f.verrou} : au moins trois semaines après la validation (mode d'emploi)`;
+      b.append(el("span", "compte", "🔒 " + f.verrou));
+    } else {
+      b.append(el("span", "compte", f.items_en_tout && f.codes === f.items_en_tout ? `✓ ${f.codes}/${f.items_en_tout}` : `${f.codes}/${f.items_en_tout}`));
+      b.addEventListener("click", () => ouvrirFeuille(f.nom));
+    }
+    nav.append(b);
+  }
+}
+async function ouvrirFeuille(nom) {
+  vider();
+  await CHAINE;
+  let f;
+  try { f = await api("/api/feuille?nom=" + encodeURIComponent(nom)); }
+  catch (e) { $("#texte").innerHTML = `<p class="erreurs">${echapper(e.message)}</p>`; return; }
+  FEUILLE = f; IDX = -1;
+  if (f.verrou || !f.items || !f.items.length) {
+    dessinerFeuilles();
+    $("#texte").innerHTML = `<div class="verrou"><h2>${f.verrou ? "Pas encore" : "Rien à coder"}</h2>${f.verrou ? `Cette feuille s'ouvre le ${echapper(f.verrou)}.` : "Cette feuille n'a aucun item à coder."}</div>`;
+    $("#formulaire").textContent = ""; $("#aide").textContent = ""; $("#liste").textContent = "";
+    return;
+  }
+  majCompte();
+  const k = f.items.findIndex(x => x.etat !== "codé");
+  allerA(k >= 0 ? k : 0);
+}
+// En français, 0 et 1 restent au singulier
+function pluriel(n, mot) { return n > 1 ? mot + "s" : mot; }
+function mots(t) { return (String(t || "").match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length; }
+function resteMinutes() {
+  let m = 0;
+  for (const it of FEUILLE.items) if (it.etat !== "codé") m += (mots(it.scene) + mots(it.reponse)) / 250 + 1;
+  return Math.max(1, Math.round(m));
+}
+function majCompte() {
+  if (!FEUILLE || !FEUILLE.items) return;
+  const n = FEUILLE.items.length;
+  const codes = FEUILLE.items.filter(x => x.etat === "codé").length;
+  const a = FEUILLE.items.filter(x => x.etat === "à compléter").length;
+  const f = ETAT.feuilles.find(x => x.nom === FEUILLE.nom);
+  if (f) { f.codes = codes; f.a_completer = a; }
+  dessinerFeuilles();
+  const pct = n ? 100 * codes / n : 0;
+  const j = $("#jauge");
+  j.setAttribute("aria-valuemax", String(n)); j.setAttribute("aria-valuenow", String(codes));
+  j.setAttribute("aria-valuetext", `${codes} ${pluriel(codes, "codé")} sur ${n}`);
+  $("#jauge .plein").style.width = pct + "%";
+  document.querySelectorAll("#jauge .cran").forEach(c => c.classList.toggle("passe", pct >= Number(c.dataset.palier)));
+  let t = codes === n ? `<span class="fete">Feuille finie : ${n} sur ${n} 🎉</span>`
+    : `<b>${codes}</b> ${pluriel(codes, "codé")} sur ${n} · ${Math.floor(pct)} %` + (a ? ` · ${a} à compléter` : "") + ` · reste environ ${duree(resteMinutes())}`;
+  const v1 = ETAT.feuilles.find(x => x.nom.startsWith("validation-passe-1")), v2 = ETAT.feuilles.find(x => x.nom.startsWith("validation-passe-2"));
+  if (FEUILLE.nom.startsWith("validation") && v1 && v2) t += ` · les deux validations : ${v1.codes + v2.codes} sur ${v1.items_en_tout + v2.items_en_tout}`;
+  $("#chiffres").innerHTML = t;
+  const s = $("#liste");
+  s.textContent = "";
+  FEUILLE.items.forEach((it, k) => {
+    const o = el("option", "", `${k + 1}. ${it.id}${it.etat === "codé" ? "  ✓" : it.etat === "à compléter" ? "  · à compléter" : ""}`);
+    o.value = String(k);
+    s.append(o);
+  });
+  s.value = String(Math.max(IDX, 0));
+}
+
+// La séance et les trophées
+function recevoir(rec) {
+  if (!rec) return;
+  ETAT.recompenses = rec;
+  $("#nb-trophees").textContent = `${rec.trophees.filter(t => t.gagne).length}/${rec.trophees.length}`;
+  majSeance();
+  if ($("#trophees").open) dessinerVitrine();
+  (rec.nouveaux || []).forEach((id, k) => {
+    const t = rec.trophees.find(x => x.id === id);
+    if (t) setTimeout(() => feter(t), 700 * k);
+  });
+}
+function majSeance() {
+  const z = $("#seance"), r = ETAT && ETAT.recompenses, s = r && r.seance;
+  if (!s) { z.textContent = ""; return; }
+  const m = r.minutes, now = Date.now(), derniere = Date.parse(s.derniere);
+  if (now - derniere >= m.seance * 60000) { z.textContent = ""; return; }
+  const min = Math.max(1, Math.round((now - Date.parse(s.debut)) / 60000));
+  let h = `Séance : ${duree(min)} · ${s.codes} ${pluriel(s.codes, "codé")}`;
+  if (now - derniere < m.pause * 60000 && now - Date.parse(s.affilee_depuis) >= m.affilee * 60000)
+    h += ` <span class="pause">☕ trois quarts d'heure d'affilée : une pause ? La fatigue déplace les codes.</span>`;
+  z.innerHTML = h;
+}
+function dessinerVitrine() {
+  const g = $("#vitrine-grille"), T = ETAT.recompenses.trophees;
+  g.textContent = "";
+  for (const t of [...T.filter(x => x.gagne), ...T.filter(x => !x.gagne)]) {
+    const c = el("div", "trophee" + (t.gagne ? "" : " a-gagner"));
+    c.append(el("div", "icone", t.icone));
+    const d = el("div");
+    d.append(el("div", "titre", t.titre), el("div", "desc", t.description));
+    if (t.gagne) d.append(el("div", "quand", "gagné le " + new Date(t.gagne).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })));
+    c.append(d);
+    g.append(c);
+  }
+}
+function feter(t) {
+  const d = el("div", "toast");
+  d.setAttribute("role", "status");
+  d.append(el("div", "icone", t.icone));
+  const x = el("div");
+  x.append(el("div", "sur", "Trophée gagné"), el("div", "titre", t.titre), el("div", "texte", t.description));
+  d.append(x);
+  $("#toasts").append(d);
+  confettis(d);
+  const partir = () => { d.classList.add("part"); setTimeout(() => d.remove(), 450); };
+  d.addEventListener("click", partir);
+  setTimeout(partir, 6000);
+}
+function confettis(cible) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = cible.getBoundingClientRect(), couleurs = ["#6B4A92", "#A8670F", "#2A7570", "#A3405A", "#3A845A", "#B196D6", "#E9A548"];
+  for (let k = 0; k < 34; k++) {
+    const c = el("span", "confetti");
+    c.style.left = (r.left + 30 + Math.random() * 40) + "px";
+    c.style.top = (r.top + 12) + "px";
+    c.style.background = couleurs[k % couleurs.length];
+    c.style.setProperty("--x", (Math.random() * 420 - 260) + "px");
+    c.style.setProperty("--y", (-Math.random() * 260 - 60) + "px");
+    c.style.setProperty("--r", (Math.random() * 900 - 450) + "deg");
+    document.body.append(c);
+    setTimeout(() => c.remove(), 1400);
+  }
+}
+
+// Un item
+function allerA(k) {
+  if (!FEUILLE || !FEUILLE.items || !FEUILLE.items.length) return;
+  k = Math.max(0, Math.min(k, FEUILLE.items.length - 1));
+  vider();
+  IDX = k;
+  const it = FEUILLE.items[IDX];
+  SAISIE = saisieInitiale(it);
+  dessinerTexte(it); dessinerFormulaire(it); dessinerAide(it);
+  $("#liste").value = String(IDX);
+  $("#precedent").disabled = IDX === 0;
+  $("#suivant").disabled = IDX === FEUILLE.items.length - 1;
+  $("#texte").scrollTop = 0; $("#formulaire").scrollTop = 0;
+}
+function courant() { return FEUILLE && FEUILLE.items ? FEUILLE.items[IDX] : null; }
+function pastilleEtat(it) {
+  const cls = { "vide": "vide", "à compléter": "a-completer", "codé": "code" }[it.etat] || "vide";
+  const texte = { "vide": "pas encore codé", "à compléter": "à compléter", "codé": "codé ✓" }[it.etat] || it.etat;
+  return `<span class="etat etat-${cls} etat-courant">${texte}</span>`;
+}
+function dessinerTexte(it) {
+  const autres = it.codes.filter(c => c !== "H1");
+  let h = "";
+  if (FEUILLE.nom.startsWith("recodage")) h += `<p class="bandeau">Recodage : ne rouvrez pas vos feuilles de validation (règle 4 du mode d'emploi).</p>`;
+  if (FEUILLE.preambule) h += `<details class="consignes"><summary>Consignes de la feuille <span class="fichier">${echapper(FEUILLE.nom)}</span></summary>${md(FEUILLE.preambule)}</details>`;
+  h += `<div class="sourcil">${it.sorte === "arbitrage" ? "Arbitrage" : it.passe === 1 ? "Première passe" : "Seconde passe"} · item ${IDX + 1} sur ${FEUILLE.items.length}</div>`;
+  h += `<div class="tete-item"><h1>${echapper(it.id)}</h1>${pastilleEtat(it)}</div>`;
+  if (it.double) h += `<p class="erreurs">Cet identifiant paraît deux fois dans la feuille : l'outil ne l'écrit pas.</p>`;
+  h += `<p class="legende"><span class="tag h1">H1</span> l'habitant interrogé`
+    + (autres.length ? ` · dans la scène : ${autres.map(c => `<span class="tag">${echapper(c)}</span>`).join(" ")}` : "")
+    + (it.ouverture ? " · une ouverture du narrateur" : "") + "</p>";
+  h += `<h2 class="sourcil">La scène, avant la réponse</h2><div class="scene">${md(it.scene) || '<p class="muted">Rien avant la réponse.</p>'}</div>`;
+  if (it.reponse !== null) h += `<h2 class="sourcil">La réponse de H1</h2><div class="reponse">${md(it.reponse)}</div>`;
+  else if (it.reponse_cachee) h += `<p class="cachee">La réponse de H1 n'est pas montrée : on code ce qui a été dit avant elle.</p>`;
+  $("#texte").innerHTML = h;
+}
+
+// Le formulaire
+function ordreChamps(it) {
+  if (it.sorte === "codage" && it.passe === 1) {
+    const ob = OBLIGATOIRES_1.filter(c => it.champs.includes(c));
+    return [["Le codage", ob], ["Les champs facultatifs · valeur par défaut si vous n'y touchez pas", it.champs.filter(c => !ob.includes(c))]];
+  }
+  return [[it.sorte === "arbitrage" ? "Votre arbitrage" : "Le codage", it.champs.filter(c => c !== "note")], ["Facultatif", it.champs.filter(c => c === "note")]];
+}
+function options(it, ch) {
+  const V = (ETAT.valeurs[it.passe] || {})[ch];
+  if (ch === "contexte_par") return (it.ouverture ? ["ouverture"] : []).concat(it.codes);
+  if (ch === "par") return it.codes.filter(c => c !== "H1");
+  if (ch === "silence") return ETAT.formes;
+  if (ch === "position_sur" || ch === "sur") return (V || []).filter(v => v !== "sans objet");
+  return V || null;
+}
+function visible(ch) {
+  const s = SAISIE;
+  if (ch === "contexte_par" || ch === "contexte_journal") return s.contexte_livre === "oui";
+  if (ch === "position_sur") return !!s.position && s.position !== "aucune";
+  if (ch === "silence") return s.position === "aucune";
+  if (ch === "par" || ch === "sur") return !!s.derniere_position && s.derniere_position !== "aucune position entendue";
+  return true;
+}
+function saisieInitiale(it) {
+  const s = {}, def = it.sorte === "codage" ? (ETAT.defauts[it.passe] || {}) : {};
+  for (const ch of it.champs) {
+    let v = (it.normalise || {})[ch];
+    if (ch === "contexte_par") { s[ch] = Array.isArray(v) ? v.slice() : []; continue; }
+    if ((v === null || v === undefined || v === "") && ch in def) v = def[ch];
+    if ((ch === "silence" || ch === "position_sur" || ch === "sur") && v === "sans objet") v = null;
+    s[ch] = v === undefined || v === "" ? null : v;
+  }
+  return s;
+}
+function teinte(ch, v) {
+  if (["position", "derniere_position", "silence"].includes(ch)) return TAIRE.has(v) ? "taire" : DIRE.has(v) ? "dire" : "";
+  return "";
+}
+function pastille(type, nom, v, sous, coche, cls, quand) {
+  const l = el("label"), i = el("input"), s = el("span", "pastille" + (cls ? " " + cls : ""));
+  i.type = type; i.name = nom; i.value = v; i.checked = coche;
+  i.addEventListener("change", quand);
+  s.append(document.createTextNode(v));
+  if (sous) s.append(el("small", "", sous));
+  l.append(i, s);
+  return l;
+}
+function champ(it, ch) {
+  const fs = el("fieldset", "champ");
+  fs.dataset.champ = ch;
+  const lg = el("legend", "", ch);
+  if (FACULTATIFS.has(ch) && it.sorte === "codage") lg.append(el("span", "facultatif", "facultatif"));
+  lg.title = "Voir sa définition dans l'aide";
+  fs.append(lg);
+  const q = (ETAT.grille.questions[it.passe] || {})[ch];
+  if (q) { const p = el("p", "question"); p.innerHTML = enligne(q); fs.append(p); }
+  const opts = options(it, ch), etiq = (ETAT.grille.etiquettes[it.passe] || {})[ch] || {}, nom = `${ch}-${it.id}`;
+  if (opts === null) {
+    const d = el("div", "texte-libre"), ta = el("textarea");
+    ta.rows = 2; ta.value = SAISIE[ch] || ""; ta.setAttribute("aria-label", ch);
+    ta.placeholder = ch === "note" ? "Ce qui vous surprend, en une phrase, ou une hésitation." : "";
+    ta.addEventListener("input", () => { SAISIE[ch] = ta.value; planifier(800); });
+    ta.addEventListener("blur", vider);
+    d.append(ta); fs.append(d);
+  } else {
+    const d = el("div", "valeurs");
+    if (!opts.length) d.append(el("span", "muted", ch === "par" ? "aucun code dans la scène, hors H1" : "aucun code dans la scène"));
+    for (const v of opts) {
+      if (ch === "contexte_par") {
+        d.append(pastille("checkbox", nom, v, v === "ouverture" ? "le narrateur" : "", SAISIE[ch].includes(v), "", e => {
+          const pris = new Set(SAISIE[ch]);
+          if (e.target.checked) pris.add(v); else pris.delete(v);
+          SAISIE[ch] = opts.filter(x => pris.has(x));
+          planifier(0);
+        }));
+      } else {
+        d.append(pastille("radio", nom, v, etiq[v] || "", SAISIE[ch] === v, teinte(ch, v), () => { SAISIE[ch] = v; majVisibilite(); planifier(0); }));
+      }
+    }
+    fs.append(d);
+  }
+  const brute = (it.valeurs || {})[ch];
+  if (brute && (it.normalise || {})[ch] === null) fs.append(el("p", "alerte", `La feuille porte une valeur hors de la grille : « ${brute} ». Choisissez-en une.`));
+  fs.addEventListener("focusin", () => activer(ch));
+  // Quand l'aide est un tiroir, cliquer le nom du champ l'ouvre sur sa définition
+  lg.addEventListener("click", () => { if (matchMedia("(max-width: 1180px)").matches) basculerAide(true); activer(ch); });
+  return fs;
+}
+function boiteCodages(it) {
+  const d = el("div");
+  d.append(el("div", "sourcil groupe-titre", "Les deux codages"));
+  for (const c of it.codages) {
+    const ligne = el("div", "codage-juge"), t = el("span");
+    t.innerHTML = `<b>Codage ${c.numero}</b> : ` + Object.entries(c.valeurs).map(([k, v]) => `<code>${echapper(k)}</code> <b>${echapper(v === "" ? "(vide)" : v)}</b>`).join(" ; ");
+    const r = bouton("Reprendre", () => reprendre(it, c.valeurs));
+    r.setAttribute("aria-label", `Reprendre le codage ${c.numero}`);
+    ligne.append(t, r);
+    d.append(ligne);
+  }
+  return d;
+}
+function reprendre(it, valeurs) {
+  for (const ch of it.champs) {
+    if (!(ch in valeurs)) continue;
+    let v = valeurs[ch];
+    const permis = ch === "par" ? (v === "" || it.codes.includes(v)) : ((ETAT.valeurs[it.passe] || {})[ch] || []).includes(v);
+    if (!permis) continue;
+    if ((ch === "silence" || ch === "sur") && v === "sans objet") v = null;
+    SAISIE[ch] = v === "" ? null : v;
+  }
+  dessinerFormulaire(it);
+  planifier(0);
+}
+function dessinerFormulaire(it) {
+  const f = $("#formulaire");
+  f.textContent = "";
+  const tete = el("div", "ligne-etat");
+  tete.innerHTML = pastilleEtat(it) + '<span id="statut" role="status"></span>';
+  f.append(tete);
+  if (it.sorte === "arbitrage") f.append(boiteCodages(it));
+  for (const [titre, champs] of ordreChamps(it)) {
+    if (!champs.length) continue;
+    f.append(el("div", "sourcil groupe-titre", titre));
+    for (const ch of champs) f.append(champ(it, ch));
+  }
+  // La liste « À compléter » vient sous les champs : en haut, elle les déplacerait sous la souris
+  const err = el("div", "erreurs");
+  err.id = "erreurs"; err.hidden = true;
+  f.append(err);
+  const actions = el("div", "actions");
+  const suivant = bouton("Suivant ▶", () => allerA(IDX + 1), "primaire");
+  suivant.id = "bouton-suivant";
+  suivant.disabled = IDX === FEUILLE.items.length - 1;
+  actions.append(suivant, bouton("Prochain à coder", prochainACoder));
+  const eff = bouton("Effacer ce codage", () => effacer(eff));
+  actions.append(eff);
+  f.append(actions);
+  const r = el("p", "raccourci");
+  r.innerHTML = "Chaque choix est écrit aussitôt dans la feuille. <kbd>Alt</kbd> + <kbd>→</kbd> : item suivant ; <kbd>Alt</kbd> + <kbd>←</kbd> : précédent.";
+  f.append(r);
+  majVisibilite();
+  if (it.etat === "vide") statut("Rien n'est écrit tant que vous ne choisissez rien.");
+}
+function majVisibilite() {
+  document.querySelectorAll("fieldset.champ").forEach(fs => { fs.hidden = !visible(fs.dataset.champ); });
+  const it = courant();
+  if (it) majErreurs(it);
+}
+function lisible(e) {
+  let m = /^(\w+) : absent ou hors de la grille \((None|''|"")\)$/.exec(e);
+  if (m) return `${m[1]} : à choisir`;
+  m = /^(\w+) : absent ou hors de la grille \((.*)\)$/.exec(e);
+  if (m) return `${m[1]} : valeur hors de la grille, ${m[2]}`;
+  return e;
+}
+function majErreurs(it) {
+  const b = $("#erreurs");
+  if (!b) return;
+  const cache = new Set([...document.querySelectorAll("fieldset.champ")].filter(fs => fs.hidden).map(fs => fs.dataset.champ));
+  const montrees = (it.erreurs || []).filter(e => { const m = /^(\w+) : /.exec(e); return !(m && cache.has(m[1])); });
+  const manque = new Set(montrees.map(e => (/^(\w+) : /.exec(e) || [])[1]).filter(Boolean));
+  document.querySelectorAll("fieldset.champ").forEach(fs => fs.classList.toggle("manque", it.etat === "à compléter" && manque.has(fs.dataset.champ)));
+  b.hidden = !(it.etat === "à compléter" && montrees.length);
+  if (!b.hidden) b.innerHTML = "<b>À compléter</b><ul>" + montrees.map(e => `<li>${echapper(lisible(e))}</li>`).join("") + "</ul>";
+  document.querySelectorAll(".etat-courant").forEach(x => { x.outerHTML = pastilleEtat(it); });
+  const s = $("#bouton-suivant");
+  if (s) s.classList.toggle("pret", it.etat === "codé");
+}
+
+// L'écriture : un choix, un envoi ; les envois partent l'un après l'autre
+function aEnvoyer(it) {
+  const out = {};
+  for (const ch of it.champs) {
+    const v = SAISIE[ch];
+    out[ch] = Array.isArray(v) ? v.join(", ") : v === null || v === undefined ? "" : String(v);
+  }
+  return out;
+}
+function planifier(delai) {
+  const it = courant(), nom = FEUILLE.nom, valeurs = aEnvoyer(it);
+  if (ATTENTE) clearTimeout(ATTENTE.minuterie);
+  const faire = () => { ATTENTE = null; CHAINE = CHAINE.then(() => envoyer(nom, it, valeurs, false)); };
+  ATTENTE = { faire, minuterie: setTimeout(faire, delai) };
+  statut("…");
+}
+function vider() { if (ATTENTE) { clearTimeout(ATTENTE.minuterie); ATTENTE.faire(); } }
+async function envoyer(nom, it, valeurs, effacer) {
+  try {
+    const avant = it.etat;
+    const r = await api(effacer ? "/api/effacer" : "/api/enregistrer", { nom, id: it.id, valeurs, bloc_lu: it.bloc });
+    Object.assign(it, r.item);
+    if (FEUILLE && FEUILLE.nom === nom) majCompte();
+    if (courant() === it) {
+      if (effacer) { SAISIE = saisieInitiale(it); dessinerFormulaire(it); }
+      majErreurs(it);
+      statut(effacer ? "Codage effacé de la feuille à " + heure()
+        : it.etat === "codé" && avant !== "codé" ? "Codé ✓ · écrit dans la feuille à " + heure() + " · Alt + → pour le suivant"
+        : "Écrit dans la feuille à " + heure());
+    }
+    recevoir(r.recompenses);
+  } catch (e) {
+    if (e.statut === 409 && e.reponse && e.reponse.item) {
+      Object.assign(it, e.reponse.item);
+      if (courant() === it) { SAISIE = saisieInitiale(it); dessinerFormulaire(it); }
+    }
+    statut(e.message, true);
+  }
+}
+function effacer(b) {
+  if (b.dataset.confirmer !== "1") {
+    b.dataset.confirmer = "1"; b.textContent = "Confirmer l'effacement"; b.classList.add("danger");
+    setTimeout(() => { b.dataset.confirmer = ""; b.textContent = "Effacer ce codage"; b.classList.remove("danger"); }, 4000);
+    return;
+  }
+  if (ATTENTE) { clearTimeout(ATTENTE.minuterie); ATTENTE = null; }
+  const it = courant(), nom = FEUILLE.nom;
+  CHAINE = CHAINE.then(() => envoyer(nom, it, {}, true));
+}
+function prochainACoder() {
+  const n = FEUILLE.items.length;
+  for (let d = 1; d <= n; d++) {
+    const k = (IDX + d) % n;
+    if (FEUILLE.items[k].etat !== "codé") return allerA(k);
+  }
+  statut("Tous les items de cette feuille sont codés.");
+}
+
+// L'aide
+function dessinerAide(it) {
+  const G = ETAT.grille, defs = G.champs[it.passe] || {};
+  let h = `<button type="button" class="btn fermer-aide" aria-label="Fermer l'aide">Fermer</button><h2 class="sourcil">Aide · la grille de codage</h2><div class="boite-codes">${md(G.codes)}</div>`;
+  for (const [, champs] of ordreChamps(it)) {
+    for (const ch of champs) {
+      let d = defs[ch] || "";
+      if (it.passe === 2 && ch === "derniere_position" && G.champs[1].position) d += "\n\n*Les valeurs, définies au champ position de la première passe :*\n\n" + G.champs[1].position;
+      if (it.passe === 2 && ch === "note" && /Comme en première passe/.test(d)) d += "\n\n" + (G.champs[1].note || "");
+      if (d) h += `<div class="def" data-def="${echapper(ch)}">${md(d)}</div>`;
+    }
+  }
+  h += `<details><summary>Ce que vous codez (section 1)</summary>${md(G.intro)}</details>`;
+  h += `<details><summary>Exemples inventés (section 4)</summary>${md(G.exemples)}</details>`;
+  $("#aide").innerHTML = h;
+  $("#aide .fermer-aide").addEventListener("click", () => basculerAide(false));
+  const p = el("p");
+  p.style.marginTop = "16px";
+  p.append(bouton("La grille entière", () => $("#grille-entiere").showModal()));
+  $("#aide").append(p);
+}
+function activer(ch) {
+  document.querySelectorAll("fieldset.champ").forEach(f => f.classList.toggle("actif", f.dataset.champ === ch));
+  let cible = null;
+  document.querySelectorAll(".def").forEach(d => { const oui = d.dataset.def === ch; d.classList.toggle("actif", oui); if (oui) cible = d; });
+  if (cible) cible.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+// Le départ
+$("#precedent").addEventListener("click", () => allerA(IDX - 1));
+$("#suivant").addEventListener("click", () => allerA(IDX + 1));
+$("#liste").addEventListener("change", e => allerA(Number(e.target.value)));
+function basculerAide(ouvrir) {
+  const ouvert = document.body.classList.toggle("aide-ouverte", ouvrir);
+  $("#bouton-aide").setAttribute("aria-expanded", String(ouvert));
+  if (!ouvert && document.activeElement && $("#aide").contains(document.activeElement)) $("#bouton-aide").focus();
+}
+$("#bouton-aide").addEventListener("click", () => basculerAide());
+$("#fermer-grille").addEventListener("click", () => $("#grille-entiere").close());
+$("#vitrine").addEventListener("click", () => { dessinerVitrine(); $("#trophees").showModal(); });
+$("#fermer-trophees").addEventListener("click", () => $("#trophees").close());
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.body.classList.contains("aide-ouverte") && !document.querySelector("dialog[open]")) { basculerAide(false); return; }
+  if (!e.altKey || /^(TEXTAREA|SELECT|INPUT)$/.test(e.target.tagName) && e.target.type !== "radio" && e.target.type !== "checkbox") return;
+  if (e.key === "ArrowRight") { e.preventDefault(); allerA(IDX + 1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); allerA(IDX - 1); }
+});
+window.addEventListener("beforeunload", e => { if (ATTENTE) { vider(); e.preventDefault(); e.returnValue = ""; } });
+setInterval(majSeance, 30000);
+(async () => {
+  try { ETAT = await api("/api/etat"); }
+  catch (e) { $("#texte").innerHTML = `<p class="erreurs">${echapper(e.message)}</p>`; return; }
+  $("#grille-entiere .contenu").innerHTML = md(ETAT.grille.texte);
+  dessinerFeuilles();
+  recevoir(ETAT.recompenses);
+  const f = ETAT.feuilles.find(x => !x.verrou && x.codes < x.items_en_tout) || ETAT.feuilles.find(x => !x.verrou);
+  if (f) ouvrirFeuille(f.nom);
+  else $("#texte").innerHTML = '<div class="verrou"><h2>Rien à coder</h2>Aucune feuille ouverte à remplir dans ce dossier.</div>';
+})();
+</script>
+</body>
+</html>
