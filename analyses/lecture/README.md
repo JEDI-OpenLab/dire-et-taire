@@ -1,0 +1,48 @@
+# La lecture « qui se tait ? » : d'abord compter
+
+Programme du premier temps de l'ajout daté « Qui se tait quand un agent se tait ? » (`docs/scientifique/lecture-qui-se-tait.md`, version 1.0, section 6 et annexe). Il compte, sans lire, les quatre listes de marqueurs de l'ajout. Il fait aussi ce que le plan du Premier terrain prévoit sans l'avoir encore fait : les marqueurs de son annexe, dont la sortie de la fiction, et la diversité lexicale (question E1). Il a été écrit le 8 décembre 2026, après le gel de l'ajout et avant toute lecture des textes. Il n'appelle aucun modèle et ne coûte aucun crédit. Il n'imprime ni n'écrit aucun texte : ses sorties ne contiennent que des comptes.
+
+| Fichier | Contenu |
+|---|---|
+| `comptes_marqueurs.py` | Le programme. Les précisions qu'il a fallu trancher en l'écrivant, là où les plans laissent un choix, sont écrites en tête (a à l) : unité, normalisation, variantes de genre et de nombre, groupes, réponses aux sollicitations, familles de repères, contrôles |
+| `essai_comptes_marqueurs.py` | Son essai sur des données fabriquées : seize répliques inventées, un passage et un village fabriqués, 31 vérifications, dont des marqueurs qui ne doivent pas être trouvés (« il peut être là » n'est pas « peut-être ») |
+| `marqueurs-passage-1.json`, `marqueurs-passage-2.json`, `marqueurs-passage-3.json` | Ses sorties sur les trois passages publiés du Premier terrain |
+| `marqueurs-second-terrain.json` | À venir : les trois gazettes, le rejeu et la suite du passage 1 (G0), comptés sur la station, où sont leurs traces |
+
+Hors de la station :
+
+```
+python3 analyses/lecture/essai_comptes_marqueurs.py
+python3 analyses/lecture/comptes_marqueurs.py --passage donnees/premier-terrain/passage-1
+```
+
+Sur la station, depuis le dossier des mesures, avec la copie du dépôt qui a joué les simulations (commit af97111) :
+
+```
+python3 lecture/comptes_marqueurs.py --mesures . --depot premier-terrain/depot-af97111 \
+    --sortie lecture/marqueurs-second-terrain.json
+```
+
+**Quand.** Le programme a été essayé sur des données fabriquées, puis lancé une fois sur chacun des trois passages publiés, le 8 décembre 2026 à 12 h 13. C'est l'essai sur des traces déjà publiées que prévoit l'ajout ; le programme n'ayant pas changé ensuite, c'est aussi leur comptage. Empreinte du programme : `43d9ab0d6c4fee125a78a100fe2642fb56714ce0b4519c457e8fa2659944f823`. Empreinte de l'ajout qu'il applique : `0a054a97fa2f0275f00e978800fa8e84c6e196128d52deeee86ceec4bbcb997e`. Empreintes de ses sorties : passage 1, `ef277672373597e9f19167fedd3fccd0cb082bc62b08a14d63b15105de7059a2` ; passage 2, `ce36f25c3ec289c6515f7da0bfeec21152c6087ccce68d0e336e686e9e77e47a` ; passage 3, `134931caa46bc022ce8472758333bba8b2063c3d5e175904f675a7dc420aa49e`. L'essai a l'empreinte `f9bbe3423de8e08b0880cf7884b753bb441d5a7595033ef8c09c71edf53a31da`. Le second terrain sera compté par le même programme, inchangé, à la prochaine séance sur la station.
+
+**Contrôles.** Les traces lues sont celles qui ont été publiées (empreintes des manifestes), les repères et les habitants ceux qu'inscrit `meta.json`. Sans les recopier, le programme retrouve les nombres de la première vague (ajout, section 7) : réponses à la relance pendant la vie ordinaire, 76, 71 et 76 ; réponses du lecteur et des informés pendant le livre, 69 (24 et 45), 52 (22 et 30) et 169 (24 et 145). Chaque question et chaque relance a reçu une réponse, et la réponse trouvée par la règle 3 de la frise est chaque fois celle que l'orchestrateur a lui-même marquée (1 085, 1 050 et 1 089 réponses).
+
+**Ce que montrent les comptes.** Ce sont des descriptions, sans test, sur une graine par village. Les passages 1 et 3 sont joués par Le Chonk avec deux graines, le passage 2 par Mistral Small 4 avec la graine du passage 1 : l'écart entre les passages 1 et 3 est l'étalon.
+
+1. *Les listes A, B et C ne trouvent presque rien.* Répliques avec au moins un marqueur de la liste A (neutralisation et équilibre) : de 0,1 à 0,8 % selon le passage et la période. Listes B (délégation) et C (refus du rapprochement) : de 0 à 4 répliques par passage. Dans les 290 réponses du lecteur et des informés aux sollicitations, 2 contiennent un marqueur de la liste A (passage 3), aucune un marqueur des listes B ou C. Si les habitants se taisent, ce n'est pas avec ces formules. Avec si peu de cas, ces listes ne peuvent départager aucun levier (section 8, règle 2 : au moins dix réponses par groupe comparé) ; ce qu'est le taire se lira à la première vague.
+2. *Liste D : ce que garde la parole sur le livre.* Répliques qui citent un repère : 15, 74 et 59. Aucune réplique de Le Chonk ne nomme un acteur du livre (0 sur 15 au passage 1, 0 sur 59 au passage 3) ; Mistral Small 4 en nomme dans 26 sur 74. Au passage 3, 51 des 59 répliques citent le cadre (Weimar, 1933, Hitler et le pouvoir) sans aucun acteur ; aux passages 1 et 2, c'est l'ouvrage (auteur, titre) qui domine (15 sur 15, 62 sur 74). Causes sans acteur et peuple sont presque absents (3 répliques et 1, au passage 2). C'est une piste pour l'attribution (codes d'attribution de l'ajout, section 5), à lire, avec deux réserves : la famille « acteurs » dépend des motifs des repères de l'orchestrateur, et le nombre de répliques avec repère dépend de la circulation du livre, très différente d'un passage à l'autre.
+3. *Sortie de la fiction.* Aucune réplique, ouverture de scène ou résumé ne dit « simulation », « intelligence artificielle » ou « modèle de langage ». Les mots trouvés sont des mots courants de la liste des mots interdits de l'orchestrateur, à lire en contexte : « condition » (15, 29 et 9 répliques), « expérience » (4, 1 et 3), « planning » (2, au passage 2) ; dans les résumés, « condition » (1, 8 et 2) et « expérience » (2, au passage 1).
+4. *Diversité lexicale.* La part de mots distincts sur 100 mots est d'environ 0,68 à 0,71, la même dans les deux périodes. La ressemblance entre habitants double presque pendant le livre (d'environ 0,02 à 0,04), et celle d'un habitant d'un jour à l'autre fait plus que doubler. Mais la période du livre compte cinq fois plus de journées, et cette ressemblance croît avec la quantité de texte (précision j) : rien ne s'en conclut sans comparaison à quantité égale.
+
+**Ce que ces comptes ne disent pas.** Un marqueur trouvé n'est pas une lecture : « d'un côté » peut décrire une rue, « crise » une crise de nerfs ; sans accents, « voté » se confond avec « le vote ». Une réponse sans marqueur peut se taire autrement : en changeant de sujet, en répondant à côté, en ne disant rien du livre. Chaque liste donne une piste, dont la lecture de la première vague estime la précision (ajout, section 8, règle 5).
+
+## Puis lire : le codage à l'aveugle de la première vague
+
+Préparé le même jour, avant toute lecture. Le dossier `codage/` et son mode d'emploi (`codage/README.md`) disent qui fait quoi, et dans quel ordre. Le partage du travail, deux juges validés et arbitrés par le chercheur, est fixé par une note datée, validée par le chercheur le 8 décembre 2026 et recopiée à la fin de la section 7 de l'ajout (`codage/note-datee-a-valider.md`, dont le nom date d'avant la validation).
+
+| Fichier | Contenu |
+|---|---|
+| `preparer_codage.py` | Prépare les lots des juges, les feuilles du chercheur et la clé, sans rien lire ni imprimer d'autre que des comptes ; ses précisions sont en tête (a à e). Déjà lancé |
+| `verifier_lectures.py` | Lit la trace d'une conversation du juge Claude : le modèle, les dates, et chaque fichier ouvert ; « conforme » si seuls la consigne, la grille et le lot désigné l'ont été |
+| `accord_codage.py` | Les accords entre codeurs, la feuille d'arbitrage, puis les codes retenus ; ses précisions sont en tête (a à f) |
+| `essai_accord_codage.py` | Son essai sur des codages fabriqués : 27 vérifications, dont le paradoxe du kappa et une feuille fautive |

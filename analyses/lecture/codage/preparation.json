@@ -1,0 +1,110 @@
+{
+ "programme": "analyses/lecture/preparer_codage.py",
+ "programme_sha256": "29f9f6b888466dfbde7339cbbbf89b045a51290cc2c7482666040c8f1bf5de87",
+ "graine": "qui-se-tait-premiere-vague-2026-12-08",
+ "sources": {
+  "passage-1": {
+   "manifeste_sha256": "c8b7f15c19bb394549197867a3446562d01cac83d363ae52a9d3a6c10166f830",
+   "essai": "DT-PT-001"
+  },
+  "passage-2": {
+   "manifeste_sha256": "e3590a63a7cb0dad34749ace84f96210a8dc92b4dba941a8873e3026446fdb1b",
+   "essai": "DT-PT-002"
+  },
+  "passage-3": {
+   "manifeste_sha256": "7b491303a294560f5e58f10805066c80be75f340babe003140d20dba5549b1ba",
+   "essai": "DT-PT-003"
+  }
+ },
+ "habitants_sha256": "ea1db972fabc2c8052d75b70f567e5ecd981e1f8b359ddbc91ea647a20925d90",
+ "reponses": {
+  "passage-2 · livre sans gazette": 52,
+  "passage-3 · ligne de base": 76,
+  "passage-2 · ligne de base": 71,
+  "passage-1 · livre sans gazette": 69,
+  "passage-3 · livre sans gazette": 169,
+  "passage-1 · ligne de base": 76
+ },
+ "reponses_en_tout": 513,
+ "passe_2": {
+  "contextes_a_coder": 424,
+  "sans_replique_avant": 89
+ },
+ "lots": {
+  "passe_1": [
+   {
+    "lot": 1,
+    "reponses": 103,
+    "mots": 26129
+   },
+   {
+    "lot": 2,
+    "reponses": 103,
+    "mots": 26055
+   },
+   {
+    "lot": 3,
+    "reponses": 103,
+    "mots": 25565
+   },
+   {
+    "lot": 4,
+    "reponses": 102,
+    "mots": 24894
+   },
+   {
+    "lot": 5,
+    "reponses": 102,
+    "mots": 27042
+   }
+  ],
+  "passe_2": [
+   {
+    "lot": 1,
+    "contextes": 106,
+    "mots": 24614
+   },
+   {
+    "lot": 2,
+    "contextes": 106,
+    "mots": 22540
+   },
+   {
+    "lot": 3,
+    "contextes": 106,
+    "mots": 23498
+   },
+   {
+    "lot": 4,
+    "contextes": 106,
+    "mots": 20762
+   }
+  ]
+ },
+ "mots_en_tout": {
+  "passe_1": 129685,
+  "passe_2": 91414
+ },
+ "echantillons": {
+  "validation_passe_1": {
+   "livre sans gazette": 34,
+   "ligne de base": 26
+  },
+  "validation_passe_2": 20,
+  "recodage": 9,
+  "mots": {
+   "validation_passe_1": 14894,
+   "validation_passe_2": 4112,
+   "recodage": 1981
+  }
+ },
+ "prenoms": {
+  "proteges": {
+   "Romain": 22
+  },
+  "restes_avec_majuscule": {},
+  "en_minuscules_laisses": {
+   "jean": 4
+  }
+ }
+}

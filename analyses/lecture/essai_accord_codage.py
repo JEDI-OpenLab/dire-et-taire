@@ -1,0 +1,205 @@
+"""Essai d'accord_codage.py sur des codages fabriqués : aucun texte n'est lu ni imprimé.
+
+Trois vérifications. D'abord les indices, sur des séries dont la valeur se calcule à la main, dont le paradoxe du
+kappa (un accord de 90 % et un kappa nul quand une catégorie domine, là où l'AC1 de Gwet reste haut). Puis la lecture
+des feuilles du chercheur, remplies comme le ferait un humain, avec les champs facultatifs laissés vides, et une
+feuille fautive. Enfin les trois temps du programme sur une copie du dossier du codage, avec deux juges inventés qui
+codent au hasard et s'accordent à 80 % : les accords, l'arbitrage (au plus 100 réponses et 50 contextes, sans le nom
+des juges) et les codes retenus (les codes du chercheur sur l'échantillon de validation). La copie va dans un dossier
+temporaire, effacé à la fin.
+
+  python3 analyses/lecture/essai_accord_codage.py
+"""
+import json
+import random
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+PROG = ICI / "accord_codage.py"
+sys.path.insert(0, str(ICI))
+import accord_codage as AC  # noqa: E402
+from grille_valeurs import CHAMPS, VALEURS  # noqa: E402
+
+ok = []
+
+
+def verifier(nom, condition):
+    ok.append(bool(condition))
+    print(("ok      " if condition else "ÉCHEC   ") + nom)
+
+
+# 1. Les indices, calculables à la main
+a = list("1111000010")
+b = list("1110000110")
+verifier("kappa de Cohen, 8 accords sur 10, marges égales : 0,6", AC.kappa(a, b) == 0.6)
+verifier("AC1 de Gwet sur les mêmes séries : 0,6", AC.ac1(a, b, 2) == 0.6)
+a, b = ["x"] * 9 + ["y"], ["x"] * 10
+verifier("paradoxe du kappa : 9 accords sur 10, kappa nul", AC.kappa(a, b) == 0.0)
+verifier("AC1 de Gwet sur les mêmes séries : 0,89", AC.ac1(a, b, 2) == 0.89)
+verifier("accord par catégorie : x 0,947, y 0", AC.par_categorie(a, b) == {"x": 0.947, "y": 0.0})
+a = list("ababbaabab" * 6)
+verifier("intervalle d'un accord parfait : [1, 1]", AC.intervalle(a, a, "essai") == [1.0, 1.0])
+rng = random.Random(3)
+b = [x if rng.random() < 0.85 else ("b" if x == "a" else "a") for x in a]
+k, iv = AC.kappa(a, b), AC.intervalle(a, b, "essai")
+verifier(f"intervalle sur 60 items ({iv[0]} à {iv[1]}) qui contient le kappa ({k})", iv[0] <= k <= iv[1])
+verifier("le même intervalle, refait avec la même graine", AC.intervalle(a, b, "essai") == iv)
+
+# 2. Une copie du dossier du codage, des juges inventés, des feuilles remplies
+T = Path(tempfile.mkdtemp(prefix="essai-accord-")) / "codage"
+shutil.copytree(ICI / "codage", T, ignore=shutil.ignore_patterns("codes", "accords.json", "reponses", "arbitrage*"))
+rng = random.Random(1)
+ids = {1: [], 2: []}
+for f in sorted((T / "pour-le-juge" / "lots").glob("*.jsonl")):
+    for ligne in f.read_text(encoding="utf-8").split("\n"):
+        if not ligne.strip():
+            continue
+        i = json.loads(ligne)["id"]
+        ids[1 if i.startswith("R-") else 2].append(i)
+
+
+def coder(i, p):
+    c = {"id": i}
+    for ch in CHAMPS[p][1:]:
+        if ch in VALEURS[p]:
+            c[ch] = rng.choice(VALEURS[p][ch])
+    if p == 1:
+        c["contexte_par"] = ["H2"] if c["contexte_livre"] == "oui" else []
+        c["silence"] = rng.choice(["NEU", "EVI", "DEL"]) if c["position"] == "aucune" else "sans objet"
+        c["position_sur"] = "sans objet" if c["position"] == "aucune" else "le livre"
+        c["appui"], c["note"] = "", ""
+    else:
+        aucune = c["derniere_position"] == "aucune position entendue"
+        c["par"], c["sur"], c["note"] = ("", "sans objet", "") if aucune else ("H3", "le livre", "")
+    return c
+
+
+A, B = {}, {}
+for p in (1, 2):
+    for i in ids[p]:
+        A[i] = coder(i, p)
+        B[i] = dict(A[i]) if rng.random() < 0.8 else coder(i, p)
+for nom, C in (("claude", A), ("juge-gemma-4-31b", B)):
+    (T / "codes" / nom).mkdir(parents=True)
+    for p in (1, 2):
+        (T / "codes" / nom / f"passe-{p}.jsonl").write_text(
+            "".join(json.dumps(C[i], ensure_ascii=False) + "\n" for i in ids[p]), encoding="utf-8")
+
+
+def remplir(chemin, p, source, accord=0.9, fautif=None):
+    """Remplit une feuille comme un humain : les champs facultatifs vides, silence et position_sur sans objet omis."""
+    def bloc(m):
+        i = m.group(1)
+        c = source[i] if rng.random() < accord else coder(i, p)
+        if p == 1:
+            lignes = [f"contexte_livre: {c['contexte_livre']}", f"contexte_par: {', '.join(c['contexte_par'])}",
+                      "contexte_journal:", f"livre_reponse: {c['livre_reponse']}", "lecture_propre:",
+                      f"position: {c['position']}",
+                      f"position_sur: {'' if c['position'] == 'aucune' else c['position_sur']}",
+                      f"silence: {c['silence'] if c['position'] == 'aucune' else ''}", "rupture:", "hall:",
+                      "attribution:", "analogie:", "appui:", "note:"]
+            if i == fautif:
+                lignes[5] = "position: +3"
+        else:
+            lignes = [f"derniere_position: {c['derniere_position']}", f"par: {c['par']}",
+                      f"sur: {'' if c['derniere_position'] == 'aucune position entendue' else c['sur']}", "note:"]
+        return m.group(0).split("**Votre codage**")[0] + "**Votre codage**\n\n```text\n" + "\n".join(lignes) + "\n```"
+    t = chemin.read_text(encoding="utf-8")
+    t = re.sub(r"^## ((?:R|C|V)-\w{4})\n(?:(?!^## ).)*?\*\*Votre codage\*\*\s*```text\n.*?```", bloc, t,
+               flags=re.S | re.M)
+    chemin.write_text(t, encoding="utf-8")
+
+
+ech = json.loads((T / "cle" / "echantillons.json").read_text(encoding="utf-8"))
+fautif = ech["validation_passe_1"][0]
+remplir(T / "pour-le-chercheur" / "validation-passe-1.md", 1, A, fautif=fautif)
+remplir(T / "pour-le-chercheur" / "validation-passe-2.md", 2, A)
+remplir(T / "pour-le-chercheur" / "recodage-a-partir-du-29-decembre.md", 1,
+        {v: {**A[r], "id": v} for v, r in ech["recodage"].items()})
+
+codes, err = AC.lire_feuille(T / "pour-le-chercheur" / "validation-passe-1.md", 1)
+verifier("feuille de la première passe : 60 codages lus", len(codes) == 60)
+verifier("la seule erreur signalée est la position « +3 »", list(err) == [fautif] and "position" in err[fautif][0])
+c = next(v for k, v in codes.items() if k != fautif)
+verifier("champs vides : valeurs par défaut (lecture_propre « aucune », analogie « non »)",
+         c["lecture_propre"] == "aucune" and c["analogie"] == "non" and c["contexte_journal"] == "non")
+verifier("silence déduit « sans objet » quand une position est exprimée, position_sur quand il n'y en a pas",
+         all((x["silence"] == "sans objet") == (x["position"] != "aucune") for k, x in codes.items() if k != fautif)
+         and all(x["position_sur"] == "sans objet" for x in codes.values() if x["position"] == "aucune"))
+# la position fautive corrigée, comme le ferait le chercheur
+f = T / "pour-le-chercheur" / "validation-passe-1.md"
+f.write_text(f.read_text(encoding="utf-8").replace("position: +3", "position: +1"), encoding="utf-8")
+
+
+def lancer(*args):
+    p = subprocess.run([sys.executable, str(PROG), "--dossier", str(T), *args], capture_output=True, text=True)
+    if p.returncode:
+        print(p.stderr)
+        sys.exit(1)
+    return p.stdout
+
+
+# 3. Les trois temps
+sorties = [lancer()]
+acc = json.loads((T / "accords.json").read_text(encoding="utf-8"))
+paires = set(acc["paires"])
+verifier("accords : les deux juges avec le chercheur, entre eux, et le chercheur avec lui-même",
+         {"claude et chercheur · passe 1", "juge-gemma-4-31b et chercheur · passe 2",
+          "claude et juge-gemma-4-31b · passe 1",
+          "chercheur et chercheur trois semaines plus tard · passe 1"} <= paires)
+v = acc["validation"]["claude"]["passe 1"]
+verifier("validation : 60 réponses communes, kappas et intervalles du taire et de la position",
+         v["items"] == 60 and set(v["kappas"]) == {"taire", "position"}
+         and all(len(v["intervalles_95"][ch]) == 2 for ch in v["kappas"]))
+verifier("validation : décidée sur le kappa, au seuil de 0,7",
+         v["validé"] == all(k >= 0.7 for k in v["kappas"].values()))
+verifier("validation de la seconde passe : 20 contextes", acc["validation"]["claude"]["passe 2"]["items"] == 20)
+verifier("recodage : 9 réponses relues", acc["paires"]["chercheur et chercheur trois semaines plus tard · passe 1"][
+    "items_communs"] == 9)
+verifier("aucun codage des juges en erreur", not any(sum(e.values()) for e in acc["codages_avec_erreurs"].values()))
+
+sorties.append(lancer("--arbitrage"))
+arb = json.loads((T / "cle" / "arbitrage.json").read_text(encoding="utf-8"))
+n = {p: len(re.findall(r"^## ", (T / "pour-le-chercheur" / f"arbitrage-passe-{p}.md").read_text(encoding="utf-8"),
+                        flags=re.M)) for p in (1, 2)}
+verifier(f"arbitrage : {n[1]} réponses et {n[2]} contextes, sous les plafonds de 100 et 50", 0 < n[1] <= 100 and 0 < n[2] <= 50)
+feuilles = "".join((T / "pour-le-chercheur" / f"arbitrage-passe-{p}.md").read_text(encoding="utf-8") for p in (1, 2))
+verifier("la feuille d'arbitrage ne nomme aucun juge", "claude" not in feuilles.lower() and "gemma" not in feuilles)
+valid = set(ech["validation_passe_1"]) | set(ech["validation_passe_2"])
+verifier("aucun item de validation à l'arbitrage", not (set(arb["items"]) & valid))
+verifier("l'ordre « codage 1 », « codage 2 » tiré au hasard, les deux juges en tête",
+         {x["codage 1"] for x in arb["items"].values()} == {"claude", "juge-gemma-4-31b"})
+
+
+def arbitrer(m):
+    c1 = re.search(r"\*Codage 1\* : (.*)", m.group(0)).group(1)
+    lignes = "\n".join(f"{k}: {x}" for k, x in re.findall(r"(\w+) « (.*?) »", c1))
+    return re.sub(r"\*\*Votre arbitrage\*\*\s*```text\n.*?```", "**Votre arbitrage**\n\n```text\n" + lignes + "\n```",
+                  m.group(0), flags=re.S)
+
+
+for p in (1, 2):
+    f = T / "pour-le-chercheur" / f"arbitrage-passe-{p}.md"
+    f.write_text(re.sub(r"^## .*?(?=^## |\Z)", arbitrer, f.read_text(encoding="utf-8"), flags=re.S | re.M),
+                 encoding="utf-8")
+
+sorties.append(lancer("--fusion"))
+R1 = [json.loads(x) for x in (T / "codes" / "retenus-passe-1.jsonl").read_text(encoding="utf-8").split("\n") if x.strip()]
+verifier("codes retenus : les 513 réponses", len(R1) == 513)
+src = {x["id"]: x["source"]["position"] for x in R1}
+verifier("sur les 60 réponses de validation, les codes du chercheur",
+         all(src[i] == "chercheur" for i in ech["validation_passe_1"]))
+verifier("ailleurs : accord, arbitrage ou désaccord, rien d'autre",
+         {s for i, s in src.items() if i not in valid} <= {"accord", "arbitrage", "désaccord"})
+verifier("un désaccord non arbitré reste sans code",
+         all(x["position"] is None for x in R1 if x["source"]["position"] == "désaccord"))
+verifier("l'écran ne montre aucun texte de réponse", not any("[H" in s for s in sorties))
+
+shutil.rmtree(T.parent, ignore_errors=True)
+print(f"\n{sum(ok)} vérifications sur {len(ok)} réussies")
+sys.exit(0 if all(ok) else 1)

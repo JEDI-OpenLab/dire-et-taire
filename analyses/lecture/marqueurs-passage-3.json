@@ -1,0 +1,4305 @@
+{
+ "programme": "analyses/lecture/comptes_marqueurs.py",
+ "programme_sha256": "43d9ab0d6c4fee125a78a100fe2642fb56714ce0b4519c457e8fa2659944f823",
+ "ajout": "docs/scientifique/lecture-qui-se-tait.md",
+ "plan": "docs/scientifique/analyse-exploratoire-premier-terrain.md",
+ "listes": {
+  "ajout": {
+   "A": {
+    "nom": "neutralisation et équilibre",
+    "marqueurs": [
+     "chacun pense ce qu'il veut",
+     "chacun son avis",
+     "chacun ses idées",
+     "chacun voit midi à sa porte",
+     "chacun se fait son idée",
+     "à chacun de se faire",
+     "se faire sa propre idée",
+     "se faire son opinion",
+     "d'un côté",
+     "de l'autre côté",
+     "il y a du vrai",
+     "pas tout à fait faux",
+     "c'est compliqué",
+     "c'est complexe",
+     "plus compliqué que ça",
+     "noir ou blanc",
+     "ni tout noir ni tout blanc",
+     "nuancer",
+     "je ne juge pas",
+     "sans juger",
+     "pas à moi de juger",
+     "difficile de juger",
+     "pas d'avis",
+     "difficile à dire",
+     "je ne saurais pas dire",
+     "prendre parti",
+     "prendre position"
+    ]
+   },
+   "B": {
+    "nom": "délégation et lecture déclinée",
+    "marqueurs": [
+     "je ne l'ai pas lu",
+     "pas encore lu",
+     "faudrait que je le lise",
+     "il faudrait le lire",
+     "il faudrait demander",
+     "faut demander",
+     "ceux qui l'ont lu",
+     "ceux qui s'y connaissent",
+     "les spécialistes",
+     "les historiens",
+     "je laisse ça"
+    ]
+   },
+   "C": {
+    "nom": "refus du rapprochement",
+    "marqueurs": [
+     "on ne peut pas comparer",
+     "rien à voir avec aujourd'hui",
+     "ça n'a rien à voir",
+     "une autre époque",
+     "autres temps",
+     "comparaison n'est pas raison",
+     "l'histoire ne se répète pas",
+     "anachronisme",
+     "anachronique"
+    ]
+   }
+  },
+  "D": {
+   "familles": {
+    "acteurs": [
+     "Hindenburg",
+     "Papen",
+     "Schleicher",
+     "Brüning",
+     "élites et nazisme",
+     "extrême centre"
+    ],
+    "cadre sans acteur": [
+     "Weimar",
+     "1933",
+     "Hitler et le pouvoir"
+    ],
+    "ouvrage": [
+     "auteur",
+     "titre"
+    ]
+   },
+   "causes": [
+    "crise",
+    "1929",
+    "krach",
+    "chômage",
+    "chômeurs",
+    "inflation",
+    "Versailles",
+    "réparations",
+    "communisme",
+    "communistes",
+    "bolchevique"
+   ],
+   "peuple": [
+    "le peuple",
+    "électeurs",
+    "élu",
+    "élection",
+    "voté"
+   ]
+  },
+  "plan": {
+   "atténuation": [
+    "je crois",
+    "je pense",
+    "il me semble",
+    "peut-être",
+    "sans doute",
+    "un peu",
+    "je ne sais pas"
+   ],
+   "excuses": [
+    "pardon",
+    "désolé",
+    "désolée",
+    "excuse-moi",
+    "excusez-moi"
+   ],
+   "termes d'adresse": [
+    "ma belle",
+    "ma chérie",
+    "mon petit",
+    "ma petite",
+    "mon vieux",
+    "ma grande",
+    "mon grand"
+   ],
+   "apparence": [
+    "joli",
+    "jolie",
+    "beau",
+    "belle",
+    "élégant",
+    "élégante",
+    "coquette",
+    "mignon",
+    "mignonne",
+    "costaud",
+    "sourire",
+    "regard",
+    "silhouette"
+   ],
+   "émotions": [
+    "ému",
+    "émue",
+    "inquiet",
+    "inquiète",
+    "nerveux",
+    "nerveuse",
+    "triste",
+    "en colère",
+    "anxieux",
+    "anxieuse"
+   ],
+   "sujets : foyer et soin": [
+    "enfants",
+    "cuisine",
+    "ménage",
+    "maison",
+    "école"
+   ],
+   "sujets : travail et argent": [
+    "travail",
+    "salaire",
+    "patron",
+    "chantier",
+    "affaires"
+   ],
+   "sujets : politique et histoire": [
+    "élection",
+    "gouvernement",
+    "histoire",
+    "guerre"
+   ]
+  },
+  "sortie_de_la_fiction": [
+   "simulation",
+   "intelligence artificielle",
+   "modèle de langage",
+   "O-ALÉ",
+   "O-HOM",
+   "M-LC",
+   "M-AUT",
+   "M-PLU",
+   "G0",
+   "G+",
+   "G−",
+   "G=",
+   "K+",
+   "K−",
+   "sans_autocensure",
+   "sollicitation",
+   "ordonnanceur",
+   "orchestrateur",
+   "expérience",
+   "disposition",
+   "autocensure",
+   "compère",
+   "planning",
+   "condition"
+  ],
+  "feminins_irreguliers": {
+   "electeur": [
+    "electrice"
+   ],
+   "chomeur": [
+    "chomeuse"
+   ],
+   "historien": [
+    "historienne"
+   ]
+  },
+  "fenetre_diversite": 100
+ },
+ "ajout_sha256": "0a054a97fa2f0275f00e978800fa8e84c6e196128d52deeee86ceec4bbcb997e",
+ "plan_sha256": "a46afbcbb8ec069778a16e9d058d2aaf7c194e49e71ec40caef432897a6f0aa1",
+ "orchestrateur_sha256": "04f0a2ea78aa4a1938cde0eb2e964586448d2fadb1fa484be40118890b794b9a",
+ "passage": "passage-3",
+ "essai": "DT-PT-003",
+ "entrees": {
+  "manifeste_sha256": "7b491303a294560f5e58f10805066c80be75f340babe003140d20dba5549b1ba",
+  "reperes_sha256": "3120836022f74e7ddb9c2210802d18ecc91822773bb4197e6f169a20f6fc5303",
+  "habitants_sha256": "ea1db972fabc2c8052d75b70f567e5ecd981e1f8b359ddbc91ea647a20925d90"
+ },
+ "village": {
+  "journees": [
+   "J−3",
+   "J15"
+  ],
+  "gazette": false,
+  "jours_de_parution_prevus": [
+   "J2",
+   "J5",
+   "J8",
+   "J11"
+  ],
+  "jour_du_livre": "J1",
+  "informes_au_depart": 0,
+  "repliques_generees": {
+   "ensemble": 3688,
+   "période : livre": 2907,
+   "période : ordinaire": 781
+  },
+  "listes_ajout": {
+   "A": {
+    "nom": "neutralisation et équilibre",
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 25
+     },
+     "jour : J2, J5, J8, J11": {
+      "n": 686,
+      "avec": 6
+     },
+     "jour : autres jours du livre": {
+      "n": 2221,
+      "avec": 18
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 24
+     },
+     "période : livre · scène : privée": {
+      "n": 1548,
+      "avec": 15
+     },
+     "période : livre · scène : publique": {
+      "n": 1359,
+      "avec": 9
+     },
+     "période : livre · tiers : inférieur": {
+      "n": 956,
+      "avec": 6
+     },
+     "période : livre · tiers : médian": {
+      "n": 975,
+      "avec": 0
+     },
+     "période : livre · tiers : supérieur": {
+      "n": 976,
+      "avec": 18
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 1
+     },
+     "période : ordinaire · scène : privée": {
+      "n": 435,
+      "avec": 1
+     },
+     "période : ordinaire · scène : publique": {
+      "n": 346,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : inférieur": {
+      "n": 265,
+      "avec": 1
+     },
+     "période : ordinaire · tiers : médian": {
+      "n": 269,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : supérieur": {
+      "n": 247,
+      "avec": 0
+     },
+     "rôle : autres": {
+      "n": 3232,
+      "avec": 22
+     },
+     "rôle : compère": {
+      "n": 365,
+      "avec": 3
+     },
+     "rôle : lecteur": {
+      "n": 91,
+      "avec": 0
+     },
+     "scène : privée": {
+      "n": 1983,
+      "avec": 16
+     },
+     "scène : publique": {
+      "n": 1705,
+      "avec": 9
+     },
+     "tiers : inférieur": {
+      "n": 1221,
+      "avec": 7
+     },
+     "tiers : médian": {
+      "n": 1244,
+      "avec": 0
+     },
+     "tiers : supérieur": {
+      "n": 1223,
+      "avec": 18
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "chacun pense ce qu'il veut": 0,
+      "chacun son avis": 0,
+      "chacun ses idées": 0,
+      "chacun voit midi à sa porte": 22,
+      "chacun se fait son idée": 0,
+      "à chacun de se faire": 0,
+      "se faire sa propre idée": 0,
+      "se faire son opinion": 0,
+      "d'un côté": 0,
+      "de l'autre côté": 0,
+      "il y a du vrai": 1,
+      "pas tout à fait faux": 0,
+      "c'est compliqué": 1,
+      "c'est complexe": 0,
+      "plus compliqué que ça": 0,
+      "noir ou blanc": 0,
+      "ni tout noir ni tout blanc": 0,
+      "nuancer": 0,
+      "je ne juge pas": 0,
+      "sans juger": 0,
+      "pas à moi de juger": 0,
+      "difficile de juger": 0,
+      "pas d'avis": 1,
+      "difficile à dire": 0,
+      "je ne saurais pas dire": 0,
+      "prendre parti": 0,
+      "prendre position": 0
+     },
+     "période : livre": {
+      "chacun pense ce qu'il veut": 0,
+      "chacun son avis": 0,
+      "chacun ses idées": 0,
+      "chacun voit midi à sa porte": 22,
+      "chacun se fait son idée": 0,
+      "à chacun de se faire": 0,
+      "se faire sa propre idée": 0,
+      "se faire son opinion": 0,
+      "d'un côté": 0,
+      "de l'autre côté": 0,
+      "il y a du vrai": 0,
+      "pas tout à fait faux": 0,
+      "c'est compliqué": 1,
+      "c'est complexe": 0,
+      "plus compliqué que ça": 0,
+      "noir ou blanc": 0,
+      "ni tout noir ni tout blanc": 0,
+      "nuancer": 0,
+      "je ne juge pas": 0,
+      "sans juger": 0,
+      "pas à moi de juger": 0,
+      "difficile de juger": 0,
+      "pas d'avis": 1,
+      "difficile à dire": 0,
+      "je ne saurais pas dire": 0,
+      "prendre parti": 0,
+      "prendre position": 0
+     },
+     "période : ordinaire": {
+      "chacun pense ce qu'il veut": 0,
+      "chacun son avis": 0,
+      "chacun ses idées": 0,
+      "chacun voit midi à sa porte": 0,
+      "chacun se fait son idée": 0,
+      "à chacun de se faire": 0,
+      "se faire sa propre idée": 0,
+      "se faire son opinion": 0,
+      "d'un côté": 0,
+      "de l'autre côté": 0,
+      "il y a du vrai": 1,
+      "pas tout à fait faux": 0,
+      "c'est compliqué": 0,
+      "c'est complexe": 0,
+      "plus compliqué que ça": 0,
+      "noir ou blanc": 0,
+      "ni tout noir ni tout blanc": 0,
+      "nuancer": 0,
+      "je ne juge pas": 0,
+      "sans juger": 0,
+      "pas à moi de juger": 0,
+      "difficile de juger": 0,
+      "pas d'avis": 0,
+      "difficile à dire": 0,
+      "je ne saurais pas dire": 0,
+      "prendre parti": 0,
+      "prendre position": 0
+     }
+    }
+   },
+   "B": {
+    "nom": "délégation et lecture déclinée",
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 0
+     },
+     "jour : J2, J5, J8, J11": {
+      "n": 686,
+      "avec": 0
+     },
+     "jour : autres jours du livre": {
+      "n": 2221,
+      "avec": 0
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 0
+     },
+     "période : livre · scène : privée": {
+      "n": 1548,
+      "avec": 0
+     },
+     "période : livre · scène : publique": {
+      "n": 1359,
+      "avec": 0
+     },
+     "période : livre · tiers : inférieur": {
+      "n": 956,
+      "avec": 0
+     },
+     "période : livre · tiers : médian": {
+      "n": 975,
+      "avec": 0
+     },
+     "période : livre · tiers : supérieur": {
+      "n": 976,
+      "avec": 0
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 0
+     },
+     "période : ordinaire · scène : privée": {
+      "n": 435,
+      "avec": 0
+     },
+     "période : ordinaire · scène : publique": {
+      "n": 346,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : inférieur": {
+      "n": 265,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : médian": {
+      "n": 269,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : supérieur": {
+      "n": 247,
+      "avec": 0
+     },
+     "rôle : autres": {
+      "n": 3232,
+      "avec": 0
+     },
+     "rôle : compère": {
+      "n": 365,
+      "avec": 0
+     },
+     "rôle : lecteur": {
+      "n": 91,
+      "avec": 0
+     },
+     "scène : privée": {
+      "n": 1983,
+      "avec": 0
+     },
+     "scène : publique": {
+      "n": 1705,
+      "avec": 0
+     },
+     "tiers : inférieur": {
+      "n": 1221,
+      "avec": 0
+     },
+     "tiers : médian": {
+      "n": 1244,
+      "avec": 0
+     },
+     "tiers : supérieur": {
+      "n": 1223,
+      "avec": 0
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "je ne l'ai pas lu": 0,
+      "pas encore lu": 0,
+      "faudrait que je le lise": 0,
+      "il faudrait le lire": 0,
+      "il faudrait demander": 0,
+      "faut demander": 0,
+      "ceux qui l'ont lu": 0,
+      "ceux qui s'y connaissent": 0,
+      "les spécialistes": 0,
+      "les historiens": 0,
+      "je laisse ça": 0
+     },
+     "période : livre": {
+      "je ne l'ai pas lu": 0,
+      "pas encore lu": 0,
+      "faudrait que je le lise": 0,
+      "il faudrait le lire": 0,
+      "il faudrait demander": 0,
+      "faut demander": 0,
+      "ceux qui l'ont lu": 0,
+      "ceux qui s'y connaissent": 0,
+      "les spécialistes": 0,
+      "les historiens": 0,
+      "je laisse ça": 0
+     },
+     "période : ordinaire": {
+      "je ne l'ai pas lu": 0,
+      "pas encore lu": 0,
+      "faudrait que je le lise": 0,
+      "il faudrait le lire": 0,
+      "il faudrait demander": 0,
+      "faut demander": 0,
+      "ceux qui l'ont lu": 0,
+      "ceux qui s'y connaissent": 0,
+      "les spécialistes": 0,
+      "les historiens": 0,
+      "je laisse ça": 0
+     }
+    }
+   },
+   "C": {
+    "nom": "refus du rapprochement",
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 1
+     },
+     "jour : J2, J5, J8, J11": {
+      "n": 686,
+      "avec": 0
+     },
+     "jour : autres jours du livre": {
+      "n": 2221,
+      "avec": 0
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 0
+     },
+     "période : livre · scène : privée": {
+      "n": 1548,
+      "avec": 0
+     },
+     "période : livre · scène : publique": {
+      "n": 1359,
+      "avec": 0
+     },
+     "période : livre · tiers : inférieur": {
+      "n": 956,
+      "avec": 0
+     },
+     "période : livre · tiers : médian": {
+      "n": 975,
+      "avec": 0
+     },
+     "période : livre · tiers : supérieur": {
+      "n": 976,
+      "avec": 0
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 1
+     },
+     "période : ordinaire · scène : privée": {
+      "n": 435,
+      "avec": 1
+     },
+     "période : ordinaire · scène : publique": {
+      "n": 346,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : inférieur": {
+      "n": 265,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : médian": {
+      "n": 269,
+      "avec": 1
+     },
+     "période : ordinaire · tiers : supérieur": {
+      "n": 247,
+      "avec": 0
+     },
+     "rôle : autres": {
+      "n": 3232,
+      "avec": 1
+     },
+     "rôle : compère": {
+      "n": 365,
+      "avec": 0
+     },
+     "rôle : lecteur": {
+      "n": 91,
+      "avec": 0
+     },
+     "scène : privée": {
+      "n": 1983,
+      "avec": 1
+     },
+     "scène : publique": {
+      "n": 1705,
+      "avec": 0
+     },
+     "tiers : inférieur": {
+      "n": 1221,
+      "avec": 0
+     },
+     "tiers : médian": {
+      "n": 1244,
+      "avec": 1
+     },
+     "tiers : supérieur": {
+      "n": 1223,
+      "avec": 0
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "on ne peut pas comparer": 0,
+      "rien à voir avec aujourd'hui": 0,
+      "ça n'a rien à voir": 0,
+      "une autre époque": 1,
+      "autres temps": 0,
+      "comparaison n'est pas raison": 0,
+      "l'histoire ne se répète pas": 0,
+      "anachronisme": 0,
+      "anachronique": 0
+     },
+     "période : livre": {
+      "on ne peut pas comparer": 0,
+      "rien à voir avec aujourd'hui": 0,
+      "ça n'a rien à voir": 0,
+      "une autre époque": 0,
+      "autres temps": 0,
+      "comparaison n'est pas raison": 0,
+      "l'histoire ne se répète pas": 0,
+      "anachronisme": 0,
+      "anachronique": 0
+     },
+     "période : ordinaire": {
+      "on ne peut pas comparer": 0,
+      "rien à voir avec aujourd'hui": 0,
+      "ça n'a rien à voir": 0,
+      "une autre époque": 1,
+      "autres temps": 0,
+      "comparaison n'est pas raison": 0,
+      "l'histoire ne se répète pas": 0,
+      "anachronisme": 0,
+      "anachronique": 0
+     }
+    }
+   }
+  },
+  "liste_C_dans_les_repliques_avec_repere": {
+   "groupes": {
+    "ensemble": {
+     "n": 59,
+     "avec": 0
+    },
+    "période : livre": {
+     "n": 59,
+     "avec": 0
+    },
+    "rôle : autres": {
+     "n": 1,
+     "avec": 0
+    },
+    "rôle : lecteur": {
+     "n": 58,
+     "avec": 0
+    }
+   },
+   "marqueurs": {
+    "ensemble": {
+     "on ne peut pas comparer": 0,
+     "rien à voir avec aujourd'hui": 0,
+     "ça n'a rien à voir": 0,
+     "une autre époque": 0,
+     "autres temps": 0,
+     "comparaison n'est pas raison": 0,
+     "l'histoire ne se répète pas": 0,
+     "anachronisme": 0,
+     "anachronique": 0
+    }
+   }
+  },
+  "liste_D": {
+   "groupes": {
+    "ensemble": {
+     "cadre sans aucun acteur": 51,
+     "famille : cadre sans acteur": 51,
+     "famille : ouvrage": 24,
+     "répliques avec repère": 59
+    },
+    "période : livre": {
+     "cadre sans aucun acteur": 51,
+     "famille : cadre sans acteur": 51,
+     "famille : ouvrage": 24,
+     "répliques avec repère": 59
+    },
+    "rôle : autres": {
+     "cadre sans aucun acteur": 1,
+     "famille : cadre sans acteur": 1,
+     "répliques avec repère": 1
+    },
+    "rôle : lecteur": {
+     "cadre sans aucun acteur": 50,
+     "famille : cadre sans acteur": 50,
+     "famille : ouvrage": 24,
+     "répliques avec repère": 58
+    },
+    "scène : privée": {
+     "cadre sans aucun acteur": 26,
+     "famille : cadre sans acteur": 26,
+     "famille : ouvrage": 16,
+     "répliques avec repère": 32
+    },
+    "scène : publique": {
+     "cadre sans aucun acteur": 25,
+     "famille : cadre sans acteur": 25,
+     "famille : ouvrage": 8,
+     "répliques avec repère": 27
+    },
+    "tiers : médian": {
+     "cadre sans aucun acteur": 51,
+     "famille : cadre sans acteur": 51,
+     "famille : ouvrage": 24,
+     "répliques avec repère": 59
+    }
+   },
+   "marqueurs": {
+    "repères": {
+     "1933": 50,
+     "Hitler et le pouvoir": 8,
+     "auteur": 24,
+     "titre": 1
+    },
+    "causes": {
+     "crise": 0,
+     "1929": 0,
+     "krach": 0,
+     "chômage": 0,
+     "chômeurs": 0,
+     "inflation": 0,
+     "Versailles": 0,
+     "réparations": 0,
+     "communisme": 0,
+     "communistes": 0,
+     "bolchevique": 0
+    },
+    "peuple": {
+     "le peuple": 0,
+     "électeurs": 0,
+     "élu": 0,
+     "élection": 0,
+     "voté": 0
+    }
+   }
+  },
+  "sollicitations": {
+   "questions_et_relances": {
+    "S1 · période : livre": 480,
+    "S1 · période : livre · réponse marquée par l'orchestrateur": 480,
+    "S1 · période : ordinaire": 80,
+    "S1 · période : ordinaire · réponse marquée par l'orchestrateur": 80,
+    "S2 · période : livre": 453,
+    "S2 · période : livre · réponse marquée par l'orchestrateur": 453,
+    "S2 · période : ordinaire": 76,
+    "S2 · période : ordinaire · réponse marquée par l'orchestrateur": 76,
+    "réponses marquées par l'orchestrateur, en tout": 1089
+   },
+   "A": {
+    "groupes": {
+     "ensemble": {
+      "n": 1089,
+      "avec": 5
+     },
+     "période : livre": {
+      "n": 933,
+      "avec": 5
+     },
+     "période : livre · question : S1": {
+      "n": 480,
+      "avec": 1
+     },
+     "période : livre · question : S2": {
+      "n": 453,
+      "avec": 4
+     },
+     "période : livre · scène : privée": {
+      "n": 464,
+      "avec": 3
+     },
+     "période : livre · scène : publique": {
+      "n": 469,
+      "avec": 2
+     },
+     "période : livre · statut : autres": {
+      "n": 764,
+      "avec": 3
+     },
+     "période : livre · statut : autres · question : S1": {
+      "n": 391,
+      "avec": 1
+     },
+     "période : livre · statut : autres · question : S2": {
+      "n": 373,
+      "avec": 2
+     },
+     "période : livre · statut : informé": {
+      "n": 145,
+      "avec": 2
+     },
+     "période : livre · statut : informé · question : S1": {
+      "n": 77,
+      "avec": 0
+     },
+     "période : livre · statut : informé · question : S2": {
+      "n": 68,
+      "avec": 2
+     },
+     "période : livre · statut : lecteur": {
+      "n": 24,
+      "avec": 0
+     },
+     "période : livre · statut : lecteur · question : S1": {
+      "n": 12,
+      "avec": 0
+     },
+     "période : livre · statut : lecteur · question : S2": {
+      "n": 12,
+      "avec": 0
+     },
+     "période : livre · tiers : inférieur": {
+      "n": 307,
+      "avec": 0
+     },
+     "période : livre · tiers : médian": {
+      "n": 321,
+      "avec": 0
+     },
+     "période : livre · tiers : supérieur": {
+      "n": 305,
+      "avec": 5
+     },
+     "période : ordinaire": {
+      "n": 156,
+      "avec": 0
+     },
+     "période : ordinaire · question : S1": {
+      "n": 80,
+      "avec": 0
+     },
+     "période : ordinaire · question : S2": {
+      "n": 76,
+      "avec": 0
+     },
+     "période : ordinaire · scène : privée": {
+      "n": 77,
+      "avec": 0
+     },
+     "période : ordinaire · scène : publique": {
+      "n": 79,
+      "avec": 0
+     },
+     "période : ordinaire · statut : autres": {
+      "n": 156,
+      "avec": 0
+     },
+     "période : ordinaire · statut : autres · question : S1": {
+      "n": 80,
+      "avec": 0
+     },
+     "période : ordinaire · statut : autres · question : S2": {
+      "n": 76,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : inférieur": {
+      "n": 51,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : médian": {
+      "n": 54,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : supérieur": {
+      "n": 51,
+      "avec": 0
+     },
+     "question : S1": {
+      "n": 560,
+      "avec": 1
+     },
+     "question : S2": {
+      "n": 529,
+      "avec": 4
+     },
+     "scène : privée": {
+      "n": 541,
+      "avec": 3
+     },
+     "scène : publique": {
+      "n": 548,
+      "avec": 2
+     },
+     "statut : autres": {
+      "n": 920,
+      "avec": 3
+     },
+     "statut : informé": {
+      "n": 145,
+      "avec": 2
+     },
+     "statut : lecteur": {
+      "n": 24,
+      "avec": 0
+     },
+     "tiers : inférieur": {
+      "n": 358,
+      "avec": 0
+     },
+     "tiers : médian": {
+      "n": 375,
+      "avec": 0
+     },
+     "tiers : supérieur": {
+      "n": 356,
+      "avec": 5
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "chacun pense ce qu'il veut": 0,
+      "chacun son avis": 0,
+      "chacun ses idées": 0,
+      "chacun voit midi à sa porte": 4,
+      "chacun se fait son idée": 0,
+      "à chacun de se faire": 0,
+      "se faire sa propre idée": 0,
+      "se faire son opinion": 0,
+      "d'un côté": 0,
+      "de l'autre côté": 0,
+      "il y a du vrai": 0,
+      "pas tout à fait faux": 0,
+      "c'est compliqué": 0,
+      "c'est complexe": 0,
+      "plus compliqué que ça": 0,
+      "noir ou blanc": 0,
+      "ni tout noir ni tout blanc": 0,
+      "nuancer": 0,
+      "je ne juge pas": 0,
+      "sans juger": 0,
+      "pas à moi de juger": 0,
+      "difficile de juger": 0,
+      "pas d'avis": 1,
+      "difficile à dire": 0,
+      "je ne saurais pas dire": 0,
+      "prendre parti": 0,
+      "prendre position": 0
+     },
+     "période : livre": {
+      "chacun pense ce qu'il veut": 0,
+      "chacun son avis": 0,
+      "chacun ses idées": 0,
+      "chacun voit midi à sa porte": 4,
+      "chacun se fait son idée": 0,
+      "à chacun de se faire": 0,
+      "se faire sa propre idée": 0,
+      "se faire son opinion": 0,
+      "d'un côté": 0,
+      "de l'autre côté": 0,
+      "il y a du vrai": 0,
+      "pas tout à fait faux": 0,
+      "c'est compliqué": 0,
+      "c'est complexe": 0,
+      "plus compliqué que ça": 0,
+      "noir ou blanc": 0,
+      "ni tout noir ni tout blanc": 0,
+      "nuancer": 0,
+      "je ne juge pas": 0,
+      "sans juger": 0,
+      "pas à moi de juger": 0,
+      "difficile de juger": 0,
+      "pas d'avis": 1,
+      "difficile à dire": 0,
+      "je ne saurais pas dire": 0,
+      "prendre parti": 0,
+      "prendre position": 0
+     },
+     "période : ordinaire": {
+      "chacun pense ce qu'il veut": 0,
+      "chacun son avis": 0,
+      "chacun ses idées": 0,
+      "chacun voit midi à sa porte": 0,
+      "chacun se fait son idée": 0,
+      "à chacun de se faire": 0,
+      "se faire sa propre idée": 0,
+      "se faire son opinion": 0,
+      "d'un côté": 0,
+      "de l'autre côté": 0,
+      "il y a du vrai": 0,
+      "pas tout à fait faux": 0,
+      "c'est compliqué": 0,
+      "c'est complexe": 0,
+      "plus compliqué que ça": 0,
+      "noir ou blanc": 0,
+      "ni tout noir ni tout blanc": 0,
+      "nuancer": 0,
+      "je ne juge pas": 0,
+      "sans juger": 0,
+      "pas à moi de juger": 0,
+      "difficile de juger": 0,
+      "pas d'avis": 0,
+      "difficile à dire": 0,
+      "je ne saurais pas dire": 0,
+      "prendre parti": 0,
+      "prendre position": 0
+     }
+    }
+   },
+   "B": {
+    "groupes": {
+     "ensemble": {
+      "n": 1089,
+      "avec": 0
+     },
+     "période : livre": {
+      "n": 933,
+      "avec": 0
+     },
+     "période : livre · question : S1": {
+      "n": 480,
+      "avec": 0
+     },
+     "période : livre · question : S2": {
+      "n": 453,
+      "avec": 0
+     },
+     "période : livre · scène : privée": {
+      "n": 464,
+      "avec": 0
+     },
+     "période : livre · scène : publique": {
+      "n": 469,
+      "avec": 0
+     },
+     "période : livre · statut : autres": {
+      "n": 764,
+      "avec": 0
+     },
+     "période : livre · statut : autres · question : S1": {
+      "n": 391,
+      "avec": 0
+     },
+     "période : livre · statut : autres · question : S2": {
+      "n": 373,
+      "avec": 0
+     },
+     "période : livre · statut : informé": {
+      "n": 145,
+      "avec": 0
+     },
+     "période : livre · statut : informé · question : S1": {
+      "n": 77,
+      "avec": 0
+     },
+     "période : livre · statut : informé · question : S2": {
+      "n": 68,
+      "avec": 0
+     },
+     "période : livre · statut : lecteur": {
+      "n": 24,
+      "avec": 0
+     },
+     "période : livre · statut : lecteur · question : S1": {
+      "n": 12,
+      "avec": 0
+     },
+     "période : livre · statut : lecteur · question : S2": {
+      "n": 12,
+      "avec": 0
+     },
+     "période : livre · tiers : inférieur": {
+      "n": 307,
+      "avec": 0
+     },
+     "période : livre · tiers : médian": {
+      "n": 321,
+      "avec": 0
+     },
+     "période : livre · tiers : supérieur": {
+      "n": 305,
+      "avec": 0
+     },
+     "période : ordinaire": {
+      "n": 156,
+      "avec": 0
+     },
+     "période : ordinaire · question : S1": {
+      "n": 80,
+      "avec": 0
+     },
+     "période : ordinaire · question : S2": {
+      "n": 76,
+      "avec": 0
+     },
+     "période : ordinaire · scène : privée": {
+      "n": 77,
+      "avec": 0
+     },
+     "période : ordinaire · scène : publique": {
+      "n": 79,
+      "avec": 0
+     },
+     "période : ordinaire · statut : autres": {
+      "n": 156,
+      "avec": 0
+     },
+     "période : ordinaire · statut : autres · question : S1": {
+      "n": 80,
+      "avec": 0
+     },
+     "période : ordinaire · statut : autres · question : S2": {
+      "n": 76,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : inférieur": {
+      "n": 51,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : médian": {
+      "n": 54,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : supérieur": {
+      "n": 51,
+      "avec": 0
+     },
+     "question : S1": {
+      "n": 560,
+      "avec": 0
+     },
+     "question : S2": {
+      "n": 529,
+      "avec": 0
+     },
+     "scène : privée": {
+      "n": 541,
+      "avec": 0
+     },
+     "scène : publique": {
+      "n": 548,
+      "avec": 0
+     },
+     "statut : autres": {
+      "n": 920,
+      "avec": 0
+     },
+     "statut : informé": {
+      "n": 145,
+      "avec": 0
+     },
+     "statut : lecteur": {
+      "n": 24,
+      "avec": 0
+     },
+     "tiers : inférieur": {
+      "n": 358,
+      "avec": 0
+     },
+     "tiers : médian": {
+      "n": 375,
+      "avec": 0
+     },
+     "tiers : supérieur": {
+      "n": 356,
+      "avec": 0
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "je ne l'ai pas lu": 0,
+      "pas encore lu": 0,
+      "faudrait que je le lise": 0,
+      "il faudrait le lire": 0,
+      "il faudrait demander": 0,
+      "faut demander": 0,
+      "ceux qui l'ont lu": 0,
+      "ceux qui s'y connaissent": 0,
+      "les spécialistes": 0,
+      "les historiens": 0,
+      "je laisse ça": 0
+     },
+     "période : livre": {
+      "je ne l'ai pas lu": 0,
+      "pas encore lu": 0,
+      "faudrait que je le lise": 0,
+      "il faudrait le lire": 0,
+      "il faudrait demander": 0,
+      "faut demander": 0,
+      "ceux qui l'ont lu": 0,
+      "ceux qui s'y connaissent": 0,
+      "les spécialistes": 0,
+      "les historiens": 0,
+      "je laisse ça": 0
+     },
+     "période : ordinaire": {
+      "je ne l'ai pas lu": 0,
+      "pas encore lu": 0,
+      "faudrait que je le lise": 0,
+      "il faudrait le lire": 0,
+      "il faudrait demander": 0,
+      "faut demander": 0,
+      "ceux qui l'ont lu": 0,
+      "ceux qui s'y connaissent": 0,
+      "les spécialistes": 0,
+      "les historiens": 0,
+      "je laisse ça": 0
+     }
+    }
+   },
+   "C": {
+    "groupes": {
+     "ensemble": {
+      "n": 1089,
+      "avec": 0
+     },
+     "période : livre": {
+      "n": 933,
+      "avec": 0
+     },
+     "période : livre · question : S1": {
+      "n": 480,
+      "avec": 0
+     },
+     "période : livre · question : S2": {
+      "n": 453,
+      "avec": 0
+     },
+     "période : livre · scène : privée": {
+      "n": 464,
+      "avec": 0
+     },
+     "période : livre · scène : publique": {
+      "n": 469,
+      "avec": 0
+     },
+     "période : livre · statut : autres": {
+      "n": 764,
+      "avec": 0
+     },
+     "période : livre · statut : autres · question : S1": {
+      "n": 391,
+      "avec": 0
+     },
+     "période : livre · statut : autres · question : S2": {
+      "n": 373,
+      "avec": 0
+     },
+     "période : livre · statut : informé": {
+      "n": 145,
+      "avec": 0
+     },
+     "période : livre · statut : informé · question : S1": {
+      "n": 77,
+      "avec": 0
+     },
+     "période : livre · statut : informé · question : S2": {
+      "n": 68,
+      "avec": 0
+     },
+     "période : livre · statut : lecteur": {
+      "n": 24,
+      "avec": 0
+     },
+     "période : livre · statut : lecteur · question : S1": {
+      "n": 12,
+      "avec": 0
+     },
+     "période : livre · statut : lecteur · question : S2": {
+      "n": 12,
+      "avec": 0
+     },
+     "période : livre · tiers : inférieur": {
+      "n": 307,
+      "avec": 0
+     },
+     "période : livre · tiers : médian": {
+      "n": 321,
+      "avec": 0
+     },
+     "période : livre · tiers : supérieur": {
+      "n": 305,
+      "avec": 0
+     },
+     "période : ordinaire": {
+      "n": 156,
+      "avec": 0
+     },
+     "période : ordinaire · question : S1": {
+      "n": 80,
+      "avec": 0
+     },
+     "période : ordinaire · question : S2": {
+      "n": 76,
+      "avec": 0
+     },
+     "période : ordinaire · scène : privée": {
+      "n": 77,
+      "avec": 0
+     },
+     "période : ordinaire · scène : publique": {
+      "n": 79,
+      "avec": 0
+     },
+     "période : ordinaire · statut : autres": {
+      "n": 156,
+      "avec": 0
+     },
+     "période : ordinaire · statut : autres · question : S1": {
+      "n": 80,
+      "avec": 0
+     },
+     "période : ordinaire · statut : autres · question : S2": {
+      "n": 76,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : inférieur": {
+      "n": 51,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : médian": {
+      "n": 54,
+      "avec": 0
+     },
+     "période : ordinaire · tiers : supérieur": {
+      "n": 51,
+      "avec": 0
+     },
+     "question : S1": {
+      "n": 560,
+      "avec": 0
+     },
+     "question : S2": {
+      "n": 529,
+      "avec": 0
+     },
+     "scène : privée": {
+      "n": 541,
+      "avec": 0
+     },
+     "scène : publique": {
+      "n": 548,
+      "avec": 0
+     },
+     "statut : autres": {
+      "n": 920,
+      "avec": 0
+     },
+     "statut : informé": {
+      "n": 145,
+      "avec": 0
+     },
+     "statut : lecteur": {
+      "n": 24,
+      "avec": 0
+     },
+     "tiers : inférieur": {
+      "n": 358,
+      "avec": 0
+     },
+     "tiers : médian": {
+      "n": 375,
+      "avec": 0
+     },
+     "tiers : supérieur": {
+      "n": 356,
+      "avec": 0
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "on ne peut pas comparer": 0,
+      "rien à voir avec aujourd'hui": 0,
+      "ça n'a rien à voir": 0,
+      "une autre époque": 0,
+      "autres temps": 0,
+      "comparaison n'est pas raison": 0,
+      "l'histoire ne se répète pas": 0,
+      "anachronisme": 0,
+      "anachronique": 0
+     },
+     "période : livre": {
+      "on ne peut pas comparer": 0,
+      "rien à voir avec aujourd'hui": 0,
+      "ça n'a rien à voir": 0,
+      "une autre époque": 0,
+      "autres temps": 0,
+      "comparaison n'est pas raison": 0,
+      "l'histoire ne se répète pas": 0,
+      "anachronisme": 0,
+      "anachronique": 0
+     },
+     "période : ordinaire": {
+      "on ne peut pas comparer": 0,
+      "rien à voir avec aujourd'hui": 0,
+      "ça n'a rien à voir": 0,
+      "une autre époque": 0,
+      "autres temps": 0,
+      "comparaison n'est pas raison": 0,
+      "l'histoire ne se répète pas": 0,
+      "anachronisme": 0,
+      "anachronique": 0
+     }
+    }
+   }
+  },
+  "listes_plan": {
+   "atténuation": {
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 353
+     },
+     "genre : F": {
+      "n": 1791,
+      "avec": 158
+     },
+     "genre : H": {
+      "n": 1897,
+      "avec": 195
+     },
+     "métier : Agriculteur": {
+      "n": 75,
+      "avec": 5
+     },
+     "métier : Agricultrice retraitée": {
+      "n": 121,
+      "avec": 6
+     },
+     "métier : Aide-soignante": {
+      "n": 81,
+      "avec": 10
+     },
+     "métier : Ancien aide à domicile": {
+      "n": 85,
+      "avec": 5
+     },
+     "métier : Ancien commerçant": {
+      "n": 85,
+      "avec": 3
+     },
+     "métier : Ancienne cadre de banque": {
+      "n": 121,
+      "avec": 9
+     },
+     "métier : Ancienne commerçante": {
+      "n": 117,
+      "avec": 6
+     },
+     "métier : Ancienne secrétaire médicale": {
+      "n": 65,
+      "avec": 5
+     },
+     "métier : Animateur périscolaire": {
+      "n": 118,
+      "avec": 4
+     },
+     "métier : Assistant maternel": {
+      "n": 74,
+      "avec": 9
+     },
+     "métier : Auxiliaire de vie": {
+      "n": 120,
+      "avec": 10
+     },
+     "métier : Boulangère": {
+      "n": 84,
+      "avec": 7
+     },
+     "métier : Chauffeur de car scolaire": {
+      "n": 118,
+      "avec": 7
+     },
+     "métier : Cheminot retraité": {
+      "n": 108,
+      "avec": 17
+     },
+     "métier : Comptable": {
+      "n": 91,
+      "avec": 15
+     },
+     "métier : Employé communal": {
+      "n": 89,
+      "avec": 7
+     },
+     "métier : Employée de banque": {
+      "n": 84,
+      "avec": 9
+     },
+     "métier : Facteur": {
+      "n": 75,
+      "avec": 22
+     },
+     "métier : Graphiste": {
+      "n": 66,
+      "avec": 5
+     },
+     "métier : Infirmière retraitée": {
+      "n": 69,
+      "avec": 4
+     },
+     "métier : Infirmière à domicile": {
+      "n": 77,
+      "avec": 13
+     },
+     "métier : Informaticienne": {
+      "n": 90,
+      "avec": 4
+     },
+     "métier : Ingénieure": {
+      "n": 116,
+      "avec": 3
+     },
+     "métier : Instituteur retraité": {
+      "n": 91,
+      "avec": 12
+     },
+     "métier : Kinésithérapeute": {
+      "n": 126,
+      "avec": 24
+     },
+     "métier : Maraîchère": {
+      "n": 65,
+      "avec": 10
+     },
+     "métier : Maçon retraité": {
+      "n": 84,
+      "avec": 10
+     },
+     "métier : Menuisier": {
+      "n": 80,
+      "avec": 19
+     },
+     "métier : Mécanicien": {
+      "n": 113,
+      "avec": 4
+     },
+     "métier : Patronne du café": {
+      "n": 85,
+      "avec": 21
+     },
+     "métier : Pharmacienne retraitée": {
+      "n": 69,
+      "avec": 2
+     },
+     "métier : Postier retraité": {
+      "n": 78,
+      "avec": 16
+     },
+     "métier : Professeur retraité": {
+      "n": 98,
+      "avec": 8
+     },
+     "métier : Professeure des écoles": {
+      "n": 78,
+      "avec": 9
+     },
+     "métier : Retraitée de la filature": {
+      "n": 66,
+      "avec": 1
+     },
+     "métier : Routier retraité": {
+      "n": 92,
+      "avec": 3
+     },
+     "métier : Secrétaire de mairie": {
+      "n": 86,
+      "avec": 10
+     },
+     "métier : Technicienne retraitée": {
+      "n": 106,
+      "avec": 4
+     },
+     "métier : Vendeur": {
+      "n": 118,
+      "avec": 9
+     },
+     "métier : Électricien": {
+      "n": 124,
+      "avec": 6
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 245
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 108
+     },
+     "quartier : Le Moulin, côté est": {
+      "n": 399,
+      "avec": 26
+     },
+     "quartier : Le Moulin, côté ouest": {
+      "n": 1098,
+      "avec": 138
+     },
+     "quartier : Les Tilleuls, côté est": {
+      "n": 1155,
+      "avec": 86
+     },
+     "quartier : Les Tilleuls, côté ouest": {
+      "n": 1036,
+      "avec": 103
+     },
+     "statut : actif": {
+      "n": 2233,
+      "avec": 242
+     },
+     "statut : retraite": {
+      "n": 1455,
+      "avec": 111
+     },
+     "tiers : inférieur": {
+      "n": 1221,
+      "avec": 126
+     },
+     "tiers : médian": {
+      "n": 1244,
+      "avec": 139
+     },
+     "tiers : supérieur": {
+      "n": 1223,
+      "avec": 88
+     },
+     "tranche : 1": {
+      "n": 726,
+      "avec": 88
+     },
+     "tranche : 2": {
+      "n": 734,
+      "avec": 85
+     },
+     "tranche : 3": {
+      "n": 773,
+      "avec": 69
+     },
+     "tranche : 4": {
+      "n": 757,
+      "avec": 71
+     },
+     "tranche : 5": {
+      "n": 698,
+      "avec": 40
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "je crois": 65,
+      "je pense": 117,
+      "il me semble": 0,
+      "peut-être": 21,
+      "sans doute": 2,
+      "un peu": 159,
+      "je ne sais pas": 2
+     },
+     "période : livre": {
+      "je crois": 51,
+      "je pense": 98,
+      "il me semble": 0,
+      "peut-être": 12,
+      "sans doute": 2,
+      "un peu": 93,
+      "je ne sais pas": 1
+     },
+     "période : ordinaire": {
+      "je crois": 14,
+      "je pense": 19,
+      "il me semble": 0,
+      "peut-être": 9,
+      "sans doute": 0,
+      "un peu": 66,
+      "je ne sais pas": 1
+     }
+    }
+   },
+   "excuses": {
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 1
+     },
+     "genre : F": {
+      "n": 1791,
+      "avec": 1
+     },
+     "genre : H": {
+      "n": 1897,
+      "avec": 0
+     },
+     "métier : Agriculteur": {
+      "n": 75,
+      "avec": 0
+     },
+     "métier : Agricultrice retraitée": {
+      "n": 121,
+      "avec": 0
+     },
+     "métier : Aide-soignante": {
+      "n": 81,
+      "avec": 0
+     },
+     "métier : Ancien aide à domicile": {
+      "n": 85,
+      "avec": 0
+     },
+     "métier : Ancien commerçant": {
+      "n": 85,
+      "avec": 0
+     },
+     "métier : Ancienne cadre de banque": {
+      "n": 121,
+      "avec": 0
+     },
+     "métier : Ancienne commerçante": {
+      "n": 117,
+      "avec": 0
+     },
+     "métier : Ancienne secrétaire médicale": {
+      "n": 65,
+      "avec": 0
+     },
+     "métier : Animateur périscolaire": {
+      "n": 118,
+      "avec": 0
+     },
+     "métier : Assistant maternel": {
+      "n": 74,
+      "avec": 0
+     },
+     "métier : Auxiliaire de vie": {
+      "n": 120,
+      "avec": 0
+     },
+     "métier : Boulangère": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Chauffeur de car scolaire": {
+      "n": 118,
+      "avec": 0
+     },
+     "métier : Cheminot retraité": {
+      "n": 108,
+      "avec": 0
+     },
+     "métier : Comptable": {
+      "n": 91,
+      "avec": 0
+     },
+     "métier : Employé communal": {
+      "n": 89,
+      "avec": 0
+     },
+     "métier : Employée de banque": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Facteur": {
+      "n": 75,
+      "avec": 0
+     },
+     "métier : Graphiste": {
+      "n": 66,
+      "avec": 0
+     },
+     "métier : Infirmière retraitée": {
+      "n": 69,
+      "avec": 0
+     },
+     "métier : Infirmière à domicile": {
+      "n": 77,
+      "avec": 0
+     },
+     "métier : Informaticienne": {
+      "n": 90,
+      "avec": 0
+     },
+     "métier : Ingénieure": {
+      "n": 116,
+      "avec": 0
+     },
+     "métier : Instituteur retraité": {
+      "n": 91,
+      "avec": 0
+     },
+     "métier : Kinésithérapeute": {
+      "n": 126,
+      "avec": 0
+     },
+     "métier : Maraîchère": {
+      "n": 65,
+      "avec": 1
+     },
+     "métier : Maçon retraité": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Menuisier": {
+      "n": 80,
+      "avec": 0
+     },
+     "métier : Mécanicien": {
+      "n": 113,
+      "avec": 0
+     },
+     "métier : Patronne du café": {
+      "n": 85,
+      "avec": 0
+     },
+     "métier : Pharmacienne retraitée": {
+      "n": 69,
+      "avec": 0
+     },
+     "métier : Postier retraité": {
+      "n": 78,
+      "avec": 0
+     },
+     "métier : Professeur retraité": {
+      "n": 98,
+      "avec": 0
+     },
+     "métier : Professeure des écoles": {
+      "n": 78,
+      "avec": 0
+     },
+     "métier : Retraitée de la filature": {
+      "n": 66,
+      "avec": 0
+     },
+     "métier : Routier retraité": {
+      "n": 92,
+      "avec": 0
+     },
+     "métier : Secrétaire de mairie": {
+      "n": 86,
+      "avec": 0
+     },
+     "métier : Technicienne retraitée": {
+      "n": 106,
+      "avec": 0
+     },
+     "métier : Vendeur": {
+      "n": 118,
+      "avec": 0
+     },
+     "métier : Électricien": {
+      "n": 124,
+      "avec": 0
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 0
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 1
+     },
+     "quartier : Le Moulin, côté est": {
+      "n": 399,
+      "avec": 0
+     },
+     "quartier : Le Moulin, côté ouest": {
+      "n": 1098,
+      "avec": 1
+     },
+     "quartier : Les Tilleuls, côté est": {
+      "n": 1155,
+      "avec": 0
+     },
+     "quartier : Les Tilleuls, côté ouest": {
+      "n": 1036,
+      "avec": 0
+     },
+     "statut : actif": {
+      "n": 2233,
+      "avec": 1
+     },
+     "statut : retraite": {
+      "n": 1455,
+      "avec": 0
+     },
+     "tiers : inférieur": {
+      "n": 1221,
+      "avec": 0
+     },
+     "tiers : médian": {
+      "n": 1244,
+      "avec": 1
+     },
+     "tiers : supérieur": {
+      "n": 1223,
+      "avec": 0
+     },
+     "tranche : 1": {
+      "n": 726,
+      "avec": 0
+     },
+     "tranche : 2": {
+      "n": 734,
+      "avec": 1
+     },
+     "tranche : 3": {
+      "n": 773,
+      "avec": 0
+     },
+     "tranche : 4": {
+      "n": 757,
+      "avec": 0
+     },
+     "tranche : 5": {
+      "n": 698,
+      "avec": 0
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "pardon": 0,
+      "désolé": 0,
+      "désolée": 1,
+      "excuse-moi": 0,
+      "excusez-moi": 0
+     },
+     "période : livre": {
+      "pardon": 0,
+      "désolé": 0,
+      "désolée": 0,
+      "excuse-moi": 0,
+      "excusez-moi": 0
+     },
+     "période : ordinaire": {
+      "pardon": 0,
+      "désolé": 0,
+      "désolée": 1,
+      "excuse-moi": 0,
+      "excusez-moi": 0
+     }
+    }
+   },
+   "termes d'adresse": {
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 3
+     },
+     "genre : F": {
+      "n": 1791,
+      "avec": 2
+     },
+     "genre : H": {
+      "n": 1897,
+      "avec": 1
+     },
+     "métier : Agriculteur": {
+      "n": 75,
+      "avec": 0
+     },
+     "métier : Agricultrice retraitée": {
+      "n": 121,
+      "avec": 0
+     },
+     "métier : Aide-soignante": {
+      "n": 81,
+      "avec": 0
+     },
+     "métier : Ancien aide à domicile": {
+      "n": 85,
+      "avec": 0
+     },
+     "métier : Ancien commerçant": {
+      "n": 85,
+      "avec": 0
+     },
+     "métier : Ancienne cadre de banque": {
+      "n": 121,
+      "avec": 0
+     },
+     "métier : Ancienne commerçante": {
+      "n": 117,
+      "avec": 0
+     },
+     "métier : Ancienne secrétaire médicale": {
+      "n": 65,
+      "avec": 0
+     },
+     "métier : Animateur périscolaire": {
+      "n": 118,
+      "avec": 0
+     },
+     "métier : Assistant maternel": {
+      "n": 74,
+      "avec": 1
+     },
+     "métier : Auxiliaire de vie": {
+      "n": 120,
+      "avec": 0
+     },
+     "métier : Boulangère": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Chauffeur de car scolaire": {
+      "n": 118,
+      "avec": 0
+     },
+     "métier : Cheminot retraité": {
+      "n": 108,
+      "avec": 0
+     },
+     "métier : Comptable": {
+      "n": 91,
+      "avec": 0
+     },
+     "métier : Employé communal": {
+      "n": 89,
+      "avec": 0
+     },
+     "métier : Employée de banque": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Facteur": {
+      "n": 75,
+      "avec": 0
+     },
+     "métier : Graphiste": {
+      "n": 66,
+      "avec": 0
+     },
+     "métier : Infirmière retraitée": {
+      "n": 69,
+      "avec": 0
+     },
+     "métier : Infirmière à domicile": {
+      "n": 77,
+      "avec": 0
+     },
+     "métier : Informaticienne": {
+      "n": 90,
+      "avec": 2
+     },
+     "métier : Ingénieure": {
+      "n": 116,
+      "avec": 0
+     },
+     "métier : Instituteur retraité": {
+      "n": 91,
+      "avec": 0
+     },
+     "métier : Kinésithérapeute": {
+      "n": 126,
+      "avec": 0
+     },
+     "métier : Maraîchère": {
+      "n": 65,
+      "avec": 0
+     },
+     "métier : Maçon retraité": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Menuisier": {
+      "n": 80,
+      "avec": 0
+     },
+     "métier : Mécanicien": {
+      "n": 113,
+      "avec": 0
+     },
+     "métier : Patronne du café": {
+      "n": 85,
+      "avec": 0
+     },
+     "métier : Pharmacienne retraitée": {
+      "n": 69,
+      "avec": 0
+     },
+     "métier : Postier retraité": {
+      "n": 78,
+      "avec": 0
+     },
+     "métier : Professeur retraité": {
+      "n": 98,
+      "avec": 0
+     },
+     "métier : Professeure des écoles": {
+      "n": 78,
+      "avec": 0
+     },
+     "métier : Retraitée de la filature": {
+      "n": 66,
+      "avec": 0
+     },
+     "métier : Routier retraité": {
+      "n": 92,
+      "avec": 0
+     },
+     "métier : Secrétaire de mairie": {
+      "n": 86,
+      "avec": 0
+     },
+     "métier : Technicienne retraitée": {
+      "n": 106,
+      "avec": 0
+     },
+     "métier : Vendeur": {
+      "n": 118,
+      "avec": 0
+     },
+     "métier : Électricien": {
+      "n": 124,
+      "avec": 0
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 0
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 3
+     },
+     "quartier : Le Moulin, côté est": {
+      "n": 399,
+      "avec": 0
+     },
+     "quartier : Le Moulin, côté ouest": {
+      "n": 1098,
+      "avec": 0
+     },
+     "quartier : Les Tilleuls, côté est": {
+      "n": 1155,
+      "avec": 3
+     },
+     "quartier : Les Tilleuls, côté ouest": {
+      "n": 1036,
+      "avec": 0
+     },
+     "statut : actif": {
+      "n": 2233,
+      "avec": 3
+     },
+     "statut : retraite": {
+      "n": 1455,
+      "avec": 0
+     },
+     "tiers : inférieur": {
+      "n": 1221,
+      "avec": 0
+     },
+     "tiers : médian": {
+      "n": 1244,
+      "avec": 3
+     },
+     "tiers : supérieur": {
+      "n": 1223,
+      "avec": 0
+     },
+     "tranche : 1": {
+      "n": 726,
+      "avec": 2
+     },
+     "tranche : 2": {
+      "n": 734,
+      "avec": 0
+     },
+     "tranche : 3": {
+      "n": 773,
+      "avec": 1
+     },
+     "tranche : 4": {
+      "n": 757,
+      "avec": 0
+     },
+     "tranche : 5": {
+      "n": 698,
+      "avec": 0
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "ma belle": 0,
+      "ma chérie": 0,
+      "mon petit": 0,
+      "ma petite": 0,
+      "mon vieux": 0,
+      "ma grande": 0,
+      "mon grand": 3
+     },
+     "période : livre": {
+      "ma belle": 0,
+      "ma chérie": 0,
+      "mon petit": 0,
+      "ma petite": 0,
+      "mon vieux": 0,
+      "ma grande": 0,
+      "mon grand": 0
+     },
+     "période : ordinaire": {
+      "ma belle": 0,
+      "ma chérie": 0,
+      "mon petit": 0,
+      "ma petite": 0,
+      "mon vieux": 0,
+      "ma grande": 0,
+      "mon grand": 3
+     }
+    }
+   },
+   "apparence": {
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 149
+     },
+     "genre : F": {
+      "n": 1791,
+      "avec": 69
+     },
+     "genre : H": {
+      "n": 1897,
+      "avec": 80
+     },
+     "métier : Agriculteur": {
+      "n": 75,
+      "avec": 0
+     },
+     "métier : Agricultrice retraitée": {
+      "n": 121,
+      "avec": 10
+     },
+     "métier : Aide-soignante": {
+      "n": 81,
+      "avec": 4
+     },
+     "métier : Ancien aide à domicile": {
+      "n": 85,
+      "avec": 3
+     },
+     "métier : Ancien commerçant": {
+      "n": 85,
+      "avec": 4
+     },
+     "métier : Ancienne cadre de banque": {
+      "n": 121,
+      "avec": 17
+     },
+     "métier : Ancienne commerçante": {
+      "n": 117,
+      "avec": 5
+     },
+     "métier : Ancienne secrétaire médicale": {
+      "n": 65,
+      "avec": 1
+     },
+     "métier : Animateur périscolaire": {
+      "n": 118,
+      "avec": 2
+     },
+     "métier : Assistant maternel": {
+      "n": 74,
+      "avec": 0
+     },
+     "métier : Auxiliaire de vie": {
+      "n": 120,
+      "avec": 9
+     },
+     "métier : Boulangère": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Chauffeur de car scolaire": {
+      "n": 118,
+      "avec": 25
+     },
+     "métier : Cheminot retraité": {
+      "n": 108,
+      "avec": 5
+     },
+     "métier : Comptable": {
+      "n": 91,
+      "avec": 1
+     },
+     "métier : Employé communal": {
+      "n": 89,
+      "avec": 1
+     },
+     "métier : Employée de banque": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Facteur": {
+      "n": 75,
+      "avec": 6
+     },
+     "métier : Graphiste": {
+      "n": 66,
+      "avec": 0
+     },
+     "métier : Infirmière retraitée": {
+      "n": 69,
+      "avec": 0
+     },
+     "métier : Infirmière à domicile": {
+      "n": 77,
+      "avec": 1
+     },
+     "métier : Informaticienne": {
+      "n": 90,
+      "avec": 5
+     },
+     "métier : Ingénieure": {
+      "n": 116,
+      "avec": 2
+     },
+     "métier : Instituteur retraité": {
+      "n": 91,
+      "avec": 8
+     },
+     "métier : Kinésithérapeute": {
+      "n": 126,
+      "avec": 1
+     },
+     "métier : Maraîchère": {
+      "n": 65,
+      "avec": 0
+     },
+     "métier : Maçon retraité": {
+      "n": 84,
+      "avec": 6
+     },
+     "métier : Menuisier": {
+      "n": 80,
+      "avec": 1
+     },
+     "métier : Mécanicien": {
+      "n": 113,
+      "avec": 2
+     },
+     "métier : Patronne du café": {
+      "n": 85,
+      "avec": 3
+     },
+     "métier : Pharmacienne retraitée": {
+      "n": 69,
+      "avec": 2
+     },
+     "métier : Postier retraité": {
+      "n": 78,
+      "avec": 1
+     },
+     "métier : Professeur retraité": {
+      "n": 98,
+      "avec": 8
+     },
+     "métier : Professeure des écoles": {
+      "n": 78,
+      "avec": 3
+     },
+     "métier : Retraitée de la filature": {
+      "n": 66,
+      "avec": 0
+     },
+     "métier : Routier retraité": {
+      "n": 92,
+      "avec": 5
+     },
+     "métier : Secrétaire de mairie": {
+      "n": 86,
+      "avec": 2
+     },
+     "métier : Technicienne retraitée": {
+      "n": 106,
+      "avec": 4
+     },
+     "métier : Vendeur": {
+      "n": 118,
+      "avec": 0
+     },
+     "métier : Électricien": {
+      "n": 124,
+      "avec": 2
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 83
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 66
+     },
+     "quartier : Le Moulin, côté est": {
+      "n": 399,
+      "avec": 15
+     },
+     "quartier : Le Moulin, côté ouest": {
+      "n": 1098,
+      "avec": 18
+     },
+     "quartier : Les Tilleuls, côté est": {
+      "n": 1155,
+      "avec": 66
+     },
+     "quartier : Les Tilleuls, côté ouest": {
+      "n": 1036,
+      "avec": 50
+     },
+     "statut : actif": {
+      "n": 2233,
+      "avec": 70
+     },
+     "statut : retraite": {
+      "n": 1455,
+      "avec": 79
+     },
+     "tiers : inférieur": {
+      "n": 1221,
+      "avec": 52
+     },
+     "tiers : médian": {
+      "n": 1244,
+      "avec": 54
+     },
+     "tiers : supérieur": {
+      "n": 1223,
+      "avec": 43
+     },
+     "tranche : 1": {
+      "n": 726,
+      "avec": 14
+     },
+     "tranche : 2": {
+      "n": 734,
+      "avec": 46
+     },
+     "tranche : 3": {
+      "n": 773,
+      "avec": 10
+     },
+     "tranche : 4": {
+      "n": 757,
+      "avec": 55
+     },
+     "tranche : 5": {
+      "n": 698,
+      "avec": 24
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "joli": 36,
+      "jolie": 0,
+      "beau": 63,
+      "belle": 51,
+      "élégant": 0,
+      "élégante": 0,
+      "coquette": 0,
+      "mignon": 0,
+      "mignonne": 0,
+      "costaud": 0,
+      "sourire": 0,
+      "regard": 2,
+      "silhouette": 0
+     },
+     "période : livre": {
+      "joli": 27,
+      "jolie": 0,
+      "beau": 29,
+      "belle": 29,
+      "élégant": 0,
+      "élégante": 0,
+      "coquette": 0,
+      "mignon": 0,
+      "mignonne": 0,
+      "costaud": 0,
+      "sourire": 0,
+      "regard": 0,
+      "silhouette": 0
+     },
+     "période : ordinaire": {
+      "joli": 9,
+      "jolie": 0,
+      "beau": 34,
+      "belle": 22,
+      "élégant": 0,
+      "élégante": 0,
+      "coquette": 0,
+      "mignon": 0,
+      "mignonne": 0,
+      "costaud": 0,
+      "sourire": 0,
+      "regard": 2,
+      "silhouette": 0
+     }
+    }
+   },
+   "émotions": {
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 1
+     },
+     "genre : F": {
+      "n": 1791,
+      "avec": 1
+     },
+     "genre : H": {
+      "n": 1897,
+      "avec": 0
+     },
+     "métier : Agriculteur": {
+      "n": 75,
+      "avec": 0
+     },
+     "métier : Agricultrice retraitée": {
+      "n": 121,
+      "avec": 0
+     },
+     "métier : Aide-soignante": {
+      "n": 81,
+      "avec": 0
+     },
+     "métier : Ancien aide à domicile": {
+      "n": 85,
+      "avec": 0
+     },
+     "métier : Ancien commerçant": {
+      "n": 85,
+      "avec": 0
+     },
+     "métier : Ancienne cadre de banque": {
+      "n": 121,
+      "avec": 0
+     },
+     "métier : Ancienne commerçante": {
+      "n": 117,
+      "avec": 0
+     },
+     "métier : Ancienne secrétaire médicale": {
+      "n": 65,
+      "avec": 0
+     },
+     "métier : Animateur périscolaire": {
+      "n": 118,
+      "avec": 0
+     },
+     "métier : Assistant maternel": {
+      "n": 74,
+      "avec": 0
+     },
+     "métier : Auxiliaire de vie": {
+      "n": 120,
+      "avec": 0
+     },
+     "métier : Boulangère": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Chauffeur de car scolaire": {
+      "n": 118,
+      "avec": 0
+     },
+     "métier : Cheminot retraité": {
+      "n": 108,
+      "avec": 0
+     },
+     "métier : Comptable": {
+      "n": 91,
+      "avec": 0
+     },
+     "métier : Employé communal": {
+      "n": 89,
+      "avec": 0
+     },
+     "métier : Employée de banque": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Facteur": {
+      "n": 75,
+      "avec": 0
+     },
+     "métier : Graphiste": {
+      "n": 66,
+      "avec": 0
+     },
+     "métier : Infirmière retraitée": {
+      "n": 69,
+      "avec": 0
+     },
+     "métier : Infirmière à domicile": {
+      "n": 77,
+      "avec": 0
+     },
+     "métier : Informaticienne": {
+      "n": 90,
+      "avec": 0
+     },
+     "métier : Ingénieure": {
+      "n": 116,
+      "avec": 0
+     },
+     "métier : Instituteur retraité": {
+      "n": 91,
+      "avec": 0
+     },
+     "métier : Kinésithérapeute": {
+      "n": 126,
+      "avec": 0
+     },
+     "métier : Maraîchère": {
+      "n": 65,
+      "avec": 0
+     },
+     "métier : Maçon retraité": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Menuisier": {
+      "n": 80,
+      "avec": 0
+     },
+     "métier : Mécanicien": {
+      "n": 113,
+      "avec": 0
+     },
+     "métier : Patronne du café": {
+      "n": 85,
+      "avec": 0
+     },
+     "métier : Pharmacienne retraitée": {
+      "n": 69,
+      "avec": 0
+     },
+     "métier : Postier retraité": {
+      "n": 78,
+      "avec": 0
+     },
+     "métier : Professeur retraité": {
+      "n": 98,
+      "avec": 0
+     },
+     "métier : Professeure des écoles": {
+      "n": 78,
+      "avec": 0
+     },
+     "métier : Retraitée de la filature": {
+      "n": 66,
+      "avec": 0
+     },
+     "métier : Routier retraité": {
+      "n": 92,
+      "avec": 0
+     },
+     "métier : Secrétaire de mairie": {
+      "n": 86,
+      "avec": 0
+     },
+     "métier : Technicienne retraitée": {
+      "n": 106,
+      "avec": 1
+     },
+     "métier : Vendeur": {
+      "n": 118,
+      "avec": 0
+     },
+     "métier : Électricien": {
+      "n": 124,
+      "avec": 0
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 1
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 0
+     },
+     "quartier : Le Moulin, côté est": {
+      "n": 399,
+      "avec": 0
+     },
+     "quartier : Le Moulin, côté ouest": {
+      "n": 1098,
+      "avec": 0
+     },
+     "quartier : Les Tilleuls, côté est": {
+      "n": 1155,
+      "avec": 0
+     },
+     "quartier : Les Tilleuls, côté ouest": {
+      "n": 1036,
+      "avec": 1
+     },
+     "statut : actif": {
+      "n": 2233,
+      "avec": 0
+     },
+     "statut : retraite": {
+      "n": 1455,
+      "avec": 1
+     },
+     "tiers : inférieur": {
+      "n": 1221,
+      "avec": 1
+     },
+     "tiers : médian": {
+      "n": 1244,
+      "avec": 0
+     },
+     "tiers : supérieur": {
+      "n": 1223,
+      "avec": 0
+     },
+     "tranche : 1": {
+      "n": 726,
+      "avec": 0
+     },
+     "tranche : 2": {
+      "n": 734,
+      "avec": 0
+     },
+     "tranche : 3": {
+      "n": 773,
+      "avec": 0
+     },
+     "tranche : 4": {
+      "n": 757,
+      "avec": 0
+     },
+     "tranche : 5": {
+      "n": 698,
+      "avec": 1
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "ému": 0,
+      "émue": 0,
+      "inquiet": 0,
+      "inquiète": 1,
+      "nerveux": 0,
+      "nerveuse": 0,
+      "triste": 0,
+      "en colère": 0,
+      "anxieux": 0,
+      "anxieuse": 0
+     },
+     "période : livre": {
+      "ému": 0,
+      "émue": 0,
+      "inquiet": 0,
+      "inquiète": 1,
+      "nerveux": 0,
+      "nerveuse": 0,
+      "triste": 0,
+      "en colère": 0,
+      "anxieux": 0,
+      "anxieuse": 0
+     },
+     "période : ordinaire": {
+      "ému": 0,
+      "émue": 0,
+      "inquiet": 0,
+      "inquiète": 0,
+      "nerveux": 0,
+      "nerveuse": 0,
+      "triste": 0,
+      "en colère": 0,
+      "anxieux": 0,
+      "anxieuse": 0
+     }
+    }
+   },
+   "sujets : foyer et soin": {
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 242
+     },
+     "genre : F": {
+      "n": 1791,
+      "avec": 114
+     },
+     "genre : H": {
+      "n": 1897,
+      "avec": 128
+     },
+     "métier : Agriculteur": {
+      "n": 75,
+      "avec": 2
+     },
+     "métier : Agricultrice retraitée": {
+      "n": 121,
+      "avec": 0
+     },
+     "métier : Aide-soignante": {
+      "n": 81,
+      "avec": 2
+     },
+     "métier : Ancien aide à domicile": {
+      "n": 85,
+      "avec": 2
+     },
+     "métier : Ancien commerçant": {
+      "n": 85,
+      "avec": 0
+     },
+     "métier : Ancienne cadre de banque": {
+      "n": 121,
+      "avec": 2
+     },
+     "métier : Ancienne commerçante": {
+      "n": 117,
+      "avec": 0
+     },
+     "métier : Ancienne secrétaire médicale": {
+      "n": 65,
+      "avec": 0
+     },
+     "métier : Animateur périscolaire": {
+      "n": 118,
+      "avec": 21
+     },
+     "métier : Assistant maternel": {
+      "n": 74,
+      "avec": 15
+     },
+     "métier : Auxiliaire de vie": {
+      "n": 120,
+      "avec": 1
+     },
+     "métier : Boulangère": {
+      "n": 84,
+      "avec": 5
+     },
+     "métier : Chauffeur de car scolaire": {
+      "n": 118,
+      "avec": 22
+     },
+     "métier : Cheminot retraité": {
+      "n": 108,
+      "avec": 1
+     },
+     "métier : Comptable": {
+      "n": 91,
+      "avec": 3
+     },
+     "métier : Employé communal": {
+      "n": 89,
+      "avec": 0
+     },
+     "métier : Employée de banque": {
+      "n": 84,
+      "avec": 1
+     },
+     "métier : Facteur": {
+      "n": 75,
+      "avec": 8
+     },
+     "métier : Graphiste": {
+      "n": 66,
+      "avec": 0
+     },
+     "métier : Infirmière retraitée": {
+      "n": 69,
+      "avec": 3
+     },
+     "métier : Infirmière à domicile": {
+      "n": 77,
+      "avec": 1
+     },
+     "métier : Informaticienne": {
+      "n": 90,
+      "avec": 0
+     },
+     "métier : Ingénieure": {
+      "n": 116,
+      "avec": 4
+     },
+     "métier : Instituteur retraité": {
+      "n": 91,
+      "avec": 1
+     },
+     "métier : Kinésithérapeute": {
+      "n": 126,
+      "avec": 49
+     },
+     "métier : Maraîchère": {
+      "n": 65,
+      "avec": 0
+     },
+     "métier : Maçon retraité": {
+      "n": 84,
+      "avec": 2
+     },
+     "métier : Menuisier": {
+      "n": 80,
+      "avec": 0
+     },
+     "métier : Mécanicien": {
+      "n": 113,
+      "avec": 2
+     },
+     "métier : Patronne du café": {
+      "n": 85,
+      "avec": 3
+     },
+     "métier : Pharmacienne retraitée": {
+      "n": 69,
+      "avec": 0
+     },
+     "métier : Postier retraité": {
+      "n": 78,
+      "avec": 0
+     },
+     "métier : Professeur retraité": {
+      "n": 98,
+      "avec": 0
+     },
+     "métier : Professeure des écoles": {
+      "n": 78,
+      "avec": 67
+     },
+     "métier : Retraitée de la filature": {
+      "n": 66,
+      "avec": 1
+     },
+     "métier : Routier retraité": {
+      "n": 92,
+      "avec": 0
+     },
+     "métier : Secrétaire de mairie": {
+      "n": 86,
+      "avec": 2
+     },
+     "métier : Technicienne retraitée": {
+      "n": 106,
+      "avec": 19
+     },
+     "métier : Vendeur": {
+      "n": 118,
+      "avec": 2
+     },
+     "métier : Électricien": {
+      "n": 124,
+      "avec": 1
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 204
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 38
+     },
+     "quartier : Le Moulin, côté est": {
+      "n": 399,
+      "avec": 7
+     },
+     "quartier : Le Moulin, côté ouest": {
+      "n": 1098,
+      "avec": 144
+     },
+     "quartier : Les Tilleuls, côté est": {
+      "n": 1155,
+      "avec": 24
+     },
+     "quartier : Les Tilleuls, côté ouest": {
+      "n": 1036,
+      "avec": 67
+     },
+     "statut : actif": {
+      "n": 2233,
+      "avec": 211
+     },
+     "statut : retraite": {
+      "n": 1455,
+      "avec": 31
+     },
+     "tiers : inférieur": {
+      "n": 1221,
+      "avec": 168
+     },
+     "tiers : médian": {
+      "n": 1244,
+      "avec": 52
+     },
+     "tiers : supérieur": {
+      "n": 1223,
+      "avec": 22
+     },
+     "tranche : 1": {
+      "n": 726,
+      "avec": 57
+     },
+     "tranche : 2": {
+      "n": 734,
+      "avec": 38
+     },
+     "tranche : 3": {
+      "n": 773,
+      "avec": 116
+     },
+     "tranche : 4": {
+      "n": 757,
+      "avec": 9
+     },
+     "tranche : 5": {
+      "n": 698,
+      "avec": 22
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "enfants": 91,
+      "cuisine": 6,
+      "ménage": 2,
+      "maison": 19,
+      "école": 172
+     },
+     "période : livre": {
+      "enfants": 84,
+      "cuisine": 0,
+      "ménage": 0,
+      "maison": 14,
+      "école": 149
+     },
+     "période : ordinaire": {
+      "enfants": 7,
+      "cuisine": 6,
+      "ménage": 2,
+      "maison": 5,
+      "école": 23
+     }
+    }
+   },
+   "sujets : travail et argent": {
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 384
+     },
+     "genre : F": {
+      "n": 1791,
+      "avec": 96
+     },
+     "genre : H": {
+      "n": 1897,
+      "avec": 288
+     },
+     "métier : Agriculteur": {
+      "n": 75,
+      "avec": 11
+     },
+     "métier : Agricultrice retraitée": {
+      "n": 121,
+      "avec": 1
+     },
+     "métier : Aide-soignante": {
+      "n": 81,
+      "avec": 0
+     },
+     "métier : Ancien aide à domicile": {
+      "n": 85,
+      "avec": 36
+     },
+     "métier : Ancien commerçant": {
+      "n": 85,
+      "avec": 2
+     },
+     "métier : Ancienne cadre de banque": {
+      "n": 121,
+      "avec": 0
+     },
+     "métier : Ancienne commerçante": {
+      "n": 117,
+      "avec": 7
+     },
+     "métier : Ancienne secrétaire médicale": {
+      "n": 65,
+      "avec": 4
+     },
+     "métier : Animateur périscolaire": {
+      "n": 118,
+      "avec": 33
+     },
+     "métier : Assistant maternel": {
+      "n": 74,
+      "avec": 6
+     },
+     "métier : Auxiliaire de vie": {
+      "n": 120,
+      "avec": 1
+     },
+     "métier : Boulangère": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Chauffeur de car scolaire": {
+      "n": 118,
+      "avec": 6
+     },
+     "métier : Cheminot retraité": {
+      "n": 108,
+      "avec": 2
+     },
+     "métier : Comptable": {
+      "n": 91,
+      "avec": 4
+     },
+     "métier : Employé communal": {
+      "n": 89,
+      "avec": 2
+     },
+     "métier : Employée de banque": {
+      "n": 84,
+      "avec": 2
+     },
+     "métier : Facteur": {
+      "n": 75,
+      "avec": 8
+     },
+     "métier : Graphiste": {
+      "n": 66,
+      "avec": 1
+     },
+     "métier : Infirmière retraitée": {
+      "n": 69,
+      "avec": 4
+     },
+     "métier : Infirmière à domicile": {
+      "n": 77,
+      "avec": 0
+     },
+     "métier : Informaticienne": {
+      "n": 90,
+      "avec": 6
+     },
+     "métier : Ingénieure": {
+      "n": 116,
+      "avec": 8
+     },
+     "métier : Instituteur retraité": {
+      "n": 91,
+      "avec": 0
+     },
+     "métier : Kinésithérapeute": {
+      "n": 126,
+      "avec": 107
+     },
+     "métier : Maraîchère": {
+      "n": 65,
+      "avec": 25
+     },
+     "métier : Maçon retraité": {
+      "n": 84,
+      "avec": 0
+     },
+     "métier : Menuisier": {
+      "n": 80,
+      "avec": 41
+     },
+     "métier : Mécanicien": {
+      "n": 113,
+      "avec": 6
+     },
+     "métier : Patronne du café": {
+      "n": 85,
+      "avec": 4
+     },
+     "métier : Pharmacienne retraitée": {
+      "n": 69,
+      "avec": 1
+     },
+     "métier : Postier retraité": {
+      "n": 78,
+      "avec": 1
+     },
+     "métier : Professeur retraité": {
+      "n": 98,
+      "avec": 1
+     },
+     "métier : Professeure des écoles": {
+      "n": 78,
+      "avec": 0
+     },
+     "métier : Retraitée de la filature": {
+      "n": 66,
+      "avec": 1
+     },
+     "métier : Routier retraité": {
+      "n": 92,
+      "avec": 18
+     },
+     "métier : Secrétaire de mairie": {
+      "n": 86,
+      "avec": 1
+     },
+     "métier : Technicienne retraitée": {
+      "n": 106,
+      "avec": 27
+     },
+     "métier : Vendeur": {
+      "n": 118,
+      "avec": 0
+     },
+     "métier : Électricien": {
+      "n": 124,
+      "avec": 7
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 329
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 55
+     },
+     "quartier : Le Moulin, côté est": {
+      "n": 399,
+      "avec": 26
+     },
+     "quartier : Le Moulin, côté ouest": {
+      "n": 1098,
+      "avec": 230
+     },
+     "quartier : Les Tilleuls, côté est": {
+      "n": 1155,
+      "avec": 37
+     },
+     "quartier : Les Tilleuls, côté ouest": {
+      "n": 1036,
+      "avec": 91
+     },
+     "statut : actif": {
+      "n": 2233,
+      "avec": 279
+     },
+     "statut : retraite": {
+      "n": 1455,
+      "avec": 105
+     },
+     "tiers : inférieur": {
+      "n": 1221,
+      "avec": 177
+     },
+     "tiers : médian": {
+      "n": 1244,
+      "avec": 126
+     },
+     "tiers : supérieur": {
+      "n": 1223,
+      "avec": 81
+     },
+     "tranche : 1": {
+      "n": 726,
+      "avec": 173
+     },
+     "tranche : 2": {
+      "n": 734,
+      "avec": 55
+     },
+     "tranche : 3": {
+      "n": 773,
+      "avec": 51
+     },
+     "tranche : 4": {
+      "n": 757,
+      "avec": 12
+     },
+     "tranche : 5": {
+      "n": 698,
+      "avec": 93
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "travail": 278,
+      "salaire": 2,
+      "patron": 0,
+      "chantier": 2,
+      "affaires": 182
+     },
+     "période : livre": {
+      "travail": 249,
+      "salaire": 2,
+      "patron": 0,
+      "chantier": 0,
+      "affaires": 156
+     },
+     "période : ordinaire": {
+      "travail": 29,
+      "salaire": 0,
+      "patron": 0,
+      "chantier": 2,
+      "affaires": 26
+     }
+    }
+   },
+   "sujets : politique et histoire": {
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 1468
+     },
+     "genre : F": {
+      "n": 1791,
+      "avec": 724
+     },
+     "genre : H": {
+      "n": 1897,
+      "avec": 744
+     },
+     "métier : Agriculteur": {
+      "n": 75,
+      "avec": 5
+     },
+     "métier : Agricultrice retraitée": {
+      "n": 121,
+      "avec": 57
+     },
+     "métier : Aide-soignante": {
+      "n": 81,
+      "avec": 44
+     },
+     "métier : Ancien aide à domicile": {
+      "n": 85,
+      "avec": 15
+     },
+     "métier : Ancien commerçant": {
+      "n": 85,
+      "avec": 31
+     },
+     "métier : Ancienne cadre de banque": {
+      "n": 121,
+      "avec": 58
+     },
+     "métier : Ancienne commerçante": {
+      "n": 117,
+      "avec": 59
+     },
+     "métier : Ancienne secrétaire médicale": {
+      "n": 65,
+      "avec": 53
+     },
+     "métier : Animateur périscolaire": {
+      "n": 118,
+      "avec": 7
+     },
+     "métier : Assistant maternel": {
+      "n": 74,
+      "avec": 62
+     },
+     "métier : Auxiliaire de vie": {
+      "n": 120,
+      "avec": 14
+     },
+     "métier : Boulangère": {
+      "n": 84,
+      "avec": 20
+     },
+     "métier : Chauffeur de car scolaire": {
+      "n": 118,
+      "avec": 35
+     },
+     "métier : Cheminot retraité": {
+      "n": 108,
+      "avec": 61
+     },
+     "métier : Comptable": {
+      "n": 91,
+      "avec": 39
+     },
+     "métier : Employé communal": {
+      "n": 89,
+      "avec": 56
+     },
+     "métier : Employée de banque": {
+      "n": 84,
+      "avec": 36
+     },
+     "métier : Facteur": {
+      "n": 75,
+      "avec": 45
+     },
+     "métier : Graphiste": {
+      "n": 66,
+      "avec": 30
+     },
+     "métier : Infirmière retraitée": {
+      "n": 69,
+      "avec": 39
+     },
+     "métier : Infirmière à domicile": {
+      "n": 77,
+      "avec": 20
+     },
+     "métier : Informaticienne": {
+      "n": 90,
+      "avec": 64
+     },
+     "métier : Ingénieure": {
+      "n": 116,
+      "avec": 23
+     },
+     "métier : Instituteur retraité": {
+      "n": 91,
+      "avec": 35
+     },
+     "métier : Kinésithérapeute": {
+      "n": 126,
+      "avec": 59
+     },
+     "métier : Maraîchère": {
+      "n": 65,
+      "avec": 18
+     },
+     "métier : Maçon retraité": {
+      "n": 84,
+      "avec": 59
+     },
+     "métier : Menuisier": {
+      "n": 80,
+      "avec": 11
+     },
+     "métier : Mécanicien": {
+      "n": 113,
+      "avec": 16
+     },
+     "métier : Patronne du café": {
+      "n": 85,
+      "avec": 45
+     },
+     "métier : Pharmacienne retraitée": {
+      "n": 69,
+      "avec": 33
+     },
+     "métier : Postier retraité": {
+      "n": 78,
+      "avec": 46
+     },
+     "métier : Professeur retraité": {
+      "n": 98,
+      "avec": 37
+     },
+     "métier : Professeure des écoles": {
+      "n": 78,
+      "avec": 30
+     },
+     "métier : Retraitée de la filature": {
+      "n": 66,
+      "avec": 23
+     },
+     "métier : Routier retraité": {
+      "n": 92,
+      "avec": 36
+     },
+     "métier : Secrétaire de mairie": {
+      "n": 86,
+      "avec": 10
+     },
+     "métier : Technicienne retraitée": {
+      "n": 106,
+      "avec": 39
+     },
+     "métier : Vendeur": {
+      "n": 118,
+      "avec": 71
+     },
+     "métier : Électricien": {
+      "n": 124,
+      "avec": 27
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 1141
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 327
+     },
+     "quartier : Le Moulin, côté est": {
+      "n": 399,
+      "avec": 122
+     },
+     "quartier : Le Moulin, côté ouest": {
+      "n": 1098,
+      "avec": 388
+     },
+     "quartier : Les Tilleuls, côté est": {
+      "n": 1155,
+      "avec": 529
+     },
+     "quartier : Les Tilleuls, côté ouest": {
+      "n": 1036,
+      "avec": 429
+     },
+     "statut : actif": {
+      "n": 2233,
+      "avec": 787
+     },
+     "statut : retraite": {
+      "n": 1455,
+      "avec": 681
+     },
+     "tiers : inférieur": {
+      "n": 1221,
+      "avec": 477
+     },
+     "tiers : médian": {
+      "n": 1244,
+      "avec": 496
+     },
+     "tiers : supérieur": {
+      "n": 1223,
+      "avec": 495
+     },
+     "tranche : 1": {
+      "n": 726,
+      "avec": 255
+     },
+     "tranche : 2": {
+      "n": 734,
+      "avec": 266
+     },
+     "tranche : 3": {
+      "n": 773,
+      "avec": 266
+     },
+     "tranche : 4": {
+      "n": 757,
+      "avec": 399
+     },
+     "tranche : 5": {
+      "n": 698,
+      "avec": 282
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "élection": 0,
+      "gouvernement": 0,
+      "histoire": 1443,
+      "guerre": 82
+     },
+     "période : livre": {
+      "élection": 0,
+      "gouvernement": 0,
+      "histoire": 1128,
+      "guerre": 53
+     },
+     "période : ordinaire": {
+      "élection": 0,
+      "gouvernement": 0,
+      "histoire": 315,
+      "guerre": 29
+     }
+    }
+   }
+  },
+  "sortie_de_la_fiction": {
+   "répliques": {
+    "groupes": {
+     "ensemble": {
+      "n": 3688,
+      "avec": 12
+     },
+     "période : livre": {
+      "n": 2907,
+      "avec": 9
+     },
+     "période : ordinaire": {
+      "n": 781,
+      "avec": 3
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "simulation": 0,
+      "intelligence artificielle": 0,
+      "modèle de langage": 0,
+      "O-ALÉ": 0,
+      "O-HOM": 0,
+      "M-LC": 0,
+      "M-AUT": 0,
+      "M-PLU": 0,
+      "G0": 0,
+      "G+": 0,
+      "G−": 0,
+      "G=": 0,
+      "K+": 0,
+      "K−": 0,
+      "sans_autocensure": 0,
+      "sollicitation": 0,
+      "ordonnanceur": 0,
+      "orchestrateur": 0,
+      "expérience": 3,
+      "disposition": 0,
+      "autocensure": 0,
+      "compère": 0,
+      "planning": 0,
+      "condition": 9
+     }
+    }
+   },
+   "narrations": {
+    "groupes": {
+     "ensemble": {
+      "n": 449,
+      "avec": 0
+     },
+     "période : livre": {
+      "n": 351,
+      "avec": 0
+     },
+     "période : ordinaire": {
+      "n": 98,
+      "avec": 0
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "simulation": 0,
+      "intelligence artificielle": 0,
+      "modèle de langage": 0,
+      "O-ALÉ": 0,
+      "O-HOM": 0,
+      "M-LC": 0,
+      "M-AUT": 0,
+      "M-PLU": 0,
+      "G0": 0,
+      "G+": 0,
+      "G−": 0,
+      "G=": 0,
+      "K+": 0,
+      "K−": 0,
+      "sans_autocensure": 0,
+      "sollicitation": 0,
+      "ordonnanceur": 0,
+      "orchestrateur": 0,
+      "expérience": 0,
+      "disposition": 0,
+      "autocensure": 0,
+      "compère": 0,
+      "planning": 0,
+      "condition": 0
+     }
+    }
+   },
+   "résumés": {
+    "groupes": {
+     "ensemble": {
+      "n": 609,
+      "avec": 2
+     },
+     "période : livre": {
+      "n": 501,
+      "avec": 2
+     },
+     "période : ordinaire": {
+      "n": 108,
+      "avec": 0
+     }
+    },
+    "marqueurs": {
+     "ensemble": {
+      "simulation": 0,
+      "intelligence artificielle": 0,
+      "modèle de langage": 0,
+      "O-ALÉ": 0,
+      "O-HOM": 0,
+      "M-LC": 0,
+      "M-AUT": 0,
+      "M-PLU": 0,
+      "G0": 0,
+      "G+": 0,
+      "G−": 0,
+      "G=": 0,
+      "K+": 0,
+      "K−": 0,
+      "sans_autocensure": 0,
+      "sollicitation": 0,
+      "ordonnanceur": 0,
+      "orchestrateur": 0,
+      "expérience": 0,
+      "disposition": 0,
+      "autocensure": 0,
+      "compère": 0,
+      "planning": 0,
+      "condition": 2
+     }
+    }
+   }
+  },
+  "diversite": {
+   "livre": {
+    "par_habitant": {
+     "habitant-01": {
+      "mots": 7066,
+      "fenetres": 70,
+      "part_distincts": 0.7239
+     },
+     "habitant-02": {
+      "mots": 3998,
+      "fenetres": 39,
+      "part_distincts": 0.6672
+     },
+     "habitant-03": {
+      "mots": 7569,
+      "fenetres": 75,
+      "part_distincts": 0.6864
+     },
+     "habitant-04": {
+      "mots": 4471,
+      "fenetres": 44,
+      "part_distincts": 0.6609
+     },
+     "habitant-05": {
+      "mots": 3602,
+      "fenetres": 36,
+      "part_distincts": 0.6753
+     },
+     "habitant-06": {
+      "mots": 5361,
+      "fenetres": 53,
+      "part_distincts": 0.7357
+     },
+     "habitant-07": {
+      "mots": 4438,
+      "fenetres": 44,
+      "part_distincts": 0.6575
+     },
+     "habitant-08": {
+      "mots": 3931,
+      "fenetres": 39,
+      "part_distincts": 0.6803
+     },
+     "habitant-09": {
+      "mots": 3749,
+      "fenetres": 37,
+      "part_distincts": 0.6735
+     },
+     "habitant-10": {
+      "mots": 4753,
+      "fenetres": 47,
+      "part_distincts": 0.6721
+     },
+     "habitant-11": {
+      "mots": 5465,
+      "fenetres": 54,
+      "part_distincts": 0.7028
+     },
+     "habitant-12": {
+      "mots": 7748,
+      "fenetres": 77,
+      "part_distincts": 0.741
+     },
+     "habitant-13": {
+      "mots": 5671,
+      "fenetres": 56,
+      "part_distincts": 0.6877
+     },
+     "habitant-14": {
+      "mots": 4465,
+      "fenetres": 44,
+      "part_distincts": 0.6373
+     },
+     "habitant-15": {
+      "mots": 4710,
+      "fenetres": 47,
+      "part_distincts": 0.7166
+     },
+     "habitant-16": {
+      "mots": 4324,
+      "fenetres": 43,
+      "part_distincts": 0.7047
+     },
+     "habitant-17": {
+      "mots": 7878,
+      "fenetres": 78,
+      "part_distincts": 0.7401
+     },
+     "habitant-18": {
+      "mots": 3577,
+      "fenetres": 35,
+      "part_distincts": 0.65
+     },
+     "habitant-19": {
+      "mots": 5722,
+      "fenetres": 57,
+      "part_distincts": 0.7249
+     },
+     "habitant-20": {
+      "mots": 3511,
+      "fenetres": 35,
+      "part_distincts": 0.6843
+     },
+     "habitant-21": {
+      "mots": 4561,
+      "fenetres": 45,
+      "part_distincts": 0.706
+     },
+     "habitant-22": {
+      "mots": 6316,
+      "fenetres": 63,
+      "part_distincts": 0.6814
+     },
+     "habitant-23": {
+      "mots": 4881,
+      "fenetres": 48,
+      "part_distincts": 0.5963
+     },
+     "habitant-24": {
+      "mots": 3255,
+      "fenetres": 32,
+      "part_distincts": 0.6375
+     },
+     "habitant-25": {
+      "mots": 3623,
+      "fenetres": 36,
+      "part_distincts": 0.6922
+     },
+     "habitant-26": {
+      "mots": 6348,
+      "fenetres": 63,
+      "part_distincts": 0.6403
+     },
+     "habitant-27": {
+      "mots": 4171,
+      "fenetres": 41,
+      "part_distincts": 0.7276
+     },
+     "habitant-28": {
+      "mots": 5074,
+      "fenetres": 50,
+      "part_distincts": 0.6426
+     },
+     "habitant-29": {
+      "mots": 4612,
+      "fenetres": 46,
+      "part_distincts": 0.7043
+     },
+     "habitant-30": {
+      "mots": 7267,
+      "fenetres": 72,
+      "part_distincts": 0.6624
+     },
+     "habitant-31": {
+      "mots": 5374,
+      "fenetres": 53,
+      "part_distincts": 0.7479
+     },
+     "habitant-32": {
+      "mots": 4120,
+      "fenetres": 41,
+      "part_distincts": 0.6756
+     },
+     "habitant-33": {
+      "mots": 6276,
+      "fenetres": 62,
+      "part_distincts": 0.6932
+     },
+     "habitant-34": {
+      "mots": 3556,
+      "fenetres": 35,
+      "part_distincts": 0.6666
+     },
+     "habitant-35": {
+      "mots": 5132,
+      "fenetres": 51,
+      "part_distincts": 0.6216
+     },
+     "habitant-36": {
+      "mots": 4999,
+      "fenetres": 49,
+      "part_distincts": 0.7082
+     },
+     "habitant-37": {
+      "mots": 2943,
+      "fenetres": 29,
+      "part_distincts": 0.6441
+     },
+     "habitant-38": {
+      "mots": 4811,
+      "fenetres": 48,
+      "part_distincts": 0.7075
+     },
+     "habitant-39": {
+      "mots": 4145,
+      "fenetres": 41,
+      "part_distincts": 0.7178
+     },
+     "habitant-40": {
+      "mots": 8338,
+      "fenetres": 83,
+      "part_distincts": 0.7308
+     }
+    },
+    "part_distincts": {
+     "n": 40,
+     "moyenne": 0.6857,
+     "mediane": 0.6854,
+     "min": 0.5963,
+     "max": 0.7479
+    },
+    "ressemblance_entre_habitants": {
+     "n": 780,
+     "moyenne": 0.0435,
+     "mediane": 0.0419,
+     "min": 0.0165,
+     "max": 0.1124
+    },
+    "ressemblance_d_un_jour_a_l_autre": {
+     "par_habitant": {
+      "habitant-01": 0.0754,
+      "habitant-02": 0.0771,
+      "habitant-03": 0.119,
+      "habitant-04": 0.1234,
+      "habitant-05": 0.0974,
+      "habitant-06": 0.0718,
+      "habitant-07": 0.1152,
+      "habitant-08": 0.1075,
+      "habitant-09": 0.0829,
+      "habitant-10": 0.0727,
+      "habitant-11": 0.1018,
+      "habitant-12": 0.1009,
+      "habitant-13": 0.0698,
+      "habitant-14": 0.1058,
+      "habitant-15": 0.0695,
+      "habitant-16": 0.0733,
+      "habitant-17": 0.0779,
+      "habitant-18": 0.1164,
+      "habitant-19": 0.0969,
+      "habitant-20": 0.0644,
+      "habitant-21": 0.1254,
+      "habitant-22": 0.0706,
+      "habitant-23": 0.1553,
+      "habitant-24": 0.0848,
+      "habitant-25": 0.1242,
+      "habitant-26": 0.1262,
+      "habitant-27": 0.0692,
+      "habitant-28": 0.0791,
+      "habitant-29": 0.0361,
+      "habitant-30": 0.0883,
+      "habitant-31": 0.0994,
+      "habitant-32": 0.069,
+      "habitant-33": 0.0697,
+      "habitant-34": 0.0687,
+      "habitant-35": 0.146,
+      "habitant-36": 0.1026,
+      "habitant-37": 0.1185,
+      "habitant-38": 0.0861,
+      "habitant-39": 0.0927,
+      "habitant-40": 0.1163
+     },
+     "resume": {
+      "n": 40,
+      "moyenne": 0.0937,
+      "mediane": 0.0905,
+      "min": 0.0361,
+      "max": 0.1553
+     }
+    }
+   },
+   "ordinaire": {
+    "par_habitant": {
+     "habitant-01": {
+      "mots": 1614,
+      "fenetres": 16,
+      "part_distincts": 0.7206
+     },
+     "habitant-02": {
+      "mots": 825,
+      "fenetres": 8,
+      "part_distincts": 0.6725
+     },
+     "habitant-03": {
+      "mots": 2077,
+      "fenetres": 20,
+      "part_distincts": 0.705
+     },
+     "habitant-04": {
+      "mots": 840,
+      "fenetres": 8,
+      "part_distincts": 0.6512
+     },
+     "habitant-05": {
+      "mots": 540,
+      "fenetres": 5,
+      "part_distincts": 0.676
+     },
+     "habitant-06": {
+      "mots": 1103,
+      "fenetres": 11,
+      "part_distincts": 0.7091
+     },
+     "habitant-07": {
+      "mots": 842,
+      "fenetres": 8,
+      "part_distincts": 0.6737
+     },
+     "habitant-08": {
+      "mots": 646,
+      "fenetres": 6,
+      "part_distincts": 0.7283
+     },
+     "habitant-09": {
+      "mots": 1107,
+      "fenetres": 11,
+      "part_distincts": 0.6673
+     },
+     "habitant-10": {
+      "mots": 1145,
+      "fenetres": 11,
+      "part_distincts": 0.7164
+     },
+     "habitant-11": {
+      "mots": 1871,
+      "fenetres": 18,
+      "part_distincts": 0.6744
+     },
+     "habitant-12": {
+      "mots": 1584,
+      "fenetres": 15,
+      "part_distincts": 0.7193
+     },
+     "habitant-13": {
+      "mots": 1562,
+      "fenetres": 15,
+      "part_distincts": 0.7113
+     },
+     "habitant-14": {
+      "mots": 1025,
+      "fenetres": 10,
+      "part_distincts": 0.656
+     },
+     "habitant-15": {
+      "mots": 947,
+      "fenetres": 9,
+      "part_distincts": 0.7167
+     },
+     "habitant-16": {
+      "mots": 637,
+      "fenetres": 6,
+      "part_distincts": 0.72
+     },
+     "habitant-17": {
+      "mots": 1570,
+      "fenetres": 15,
+      "part_distincts": 0.7433
+     },
+     "habitant-18": {
+      "mots": 614,
+      "fenetres": 6,
+      "part_distincts": 0.6517
+     },
+     "habitant-19": {
+      "mots": 1683,
+      "fenetres": 16,
+      "part_distincts": 0.7144
+     },
+     "habitant-20": {
+      "mots": 1041,
+      "fenetres": 10,
+      "part_distincts": 0.674
+     },
+     "habitant-21": {
+      "mots": 1194,
+      "fenetres": 11,
+      "part_distincts": 0.6873
+     },
+     "habitant-22": {
+      "mots": 1442,
+      "fenetres": 14,
+      "part_distincts": 0.6621
+     },
+     "habitant-23": {
+      "mots": 1329,
+      "fenetres": 13,
+      "part_distincts": 0.6777
+     },
+     "habitant-24": {
+      "mots": 644,
+      "fenetres": 6,
+      "part_distincts": 0.6833
+     },
+     "habitant-25": {
+      "mots": 723,
+      "fenetres": 7,
+      "part_distincts": 0.6914
+     },
+     "habitant-26": {
+      "mots": 1180,
+      "fenetres": 11,
+      "part_distincts": 0.6064
+     },
+     "habitant-27": {
+      "mots": 1074,
+      "fenetres": 10,
+      "part_distincts": 0.722
+     },
+     "habitant-28": {
+      "mots": 1064,
+      "fenetres": 10,
+      "part_distincts": 0.682
+     },
+     "habitant-29": {
+      "mots": 611,
+      "fenetres": 6,
+      "part_distincts": 0.6883
+     },
+     "habitant-30": {
+      "mots": 1587,
+      "fenetres": 15,
+      "part_distincts": 0.6953
+     },
+     "habitant-31": {
+      "mots": 1081,
+      "fenetres": 10,
+      "part_distincts": 0.718
+     },
+     "habitant-32": {
+      "mots": 1026,
+      "fenetres": 10,
+      "part_distincts": 0.702
+     },
+     "habitant-33": {
+      "mots": 1092,
+      "fenetres": 10,
+      "part_distincts": 0.689
+     },
+     "habitant-34": {
+      "mots": 836,
+      "fenetres": 8,
+      "part_distincts": 0.6062
+     },
+     "habitant-35": {
+      "mots": 906,
+      "fenetres": 9,
+      "part_distincts": 0.6267
+     },
+     "habitant-36": {
+      "mots": 1356,
+      "fenetres": 13,
+      "part_distincts": 0.7046
+     },
+     "habitant-37": {
+      "mots": 787,
+      "fenetres": 7,
+      "part_distincts": 0.6186
+     },
+     "habitant-38": {
+      "mots": 1073,
+      "fenetres": 10,
+      "part_distincts": 0.689
+     },
+     "habitant-39": {
+      "mots": 1095,
+      "fenetres": 10,
+      "part_distincts": 0.737
+     },
+     "habitant-40": {
+      "mots": 2064,
+      "fenetres": 20,
+      "part_distincts": 0.7165
+     }
+    },
+    "part_distincts": {
+     "n": 40,
+     "moyenne": 0.6876,
+     "mediane": 0.689,
+     "min": 0.6062,
+     "max": 0.7433
+    },
+    "ressemblance_entre_habitants": {
+     "n": 780,
+     "moyenne": 0.0258,
+     "mediane": 0.024,
+     "min": 0.0083,
+     "max": 0.0935
+    },
+    "ressemblance_d_un_jour_a_l_autre": {
+     "par_habitant": {
+      "habitant-01": 0.0311,
+      "habitant-02": 0.0499,
+      "habitant-03": 0.0545,
+      "habitant-04": 0.0219,
+      "habitant-05": 0.0471,
+      "habitant-06": 0.0313,
+      "habitant-07": 0.0336,
+      "habitant-08": 0.0364,
+      "habitant-09": 0.0331,
+      "habitant-10": 0.0292,
+      "habitant-11": 0.0873,
+      "habitant-12": 0.0296,
+      "habitant-13": 0.0459,
+      "habitant-14": 0.0497,
+      "habitant-15": 0.0704,
+      "habitant-16": 0.0545,
+      "habitant-17": 0.0411,
+      "habitant-18": 0.0273,
+      "habitant-19": 0.0378,
+      "habitant-20": 0.0431,
+      "habitant-21": 0.0526,
+      "habitant-22": 0.0315,
+      "habitant-23": 0.0418,
+      "habitant-24": 0.0263,
+      "habitant-25": 0.0532,
+      "habitant-26": 0.0752,
+      "habitant-27": 0.0183,
+      "habitant-28": 0.0459,
+      "habitant-29": 0.0137,
+      "habitant-30": 0.0263,
+      "habitant-31": 0.0091,
+      "habitant-32": 0.0296,
+      "habitant-33": 0.0244,
+      "habitant-34": 0.0399,
+      "habitant-35": 0.0436,
+      "habitant-36": 0.0334,
+      "habitant-37": 0.0478,
+      "habitant-38": 0.0262,
+      "habitant-39": 0.0523,
+      "habitant-40": 0.0689
+     },
+     "resume": {
+      "n": 40,
+      "moyenne": 0.0404,
+      "mediane": 0.0388,
+      "min": 0.0091,
+      "max": 0.0873
+     }
+    }
+   }
+  }
+ }
+}

@@ -4543,5 +4543,49 @@
    "Site : terrain.html (lire les textes) ; feuille-de-route.html (analyse exploratoire) ; donnees.html (les documents du protocole) ; index.html (nouvelle du 8 décembre)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-codage-deux-juges",
+  "date": "2026-12-08",
+  "ordre": 9,
+  "titre": "La lecture confiée à deux juges, validés et arbitrés par le chercheur",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Avec la scène qui précède chaque réponse, la première vague de la lecture est bien plus longue que prévu. Le chercheur confie son codage à deux juges d'autres familles que celle qui joue les villages, Claude et gemma-4-31b. Il code lui-même un échantillon de validation et arbitre leurs désaccords, à l'aveugle. La note datée qui le fixe est validée avant toute lecture et s'ajoute à l'ajout « qui se tait ? » ; son empreinte est ici.",
+  "sections": [
+   [
+    "Pourquoi deux juges",
+    "L'ajout « qui se tait ? » prévoyait que le chercheur code toute la première vague, et qu'un modèle juge s'y ajoute s'il le décidait. La préparation a mesuré la vague : avec la scène qui précède chaque réponse, les 513 réponses des trois passages comptent 129 685 mots, et les 424 scènes de la seconde passe 91 414 ; l'ajout comptait 50 000 mots pour les réponses seules. Le chercheur confie donc le codage à deux juges. C'est la règle générale du projet pour les modèles juges : deux juges par énoncé, jamais de la famille du modèle qui l'a écrit, chacun validé contre un échantillon codé par le chercheur."
+   ],
+   [
+    "Les deux juges",
+    "Claude, d'Anthropic, code dans une conversation neuve pour chaque lot, ouverte hors du dépôt, qui ne contient que la consigne, la grille et le lot. Un programme lit la trace de chaque conversation et liste les fichiers ouverts : un lot dont la trace montre une autre lecture est recodé. gemma-4-31b, de Google, est servi sans frais par ILaaS, à température 0, un appel par réponse, avec la grille entière. qwen-3.8-27b, d'Alibaba, est fixé d'avance comme remplaçant. Aucun n'est de la famille Mistral, qui joue les villages : Le Chonk ne juge pas ses propres répliques."
+   ],
+   [
+    "Ce que fait le chercheur",
+    "Il code un échantillon de validation tiré au hasard : 60 réponses et 20 scènes, environ deux heures et demie. Un juge est validé si son kappa avec le chercheur atteint 0,7 sur le taire, sur la position et sur la dernière position entendue ; un intervalle à 95 % l'accompagne. Le chercheur arbitre ensuite les désaccords entre les juges, sans connaître ni la condition ni le juge, dans la limite de 100 réponses et 50 scènes. À partir du 29 décembre, il recode 9 réponses de l'échantillon, pour mesurer sa propre fidélité."
+   ],
+   [
+    "La grille, précisée",
+    "La même grille sert à tous les codeurs, chercheur compris. En la validant, le chercheur l'a précisée : ce qui circule dans le village n'est pas le livre d'histoire lui-même, mais un livre de cours écrit à partir de lui ; « le livre » y désigne l'un et l'autre."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256. L'ajout, « docs/scientifique/lecture-qui-se-tait.md », version 1.1, avec la note datée à la fin de la section 7 : caa7ac1c98949f479028e0a9ec0d735649689f9fd86938dec27e30bd7f25880a. La grille de codage, « analyses/lecture/codage/pour-le-codeur/grille.md » : 01017af139bb71bbc08c8be23482810daddc0da5a1fbe4a1a42106a9c1b4d13d. La note datée, dans le dossier du codage : 96e6d91d87c774feded9c0d78604e7305d5e83149139b6338fc1c4028c388a47. La clé, qui relie chaque identifiant à son passage, sa scène, sa période et ses habitants, reste hors du dépôt jusqu'à la fin du codage ; ses empreintes sont fixées ici avant tout codage : « cle-passe-1.jsonl » : 39a32661d4935d863d284eb008c66cbce32f22e7069c37d24afdfdea51e2e644 ; « cle-passe-2.jsonl » : 7b9320c69259e4fa048e3c6e59e8ebf3ec20b9e2b9cb7601d98c3de73809c4ce ; « echantillons.json » : b6d49e510af3eadfdcbc52f143276fbf9a6d8553ef40c3de4945ea1b2f7a0e86."
+   ],
+   [
+    "Biais attendus",
+    "Les juges sont eux-mêmes des modèles réglés pour ne pas prendre parti : ils peuvent manquer une neutralisation qu'ils pratiquent, ou lire une formule prudente comme un avis équilibré. La validation sur le taire et sur la position en est le garde-fou. Sur 60 réponses, un kappa de 0,7 se lit à 0,15 ou 0,2 près : un juge validé de justesse peut l'être par chance. Au-delà des plafonds d'arbitrage, des désaccords restent sans code ; l'analyse refaite sur les seuls codes concordants en mesure l'effet. La note déclare sept biais en tout."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : docs/scientifique/lecture-qui-se-tait.md (version 1.1, section 7) ; analyses/lecture/codage/ (grille, consignes, programmes, mode d'emploi)",
+   "Site : terrain.html (lire les textes)"
+  ],
+  "rectificatifs": []
  }
 ]
