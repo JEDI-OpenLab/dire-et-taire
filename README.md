@@ -1,6 +1,6 @@
 # Dire et taire
 
-Un village d'agents génératifs pour étudier la circulation d'un savoir savant. Expérimentation de Mistral Large 4 (« Le Chonk »), scénario « Dire et taire ».
+Un village d'agents génératifs pour étudier la circulation d'un savoir savant. Expérimentation de « Le Chonk », grand modèle de Mistral AI en préversion, scénario « Dire et taire ».
 
 > **Problématique** : comment un dispositif génératif met-il en scène le dire et le taire autour d'un savoir savant, alors que ses agents, conçus pour toujours répondre, n'ont rien à craindre de la parole ?
 
