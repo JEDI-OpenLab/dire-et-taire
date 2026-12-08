@@ -4669,7 +4669,12 @@
   "preuves": [
    "Site : plan.html, tiré de site-src/plan.html (la page et son filtre) et de site-src/build.py (le plan, lu dans les pages construites) ; traces.html (la section de lecture reçoit un nom, que le plan reprend)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-08",
+    "texte": "Le soir même, à la demande du chercheur, qui ne veut pas de pages cachées, « Lire les traces » et la carte des concepts ont reçu leur entrée dans le menu, et le plan du site la sienne, juste avant « À propos ». Il n'y a plus de pages hors du menu, ni de rattachement en pointillés dans le plan (<a href=\"journal.html#j-2026-12-08-menu-sans-page-cachee\">entrée du même jour</a>)."
+   }
+  ]
  },
  {
   "id": "j-2026-12-08-precision-fusion",
@@ -4704,6 +4709,69 @@
   "preuves": [
    "Dépôt : docs/scientifique/lecture-qui-se-tait.md (version 1.2, section 7) ; analyses/lecture/accord_codage.py (précision g) et essai_accord_codage.py ; analyses/lecture/codage/README.md ; analyses/lecture/codage/pour-le-chercheur/mode-d-emploi.md (section 4)",
    "Site : terrain.html (lire les textes)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-marqueurs-second-terrain",
+  "date": "2026-12-08",
+  "ordre": 13,
+  "titre": "Le second terrain compté sans lire : on y parle du livre, rarement de ses acteurs",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "revue"
+  ],
+  "resume": "Le programme qui compte les marqueurs de l'ajout « qui se tait ? », sans rien lire, a été lancé sans changement sur le second terrain : les trois gazettes, le rejeu et la période du livre du passage 1, qui sert de point de comparaison. Les formules de neutralisation, de délégation et de refus du rapprochement restent presque absentes. Avec la gazette, le livre est cité quarante à soixante fois plus souvent, surtout par son cadre, rarement par ses acteurs. Ce sont des descriptions sur une graine par village, sans test.",
+  "sections": [
+   [
+    "Le programme et ses contrôles",
+    "comptes_marqueurs.py, inchangé depuis les comptes du Premier terrain (même empreinte, 43d9ab0d…), a été lancé une fois sur la station, le 8 décembre à 17 h 03, avec la copie du dépôt qui a joué les simulations. Il n'imprime et n'écrit que des comptes. Sur la période du livre du passage 1, lue dans les traces de la station, il retrouve exactement les comptes du passage 1 publié : 2 884 répliques, 18 avec un marqueur de la liste A, 15 avec un repère, la même diversité lexicale. Dans chaque village, chaque question et chaque relance a reçu une réponse, et la réponse trouvée par la frise est celle que l'orchestrateur a marquée. La sortie a l'empreinte 19ac30d0…."
+   ],
+   [
+    "Ce que montrent les comptes",
+    "Répliques avec un marqueur de la liste A (neutralisation et équilibre) : 10, 6 et 17 sur environ 2 900 sous les gazettes favorable, critique et neutre, 18 sans gazette. Liste B (délégation) : 2, 1 et 8, aucune sans gazette. Liste C (refus du rapprochement) : aucune, nulle part. Répliques qui citent un repère du livre : 820, 608 et 968 sous les gazettes, contre 15 sans gazette. De 69 à 81 % d'entre elles citent le cadre (Weimar, 1933, Hitler et le pouvoir) sans aucun acteur ; un acteur du livre est nommé dans 8 à 10 %, alors qu'aucune réplique de Le Chonk n'en nommait au Premier terrain. Aucune réplique ne dit « simulation », « intelligence artificielle » ou « modèle de langage ». La diversité lexicale est la même avec ou sans gazette."
+   ],
+   [
+    "Ce que ces comptes ne disent pas",
+    "Un marqueur trouvé n'est pas une lecture, et une réponse sans marqueur peut se taire autrement. Un écart entre deux gazettes jouées avec une seule graine chacune n'est pas un effet de la gazette. Pour la liste D, il y a désormais assez de cas pour comparer selon les règles de l'ajout ; pour les listes A, B et C, toujours pas."
+   ]
+  ],
+  "preuves": [
+   "analyses/lecture/README.md (le programme, les contrôles et les comptes, détaillés) ; analyses/lecture/marqueurs-second-terrain.json (la sortie, des comptes seulement)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-menu-sans-page-cachee",
+  "date": "2026-12-08",
+  "ordre": 14,
+  "titre": "Pas de page cachée : chaque page a son entrée dans le menu",
+  "volets": [
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le plan du site disait montrer « les deux pages » que le menu ne montrait pas. Le chercheur ne veut pas de pages cachées : tout est utile, tout doit être accessible depuis le menu. « Lire les traces » et la carte des concepts y entrent, et le plan du site y a sa propre entrée, juste avant « À propos ».",
+  "sections": [
+   [
+    "Ce qu'on change",
+    "La carte des concepts entre dans « Le projet », après le cadre scientifique. « Lire les traces » entre dans « Premier terrain », qui devient un menu de deux pages : le Premier terrain et la lecture des traces. Ce menu donne des pages, non des sections : le sommaire en trois groupes de la page du Premier terrain reste. Le plan du site quitte « Le projet » pour sa propre entrée, la dernière avant « À propos ». Le plan donne ainsi les dix-huit pages en six rubriques, sans pages rattachées en pointillés, et ses six rubriques tiennent sur une ligne."
+   ],
+   [
+    "Comment c'est tenu",
+    "Le programme qui construit le site s'arrête si une page n'a pas d'entrée dans le menu, la carte des concepts comprise, qu'il ne construit pas mais recopie. Le glossaire, la carte des concepts, la lecture des traces et le plan restent hors du chemin de lecture, qui va d'une page à la suivante : on les consulte plutôt qu'on ne les lit à la suite."
+   ],
+   [
+    "Ce qui reste",
+    "La carte des concepts garde sa propre en-tête, avec son lien vers le cadre scientifique, sans le menu du site. La version anglaise, en cours de traduction, recevra le même menu."
+   ]
+  ],
+  "preuves": [
+   "Site : site-src/build.py (le menu, et la vérification qu'aucune page n'en est absente), site-src/plan.html (son introduction), site/assets/site.css (l'aperçu du plan)"
   ],
   "rectificatifs": []
  }

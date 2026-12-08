@@ -32,8 +32,10 @@ PAGES = [
     # En dernier : le plan se construit avec les blocs de toutes les autres pages
     ("plan.html", "Plan du site", "Plan du site · Dire et taire"),
 ]
-# Pages hors du menu, rattachées à une page du menu (marquée comme courante quand on les lit)
-PARENT = {"traces.html": "terrain.html"}
+# Aucune page cachée : chaque page a son entrée dans le menu, et le build refuse une page qui n'en a pas (décision du
+# chercheur, 8 décembre 2026 : « on n'a pas de pages cachées, tout est utile »). La carte des concepts, page autonome
+# copiée de docs/visualisations/, n'est pas construite ici, mais elle a aussi son entrée.
+PAGES_AUTONOMES = {"carte.html"}
 # Pages que les moteurs de recherche ne doivent pas indexer : la lecture des traces, dont une réplique ne doit pas
 # sortir dans des résultats de recherche sans son cadre (fiction, propos d'agents)
 NOINDEX = {"traces.html"}
@@ -47,9 +49,8 @@ MENU = [
     ("Le projet", [
         ("index.html", "Présentation", "le projet en une page", "l'accueil"),
         ("cadre.html", "Cadre scientifique", "questions, concepts, grille de lecture, méthode, limites", "le cadre scientifique"),
+        ("carte.html", "Carte des concepts", "chaque concept suivi jusqu'à ce qui le mesure", "la carte des concepts"),
         ("glossaire.html", "Glossaire", "les mots du projet, les sigles et les codes", "le glossaire"),
-        # À la demande du chercheur (8 décembre 2026), qui ne retrouvait pas « Lire les traces »
-        ("plan.html", "Plan du site", "toutes les pages, et ce que chacune contient", "le plan du site"),
     ]),
     # Sa propre entrée, à la demande du chercheur (7 décembre 2026) : la question qu'on pose d'abord au projet
     ("À quoi ça sert ?", [("a-quoi-ca-sert.html", "À quoi ça sert ?", "", "à quoi ça sert ?")]),
@@ -62,12 +63,17 @@ MENU = [
         ("technique.html", "La technique", "la station, les modèles, les traces, les écrans", "la technique"),
         ("deroule.html", "Le déroulé", "trois horloges, et qui fait quoi", "le déroulé"),
     ]),
-    ("Premier terrain", [("terrain.html", "Premier terrain", "", "le Premier terrain")]),
+    ("Premier terrain", [
+        ("terrain.html", "Premier terrain", "les villages joués, leurs comptes, leur coût", "le Premier terrain"),
+        ("traces.html", "Lire les traces", "les scènes, les enquêtes et les résumés de mémoire publiés", "lire les traces"),
+    ]),
     ("Carnet de labo", [
         ("journal.html", "Carnet de labo", "chaque observation et chaque décision, datées", "le carnet de labo"),
         ("donnees.html", "Données ouvertes", "les traces publiées, en licence libre", "les données ouvertes"),
         ("feuille-de-route.html", "Feuille de route", "ce qui vient, ce qui en sortira", "la feuille de route"),
     ]),
+    # Sa propre entrée, juste avant « À propos », à la demande du chercheur (8 décembre 2026)
+    ("Plan du site", [("plan.html", "Plan du site", "", "le plan du site")]),
 ]
 # Le chemin de lecture : les boutons « Retour » et « Continuer » du bas des pages ({SUITE}). Il suit le menu, sauf
 # « À quoi ça sert ? », lu juste après l'accueil et avant le cadre. Le glossaire n'en fait pas partie : on le consulte,
@@ -75,14 +81,16 @@ MENU = [
 ORDRE_CHEMIN = ["index.html", "a-quoi-ca-sert.html", "cadre.html", "village.html", "scenario.html", "habitants.html",
                 "rencontres.html", "consignes.html", "technique.html", "deroule.html", "terrain.html", "journal.html",
                 "donnees.html", "feuille-de-route.html"]
-HORS_CHEMIN = {"glossaire.html", "plan.html"}
+# Hors du chemin, les pages qu'on consulte plutôt qu'on ne les lit à la suite : le glossaire, la carte des concepts,
+# la lecture des traces et le plan du site
+HORS_CHEMIN = {"glossaire.html", "carte.html", "traces.html", "plan.html"}
 DANS_LE_MENU = {p[0]: (rub, p) for rub, pages in MENU for p in pages}
-_orphelines = [f for f, _, _ in PAGES if f not in DANS_LE_MENU and f not in PARENT]
-_inconnues = [f for f in DANS_LE_MENU if f not in {p[0] for p in PAGES}]
+_orphelines = [f for f, _, _ in PAGES if f not in DANS_LE_MENU] + [f for f in PAGES_AUTONOMES if f not in DANS_LE_MENU]
+_inconnues = [f for f in DANS_LE_MENU if f not in {p[0] for p in PAGES} | PAGES_AUTONOMES]
 if _orphelines or _inconnues:
     sys.exit(f"menu : pages sans place dans le menu {_orphelines}, pages du menu inconnues {_inconnues}")
 if sorted(ORDRE_CHEMIN) != sorted(f for f in DANS_LE_MENU if f not in HORS_CHEMIN):
-    sys.exit("chemin de lecture : il doit passer une fois par chaque page du menu, glossaire excepté")
+    sys.exit("chemin de lecture : il doit passer une fois par chaque page du menu, hors HORS_CHEMIN")
 CHEMIN = [DANS_LE_MENU[f][1] for f in ORDRE_CHEMIN]
 
 HEAD = """<title>{title}</title>
@@ -1724,7 +1732,7 @@ RECHERCHE_NAV = """<li class="li-cherche"><details class="cherche"><summary aria
 <noscript><p class="cherche-note">La recherche a besoin de JavaScript.</p></noscript></div></details></li>"""
 
 def nav(current):
-    ici = PARENT.get(current, current)
+    ici = current
     cur = lambda f: ' aria-current="page"' if f == ici else ""
     items = ""
     for rub, pages in MENU:
@@ -1941,17 +1949,12 @@ class Blocs(HTMLParser):
         self.courant()["x"].append(d)
 
 # Le plan du site (plan.html), à la demande du chercheur (8 décembre 2026) : toutes les pages, rubrique par rubrique,
-# dans l'ordre du menu, avec les pages qu'il ne montre pas ; pour chaque page, ses sections et leurs premiers mots, lus
+# dans l'ordre du menu (chaque page y a son entrée) ; pour chaque page, ses sections et leurs premiers mots, lus
 # dans les pages construites : le plan ne se recopie jamais à la main. Le glossaire, le carnet et les fiches des
 # habitants, trop longs pour être détaillés, donnent leurs termes, leurs entrées et leurs fiches en liste. Les temps de
 # lecture comptent 250 mots par minute, comme les feuilles de codage. Un champ filtre le plan, dans le navigateur.
 # Le plan reprend les titres de toutes les pages : dans la recherche du site, il doublerait chaque résultat.
 HORS_RECHERCHE = {"plan.html"}
-# Pages hors du menu : la page à laquelle chacune est rattachée, son nom, quelques mots (repris des pages qui y mènent)
-PLAN_HORS_MENU = {
-    "traces.html": ("terrain.html", "Lire les traces", "lire et fouiller les traces publiées : scènes, enquêtes, résumés de mémoire"),
-    "carte.html": ("cadre.html", "Carte des concepts", "les filiations, nœud par nœud : concepts, instances, questions, hypothèses, indicateurs"),
-}
 # Une carte interactive : ses nœuds sont dans son script, ses mots et sa durée de lecture ne diraient rien de ce qu'elle
 # contient ; le plan n'en donne que le premier paragraphe
 PLAN_INTERACTIVES = {"carte.html": "carte interactive"}
@@ -2074,7 +2077,7 @@ def plan_du_site(blocs):
                 + "".join(f'<li data-plan-item><a href="{f}#{esc(b["a"])}">{esc(b["t"] or b["a"])}</a></li>' for b in L)
                 + "</ul></div>")
 
-    def fiche(f, nom, mots_menu, hors_menu=False):
+    def fiche(f, nom, mots_menu):
         B = blocs.get(f, [])
         tete = next((b for b in B if b["h1"]), B[0]) if B else None
         reste = [b for b in B[1:] if b["a"] and b["x"] and b is not tete]
@@ -2115,28 +2118,18 @@ def plan_du_site(blocs):
         lede = court(tete["p1"] or coupe(tete)[1], 260) if tete else ""
         detail = (f'<details class="plan-detail"><summary>Ce qu\'on y trouve</summary>{corps}</details>' if corps else "")
         return (f'<article class="plan-page" id="plan-{f[:-5]}"><header><h3><a href="{f}">{esc(nom)}</a></h3>'
-                + ('<span class="plan-hors">hors du menu</span>' if hors_menu else "")
                 + (f'<p class="plan-chiffres">{" · ".join(chiffres)}</p>' if chiffres else "")
                 + (f'<p class="plan-mots">{esc(mots_menu)}</p>' if mots_menu else "") + "</header>"
                 + (f'<p class="plan-lede">{esc(lede)}</p>' if lede else "") + detail + "</article>")
 
-    HORS = ' class="hors"'
-    rattachees = {}
-    for g, (parent, nom, mots_menu) in PLAN_HORS_MENU.items():
-        rattachees.setdefault(parent, []).append((g, nom, mots_menu))
     apercu, detail = "", ""
     for rub, pages in MENU:
-        lignes = []
-        for f, nom, mots_menu, _ in pages:
-            lignes.append((f, nom, mots_menu, False))
-            lignes += [(g, n, m, True) for g, n, m in rattachees.get(f, [])]
         ident = "plan-r-" + slug(rub)
         apercu += (f'<div class="plan-col"><p class="plan-col-titre"><a href="#{ident}">{esc(rub)}</a></p><ul>'
-                   + "".join(f'<li{HORS if h else ""}><a href="#plan-{f[:-5]}">{esc(n)}</a></li>'
-                             for f, n, _, h in lignes) + "</ul></div>")
+                   + "".join(f'<li><a href="#plan-{f[:-5]}">{esc(n)}</a></li>' for f, n, _, _ in pages) + "</ul></div>")
         detail += (f'<section class="plan-rubrique" id="{ident}"><h2>{esc(rub)}</h2><div class="plan-pages">'
-                   + "".join(fiche(f, n, m, h) for f, n, m, h in lignes) + "</div></section>")
-    n_pages = sum(len(p) for _, p in MENU) + len(PLAN_HORS_MENU)
+                   + "".join(fiche(f, n, m) for f, n, m, _ in pages) + "</div></section>")
+    n_pages = sum(len(p) for _, p in MENU)
     apercu = (f'<nav class="plan-apercu" aria-label="Les {n_pages} pages du site, rubrique par rubrique">{apercu}</nav>')
     return apercu, detail
 
@@ -2297,10 +2290,6 @@ def build():
         if "{PLAN}" in body:
             if len(plan_blocs) != len(PAGES) - 1:
                 sys.exit(f"{f} : le plan doit venir en dernier dans PAGES, après toutes les pages qu'il décrit")
-            # Une page hors du menu (PARENT) doit être déclarée au plan, rattachée à la même page : sinon il l'oublierait
-            ecarts = [g for g in PARENT if PLAN_HORS_MENU.get(g, ("",))[0] != PARENT[g]]
-            if ecarts:
-                sys.exit(f"{f} : pages hors du menu absentes du plan, ou rattachées ailleurs que dans PARENT : {ecarts}")
             carte = typo(CARTE.read_text(encoding="utf-8"))
             plan_blocs["carte.html"] = blocs_plan(carte[carte.find("<body"):])
             apercu, detail = plan_du_site(plan_blocs)
