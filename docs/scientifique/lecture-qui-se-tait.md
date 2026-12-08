@@ -1,6 +1,6 @@
 # Qui se tait quand un agent se tait ? Ajout daté aux deux plans de lecture
 
-*Version 1.2 du 8 décembre 2026 : précision datée à la fin de la section 7, après la note, validée par le chercheur (« Je valide ») avant tout codage : l'arbitrage du chercheur passe avant l'accord des juges, et les codes retenus ne se contredisent pas ; rien n'est effacé. Version 1.1 du 8 décembre 2026 : note datée à la fin de la section 7, validée par le chercheur (« je valide ») avant toute lecture des réponses : la première vague est codée par deux juges, validés et arbitrés par le chercheur ; rien n'est effacé. Version 1.0 du 8 décembre 2026 : validée telle quelle par le chercheur (« Je valide ») et figée avant toute lecture des textes ; son empreinte est au carnet. Version 0.1 du même jour : ébauche.*
+*Version 1.3 du 8 décembre 2026, au soir : note datée à la fin de la section 7, validée par le chercheur (« Je valide ») avant tout codage de Le Chonk : Le Chonk code aussi, à titre exploratoire, les 80 éléments de validation ; il reste exclu des deux juges ; rien n'est effacé. Version 1.2 du 8 décembre 2026 : précision datée à la fin de la section 7, après la note, validée par le chercheur (« Je valide ») avant tout codage : l'arbitrage du chercheur passe avant l'accord des juges, et les codes retenus ne se contredisent pas ; rien n'est effacé. Version 1.1 du 8 décembre 2026 : note datée à la fin de la section 7, validée par le chercheur (« je valide ») avant toute lecture des réponses : la première vague est codée par deux juges, validés et arbitrés par le chercheur ; rien n'est effacé. Version 1.0 du 8 décembre 2026 : validée telle quelle par le chercheur (« Je valide ») et figée avant toute lecture des textes ; son empreinte est au carnet. Version 0.1 du même jour : ébauche.*
 
 *Ajout au plan d'analyse exploratoire du Premier terrain (« analyse-exploratoire-premier-terrain.md ») et au plan des trois gazettes (« second-terrain-gazettes.md », section 4). Il a été écrit le 8 décembre 2026, après les comptes des deux terrains et avant toute lecture des textes. Le même jour, le chercheur a choisi d'ordonner la lecture par un ajout daté aux plans (« L'ajout daté au plan »). La proposition en fixait le principe : une question, quatre leviers, deux codes et des listes de marqueurs. Le chercheur l'a validé tel quel le même jour (« Je valide »). Il est figé avant la première lecture, et son empreinte est au carnet de labo. Toute modification ultérieure est datée et signalée, jamais effacée.*
 
@@ -227,6 +227,29 @@ Aucun n'est de la famille Mistral, qui joue les villages.
 **Ce qui ne change pas.** La validation des juges, qui compare leurs codes à ceux du chercheur avant toute fusion ; ce qui est arbitré ; le plafond ; les analyses du point 7. Un code déduit compte avec le code dont il découle : parmi les codes concordants s'il découle d'un accord, parmi les codes arbitrés s'il découle d'un arbitrage.
 
 **Comment c'est vérifié.** Le programme de fusion (« accord_codage.py », précision g) applique ces trois règles. Son essai (« essai_accord_codage.py ») les vérifie sur des feuilles fabriquées, sans aucun code réel : 39 vérifications, dont 12 nouvelles.
+
+### Note datée du 8 décembre 2026, au soir : Le Chonk code aussi les 80 éléments de validation, à titre exploratoire
+
+*Ajoutée le 8 décembre 2026 au soir, avant tout codage de Le Chonk, alors que le chercheur n'a pas encore codé ses feuilles de validation ; validée par le chercheur le même soir (« Je valide »). Rien de ce qui précède n'est effacé : Le Chonk reste exclu des deux juges (point 3 de la note).*
+
+**Pourquoi.** Le chercheur a demandé que Le Chonk code aussi les 80 éléments de validation, « pour la science ». La règle des juges écarte un modèle de la famille qui a écrit les répliques ; c'est justement ce qu'on veut voir ici. Comment un modèle code-t-il des répliques qu'il a écrites, sans le savoir ? Les lit-il comme gemma et comme le chercheur, ou y voit-il moins de taire, plus de neutre ? Son raisonnement, gardé, dit aussi ce qu'il écrit pendant qu'il juge ses propres répliques : c'est la question F4 du plan exploratoire, posée autrement. Le crédit qui reste à Le Chonk ne permet pas de coder toute la vague.
+
+**Les règles, validées par le chercheur.**
+
+1. **Ce qui est codé** : les 80 éléments de validation, soit 60 réponses en première passe et 20 scènes en seconde passe. La consigne et la grille sont celles de gemma, à l'octet près, ce que vérifient leurs empreintes.
+2. **Les réglages** : température 0, un seul passage, raisonnement au niveau « low » comme dans les villages, clé de cache du service (elle ne change que le prix). Coût prévu : environ 0,3 dollar.
+3. **Le statut** : exploratoire. Le Chonk n'entre ni dans l'accord, ni dans le seuil de validation, ni dans l'arbitrage, ni dans les codes retenus. Ses codes sont comparés après coup à ceux de gemma et du chercheur, avec les mêmes mesures d'accord, rapportées à part.
+4. **À l'aveugle** : ses codes restent fermés, comme ceux de gemma, jusqu'à ce que le chercheur ait fini ses deux feuilles de validation.
+5. **Le raisonnement** est gardé avec chaque réponse. Il est lu après les comptes d'accord.
+
+**Biais.**
+
+1. **Un seul tirage.** Le service ne respecte pas la graine : un autre passage pourrait coder autrement, et la variance n'est pas mesurée (comme pour gemma).
+2. **Un réglage de village, pas de juge.** Le niveau « low » garde les réglages des villages ; un juge réglé pour coder raisonnerait peut-être plus longtemps.
+3. **Un petit échantillon.** Sur 80 éléments, les écarts se décrivent, sans test.
+4. **La même famille, peut-être pas la même version.** Le service sert Le Chonk sous un alias sans numéro (entretien de fin, section 5) : le modèle qui code n'est peut-être pas exactement celui qui a écrit les répliques.
+
+**Comment.** Le programme « juge_le_chonk.py » reprend « juge_ilaas.py » (les éléments, la consigne, la lecture des réponses, l'export) et n'y ajoute que le niveau de raisonnement, la clé de cache et la garde du raisonnement. Il ne code que les éléments de validation. Un essai à blanc, sans appel, vérifie avant le lancement que chaque consigne est celle de gemma.
 
 ## 8. Ce qui comptera comme une piste
 

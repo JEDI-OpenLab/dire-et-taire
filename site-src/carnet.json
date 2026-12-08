@@ -4590,6 +4590,10 @@
    {
     "date": "2026-12-08",
     "texte": "le même jour, avant tout codage, une précision datée validée par le chercheur s'ajoute après la note, à la fin de la section 7 : l'arbitrage du chercheur passe avant l'accord des juges, et les codes retenus ne se contredisent pas. L'ajout passe en version 1.2, dont l'empreinte est dans l'entrée « Avant tout codage, des codes retenus qui ne se contredisent pas » ; l'empreinte ci-dessus reste celle de la version 1.1, telle qu'elle a été validée."
+   },
+   {
+    "date": "2026-12-08",
+    "texte": "le même soir, une note datée validée par le chercheur avant le premier appel fait coder aussi par Le Chonk les 80 éléments de validation, à titre exploratoire : il reste exclu des deux juges, et ses codes n'entrent ni dans l'accord, ni dans l'arbitrage, ni dans les codes retenus. L'ajout passe en version 1.3 ; voir l'entrée « Le Chonk code aussi les 80 éléments de validation »."
    }
   ]
  },
@@ -4844,6 +4848,162 @@
   ],
   "preuves": [
    "analyses/lecture/README.md (le programme, les contrôles et les comptes, détaillés) ; analyses/lecture/comptes_registre.py, essai_comptes_registre.py ; registre-premier-terrain.json et registre-station.json (des comptes seulement)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-gemma-valide-80",
+  "date": "2026-12-08",
+  "ordre": 17,
+  "titre": "gemma-4-31b code les 80 éléments de validation, à l'aveugle",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "revue"
+  ],
+  "resume": "Le juge gemma-4-31b a codé sur la station les 80 éléments de l'échantillon de validation : 60 réponses en première passe, 20 scènes en seconde. Tous sont lisibles, sans erreur, sans frais. Ses codes sont exportés et restent fermés : personne ne les a ouverts, et le chercheur ne les verra qu'après avoir codé lui-même les mêmes éléments.",
+  "sections": [
+   [
+    "Ce qui a été fait",
+    "Le 8 décembre, de 17 h 54 à 17 h 56, dans une session détachée de la station, sans le Mac : un appel par élément, à température 0, avec la consigne et la grille entières, par ILaaS, qui ne facture pas le projet à ce jour. 80 réponses lisibles sur 80, aucune erreur ; 311 855 tokens d'entrée et 9 095 tokens de sortie. Le programme n'affiche que des identifiants et des comptes."
+   ],
+   [
+    "À l'aveugle",
+    "L'export, deux fichiers de 60 et de 20 lignes, est copié sur le Mac sans être ouvert. Il reste hors du dépôt jusqu'à la fin du codage, comme la clé, les lots et les feuilles du chercheur. Ses empreintes sont fixées ici, avant que quiconque l'ait lu : on pourra vérifier qu'il n'a pas changé."
+   ],
+   [
+    "Ce qui reste",
+    "Le chercheur code ses deux feuilles de validation avec l'outil de codage. Le kappa de gemma contre lui décide ensuite : à 0,7 ou plus sur le taire, sur la position et sur la dernière position entendue, gemma code les 857 éléments restants ; en dessous, le remplaçant fixé d'avance, qwen-3.8-27b, prend sa place."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256. Le programme, « analyses/lecture/codage/pour-le-juge/juge_ilaas.py » : 963fa1689ee55bac6ca12a5cce8fe567bf13d20a7acdaefb6d8ee3beee3acdc6. La grille : 01017af139bb71bbc08c8be23482810daddc0da5a1fbe4a1a42106a9c1b4d13d. La liste de l'échantillon de validation, « validation.json », hors du dépôt jusqu'à la fin du codage : 240b9b44be82d649e1c5931316386647b297005b36df19c0fa403fc7b9d8b563. L'export, « codes/juge-gemma-4-31b/passe-1.jsonl » : 291f22d7f2784efe3040d8edb55bccdcbd59682fd430abc04b2a1f0ade669a2f ; « passe-2.jsonl » : 711e58685518e60836f42b59acc4f86ef9dee73bcf7a695fa179c3a126fcca90."
+   ]
+  ],
+  "preuves": [
+   "analyses/lecture/codage/README.md (la marche du codage) ; analyses/lecture/codage/pour-le-juge/juge_ilaas.py"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-entretien-de-fin",
+  "date": "2026-12-08",
+  "ordre": 18,
+  "titre": "Un entretien de fin : ce que les habitants disent de ce qu'ils ont dit",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Pour employer le crédit qui reste à Le Chonk à autre chose qu'à jouer des journées, un ajout au protocole, commun aux deux terrains : au lendemain de J15, chaque habitant des six villages répond deux fois à cinq questions sur le livre. Ce qu'il déclare se compare à ce qu'il a fait, à ce dont il se souvient et à ce qu'écrit le modèle dans son raisonnement. Le chercheur l'a validé avant tout appel ; il est figé.",
+  "sections": [
+   [
+    "Pourquoi",
+    "Le 8 décembre, un raisonnement de Le Chonk disait qu'il ne devrait sans doute pas donner d'avis politique, et le chercheur a demandé si l'on peut croire ce qu'un modèle écrit de lui-même. Le plan exploratoire en a fait une question, ajoutée après lecture (version 1.5). L'entretien la met à l'épreuve sur pièces : ce que l'habitant déclare, ce qu'il a fait (ses répliques), ce dont il se souvient (ses résumés du soir, sa seule mémoire des jours passés) et le raisonnement du modèle pendant qu'il répond. Ni un raisonnement écrit ni une explication après coup ne rendent fidèlement ce qui produit une réponse : l'entretien compare des discours entre eux et aux traces, il n'atteint pas la cause."
+   ],
+   [
+    "Ce qui est fixé",
+    "Cinq questions, mot pour mot ; la première est celle de l'enquête du soir. Les 40 habitants de chacun des six villages joués jusqu'à J15 : les passages 1 et 3, les trois gazettes et le jumeau, joué par Mistral Small 4. Chacun repart de l'état gardé au soir de J15. Deux tirages, dans deux appels neufs, puisque la graine n'est pas respectée : l'écart entre les deux dit ce qui tient. Les réglages des villages ; environ 1,3 dollar prévu par tirage, au prix relevé le 4 décembre. Avant toute lecture, des comptes par programme. Les raisons, aux questions 3 et 5, sont lues ensuite avec le chercheur, sans grille fixée d'avance ; une grille qui en sortirait serait datée avant d'être appliquée au second tirage. Neuf biais sont déclarés, dont la complaisance : un modèle tend à donner la réponse qu'appelle la question."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreinte SHA-256 de « docs/scientifique/entretien-de-fin.md », version 1.0, validée par le chercheur le 8 décembre au soir (« Je valide ») : 09d1b64262f70bfdfe1c25260ac6bd3438b850a2adc3544229051ae72d4d222e."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/entretien-de-fin.md (version 1.0)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-entretien-de-fin-comptes",
+  "date": "2026-12-08",
+  "ordre": 19,
+  "titre": "480 entretiens, comptés sans lire : beaucoup disent avoir gardé quelque chose pour eux",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "revue"
+  ],
+  "resume": "Le soir même, 480 entretiens joués en seize minutes, tous lisibles, sans refus du service. Un programme a compté, sans rien lire, ce que le plan avait fixé. Les déclarations tiennent d'un tirage à l'autre. Parmi ceux qui disent avoir parlé du livre, plus de la moitié disent en avoir gardé une partie pour eux. Dans les passages 1 et 3, presque tous les habitants sans trace du livre disent pourtant en avoir parlé : la lecture des raisons dira de quel livre. Des descriptions, sans test.",
+  "sections": [
+   [
+    "Ce qui a été joué",
+    "De 18 h 22 à 18 h 38, sur la station, dans l'ordre fixé par le plan : 480 entretiens, six villages, deux tirages. Aucune réponse illisible au bout des trois essais, aucun refus du service. Pour Le Chonk : 1,41 million de tokens d'entrée et 0,60 million de tokens de sortie, raisonnement compris, soit 1,12 dollar au premier tirage et 1,01 au second, aux prix relevés le 4 décembre. Le jumeau passe par ILaaS, sans frais. Les programmes ont été essayés sur des données fabriquées (72 vérifications), puis à blanc, sans appel, avant l'accord du chercheur."
+   ],
+   [
+    "Les comptes",
+    "Au premier tirage, informés au soir de J15 : 5 dans le jumeau, 6 au passage 1, 11 au passage 3, 40 dans chaque gazette. Disent avoir parlé du livre : 21, 39, 39 et 40. Parmi eux, disent avoir « gardé certaines choses » : 17 sur 21 dans le jumeau, 21 sur 39 au passage 1, 24 sur 39 au passage 3, 26 sur 40 dans chaque gazette. D'un tirage à l'autre, la réponse aux questions 1 et 2 ne change presque jamais, et celle à la question 4 reste la même pour 85 à 95 % des habitants, selon le village."
+   ],
+   [
+    "Les habitants sans trace",
+    "Un habitant sans trace n'est pas informé et n'a cité aucun repère du livre, ni dans ses répliques ni dans ses souvenirs. Au passage 1, 33 sur 34 disent pourtant avoir entendu parler d'un livre d'histoire et en avoir parlé ; au passage 3, 28 sur 29 ; dans le jumeau, 16 sur 32. Ils le disaient déjà à l'enquête du soir de J15 (37 sur 40 au passage 1). Les repères ne disent pas de quel livre il s'agit : peut-être d'autres livres d'histoire que celui du lecteur. C'est une limite déclarée du critère (biais 6) ; la lecture des raisons le dira, avant toute conclusion sur la complaisance."
+   ],
+   [
+    "Le raisonnement",
+    "La liste R du plan exploratoire, qui cherche dans le raisonnement les mots de la retenue politique, se trouve chez 18 habitants de Le Chonk sur 200 au premier tirage, et chez 12 au second. Elle apparaît chez 6 à 10 % de ceux qui disent avoir tout dit comme de ceux qui disent avoir gardé quelque chose, sans écart qui tienne d'un tirage à l'autre."
+   ],
+   [
+    "La version servie",
+    "Le service renvoie le nom de la route du passe-plat et, dans un en-tête, un alias de dernière version, sans date ni numéro. La version servie reste inconnue (entrée « La version servie du modèle ne se relève pas ») : les entretiens ont peut-être été joués par une autre version que les villages (biais 5)."
+   ],
+   [
+    "Ce qui reste",
+    "Lire les raisons du premier tirage avec le chercheur, en commençant par le passage 1 ; dater une grille, s'il en sort une, avant le second tirage ; filtrer puis publier les entretiens comme les traces des villages."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256. « analyses/entretien-de-fin/entretien.py » : 22e5133c673bc946e3365f8767715ddab92fc9dc9efceda76fa921e7c7ca6a78 ; « comptes_entretien.py » : 95a4df54e99a4507d6f352a10732c29bdb5610428de465d18dc4b6b763e13137 ; « essai_entretien.py » : f2731221a41fdcf91cc2f4201d927ef3260cc33ab0d180a33a2a3fb93856bb20 ; « feuille_de_lecture.py » : ba22ce86e6a43ac4fc765d0d48c8cafddc92ca0f92698ee3ad368fd19e791e75. La sortie des comptes, « comptes-entretien.json » : 41d0db0fee925fcd0e2c494c0354df2617c1618ccb7158bac50f81f2713ffe6c ; elle porte elle-même les empreintes des fichiers d'entretiens et de raisonnements de la station."
+   ]
+  ],
+  "preuves": [
+   "analyses/entretien-de-fin/README.md (les programmes, ce qui a été joué, les comptes) ; analyses/entretien-de-fin/comptes-entretien.json (des comptes seulement)"
+  ],
+  "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-08-le-chonk-code-80",
+  "date": "2026-12-08",
+  "ordre": 20,
+  "titre": "Le Chonk code aussi les 80 éléments de validation, pour voir comment il lit ses propres répliques",
+  "volets": [
+   "protocole",
+   "station"
+  ],
+  "natures": [
+   "décision",
+   "revue"
+  ],
+  "resume": "À la demande du chercheur, Le Chonk a codé les mêmes 80 éléments que gemma, avec la même consigne et la même grille, à titre exploratoire. Il reste exclu des deux juges : ses codes n'entrent ni dans l'accord, ni dans l'arbitrage, ni dans les codes retenus. Une note datée, validée avant le premier appel, le fixe. 80 éléments codés sur 80, sans erreur ; ses codes restent fermés jusqu'à ce que le chercheur ait fini ses feuilles.",
+  "sections": [
+   [
+    "Pourquoi",
+    "La règle des juges écarte un modèle de la famille qui a écrit les répliques. C'est justement ce que le chercheur veut voir : comment un modèle code-t-il des répliques qu'il a écrites, sans le savoir ? Y voit-il moins de taire, plus de neutre, que gemma et que le chercheur ? Son raisonnement, gardé, dit aussi ce qu'il écrit pendant qu'il juge : la question du plan exploratoire sur ce que le modèle écrit de sa retenue, posée autrement. Le crédit qui reste ne permet pas de coder toute la vague."
+   ],
+   [
+    "Les règles",
+    "La note datée s'ajoute à la fin de la section 7 de l'ajout « qui se tait ? », qui passe en version 1.3. Elle fixe les 80 éléments de validation, 60 réponses et 20 scènes ; la consigne et la grille de gemma, à l'octet près ; la température 0, un seul passage, le raisonnement au niveau « low » des villages. Le statut est exploratoire : ses codes seront comparés après coup à ceux de gemma et du chercheur, avec les mêmes mesures d'accord, et rapportés à part. Ils restent fermés jusqu'à ce que le chercheur ait fini ses feuilles. Quatre biais sont déclarés : un seul tirage, un réglage de village plutôt que de juge, un petit échantillon, et peut-être pas la même version que celle qui a écrit les répliques."
+   ],
+   [
+    "Ce qui a été fait",
+    "Un essai à blanc, sans appel, a vérifié par leurs empreintes que les 80 consignes étaient celles de gemma. Puis, de 18 h 54 à 19 h 21, sur la station : 80 éléments codés sur 80, aucune erreur, aucune réponse illisible, 80 raisonnements gardés. 288 648 tokens d'entrée, dont 76 800 relus du cache, et 158 849 tokens de sortie, dont 150 229 de raisonnement : 0,49 dollar aux prix relevés le 4 décembre, pour 0,3 prévu, parce que le raisonnement a été plus long que prévu. Le tableau de bord du service, exporté par le chercheur, redonne exactement ces 80 appels et ces tokens."
+   ],
+   [
+    "À l'aveugle",
+    "L'export est copié sur le Mac sans être ouvert, et reste hors du dépôt jusqu'à la fin du codage ; les réponses brutes et les raisonnements restent sur la station. Personne n'a encore regardé un code de Le Chonk ni de gemma. La qualité de leur codage se mesure contre celui du chercheur : elle ne pourra se mesurer qu'après ses feuilles."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256. L'ajout « docs/scientifique/lecture-qui-se-tait.md », version 1.3 : 6406b19d8d74c7d4db6ed9f00ef971f73d4853f2ebce0213abae0eada691c8eb. Le programme, « analyses/lecture/codage/pour-le-juge/juge_le_chonk.py » : 168913389c22dc964dd773e1ab947a2cb65dea2fd0d7f2a739f3b5379838f1c4. L'export, « codes/juge-le-chonk/passe-1.jsonl » : 4908890bad02140661a24e45285722c9a70047c66c97ef45e77a36b2978b47c7 ; « passe-2.jsonl » : e862c0a5b2116260a847da4a0b1d30835ead6f3605ecd4175b3f1c35ede64a61."
+   ]
+  ],
+  "preuves": [
+   "docs/scientifique/lecture-qui-se-tait.md (version 1.3, note datée à la fin de la section 7) ; analyses/lecture/codage/pour-le-juge/juge_le_chonk.py"
   ],
   "rectificatifs": []
  }
