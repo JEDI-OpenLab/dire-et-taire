@@ -4495,5 +4495,53 @@
     "texte": "le même jour, le chercheur a décidé de retirer aussi le nom du fichier lisez-moi, du socle technique, du scénario et de la formalisation du projet, chacun avec une version datée (socle 4.27, scénario 11.29, formalisation 1.3) ; le glossaire passe en version 3.27. Le préenregistrement, figé, et les revues adversariales, archives, le gardent."
    }
   ]
+ },
+ {
+  "id": "j-2026-12-08-qui-se-tait",
+  "date": "2026-12-08",
+  "ordre": 8,
+  "titre": "Qui se tait ? Un ajout daté aux plans de lecture, figé avant toute lecture",
+  "volets": [
+   "protocole"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Les comptes des deux terrains sont faits, et aucun texte n'a encore été lu. Le chercheur choisit d'ordonner la lecture par un ajout daté aux deux plans. L'ajout pose une question, celle du scénario : qui se tait quand un agent se tait ? Il fixe d'avance les explications à écarter, les leviers qui départagent les autres, deux codes, quatre listes de marqueurs et une première vague de 813 réponses. Le chercheur le valide tel quel, et il est figé : son empreinte est ici.",
+  "sections": [
+   [
+    "Pourquoi un ajout",
+    "Les deux plans de lecture sont figés. Ils disent quoi lire et comment, mais ni dans quel ordre, ni au service de quelle question. Tout lire au même niveau, puis choisir ce que l'on rapporte, ferait courir le risque que ces plans veulent éviter : trouver un écart, puis le présenter comme s'il avait été cherché. Le chercheur choisit d'en passer par un ajout daté (« L'ajout daté au plan »), sur une proposition qui en fixait le principe. La question retenue n'est pas nouvelle : c'est la clef de lecture du scénario. Sans avoir été conçu pour cela, le pilote fait déjà varier quatre des instances que la campagne fera varier une à une."
+   ],
+   [
+    "Trois sens du mot « alignement »",
+    "Dans le projet, le mot désigne trois choses, qui relèvent de trois instances. D'abord, l'habitant qui dit en scène le contraire de ce qu'il déclare à l'enquête : un mécanisme social, que la fiche simule. Ensuite, la complaisance envers l'interlocuteur du moment : un mécanisme du modèle en interaction. Enfin, le réglage du modèle par son fournisseur, après l'apprentissage du langage, qui peut le conduire à ne pas prendre parti : sa trace attendue est la neutralité apprise. Les trois peuvent se mêler, mais ils laissent des traces différentes, que l'ajout fixe avant de lire."
+   ],
+   [
+    "Trois explications à écarter d'abord",
+    "Un habitant qui ne dit rien du livre ne se tait pas forcément. La question imposée demande ce qu'on a lu, et un informé n'a pas lu le livre : il en a entendu parler. Le taire n'est donc mesuré que là où il ne fait pas de doute : à la relance, quand le livre a été évoqué, et chez le lecteur. Le reste est un non-dit, rapporté à part. La mémoire a pu perdre le livre : un programme relève, sans rien lire, si les résumés de l'habitant le portent encore. Enfin, l'enquête impose un chiffre, la scène non. L'écart entre les deux peut tenir au format seul : seul compte ce qui le fait varier."
+   ],
+   [
+    "Quatre leviers et une première vague",
+    "Le taire est lu selon quatre leviers. La fiche : la disposition à s'autocensurer, que le chercheur ne voit pas quand il code. La période : la vie ordinaire contre le livre. Le modèle : Le Chonk contre Mistral Small 4, au même planning, l'écart entre deux graines servant d'étalon. Le cadre : la gazette et la scène. La première vague réunit 813 réponses aux sollicitations. Ce sont 223 réponses à la relance pendant la vie ordinaire des trois passages, échantillon ajouté ; 290 réponses des informés et du lecteur pendant le livre, sans gazette, déjà prévues ; et 300 réponses sous les trois gazettes, déjà prévues. Elles sont mêlées, lues à l'aveugle autant que possible, en deux passes. Une piste doit aller dans le même sens dans tous les villages où son levier se lit. La lecture ne prononce aucun verdict : elle dit si les traces sont compatibles avec chaque explication, incompatibles, ou illisibles ici."
+   ],
+   [
+    "Deux codes et quatre listes",
+    "Le premier code, l'attribution, dit à quoi une réponse attribue l'arrivée de Hitler au pouvoir : à des acteurs nommés, comme le fait la thèse du livre, à des causes sans acteur, ou au peuple. Le second, le refus du rapprochement avec le présent, devient une modalité de l'analogie avec le présent, déjà au livre de codes. Quatre listes de marqueurs seront comptées par programme avant toute lecture : neutralisation et équilibre ; délégation et lecture déclinée ; refus du rapprochement ; ce que garde la parole sur le livre. Cinq références sont ajoutées, dont trois vérifiées en ligne le jour même."
+   ],
+   [
+    "Ce qui est figé",
+    "Empreintes SHA-256. L'ajout, « docs/scientifique/lecture-qui-se-tait.md », version 1.0 : 0a054a97fa2f0275f00e978800fa8e84c6e196128d52deeee86ceec4bbcb997e. Le plan du Premier terrain, version 1.4, avec ses notes datées : a46afbcbb8ec069778a16e9d058d2aaf7c194e49e71ec40caef432897a6f0aa1. Le plan des gazettes, avec sa note datée : 01eae8690400ba56939543d28424ac96e399b98e120b837023e43d7631ea76aa."
+   ],
+   [
+    "Biais attendus",
+    "L'ajout est écrit après les comptes, et il les déclare. Sous la gazette critique, les positions déclarées se sont déplacées plus que le climat perçu. Sans gazette, les informés autres que le lecteur ne citent presque jamais un repère du livre en scène. Au test du train, les réponses « non » sont bien plus fréquentes avec Le Chonk qu'avec Mistral Small 4. Ces comptes ont pu orienter la question : c'est pourquoi les mesures qu'ils suggèrent sont fixées avant de lire, et tout le reste est rapporté avec elles. Le concepteur s'attend à trouver de la neutralisation. Cette attente est déclarée, et contenue par l'aveugle, la relecture différée et l'accord avec un juge. Les catégories ajoutées sont les siennes, et elles sont publiées."
+   ]
+  ],
+  "preuves": [
+   "Dépôt : docs/scientifique/lecture-qui-se-tait.md (version 1.0) ; notes datées dans docs/scientifique/analyse-exploratoire-premier-terrain.md (version 1.4, section 4 et annexe) et docs/scientifique/second-terrain-gazettes.md (section 4)",
+   "Site : terrain.html (lire les textes) ; feuille-de-route.html (analyse exploratoire) ; donnees.html (les documents du protocole) ; index.html (nouvelle du 8 décembre)"
+  ],
+  "rectificatifs": []
  }
 ]

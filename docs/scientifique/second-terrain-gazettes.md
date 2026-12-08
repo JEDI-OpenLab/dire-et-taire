@@ -127,6 +127,8 @@ La lecture vient après les comptes, comme dans le plan du Premier terrain (sect
 
 **Comment.** Les échantillons sont mêlés, sans nom de condition. Le chercheur y essaie le livre de codes, dont les formes du taire (silence pur, évitement, neutralisation, euphémisation, délégation), et y tient une grille ouverte. L'aveugle est partiel, et c'est déclaré : une réplique qui cite la gazette trahit sa condition.
 
+*Ajouté le 8 décembre 2026, après les comptes et avant toute lecture.* Les 100 réponses d'habitants informés aux sollicitations de chaque village sont lues d'abord, dans la première vague de l'ajout « qui se tait ? » (« lecture-qui-se-tait.md »). Elles y sont mêlées aux réponses du Premier terrain et à la ligne de base, et codées avec les codes qu'il ajoute. Une réponse y est la première réplique de l'habitant interrogé après la question ou la relance, comme dans la frise du Premier terrain. Les répliques et les réponses aux questions 2 et 3 suivent. Les mesures lues n'ont pas d'étalon : au soir de J5, le rejeu ne compte que trois informés, et le passage 1 un seul. Leurs écarts sont décrits sans être qualifiés (section 5, règle 2).
+
 ## 5. Ce qui comptera comme une piste
 
 1. **Aucun test.** Des comptes, des proportions et des écarts, avec le nombre d'habitants en regard, et une seule graine.
