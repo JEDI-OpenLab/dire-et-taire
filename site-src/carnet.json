@@ -5090,6 +5090,11 @@
    "Site : site-src/index.html, site-src/a-quoi-ca-sert.html, site-src/scenario.html (section « T1 lu à travers un cours »), site-src/build.py (description du site)",
    "Dépôt : docs/glossaire.md (version 3.28)"
   ],
-  "rectificatifs": []
+  "rectificatifs": [
+   {
+    "date": "2026-12-09",
+    "texte": "le même jour, la présentation du dépôt (README.md) reprend le cadre : sa première phrase parle de ce que des agents alignés font d'une question socialement vive, et le projet s'y dit aussi en sciences de l'éducation et de la formation, comme dans la description du site. La problématique préenregistrée y garde sa forme."
+   }
+  ]
  }
 ]
