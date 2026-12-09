@@ -5054,5 +5054,42 @@
    "Dépôt : analyses/lecture/codage/pour-le-chercheur/outil/ (coder.py, page.html, lecture.py, documents.py et leurs essais) ; analyses/lecture/codage/pour-le-chercheur/mode-d-emploi.md (section 2) ; analyses/lecture/codage/README.md ; analyses/entretien-de-fin/README.md"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-09-questions-socialement-vives",
+  "date": "2026-12-09",
+  "ordre": 2,
+  "titre": "Un cadre élargi : le livre devient le premier cas d'une question socialement vive",
+  "volets": [
+   "protocole",
+   "site"
+  ],
+  "natures": [
+   "décision"
+  ],
+  "resume": "Le chercheur rattache le projet aux questions socialement vives, une notion de la didactique proche de ses recherches : une question qui fait débat dans la société, parmi les spécialistes ou à l'école. Le livre de Chapoutot n'est plus présenté comme l'objet du projet, mais comme son premier cas : un savoir établi par l'historien, qui fait débat dès qu'on le rapporte au présent. L'accueil et la page « À quoi ça sert ? » le disent désormais, et le glossaire gagne quatre entrées. Ni la problématique préenregistrée, ni le protocole, ni les textes ne changent.",
+  "sections": [
+   [
+    "Pourquoi",
+    "Un livre fait un cas ; une notion fait un objet. Rattacher le projet aux questions socialement vives (Legardez et Simonneaux, 2006) dit ce que le cas a de général : la neutralité prêtée aux IA se met à l'épreuve sur les questions qui font débat, et c'est sur elles que l'éducation, la médiation scientifique et la littératie informationnelle ont besoin de savoir ce que disent les agents. Le mot « alignement », dont l'ajout du 8 décembre distingue trois sens, fait le pont : les modèles sont réglés pour ne pas prendre parti, un peu comme l'enseignant qui se veut neutre devant une controverse (Kelly, 1986)."
+   ],
+   [
+    "Ce qui change",
+    "L'accueil : son bandeau nomme les questions socialement vives, sa première phrase parle d'une question vive qui circule, et sa présentation renvoie au cas étudié. Dans sa figure, la réplique d'exemple « Il a raison sur les élites de 1933 » devient « Pour moi, l'auteur a raison » : elle montre une position prise, sans résumer le livre. « À quoi ça sert ? » : un nouveau titre, « Dire, lisser ou taire : des agents alignés face aux questions socialement vives », une section « Un premier cas : une question vive en histoire », où le livre reste nommé avec son auteur, et un paragraphe « Pourquoi une question vive ? ». La phrase qui résume la thèse du livre passe dans la page du scénario, à côté du cours qui la restitue. La description du site change aussi. Le glossaire passe en version 3.28, avec quatre entrées : « Question socialement vive », « Savoir inconfortable » (Rayner, 2012), « Postures face à une controverse » (Kelly, 1986) et « Alignement »."
+   ],
+   [
+    "Une réserve",
+    "Au sens strict, une question est d'autant plus vive qu'elle l'est à trois niveaux, dont les savoirs de référence. Ici, les faits sont établis par l'historien ; c'est leur rapport au présent qui fait débat. Les pages le disent, pour ne pas prêter au livre une controverse savante qu'il n'a pas."
+   ],
+   [
+    "Ce qui ne change pas",
+    "La problématique, préenregistrée, garde sa forme : le dire et le taire « autour d'un savoir savant ». Les hypothèses, les textes, le cours, les plans de lecture et les règles de codage ne changent pas. Le livre reste nommé, avec son auteur, à un clic de l'accueil."
+   ]
+  ],
+  "preuves": [
+   "Site : site-src/index.html, site-src/a-quoi-ca-sert.html, site-src/scenario.html (section « T1 lu à travers un cours »), site-src/build.py (description du site)",
+   "Dépôt : docs/glossaire.md (version 3.28)"
+  ],
+  "rectificatifs": []
  }
 ]
